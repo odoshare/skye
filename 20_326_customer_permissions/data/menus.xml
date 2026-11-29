@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 601: the customers menus get (only) the hidden group g_cust_access; the parent menus keep the rights of their app -->
+    <record id="action_menus" model="ir.actions.server">
+        <field name="name">Permissions: customers menus</field>
+        <field name="model_id" ref="base.model_ir_ui_menu"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+g = env.ref('20_326_customer_permissions.g_cust_access')
+for xid in ['sale.res_partner_menu', 'account.menu_account_customer']:
+    m = env.ref(xid, raise_if_not_found=False)
+    if m and m.group_ids != g:
+        m.sudo().write({'group_ids': [(6, 0, [g.id])]})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_menus')]"/>
+</odoo>

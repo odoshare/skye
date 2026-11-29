@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Restrictions on ['in_invoice', 'in_refund', 'in_receipt'] only (AND-ed for every user, portal users not concerned):
+         401 no access to them at all, 413 only his own (salesperson / buyer or creator) -->
+    <record id="restrict_pb_access" model="ir.access">
+        <field name="name">Permissions 401: Purchase invoices</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_276_bill_permissions.g_pb_access')) else [('move_type', 'not in', ['in_invoice', 'in_refund', 'in_receipt'])]</field>
+    </record>
+    <record id="restrict_pb_own" model="ir.access">
+        <field name="name">Permissions 413: own Purchase invoices</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_276_bill_permissions.g_pb_all_docs')) else ['|', ('move_type', 'not in', ['in_invoice', 'in_refund', 'in_receipt']), '|', ('invoice_user_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+    </record>
+</odoo>

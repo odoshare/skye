@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Custom model holding the voucher print settings (data-only, no Python) -->
+    <record id="model_x_odo20_voucher_settings" model="ir.model">
+        <field name="name">Voucher Settings</field>
+        <field name="model">x_odo20_voucher_settings</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Name</field>
+        <field name="ttype">char</field>
+        <field name="translate" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_company_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="name">x_company_id</field>
+        <field name="field_description">Company</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.company</field>
+        <field name="on_delete">cascade</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_color_in" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="name">x_color_in</field>
+        <field name="field_description">Receipt Voucher Colour</field>
+        <field name="help">Colour of the receipt vouchers (title, amount, lines). Empty: green.</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_color_out" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="name">x_color_out</field>
+        <field name="field_description">Payment Voucher Colour</field>
+        <field name="help">Colour of the payment vouchers. Empty: red.</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_color_transfer" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="name">x_color_transfer</field>
+        <field name="field_description">Internal Transfer Colour</field>
+        <field name="help">Colour of the internal transfers. Empty: purple.</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_label_scale" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="name">x_label_scale</field>
+        <field name="field_description">Label Scale</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('0', 'No enlargement'), ('5', '5%'), ('10', '10%'), ('15', '15%'), ('20', '20%'), ('25', '25%'), ('30', '30%'), ('35', '35%'), ('40', '40%'), ('45', '45%'), ('50', '50%')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_font_scale" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="name">x_font_scale</field>
+        <field name="field_description">Content Scale</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('0', 'No enlargement'), ('5', '5%'), ('10', '10%'), ('15', '15%'), ('20', '20%'), ('25', '25%'), ('30', '30%'), ('35', '35%'), ('40', '40%'), ('45', '45%'), ('50', '50%')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_show_invoices" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="name">x_show_invoices</field>
+        <field name="field_description">Paid invoices</field>
+        <field name="help">Lists the invoices / bills paid by the voucher (number, date, total, amount due).</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_show_signatures" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="name">x_show_signatures</field>
+        <field name="field_description">Signatures</field>
+        <field name="help">Signature boxes at the bottom: Accountant, Manager and Receiver (internal transfers: Accountant and Manager).</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_notes" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="name">x_notes</field>
+        <field name="field_description">Notes</field>
+        <field name="help">Fixed text printed at the bottom of every voucher (one or more lines).</field>
+        <field name="ttype">text</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_show_print_button" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="name">x_show_print_button</field>
+        <field name="field_description">Print button in vouchers</field>
+        <field name="help">Shows a "Print" button (in the colour of the voucher) in receipt vouchers, payment vouchers and internal transfers, which prints this design (Voucher 1) directly.</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_direction" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="name">x_direction</field>
+        <field name="field_description">Direction of the Print button</field>
+        <field name="help">R: right to left (Voucher 1 R). L: left to right (Voucher 1 L). Both are always in the "Prints" menu of the vouchers.</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('rtl', 'R - right to left'), ('ltr', 'L - left to right')]</field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- Vouchers: the Print button is shown / prints L (options of the settings, read on every display) -->
+    <record id="field_payment_x_odo20_show_print_v1" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="name">x_odo20_show_print_v1</field>
+        <field name="field_description">Show the Print button (Voucher 1)</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <!-- computed on a new voucher too (onchange), so the Print button shows before saving -->
+        <field name="depends">company_id</field>
+        <field name="compute"><![CDATA[
+Cfg = self.env['x_odo20_voucher_settings'].sudo()
+for rec in self:
+    company = rec.company_id.id or self.env.company.id
+    cfg = Cfg.search([('x_company_id', '=', company)], limit=1) or Cfg.search([('x_company_id', '=', False)], limit=1)
+    rec['x_odo20_show_print_v1'] = bool(cfg.x_show_print_button)
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_payment_x_odo20_print_v1_ltr" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="name">x_odo20_print_v1_ltr</field>
+        <field name="field_description">Print button prints L (Voucher 1)</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <!-- computed on a new voucher too (onchange), so the Print button shows before saving -->
+        <field name="depends">company_id</field>
+        <field name="compute"><![CDATA[
+Cfg = self.env['x_odo20_voucher_settings'].sudo()
+for rec in self:
+    company = rec.company_id.id or self.env.company.id
+    cfg = Cfg.search([('x_company_id', '=', company)], limit=1) or Cfg.search([('x_company_id', '=', False)], limit=1)
+    rec['x_odo20_print_v1_ltr'] = cfg.x_direction == 'ltr'
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="access_x_odo20_voucher_settings_manager" model="ir.access">
+        <field name="name">x_odo20_voucher_settings manager</field>
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="group_id" ref="account.group_account_manager"/>
+        <field name="operation">crud</field>
+    </record>
+    <record id="access_x_odo20_voucher_settings_user" model="ir.access">
+        <field name="name">x_odo20_voucher_settings user</field>
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">r</field>
+    </record>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Form of this screen: "Products List" first; "Save" / "Discard" while new or changed ("New" is hidden then).
+         In Odoo's form template itself (web.FormView), before the buttons of the screen: some screens use their own
+         copy of the buttons template (the quotation: sale_management), which an extension would not reach -->
+    <t t-name="20_425_products_dashboard.FormView" t-inherit="web.FormView" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='control-panel-buttons']/t[1]" position="before">
+            <t t-if="this.odo20S425">
+                <button type="button" class="btn o_odo20_sec_list" t-on-click.stop="() => this.odo20S425OpenList()">
+                    <i class="oi" data-icon="format_list_bulleted"/> <span t-out="this.odo20S425Text.list"/>
+                </button>
+                <t t-if="this.odo20S425Dirty">
+                    <button type="button" class="btn btn-primary o_odo20_sec_save" data-hotkey="s" t-on-click.stop="() => this.saveButtonClicked({closable: true})">
+                        <i class="oi" data-icon="save"/> <span t-out="this.odo20S425Text.save"/>
+                    </button>
+                    <button type="button" class="btn o_odo20_sec_discard" data-hotkey="j" t-on-click.stop="() => this.discard()">
+                        <i class="oi" data-icon="undo"/> <span t-out="this.odo20S425Text.discard"/>
+                    </button>
+                </t>
+            </t>
+        </xpath>
+    </t>
+</templates>

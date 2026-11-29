@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo 20: access rights are ir.access (operation = subset of "crud") -->
+    <record id="access_x_odo20_subscription_user" model="ir.access">
+        <field name="name">x_odo20_subscription user</field>
+        <field name="model_id" ref="model_x_odo20_subscription"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">r</field>
+    </record>
+    <record id="access_x_odo20_subscription_manager" model="ir.access">
+        <field name="name">x_odo20_subscription manager</field>
+        <field name="model_id" ref="model_x_odo20_subscription"/>
+        <field name="group_id" ref="group_subscription_manager"/>
+        <field name="operation">ru</field>
+    </record>
+</odoo>

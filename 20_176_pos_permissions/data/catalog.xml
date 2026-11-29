@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The permissions of this section: created / refreshed on every install or update -->
+    <record id="action_catalog" model="ir.actions.server">
+        <field name="name">Permissions: 20_176_pos_permissions definitions</field>
+        <field name="model_id" ref="20_002_permissions.model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (1001, 'pos_access', 'pos', 'general', 'الدخول لنقاط البيع', 'Access the points of sale', 'pos.config:read'),
+    (1002, 'pos_open_session', 'pos', 'general', 'فتح جلسة (فتح الكاشير)', 'Open a session (open the register)', 'pos.session:create'),
+    (1003, 'pos_close_session', 'pos', 'general', 'إغلاق الجلسة', 'Close the session', 'pos.session:write'),
+    (1004, 'pos_discount', 'pos', 'general', 'إعطاء خصم على البنود', 'Give a discount on the lines', 'pos.order:create'),
+    (1005, 'pos_refund', 'pos', 'general', 'المرتجعات (إرجاع منتجات أو كمية بالسالب)', 'Returns (refund products or negative quantities)', 'pos.order:create'),
+    (1006, 'pos_price', 'pos', 'custom', 'تغيير السعر في الكاشير (بدونها: سعر المنتج ثابت)', 'Change the price at the register (without it: the product price is fixed)', 'group:point_of_sale.group_pos_manager'),
+    (1007, 'pos_cash_move', 'pos', 'custom', 'إدخال وسحب نقدية من الصندوق', 'Put money in / take money out of the cash drawer', 'pos.session:write'),
+    (1008, 'pos_order_delete', 'pos', 'custom', 'حذف أو إلغاء طلب في الكاشير', 'Delete or cancel an order at the register', 'pos.order:unlink'),
+    (1009, 'pos_all_configs', 'pos', 'custom', 'كل نقاط البيع (بدونها: نقاط البيع المخصصة له فقط)', 'All points of sale (without it: only those assigned to him)', 'pos.config:read'),
+    (1010, 'pos_direct', 'pos', 'custom', 'الدخول مباشرة لشاشة الكاشير عند تسجيل الدخول', 'Go straight to the register screen at login', 'none:none'),
+    (1011, 'pos_all_orders', 'pos', 'custom', 'مشاهدة طلبات وجلسات المستخدمين الآخرين (بدونها: طلباته فقط)', 'See the orders and sessions of other users (without it: only his own)', 'pos.order:read'),
+    (1012, 'pos_config_edit', 'pos', 'custom', 'إنشاء وتعديل إعدادات نقاط البيع', 'Create and edit point of sale settings', 'group:point_of_sale.group_pos_manager')
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_176_pos_permissions', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog')]"/>
+</odoo>

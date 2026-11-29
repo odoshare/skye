@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Flags for the views: may the CURRENT user ...? (computed, not stored) -->
+    <record id="field_product_template__x_odo20_can_prod_edit" model="ir.model.fields">
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="name">x_odo20_can_prod_edit</field>
+        <field name="field_description">Can prod_edit</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_426_products_permissions.g_prod_edit')
+for rec in self:
+    rec['x_odo20_can_prod_edit'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_product_template__x_odo20_can_prod_sale_price" model="ir.model.fields">
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="name">x_odo20_can_prod_sale_price</field>
+        <field name="field_description">Can prod_sale_price</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_426_products_permissions.g_prod_sale_price')
+for rec in self:
+    rec['x_odo20_can_prod_sale_price'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_product_template__x_odo20_can_prod_cost_view" model="ir.model.fields">
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="name">x_odo20_can_prod_cost_view</field>
+        <field name="field_description">Can prod_cost_view</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_426_products_permissions.g_prod_cost_view')
+for rec in self:
+    rec['x_odo20_can_prod_cost_view'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_product_template__x_odo20_can_prod_cost" model="ir.model.fields">
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="name">x_odo20_can_prod_cost</field>
+        <field name="field_description">Can prod_cost</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_426_products_permissions.g_prod_cost')
+for rec in self:
+    rec['x_odo20_can_prod_cost'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_product_template__x_odo20_can_prod_tax" model="ir.model.fields">
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="name">x_odo20_can_prod_tax</field>
+        <field name="field_description">Can prod_tax</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_426_products_permissions.g_prod_tax')
+for rec in self:
+    rec['x_odo20_can_prod_tax'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_product_template__x_odo20_can_prod_code" model="ir.model.fields">
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="name">x_odo20_can_prod_code</field>
+        <field name="field_description">Can prod_code</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_426_products_permissions.g_prod_code')
+for rec in self:
+    rec['x_odo20_can_prod_code'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_product_template__x_odo20_can_prod_archive" model="ir.model.fields">
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="name">x_odo20_can_prod_archive</field>
+        <field name="field_description">Can prod_archive</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_426_products_permissions.g_prod_archive')
+for rec in self:
+    rec['x_odo20_can_prod_archive'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+</odoo>

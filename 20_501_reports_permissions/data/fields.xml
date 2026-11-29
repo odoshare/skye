@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Codes of the report permissions of the user (read by the reports page, static/src/report_permissions.js) -->
+    <record id="field_res_users__x_odo20_rep_codes" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="name">x_odo20_rep_codes</field>
+        <field name="field_description">Report Permissions</field>
+        <field name="ttype">char</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+data = self.env['ir.model.data'].sudo().search([('module', '=', '20_501_reports_permissions'), ('model', '=', 'res.groups')])
+for rec in self:
+    u = rec.sudo()
+    if u.has_group('base.group_system'):
+        rec['x_odo20_rep_codes'] = '*'
+    else:
+        mine = set(u.all_group_ids.ids)
+        rec['x_odo20_rep_codes'] = ','.join(d.name[2:] for d in data if d.res_id in mine)
+]]></field>
+        <field name="state">manual</field>
+    </record>
+</odoo>

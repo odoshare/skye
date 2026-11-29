@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Status from the SERVER date (time zone of the main administrator, default Asia/Riyadh).
+         unset: no start date (monthly / 6 months / yearly) or no end date (specific date).
+         active: more than x_warning_days left; warning: x_warning_days or less; expired: after the end date. -->
+    <record id="action_compute_status" model="ir.actions.server">
+        <field name="name">System subscription: compute the status</field>
+        <field name="model_id" ref="model_x_odo20_subscription"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+tz_name = env.ref('base.user_admin').sudo().tz or 'Asia/Riyadh'
+today = datetime.datetime.now(timezone(tz_name)).date()
+for sub in env['x_odo20_subscription'].sudo().search([]):
+    vals = {'x_today': today}
+    months = {'1': 1, '6': 6, '12': 12}.get(sub.x_period)
+    is_set = bool(sub.x_start_date) if months else bool(sub.x_end_date)
+    if is_set and sub.x_end_date:
+        days_left = (sub.x_end_date - today).days
+        warning_days = sub.x_warning_days if sub.x_warning_days else 30
+        if days_left < 0:
+            status = 'expired'
+        elif days_left < warning_days:
+            status = 'warning'
+        else:
+            status = 'active'
+        vals.update({'x_days_left': days_left, 'x_status': status})
+    else:
+        # no start date (or no end date for "specific date"): blocked until the provider sets it
+        vals.update({'x_days_left': 0, 'x_status': 'unset'})
+    if any(sub[k] != v for k, v in vals.items()):
+        sub.write(vals)
+]]></field>
+    </record>
+
+    <!-- End date from start date + period (not for "specific date") -->
+    <record id="rule_period_changed" model="base.automation">
+        <field name="name">System subscription: compute the end date</field>
+        <field name="model_id" ref="model_x_odo20_subscription"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('sub_field_x_period'), ref('sub_field_x_start_date'), ref('sub_field_x_end_date'), ref('sub_field_x_warning_days')])]"/>
+    </record>
+    <record id="action_period_changed" model="ir.actions.server">
+        <field name="name">System subscription: compute the end date</field>
+        <field name="model_id" ref="model_x_odo20_subscription"/>
+        <field name="base_automation_id" ref="rule_period_changed"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+for sub in records:
+    months = {'1': 1, '6': 6, '12': 12}.get(sub.x_period)
+    if months and sub.x_start_date:
+        # inclusive period: from 2026-11-20, yearly -> until 2027-11-19
+        end = sub.x_start_date + dateutil.relativedelta.relativedelta(months=months) - datetime.timedelta(days=1)
+        if sub.x_end_date != end:
+            sub.write({'x_end_date': end})
+    elif months and sub.x_end_date:
+        # start date cleared: the end date is cleared too
+        sub.write({'x_end_date': False})
+env.ref('20_076_subscription.action_compute_status').run()
+]]></field>
+    </record>
+
+    <!-- Renew: adds one period after the current end date (or after today if already expired) -->
+    <record id="action_renew" model="ir.actions.server">
+        <field name="name">Renew Subscription</field>
+        <field name="model_id" ref="model_x_odo20_subscription"/>
+        <field name="group_ids" eval="[(6, 0, [ref('group_subscription_manager')])]"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+L = lambda ar, en: ar if ((env.user.lang or '').startswith('ar')) else en
+tz_name = env.ref('base.user_admin').sudo().tz or 'Asia/Riyadh'
+today = datetime.datetime.now(timezone(tz_name)).date()
+for sub in records:
+    months = {'1': 1, '6': 6, '12': 12}.get(sub.x_period)
+    if not months:
+        raise UserError(L('مدة الاشتراك «تاريخ محدد»: عدّل «تاريخ الانتهاء» مباشرةً ثم احفظ.', 'Subscription period "Specific date": edit the "End Date" directly, then save.'))
+    if sub.x_end_date and sub.x_end_date >= today:
+        start = sub.x_end_date + datetime.timedelta(days=1)
+    else:
+        start = today
+    sub.write({'x_start_date': start})
+action = {'type': 'ir.actions.client', 'tag': 'reload'}
+]]></field>
+    </record>
+
+    <!-- Odoo 20: the cron runs a server action (no numbercall / code on the cron) -->
+    <record id="cron_status" model="ir.cron">
+        <field name="name">System subscription: update the status</field>
+        <field name="ir_actions_server_id" ref="action_compute_status"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

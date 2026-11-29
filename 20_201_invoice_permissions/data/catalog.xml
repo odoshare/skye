@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The permissions of this section: created / refreshed on every install or update -->
+    <record id="action_catalog" model="ir.actions.server">
+        <field name="name">Permissions: 20_201_invoice_permissions definitions</field>
+        <field name="model_id" ref="20_002_permissions.model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (301, 'si_access', 'si', 'general', 'الدخول لقسم فواتير المبيعات', 'Access the sales invoices', 'account.move:read'),
+    (302, 'si_create', 'si', 'general', 'إنشاء فواتير المبيعات', 'Create sales invoices', 'account.move:create'),
+    (303, 'si_edit', 'si', 'general', 'تعديل فواتير المبيعات (المسودة)', 'Edit sales invoices (draft)', 'account.move:write'),
+    (304, 'si_post', 'si', 'general', 'اعتماد (ترحيل) فواتير المبيعات', 'Post (confirm) sales invoices', 'account.move:write'),
+    (305, 'si_send', 'si', 'general', 'إرسال وطباعة', 'Send & print', 'account.move:read'),
+    (306, 'si_pay', 'si', 'general', 'تسجيل تحصيل على الفاتورة', 'Register a payment received on the invoice', 'account.payment:create'),
+    (307, 'si_refund_create', 'si', 'general', 'إنشاء المرتجعات (الإشعارات الدائنة)', 'Create sales returns (credit notes)', 'account.move:create'),
+    (308, 'si_refund_edit', 'si', 'custom', 'تعديل المرتجعات (الإشعارات الدائنة) (المسودة)', 'Edit sales returns (credit notes) (draft)', 'account.move:write'),
+    (309, 'si_refund_post', 'si', 'custom', 'اعتماد (ترحيل) المرتجعات (الإشعارات الدائنة)', 'Post sales returns (credit notes)', 'account.move:write'),
+    (310, 'si_draft', 'si', 'custom', 'إعادة الفاتورة المعتمدة إلى مسودة', 'Reset a posted invoice to draft', 'account.move:write'),
+    (311, 'si_cancel', 'si', 'custom', 'إلغاء الفواتير', 'Cancel invoices', 'account.move:write'),
+    (312, 'si_delete', 'si', 'custom', 'حذف المسودات', 'Delete drafts', 'account.move:unlink'),
+    (313, 'si_all_docs', 'si', 'custom', 'مشاهدة مستندات المستخدمين الآخرين (بدونها: مستنداته فقط)', 'See the documents of other users (without it: only his own)', 'account.move:read'),
+    (314, 'si_price', 'si', 'custom', 'تغيير سعر البيع في البنود (بدونها: السعر ثابت على سعر المنتج)', 'Change the sales price on the lines (without it: the product price is fixed)', 'account.move:write'),
+    (315, 'si_discount', 'si', 'custom', 'إعطاء خصم في البنود', 'Give a discount on the lines', 'account.move:write'),
+    (316, 'si_tax', 'si', 'custom', 'تغيير الضرائب في البنود (إضافة أو حذف أو استبدال)', 'Change the taxes on the lines (add, remove or replace)', 'account.move:write'),
+    (317, 'si_note_first', 'si', 'custom', 'إضافة ملاحظة قبل أول بند منتج (بدونها: «إضافة ملاحظة» تظهر بعد إضافة أول منتج)', 'Add a note before the first product line (without it: "Add a note" shows once a product line is added)', 'none:none'),
+    (318, 'si_list_gear', 'si', 'custom', 'ترس الإعدادات في قائمة الفواتير والمرتجعات (الطباعة وغيرها)', 'Settings gear in the invoices and returns lists (print and more)', 'account.move:read'),
+    (319, 'si_list_export', 'si', 'custom', 'التصدير من قائمة الفواتير والمرتجعات (PDF / Excel / CSV)', 'Export from the invoices and returns lists (PDF / Excel / CSV)', 'account.move:read'),
+    (320, 'si_list_import', 'si', 'custom', 'الاستيراد في قائمة الفواتير والمرتجعات (رفع ملفات / استيراد سجلات)', 'Import in the invoices and returns lists (upload files / import records)', 'none:none'),
+    (321, 'si_disc_line_pct', 'si', 'custom', 'خصم بالنسبة على البند في فواتير المبيعات', 'Discount by percent on the line in the sales invoices', 'none:none'),
+    (322, 'si_disc_line_amt', 'si', 'custom', 'خصم بالقيمة على البند في فواتير المبيعات', 'Discount by amount on the line in the sales invoices', 'none:none'),
+    (323, 'si_disc_total_pct', 'si', 'custom', 'خصم بالنسبة على الإجمالي في فواتير المبيعات', 'Discount by percent on the total in the sales invoices', 'none:none'),
+    (324, 'si_disc_total_amt', 'si', 'custom', 'خصم بالقيمة على الإجمالي في فواتير المبيعات', 'Discount by amount on the total in the sales invoices', 'none:none')
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_201_invoice_permissions', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog')]"/>
+</odoo>

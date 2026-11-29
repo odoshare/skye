@@ -1,0 +1,44 @@
+// Skye login, sign-up and password reset pages (web.login_layout)
+$skye-blue: #1971C2;
+$skye-blue-dark: #1864AB;
+
+.o_database_list {
+    .o_skye_login_logo {
+        display: block;
+        width: 100%;
+        max-width: 240px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .btn-primary {
+        background-color: $skye-blue;
+        border-color: $skye-blue;
+        color: #fff;
+
+        &:hover, &:focus, &:active {
+            background-color: $skye-blue-dark;
+            border-color: $skye-blue-dark;
+            color: #fff;
+        }
+    }
+
+    a {
+        color: $skye-blue;
+    }
+
+    .form-control:focus {
+        border-color: $skye-blue;
+        box-shadow: 0 0 0 0.2rem rgba(25, 113, 194, 0.2);
+    }
+
+    .o_skye_powered {
+        color: #6B7785;
+        text-decoration: none;
+
+        span {
+            color: $skye-blue;
+            font-weight: 700;
+        }
+    }
+}

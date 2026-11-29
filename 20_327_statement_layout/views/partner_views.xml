@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "Statement of Account" smart button on the customer / vendor form: opens the statement page -->
+    <record id="view_partner_form_statement_button" model="ir.ui.view">
+        <field name="name">res.partner.form.statement.button</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="%(action_server_partner_statement_open)d" type="action"
+                        class="oe_stat_button" icon="description"
+                        groups="account.group_account_invoice,account.group_account_readonly">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Statement of Account</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

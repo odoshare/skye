@@ -1,0 +1,113 @@
+// =====================================================================
+// No colour of Odoo (purple #714B67, teal #017E84 / #00A09D, Bootstrap "info" teal #17A2B8) anywhere: all in
+// Skye blue. Pictures: the faces of the empty screens (purple in Odoo) redrawn in blue here; the picture of
+// OdooBot recoloured in data/odoo_colors.xml.
+// =====================================================================
+$odo20-blue: #1971C2;
+$odo20-blue-dark: #1864AB;
+
+:root,
+.o_web_client {
+    --bs-info: #{$odo20-blue};
+    --bs-info-rgb: 25, 113, 194;
+    --bs-info-text-emphasis: #{$odo20-blue-dark};
+    --bs-info-bg-subtle: #E7F1FB;
+    --bs-info-border-subtle: #C5DCF3;
+    --o-color-1: #{$odo20-blue};
+    --o-cc4-bg: #{$odo20-blue};
+    --o-cc-bg: inherit;
+}
+.o_tour_pointer {
+    --TourPointer__color: #{$odo20-blue} !important;
+}
+
+// "info" (teal in Odoo): texts, badges, buttons, borders, messages; the new values of the changes in the chatter
+// ("Paid", "INV/2026/00225"...) use .text-info
+html body.o_web_client {
+    .text-info,
+    .o-mail-Message-trackingNew {
+        color: $odo20-blue !important;
+    }
+    .text-info-emphasis {
+        color: $odo20-blue-dark !important;
+    }
+    .bg-info,
+    .text-bg-info,
+    .badge.text-bg-info,
+    .badge.bg-info {
+        background-color: $odo20-blue !important;
+        color: #FFFFFF !important;
+    }
+    .bg-info-subtle {
+        background-color: #E7F1FB !important;
+    }
+    .border-info,
+    .border-info-subtle {
+        border-color: #C5DCF3 !important;
+    }
+    .btn-info {
+        background-color: $odo20-blue !important;
+        border-color: $odo20-blue !important;
+        color: #FFFFFF !important;
+        &:hover, &:focus, &:active {
+            background-color: $odo20-blue-dark !important;
+            border-color: $odo20-blue-dark !important;
+        }
+    }
+    .btn-outline-info {
+        color: $odo20-blue !important;
+        border-color: $odo20-blue !important;
+        &:hover {
+            background-color: $odo20-blue !important;
+            color: #FFFFFF !important;
+        }
+    }
+    .alert-info {
+        color: $odo20-blue-dark !important;
+        background-color: #E7F1FB !important;
+        border-color: #C5DCF3 !important;
+        .alert-link {
+            color: #0F4C81 !important;
+        }
+    }
+    // other places where Odoo writes its purple / teal directly
+    .bg-o-color-1,
+    .o_cc4 {
+        background-color: $odo20-blue !important;
+    }
+    .text-o-color-1 {
+        color: $odo20-blue !important;
+    }
+    .o-mail-Message-translated,
+    .account_document_state_popover_clone:hover,
+    .o_tax_group_edit:hover {
+        color: $odo20-blue !important;
+    }
+    .o_form_editable .o_signature:hover {
+        outline-color: $odo20-blue !important;
+    }
+    .o-discuss-CallParticipantCard.o-isTalking {
+        box-shadow: inset 0 0 0 4px $odo20-blue-dark !important;
+    }
+    .o-discuss-CallParticipantCard-avatar img.o-isTalking {
+        border-color: $odo20-blue-dark !important;
+    }
+}
+
+// empty screens ("No records yet..."): the faces in blue (Odoo's are purple)
+html body.o_web_client .o_view_nocontent .o_nocontent_help .o_view_nocontent_smiling_face:before {
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjE0MCIgdmlld0JveD0iMCAwIDEyMCAxNDAiPgogICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJlbXB0eV9zdGF0ZV9maWxlX2hhcHB5LWMiIHgxPSI5MS4yODQlIiB4Mj0iMjUuNzA3JSIgeTE9IjEwMCUiIHkyPSIwJSI+CiAgICAgICAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzMzlBRjAiLz4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTk3MUMyIi8+CiAgICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgICAgICA8Y2lyY2xlIGlkPSJlbXB0eV9zdGF0ZV9maWxlX2hhcHB5LWIiIGN4PSI1NiIgY3k9Ijc2LjYxNCIgcj0iNTYiLz4KICAgICAgICA8ZmlsdGVyIGlkPSJlbXB0eV9zdGF0ZV9maWxlX2hhcHB5LWEiIHdpZHRoPSIxMTIuNSUiIGhlaWdodD0iMTEyLjUlIiB4PSItNi4yJSIgeT0iLTQuNSUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+CiAgICAgICAgICAgIDxmZU9mZnNldCBkeT0iMiIgaW49IlNvdXJjZUFscGhhIiByZXN1bHQ9InNoYWRvd09mZnNldE91dGVyMSIvPgogICAgICAgICAgICA8ZmVHYXVzc2lhbkJsdXIgaW49InNoYWRvd09mZnNldE91dGVyMSIgcmVzdWx0PSJzaGFkb3dCbHVyT3V0ZXIxIiBzdGREZXZpYXRpb249IjIiLz4KICAgICAgICAgICAgPGZlQ29sb3JNYXRyaXggaW49InNoYWRvd0JsdXJPdXRlcjEiIHZhbHVlcz0iMCAwIDAgMCAwICAgMCAwIDAgMCAwICAgMCAwIDAgMCAwICAwIDAgMCAwLjEwNjA2MzE3OSAwIi8+CiAgICAgICAgPC9maWx0ZXI+CiAgICAgICAgPHBhdGggaWQ9ImVtcHR5X3N0YXRlX2ZpbGVfaGFwcHktZCIgZD0iTTU2LDEyMi44MDcwMTggQzg2LjkyNzk0NiwxMjIuODA3MDE4IDExMiw5Ny42NzIxMjYzIDExMiw2Ni42NjY2NjY3IEMxMTIsNTkuNjYwNjY2NSAxMTIsMzcuNDM4NDQ0MyAxMTIsMCBMMCwwIEMwLDIzLjc3NDEzOCAwLDQ1Ljk5NjM2MDIgMCw2Ni42NjY2NjY3IEMwLDk3LjY3MjEyNjMgMjUuMDcyMDU0LDEyMi44MDcwMTggNTYsMTIyLjgwNzAxOCBaIi8+CiAgICAgICAgPHBhdGggaWQ9ImVtcHR5X3N0YXRlX2ZpbGVfaGFwcHktZiIgZD0iTTIyLDYuMDE1MDM3NTkgTDg0LjMxNDYwNjcsNi4wMTUwMzc1OSBMMTAwLjUsMjIuNTU2MzkxIEwxMDAuNSwxMTQuODI5NTc0IEwxMDAuNSwxMTQuODI5NTc0IEMxMDAuNSwxMjQuMjE4NDE1IDkyLjg4ODg0MDcsMTMxLjgyOTU3NCA4My41LDEzMS44Mjk1NzQgTDMxLDEzMS44Mjk1NzQgTDMxLDEzMS44Mjk1NzQgQzIxLjYxMTE1OTMsMTMxLjgyOTU3NCAxNCwxMjQuMjE4NDE1IDE0LDExNC44Mjk1NzQgTDE0LDE0LjAxNTAzNzYgTDE0LDE0LjAxNTAzNzYgQzE0LDkuNTk2NzU5NiAxNy41ODE3MjIsNi4wMTUwMzc1OSAyMiw2LjAxNTAzNzU5IFoiLz4KICAgIDwvZGVmcz4KICAgIDxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCAyKSI+CiAgICAgICAgPHVzZSBmaWxsPSIjMDAwIiBmaWx0ZXI9InVybCgjZW1wdHlfc3RhdGVfZmlsZV9oYXBweS1hKSIgeGxpbms6aHJlZj0iI2VtcHR5X3N0YXRlX2ZpbGVfaGFwcHktYiIvPgogICAgICAgIDx1c2UgZmlsbD0idXJsKCNlbXB0eV9zdGF0ZV9maWxlX2hhcHB5LWMpIiB4bGluazpocmVmPSIjZW1wdHlfc3RhdGVfZmlsZV9oYXBweS1iIi8+CiAgICAgICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAxMCkiPgogICAgICAgICAgICA8bWFzayBpZD0iZW1wdHlfc3RhdGVfZmlsZV9oYXBweS1lIiBmaWxsPSIjZmZmIj4KICAgICAgICAgICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2VtcHR5X3N0YXRlX2ZpbGVfaGFwcHktZCIvPgogICAgICAgICAgICA8L21hc2s+CiAgICAgICAgICAgIDxnIG1hc2s9InVybCgjZW1wdHlfc3RhdGVfZmlsZV9oYXBweS1lKSI+CiAgICAgICAgICAgICAgICA8dXNlIGZpbGw9IiNGRkYiIHhsaW5rOmhyZWY9IiNlbXB0eV9zdGF0ZV9maWxlX2hhcHB5LWYiLz4KICAgICAgICAgICAgICAgIDxwYXRoIHN0cm9rZT0iI0ExQUNCQSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNOTkuNSwyMi45NjQyNDc2IEw4My44OTQwMDc1LDcuMDE1MDM3NTkgTDIyLDcuMDE1MDM3NTkgQzE4LjEzNDAwNjgsNy4wMTUwMzc1OSAxNSwxMC4xNDkwNDQzIDE1LDE0LjAxNTAzNzYgTDE1LDExNC44Mjk1NzQgQzE1LDEyMy42NjYxMyAyMi4xNjM0NDQsMTMwLjgyOTU3NCAzMSwxMzAuODI5NTc0IEw4My41LDEzMC44Mjk1NzQgQzkyLjMzNjU1NiwxMzAuODI5NTc0IDk5LjUsMTIzLjY2NjEzIDk5LjUsMTE0LjgyOTU3NCBMOTkuNSwyMi45NjQyNDc2IFoiLz4KICAgICAgICAgICAgPC9nPgogICAgICAgICAgICA8cGF0aCBzdHJva2U9IiNBMUFDQkEiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTg0LjgwMDI0NTQsMjcuNTA0NTA0MyBDODcuNDA2MDMyOSwyNS4wMjIzNDQ5IDkxLjQxNTQ1MjksMjEuMjY2MDQ1MyA5MS43ODc5MjY1LDIwLjYyNjk3NjkgQzkyLjA5MjE4ODgsMjAuMTA0OTQxNCA5Mi4yMDExODAzLDE5LjU2OTc4ODggOTIuMjAxMTgwMywxOC41NTQwMzkxIEM5Mi4yMDExODAzLDE3LjkyMTM0MTYgOTIuMDU5OTEyOSwxNy4zMTQwMDc2IDkxLjc2NTk3OTgsMTYuNjc3ODc1OCBDOTEuMjc0NTgxNSwxNS42MTQzODg2IDkwLjM2ODMyNzQsMTQuNDY5NDM2OSA4OC43NjUzODMsMTIuODM4MTk4MiBDODguMjM4NjI1OSwxMi4zMDIxNDMgODYuMzE4OTUzOSwxMC40NDQ1NjI4IDg0LjgwMDI0NTQsOC45NjgzNTA5OCBMODQuODAwMjQ1NCwyNy41MDQ1MDQzIFoiIG1hc2s9InVybCgjZW1wdHlfc3RhdGVfZmlsZV9oYXBweS1lKSIgdHJhbnNmb3JtPSJyb3RhdGUoMTM1IDg4LjUgMTguMjI2KSIvPgogICAgICAgICAgICA8ZyBmaWxsPSIjMDAwIiBtYXNrPSJ1cmwoI2VtcHR5X3N0YXRlX2ZpbGVfaGFwcHktZSkiIG9wYWNpdHk9Ii4wNyI+CiAgICAgICAgICAgICAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMyA4MSkiPgogICAgICAgICAgICAgICAgICAgIDxyZWN0IHdpZHRoPSI0Ni43MTYiIGhlaWdodD0iNi4yMTQiLz4KICAgICAgICAgICAgICAgICAgICA8cmVjdCB3aWR0aD0iNjguODEyIiBoZWlnaHQ9IjYuMjE0IiB5PSI4LjciLz4KICAgICAgICAgICAgICAgICAgICA8cmVjdCB3aWR0aD0iNDIuMjk3IiBoZWlnaHQ9IjYuMjE0IiB5PSIyMC41MDYiLz4KICAgICAgICAgICAgICAgICAgICA8cmVjdCB3aWR0aD0iNTIuMzk4IiBoZWlnaHQ9IjYuMjE0IiB5PSIzMS4wNyIvPgogICAgICAgICAgICAgICAgPC9nPgogICAgICAgICAgICA8L2c+CiAgICAgICAgPC9nPgogICAgICAgIDxwYXRoIHN0cm9rZT0iI0ExQUNCQSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0xMyAxNEw0IDVNMTggOUwxOCAwTTEgMjBMMTAgMjAiLz4KICAgICAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOC40OTEgNDMuMjEpIj4KICAgICAgICAgICAgPHBhdGggc3Ryb2tlPSIjQTFBQ0JBIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTExLjUwODc3MTksMTcuNzg5NDczNyBDMjguMDA4NzcxOSwyNi43ODk0NzM3IDQ0LjUwODc3MTksMTcuNzg5NDczNyA0NC41MDg3NzE5LDE3Ljc4OTQ3MzciLz4KICAgICAgICAgICAgPGNpcmNsZSBjeD0iNDguMDA5IiBjeT0iNS4yODkiIHI9IjMuNSIgZmlsbD0iI0ExQUNCQSIvPgogICAgICAgICAgICA8Y2lyY2xlIGN4PSI4LjAwOSIgY3k9IjUuMjg5IiByPSIzLjUiIGZpbGw9IiNBMUFDQkEiLz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPgo=") !important;
+}
+html body.o_web_client .o_view_nocontent .o_nocontent_help .o_view_nocontent_neutral_face:before {
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjE0MCIgdmlld0JveD0iMCAwIDEyMCAxNDAiPgogICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJlbXB0eV9zdGF0ZV9maWxlX25ldXRyYWwtYyIgeDE9IjkxLjI4NCUiIHgyPSIyNS43MDclIiB5MT0iMTAwJSIgeTI9IjAlIj4KICAgICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzMzOUFGMCIvPgogICAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxOTcxQzIiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICAgIDxjaXJjbGUgaWQ9ImVtcHR5X3N0YXRlX2ZpbGVfbmV1dHJhbC1iIiBjeD0iNTYiIGN5PSI2Ni42MTQiIHI9IjU2Ii8+CiAgICAgICAgPGZpbHRlciBpZD0iZW1wdHlfc3RhdGVfZmlsZV9uZXV0cmFsLWEiIHdpZHRoPSIxMTIuNSUiIGhlaWdodD0iMTEyLjUlIiB4PSItNi4yJSIgeT0iLTQuNSUiIGZpbHRlclVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCI+CiAgICAgICAgICAgIDxmZU9mZnNldCBkeT0iMiIgaW49IlNvdXJjZUFscGhhIiByZXN1bHQ9InNoYWRvd09mZnNldE91dGVyMSIvPgogICAgICAgICAgICA8ZmVHYXVzc2lhbkJsdXIgaW49InNoYWRvd09mZnNldE91dGVyMSIgcmVzdWx0PSJzaGFkb3dCbHVyT3V0ZXIxIiBzdGREZXZpYXRpb249IjIiLz4KICAgICAgICAgICAgPGZlQ29sb3JNYXRyaXggaW49InNoYWRvd0JsdXJPdXRlcjEiIHZhbHVlcz0iMCAwIDAgMCAwICAgMCAwIDAgMCAwICAgMCAwIDAgMCAwICAwIDAgMCAwLjEwNjA2MzE3OSAwIi8+CiAgICAgICAgPC9maWx0ZXI+CiAgICAgICAgPHBhdGggaWQ9ImVtcHR5X3N0YXRlX2ZpbGVfbmV1dHJhbC1kIiBkPSJNNTYsMTIyLjgwNzAxOCBDODYuOTI3OTQ2LDEyMi44MDcwMTggMTEyLDk3LjY3MjEyNjMgMTEyLDY2LjY2NjY2NjcgQzExMiw1OS42NjA2NjY1IDExMiwzNy40Mzg0NDQzIDExMiwwIEwwLDAgQzAsMjMuNzc0MTM4IDAsNDUuOTk2MzYwMiAwLDY2LjY2NjY2NjcgQzAsOTcuNjcyMTI2MyAyNS4wNzIwNTQsMTIyLjgwNzAxOCA1NiwxMjIuODA3MDE4IFoiLz4KICAgICAgICA8cGF0aCBpZD0iZW1wdHlfc3RhdGVfZmlsZV9uZXV0cmFsLWYiIGQ9Ik0yMiw2LjAxNTAzNzU5IEw4NC4zMTQ2MDY3LDYuMDE1MDM3NTkgTDEwMC41LDIyLjU1NjM5MSBMMTAwLjUsMTE0LjgyOTU3NCBMMTAwLjUsMTE0LjgyOTU3NCBDMTAwLjUsMTI0LjIxODQxNSA5Mi44ODg4NDA3LDEzMS44Mjk1NzQgODMuNSwxMzEuODI5NTc0IEwzMSwxMzEuODI5NTc0IEwzMSwxMzEuODI5NTc0IEMyMS42MTExNTkzLDEzMS44Mjk1NzQgMTQsMTI0LjIxODQxNSAxNCwxMTQuODI5NTc0IEwxNCwxNC4wMTUwMzc2IEwxNCwxNC4wMTUwMzc2IEMxNCw5LjU5Njc1OTYgMTcuNTgxNzIyLDYuMDE1MDM3NTkgMjIsNi4wMTUwMzc1OSBaIi8+CiAgICA8L2RlZnM+CiAgICA8ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgMTIpIj4KICAgICAgICA8dXNlIGZpbGw9IiMwMDAiIGZpbHRlcj0idXJsKCNlbXB0eV9zdGF0ZV9maWxlX25ldXRyYWwtYSkiIHhsaW5rOmhyZWY9IiNlbXB0eV9zdGF0ZV9maWxlX25ldXRyYWwtYiIvPgogICAgICAgIDx1c2UgZmlsbD0idXJsKCNlbXB0eV9zdGF0ZV9maWxlX25ldXRyYWwtYykiIHhsaW5rOmhyZWY9IiNlbXB0eV9zdGF0ZV9maWxlX25ldXRyYWwtYiIvPgogICAgICAgIDxtYXNrIGlkPSJlbXB0eV9zdGF0ZV9maWxlX25ldXRyYWwtZSIgZmlsbD0iI2ZmZiI+CiAgICAgICAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2VtcHR5X3N0YXRlX2ZpbGVfbmV1dHJhbC1kIi8+CiAgICAgICAgPC9tYXNrPgogICAgICAgIDxnIG1hc2s9InVybCgjZW1wdHlfc3RhdGVfZmlsZV9uZXV0cmFsLWUpIj4KICAgICAgICAgICAgPHVzZSBmaWxsPSIjRkZGIiB4bGluazpocmVmPSIjZW1wdHlfc3RhdGVfZmlsZV9uZXV0cmFsLWYiLz4KICAgICAgICAgICAgPHBhdGggc3Ryb2tlPSIjQTFBQ0JBIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik05OS41LDIyLjk2NDI0NzYgTDgzLjg5NDAwNzUsNy4wMTUwMzc1OSBMMjIsNy4wMTUwMzc1OSBDMTguMTM0MDA2OCw3LjAxNTAzNzU5IDE1LDEwLjE0OTA0NDMgMTUsMTQuMDE1MDM3NiBMMTUsMTE0LjgyOTU3NCBDMTUsMTIzLjY2NjEzIDIyLjE2MzQ0NCwxMzAuODI5NTc0IDMxLDEzMC44Mjk1NzQgTDgzLjUsMTMwLjgyOTU3NCBDOTIuMzM2NTU2LDEzMC44Mjk1NzQgOTkuNSwxMjMuNjY2MTMgOTkuNSwxMTQuODI5NTc0IEw5OS41LDIyLjk2NDI0NzYgWiIvPgogICAgICAgIDwvZz4KICAgICAgICA8cGF0aCBzdHJva2U9IiNBMUFDQkEiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTg0LjgwMDI0NTQsMjcuNTA0NTA0MyBDODcuNDA2MDMyOSwyNS4wMjIzNDQ5IDkxLjQxNTQ1MjksMjEuMjY2MDQ1MyA5MS43ODc5MjY1LDIwLjYyNjk3NjkgQzkyLjA5MjE4ODgsMjAuMTA0OTQxNCA5Mi4yMDExODAzLDE5LjU2OTc4ODggOTIuMjAxMTgwMywxOC41NTQwMzkxIEM5Mi4yMDExODAzLDE3LjkyMTM0MTYgOTIuMDU5OTEyOSwxNy4zMTQwMDc2IDkxLjc2NTk3OTgsMTYuNjc3ODc1OCBDOTEuMjc0NTgxNSwxNS42MTQzODg2IDkwLjM2ODMyNzQsMTQuNDY5NDM2OSA4OC43NjUzODMsMTIuODM4MTk4MiBDODguMjM4NjI1OSwxMi4zMDIxNDMgODYuMzE4OTUzOSwxMC40NDQ1NjI4IDg0LjgwMDI0NTQsOC45NjgzNTA5OCBMODQuODAwMjQ1NCwyNy41MDQ1MDQzIFoiIG1hc2s9InVybCgjZW1wdHlfc3RhdGVfZmlsZV9uZXV0cmFsLWUpIiB0cmFuc2Zvcm09InJvdGF0ZSgxMzUgODguNSAxOC4yMjYpIi8+CiAgICAgICAgPGcgZmlsbD0iIzAwMCIgbWFzaz0idXJsKCNlbXB0eV9zdGF0ZV9maWxlX25ldXRyYWwtZSkiIG9wYWNpdHk9Ii4wNyI+CiAgICAgICAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzIDgxKSI+CiAgICAgICAgICAgICAgICA8cmVjdCB3aWR0aD0iNDYuNzE2IiBoZWlnaHQ9IjYuMjE0Ii8+CiAgICAgICAgICAgICAgICA8cmVjdCB3aWR0aD0iNjguODEyIiBoZWlnaHQ9IjYuMjE0IiB5PSI4LjciLz4KICAgICAgICAgICAgICAgIDxyZWN0IHdpZHRoPSI0Mi4yOTciIGhlaWdodD0iNi4yMTQiIHk9IjIwLjUwNiIvPgogICAgICAgICAgICAgICAgPHJlY3Qgd2lkdGg9IjUyLjM5OCIgaGVpZ2h0PSI2LjIxNCIgeT0iMzEuMDciLz4KICAgICAgICAgICAgPC9nPgogICAgICAgIDwvZz4KICAgICAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMyAzNSkiPgogICAgICAgICAgICA8cGF0aCBzdHJva2U9IiNBMUFDQkEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMTYsMTYgTDMyLDE2Ii8+CiAgICAgICAgICAgIDxjaXJjbGUgY3g9IjQzLjUiIGN5PSIzLjUiIHI9IjMuNSIgZmlsbD0iI0ExQUNCQSIvPgogICAgICAgICAgICA8Y2lyY2xlIGN4PSIzLjUiIGN5PSIzLjUiIHI9IjMuNSIgZmlsbD0iI0ExQUNCQSIvPgogICAgICAgIDwvZz4KICAgIDwvZz4KPC9zdmc+Cg==") !important;
+}
+
+// pictures of Odoo's apps (multi-coloured with Odoo's purple / teal) in Skye blue tones: the side menu of the
+// settings, the command palette (Ctrl+K) and the Apps list (except the OdoShare modules, odo20_*)
+html body.o_web_client {
+    .settings_tab .tab .icon,
+    .o_command .o_app_icon,
+    .oe_module_icon img:not([src*="odo20_"]) {
+        filter: grayscale(1) sepia(1) hue-rotate(172deg) saturate(5) brightness(0.85);
+    }
+}

@@ -1,0 +1,156 @@
+// Skye app menus (20_052_app_menus): app name and app menus in a row under the coloured line of the tiles,
+// not in the header.
+.o_main_navbar .o_menu_brand,
+.o_main_navbar .o_menu_sections { display: none !important; }
+
+// ---------------- App menus row (under the colored line) ----------------
+.o_odo20_sections {
+    --odo20-accent-c: #1971C2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0 2px;
+    padding: 3px;
+    padding-inline-end: 6px;
+    background: #FFFFFF;
+    border: 1px solid #E7EEF6;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 16px rgba(16, 24, 40, 0.05);
+}
+.o_odo20_app {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 12px 4px 6px;
+    padding-inline-start: 6px;
+    padding-inline-end: 14px;
+    margin-inline-end: 4px;
+    border-inline-end: 1px solid #EDF1F6;
+}
+.o_odo20_app_icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-size: 12px;
+    --oi-font-size: 16px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--odo20-accent-c) 70%, #FFFFFF), var(--odo20-accent-c));
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--odo20-accent-c) 30%, transparent);
+}
+.o_odo20_app_name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--odo20-text);
+    white-space: nowrap;
+}
+.o_odo20_section_list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+}
+.o_odo20_section,
+.o_odo20_sections .dropdown-toggle.o_odo20_section {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: #4A5866 !important;
+    font-weight: 500;
+    font-size: 0.92rem;
+    line-height: 1.2;
+    text-decoration: none !important;
+    transition: background 0.12s ease, color 0.12s ease;
+    &:hover,
+    &.show {
+        background: color-mix(in srgb, var(--odo20-accent-c) 8%, #FFFFFF);
+        color: var(--odo20-accent-c) !important;
+    }
+    &.o_odo20_section_active {
+        background: color-mix(in srgb, var(--odo20-accent-c) 12%, #FFFFFF);
+        color: var(--odo20-accent-c) !important;
+        font-weight: 700;
+    }
+}
+.o_odo20_caret {
+    --oi-font-size: 16px;
+    opacity: 0.6;
+    transition: transform 0.15s ease;
+}
+.o_odo20_section.show .o_odo20_caret {
+    transform: rotate(180deg);
+}
+.o_odo20_sections .dropdown-toggle::after {
+    display: none;
+}
+
+// drop-down of a section
+.dropdown-menu.o_odo20_menu {
+    --odo20-accent-c: #1971C2;
+    min-width: 230px;
+    padding: 8px;
+    margin-top: 6px !important;
+    border: 1px solid #E7EEF6;
+    border-radius: 14px;
+    box-shadow: 0 16px 36px rgba(16, 24, 40, 0.14);
+    background: #FFFFFF;
+}
+.o_odo20_menu .o_odo20_menu_item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    color: #3B4652;
+    font-size: 0.9rem;
+    &:hover,
+    &:focus {
+        background: #EEF5FC;
+        color: #1864AB;
+        .o_odo20_menu_dot {
+            background: #1971C2;
+        }
+    }
+    &.o_odo20_menu_item_active {
+        background: #E7F1FB;
+        color: #1864AB;
+        font-weight: 700;
+        .o_odo20_menu_dot {
+            background: #1971C2;
+        }
+    }
+}
+.o_odo20_menu_sub {
+    padding-inline-start: 22px !important;
+}
+.o_odo20_menu_dot {
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #CBD5E1;
+    transition: background 0.12s ease;
+}
+.o_odo20_menu_group {
+    margin: 8px 6px 4px;
+    padding: 0 6px 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #8A97A6;
+    border-bottom: 1px dashed #E7EEF6;
+    &:first-child {
+        margin-top: 2px;
+    }
+}
+
+

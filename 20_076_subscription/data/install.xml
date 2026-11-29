@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- First installation: the installing user becomes the subscription manager
+         (if installed by the superuser, the main administrator). -->
+    <record id="action_assign_manager" model="ir.actions.server">
+        <field name="name">System subscription: set the subscription manager</field>
+        <field name="model_id" ref="model_x_odo20_subscription"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+group = env.ref('20_076_subscription.group_subscription_manager')
+if not group.sudo().user_ids:
+    user = env.user if env.uid != 1 else env.ref('base.user_admin')
+    group.sudo().write({'user_ids': [(4, user.id)]})
+env.ref('20_076_subscription.action_compute_status').run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_assign_manager')]"/>
+</odoo>

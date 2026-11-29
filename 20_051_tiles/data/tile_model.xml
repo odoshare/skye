@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Shortcut tiles shown under the top header (data-only, no Python): Settings > Interface Shortcuts -->
+    <record id="model_x_odo20_tile" model="ir.model">
+        <field name="name">Interface Shortcuts</field>
+        <field name="model">x_odo20_tile</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="tile_field_x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Title</field>
+        <field name="ttype">char</field>
+        <field name="required" eval="True"/>
+        <field name="translate" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="tile_field_x_subtitle" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="name">x_subtitle</field>
+        <field name="field_description">Subtitle</field>
+        <field name="ttype">char</field>
+        <field name="translate" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="tile_field_x_icon" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="name">x_icon</field>
+        <field name="field_description">Icon</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="tile_field_x_color" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="name">x_color</field>
+        <field name="field_description">Colour</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="tile_field_x_action_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="name">x_action_id</field>
+        <field name="field_description">Screen</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">ir.actions.act_window</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="tile_field_x_sequence" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="name">x_sequence</field>
+        <field name="field_description">Sequence</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="tile_field_x_active" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="name">x_active</field>
+        <field name="field_description">Visible</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="tile_field_x_admin_only" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="name">x_admin_only</field>
+        <field name="field_description">Administrators only</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="tile_field_x_show_menus" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="name">x_show_menus</field>
+        <field name="field_description">Show app menus</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+        <field name="help">Show the menus of the app (row under the coloured line) when this tile is opened. Only in the apps that have such a row: Accounting / Invoicing, Inventory, Settings, Apps, Point of Sale.</field>
+    </record>
+
+    <!-- Default ordering, set once the fields exist -->
+    <record id="model_x_odo20_tile" model="ir.model">
+        <field name="order">x_sequence, id</field>
+    </record>
+
+    <!-- Odoo 20: access rights are ir.access (operation = subset of "crud") -->
+    <record id="access_x_odo20_tile_user" model="ir.access">
+        <field name="name">x_odo20_tile user</field>
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">r</field>
+    </record>
+    <record id="access_x_odo20_tile_admin" model="ir.access">
+        <field name="name">x_odo20_tile admin</field>
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="group_id" ref="base.group_system"/>
+        <field name="operation">crud</field>
+    </record>
+</odoo>

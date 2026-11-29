@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Purchase invoices list: the vendor bill number (ref) is "Vendor Bill", shown by default and in the columns
+         menu ("View"); Odoo's "Source Document" (origin: the purchase order) can be shown from "View" -->
+    <record id="view_in_invoice_bill_tree_s275" model="ir.ui.view">
+        <field name="name">account.move.in_invoice.list.20_275_bill_dashboard</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_in_invoice_bill_tree"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="attributes">
+                <attribute name="string">Vendor Bill</attribute>
+                <attribute name="optional">show</attribute>
+                <attribute name="column_invisible">False</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_origin']" position="attributes">
+                <attribute name="optional">hide</attribute>
+                <attribute name="column_invisible">False</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

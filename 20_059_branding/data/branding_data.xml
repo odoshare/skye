@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Picture of the system bot (stored once as an attachment, read by the action below) -->
+    <record id="bot_avatar" model="ir.attachment">
+        <field name="name">skye_bot.png</field>
+        <!-- Odoo 20: binary content of an attachment is "raw" with type="bytes" (not "datas" type="base64") -->
+        <field name="raw" type="bytes" file="20_059_branding/static/img/skye_bot.png"/>
+        <field name="public" eval="True"/>
+    </record>
+
+    <!-- Application name (installed app / home screen) and system bot:
+         - web.web_app_name = Skye at every install / update;
+         - e-mail secondary colour #875A7B (original purple) becomes Skye blue #1971C2, at every install / update;
+         - the bot "OdooBot" becomes "Skye Bot" with the Skye picture, once only
+           (flag 20_059_branding.bot_renamed), and only while it still has its original name. -->
+    <record id="action_brand_defaults" model="ir.actions.server">
+        <field name="name">Skye Branding: default values</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+ICP = env['ir.config_parameter'].sudo()
+ICP.set_str('web.web_app_name', 'Skye')
+# e-mail link and button colour: Skye blue instead of the original purple (only where it was not changed)
+for company in env['res.company'].sudo().search([]):
+    if (company.email_secondary_color or '').upper() in ('', '#875A7B'):
+        company.write({'email_secondary_color': '#1971C2'})
+if not ICP.get_bool('20_059_branding.bot_renamed'):
+    bot = env.ref('base.partner_root', raise_if_not_found=False)
+    if bot:
+        bot = bot.sudo().with_context(active_test=False)
+        if bot.name == 'OdooBot':
+            vals = {'name': 'Skye Bot'}
+            avatar = env.ref('20_059_branding.bot_avatar', raise_if_not_found=False)
+            if avatar and avatar.raw:
+                vals['image_1920'] = avatar.raw  # Odoo 20: binary values (not base64 strings)
+            bot.write(vals)
+    ICP.set_bool('20_059_branding.bot_renamed', True)
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_brand_defaults')]"/>
+</odoo>

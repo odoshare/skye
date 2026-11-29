@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Server-side checks: the operation is refused with the permission number (UserError) -->
+    <record id="rule_po_create" model="base.automation">
+        <field name="name">Permissions: create RFQs</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_po_create" model="ir.actions.server">
+        <field name="name">Permissions: create RFQs</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="base_automation_id" ref="rule_po_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_create'):
+    deny('pur_create')
+]]></field>
+    </record>
+    <record id="rule_po_edit" model="base.automation">
+        <field name="name">Permissions: edit RFQs</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('purchase.field_purchase_order__partner_id'), ref('purchase.field_purchase_order__order_line'), ref('purchase.field_purchase_order__date_planned'), ref('purchase.field_purchase_order__payment_term_id'), ref('purchase.field_purchase_order__partner_ref'), ref('purchase.field_purchase_order__note'), ref('purchase.field_purchase_order__date_order'), ref('purchase.field_purchase_order__currency_id')])]"/>
+        <field name="filter_pre_domain">[('state', 'in', ['draft', 'sent'])]</field>
+        <field name="filter_domain">[('state', 'in', ['draft', 'sent'])]</field>
+    </record>
+    <record id="action_po_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit RFQs</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="base_automation_id" ref="rule_po_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_edit'):
+    deny('pur_edit')
+]]></field>
+    </record>
+    <record id="rule_po_edit_confirmed" model="base.automation">
+        <field name="name">Permissions: edit confirmed orders</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('purchase.field_purchase_order__partner_id'), ref('purchase.field_purchase_order__order_line'), ref('purchase.field_purchase_order__date_planned'), ref('purchase.field_purchase_order__payment_term_id'), ref('purchase.field_purchase_order__partner_ref'), ref('purchase.field_purchase_order__note'), ref('purchase.field_purchase_order__date_order'), ref('purchase.field_purchase_order__currency_id')])]"/>
+        <field name="filter_pre_domain">[('state', 'in', ['to approve', 'purchase'])]</field>
+        <field name="filter_domain">[('state', 'in', ['to approve', 'purchase'])]</field>
+    </record>
+    <record id="action_po_edit_confirmed" model="ir.actions.server">
+        <field name="name">Permissions: edit confirmed orders</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="base_automation_id" ref="rule_po_edit_confirmed"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_edit_confirmed'):
+    deny('pur_edit_confirmed')
+]]></field>
+    </record>
+    <record id="rule_po_confirm" model="base.automation">
+        <field name="name">Permissions: confirm RFQs</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('purchase.field_purchase_order__state')])]"/>
+        <field name="filter_pre_domain">[('state', 'in', ['draft', 'sent'])]</field>
+        <field name="filter_domain">[('state', 'in', ['to approve', 'purchase'])]</field>
+    </record>
+    <record id="action_po_confirm" model="ir.actions.server">
+        <field name="name">Permissions: confirm RFQs</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="base_automation_id" ref="rule_po_confirm"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_confirm'):
+    deny('pur_confirm')
+]]></field>
+    </record>
+    <record id="rule_po_approve" model="base.automation">
+        <field name="name">Permissions: approve orders</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('purchase.field_purchase_order__state')])]"/>
+        <field name="filter_pre_domain">[('state', '=', 'to approve')]</field>
+        <field name="filter_domain">[('state', '=', 'purchase')]</field>
+    </record>
+    <record id="action_po_approve" model="ir.actions.server">
+        <field name="name">Permissions: approve orders</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="base_automation_id" ref="rule_po_approve"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_approve'):
+    deny('pur_approve')
+]]></field>
+    </record>
+    <record id="rule_po_cancel" model="base.automation">
+        <field name="name">Permissions: cancel orders</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('purchase.field_purchase_order__state')])]"/>
+        <field name="filter_pre_domain">[('state', '!=', 'cancel')]</field>
+        <field name="filter_domain">[('state', '=', 'cancel')]</field>
+    </record>
+    <record id="action_po_cancel" model="ir.actions.server">
+        <field name="name">Permissions: cancel orders</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="base_automation_id" ref="rule_po_cancel"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_cancel'):
+    deny('pur_cancel')
+]]></field>
+    </record>
+    <record id="rule_po_draft" model="base.automation">
+        <field name="name">Permissions: set cancelled orders back to RFQ</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('purchase.field_purchase_order__state')])]"/>
+        <field name="filter_pre_domain">[('state', '=', 'cancel')]</field>
+        <field name="filter_domain">[('state', '=', 'draft')]</field>
+    </record>
+    <record id="action_po_draft" model="ir.actions.server">
+        <field name="name">Permissions: set cancelled orders back to RFQ</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="base_automation_id" ref="rule_po_draft"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_draft'):
+    deny('pur_draft')
+]]></field>
+    </record>
+    <record id="rule_po_unlock" model="base.automation">
+        <field name="name">Permissions: unlock orders</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('purchase.field_purchase_order__locked')])]"/>
+        <field name="filter_pre_domain">[('locked', '=', True)]</field>
+        <field name="filter_domain">[('locked', '=', False)]</field>
+    </record>
+    <record id="action_po_unlock" model="ir.actions.server">
+        <field name="name">Permissions: unlock orders</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="base_automation_id" ref="rule_po_unlock"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_unlock'):
+    deny('pur_unlock')
+]]></field>
+    </record>
+    <record id="rule_po_unlink" model="base.automation">
+        <field name="name">Permissions: delete RFQs</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="trigger">on_unlink</field>
+    </record>
+    <record id="action_po_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete RFQs</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="base_automation_id" ref="rule_po_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_delete'):
+    deny('pur_delete')
+]]></field>
+    </record>
+    <record id="rule_pol_values" model="base.automation">
+        <field name="name">Permissions: price / discount / taxes of the lines</field>
+        <field name="model_id" ref="purchase.model_purchase_order_line"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('purchase.field_purchase_order_line__price_unit'), ref('purchase.field_purchase_order_line__discount'), ref('purchase.field_purchase_order_line__tax_ids'), ref('purchase.field_purchase_order_line__product_id'), ref('purchase.field_purchase_order_line__product_qty')])]"/>
+    </record>
+    <record id="action_pol_values" model="ir.actions.server">
+        <field name="name">Permissions: price / discount / taxes of the lines</field>
+        <field name="model_id" ref="purchase.model_purchase_order_line"/>
+        <field name="base_automation_id" ref="rule_pol_values"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+# what Odoo itself gives the line (vendor price or cost, vendor discount, product taxes with the fiscal position):
+# a temporary line (new(), not saved) with the same order, product, quantity and unit
+check_price, check_disc, check_tax = not ok('pur_price'), not ok('pur_discount'), not ok('pur_tax')
+if check_price or check_disc or check_tax:
+    for line in records:
+        if line.display_type or not line.product_id or line.is_downpayment:
+            continue
+        ref = env['purchase.order.line'].new({
+            'order_id': line.order_id.id, 'product_id': line.product_id.id,
+            'product_qty': line.product_qty, 'uom_id': line.uom_id.id, 'company_id': line.order_id.company_id.id,
+        })
+        cur = line.currency_id or line.order_id.currency_id
+        name = ' (%s)' % line.product_id.display_name
+        if check_price and cur.compare_amounts(line.price_unit, ref.price_unit) != 0:
+            deny('pur_price', name)
+        if check_disc and abs((line.discount or 0.0) - (ref.discount or 0.0)) > 0.001:
+            deny('pur_discount', name)
+        if check_tax:
+            # Odoo 20 sets the purchase taxes by onchange (not computed): product purchase taxes of the company
+            # (or a parent company), mapped by the fiscal position of the order
+            company = line.order_id.company_id
+            taxes = line.product_id.sudo().supplier_taxes_id.filtered(lambda t: t.company_id.id in company.parent_ids.ids)
+            fpos = line.order_id.fiscal_position_id
+            expected = fpos.map_tax(taxes) if fpos else taxes
+            if set(line.tax_ids.ids) != set(expected.ids):
+                deny('pur_tax', name)
+]]></field>
+    </record>
+    <record id="rule_po_bill" model="base.automation">
+        <field name="name">Permissions: create the vendor bill from the order</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_po_bill" model="ir.actions.server">
+        <field name="name">Permissions: create the vendor bill from the order</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_po_bill"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_bill'):
+    for move in records:
+        if move.move_type in ('in_invoice', 'in_refund') and move.invoice_line_ids.filtered('purchase_line_id'):
+            deny('pur_bill')
+]]></field>
+    </record>
+    <record id="rule_seller_create" model="base.automation">
+        <field name="name">Permissions: add vendor prices</field>
+        <field name="model_id" ref="product.model_product_supplierinfo"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_seller_create" model="ir.actions.server">
+        <field name="name">Permissions: add vendor prices</field>
+        <field name="model_id" ref="product.model_product_supplierinfo"/>
+        <field name="base_automation_id" ref="rule_seller_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_seller_create'):
+    deny('pur_seller_create')
+]]></field>
+    </record>
+    <record id="rule_seller_edit" model="base.automation">
+        <field name="name">Permissions: edit vendor prices</field>
+        <field name="model_id" ref="product.model_product_supplierinfo"/>
+        <field name="trigger">on_write</field>
+    </record>
+    <record id="action_seller_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit vendor prices</field>
+        <field name="model_id" ref="product.model_product_supplierinfo"/>
+        <field name="base_automation_id" ref="rule_seller_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_seller_edit'):
+    for rec in records:
+        # written in the same transaction as its creation = part of "add"
+        if rec.create_date != rec.write_date or not ok('pur_seller_create'):
+            deny('pur_seller_edit', ' (%s)' % rec.partner_id.display_name)
+]]></field>
+    </record>
+    <record id="rule_seller_unlink" model="base.automation">
+        <field name="name">Permissions: delete vendor prices</field>
+        <field name="model_id" ref="product.model_product_supplierinfo"/>
+        <field name="trigger">on_unlink</field>
+    </record>
+    <record id="action_seller_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete vendor prices</field>
+        <field name="model_id" ref="product.model_product_supplierinfo"/>
+        <field name="base_automation_id" ref="rule_seller_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_251_purchase_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pur_seller_delete'):
+    deny('pur_seller_delete')
+]]></field>
+    </record>
+</odoo>

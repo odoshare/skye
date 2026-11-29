@@ -1,0 +1,647 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================
+         Shared styles (injected in header, article and footer because
+         wkhtmltopdf renders each of them as a separate page)
+         ============================================================ -->
+    <template id="zatca_styles">
+        <style>
+            .zt, .zt * { font-family: 'Tajawal', 'Lato', 'DejaVu Sans', sans-serif; }
+            .zt { font-size: <t t-out="'%.1f' % (13 * (fc or 1))"/>px; color: #1f2933; line-height: 1.35; }
+            .zt table { width: 100%; border-collapse: collapse; }
+            .zt tbody, .zt thead, .zt tfoot, .zt tr, .zt td, .zt th { border-style: none; }
+            .zt td, .zt th { vertical-align: top; }
+            .zt .ar { direction: rtl; unicode-bidi: embed; }
+            .zt .muted { color: #6b7785; }
+            .zt .r { text-align: right; }
+            .zt .l { text-align: left; }
+            .zt .c { text-align: center; }
+            .zt .b { font-weight: bold; }
+            .zt .nowrap { white-space: nowrap; }
+            .zt .num { text-align: center; white-space: nowrap; }
+
+            /* Header */
+            .zt .hdr-name { font-size: <t t-out="'%.1f' % (22 * (fc or 1))"/>px; font-weight: bold; margin-bottom: 2px; }
+            .zt .hdr-line { font-size: <t t-out="'%.1f' % (12 * (fc or 1))"/>px; color: #4a5561; }
+            .zt .hdr-bar { height: 4px; border-radius: 2px; margin-top: 8px; }
+
+            /* Title band */
+            .zt .title { border-radius: 8px; color: #ffffff; padding: 9px 16px; margin-bottom: 12px; }
+            .zt .title td { vertical-align: middle; }
+            .zt .title-en { font-size: <t t-out="'%.1f' % (20 * (fl or 1))"/>px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+            .zt .title-ar { font-size: <t t-out="'%.1f' % (24 * (fl or 1))"/>px; font-weight: bold; }
+            .zt .title-sub { font-size: <t t-out="'%.1f' % (12 * (fl or 1))"/>px; opacity: 0.9; }
+            .zt .badge-draft { background: #ffffff; color: #b42318; border-radius: 10px; padding: 2px 10px; font-size: <t t-out="'%.1f' % (12.5 * (fc or 1))"/>px; font-weight: bold; }
+
+            /* Boxes */
+            .zt .box { border: 1px solid #dfe5ea; border-radius: 8px; }
+            .zt .box-head { padding: 6px 10px; border-bottom: 1px solid #dfe5ea; border-radius: 8px 8px 0 0; font-weight: bold; }
+            .zt .box-body { padding: 4px 10px 6px 10px; }
+            .zt .kv td { padding: 3px 0; border-bottom: 1px dashed #e6ebef; }
+            .zt .kv tr:last-child td { border-bottom: none; }
+            .zt .kv { table-layout: fixed; }
+            .zt .kv .k { width: 18%; color: #6b7785; white-space: nowrap; }
+            .zt .kv.einv td.ev { direction: ltr; text-align: left; font-family: 'DejaVu Sans Mono', monospace; font-size: <t t-out="'%.1f' % (9.5 * (fc or 1))"/>px; font-weight: normal; color: #1f2933; word-wrap: break-word; }
+            .zt .kv .v { font-weight: bold; text-align: center; padding: 3px 6px; word-wrap: break-word; }
+            .zt .kv .k, .zt .kv .ka { font-size: <t t-out="'%.1f' % (12 * (fl or 1))"/>px; }
+            .zt .box-head, .zt .section-title { font-size: <t t-out="'%.1f' % (13 * (fl or 1))"/>px; }
+            .zt .kv .v.hl { font-size: <t t-out="'%.1f' % (15 * (fc or 1))"/>px; }
+            .zt .kv .v.hl.long { font-size: <t t-out="'%.1f' % (13.5 * (fc or 1))"/>px; }
+            .zt .kv .v.iban { font-size: <t t-out="'%.1f' % (15 * (fc or 1))"/>px; letter-spacing: 0.5px; }
+            .zt .kv .ka { width: 18%; color: #6b7785; text-align: right; direction: rtl; white-space: nowrap; }
+
+            .zt .qr { border: 1px solid #dfe5ea; border-radius: 8px; padding: 6px; text-align: center; }
+            .zt .qr-empty { height: 140px; border: 1px dashed #c3ccd5; border-radius: 6px; color: #8a96a3; font-size: <t t-out="'%.1f' % (11.5 * (fc or 1))"/>px; padding-top: 52px; }
+
+            /* Lines */
+            .zt .lines { margin-top: 12px; }
+            .zt .lines thead { display: table-header-group; }
+            .zt .lines th { color: #ffffff; font-size: <t t-out="'%.1f' % (12 * (fl or 1))"/>px; padding: 6px 4px; text-align: center; vertical-align: middle; border-right: 1px solid rgba(255,255,255,0.25); }
+            .zt .lines th:last-child { border-right: none; }
+            .zt .lines th .th-ar { display: block; font-size: <t t-out="'%.1f' % (12.5 * (fl or 1))"/>px; font-weight: bold; }
+            .zt .lines th .th-en { display: block; font-size: <t t-out="'%.1f' % (11 * (fl or 1))"/>px; font-weight: normal; opacity: 0.9; }
+            .zt .lines td { padding: 5px 4px; border-bottom: 1px solid #e6ebef; font-size: <t t-out="'%.1f' % (14 * (fc or 1))"/>px; }
+            .zt .lines tr { page-break-inside: avoid; }
+            .zt .lines tr.odd td { background: #f8fafb; }
+            .zt .lines tr.section td { font-weight: bold; background: #eef3f5; }
+            .zt .lines tr.note td { color: #4a5561; }
+            .zt .lines .desc { text-align: left; }
+            .zt[dir=rtl] .lines .desc { text-align: right; }
+
+            /* Totals */
+            .zt .totals td { padding: 6px 8px; border-bottom: 1px solid #e6ebef; vertical-align: middle; }
+            .zt .totals .t-en { color: #4a5561; white-space: nowrap; font-size: <t t-out="'%.1f' % (12.5 * (fl or 1))"/>px; }
+            .zt .totals .t-ar { color: #4a5561; text-align: right; direction: rtl; white-space: nowrap; font-size: <t t-out="'%.1f' % (12.5 * (fl or 1))"/>px; }
+            .zt .totals .t-v { text-align: center; font-weight: bold; white-space: nowrap; font-size: <t t-out="'%.1f' % (15.5 * (fc or 1))"/>px; }
+            .zt .totals tr.grand td { color: #ffffff; font-size: <t t-out="'%.1f' % (15 * (fc or 1))"/>px; border-bottom: none; }
+            .zt .totals tr.grand .t-v { font-size: <t t-out="'%.1f' % (17 * (fc or 1))"/>px; }
+            .zt .totals tr.grand .t-en, .zt .totals tr.grand .t-ar { font-size: <t t-out="'%.1f' % (13.5 * (fl or 1))"/>px; }
+            .zt .totals tr.grand .t-en, .zt .totals tr.grand .t-ar { color: #ffffff; }
+            .zt .totals tr.sar td { background: #f8fafb; font-size: <t t-out="'%.1f' % (12 * (fc or 1))"/>px; }
+
+            .zt .words { border-radius: 8px; padding: 8px 10px; background: #f3f7f8; margin-bottom: 8px; }
+            .zt .section-title { font-weight: bold; margin: 8px 0 3px 0; }
+
+            /* Signatures */
+            .zt .sig { margin-top: 14px; page-break-inside: avoid; }
+            .zt .sig-box { border: 1px solid #dfe5ea; border-radius: 8px; padding: 8px 14px 30px 14px; text-align: center; }
+            .zt .sig-ar { font-size: <t t-out="'%.1f' % (14 * (fl or 1))"/>px; font-weight: bold; }
+            .zt .sig-en { font-size: <t t-out="'%.1f' % (11.5 * (fl or 1))"/>px; color: #6b7785; }
+            .zt .sig-name { font-size: <t t-out="'%.1f' % (13 * (fc or 1))"/>px; font-weight: bold; min-height: 18px; margin-top: 8px; }
+            .zt .sig-line { border-bottom: 1px solid #9aa5b1; height: 42px; margin: 0 20px 4px 20px; }
+            .zt .sig-hint { font-size: <t t-out="'%.1f' % (10.5 * (fc or 1))"/>px; color: #8a96a3; }
+
+            /* Terms */
+            .zt .terms { margin-top: 12px; text-align: center; page-break-inside: avoid; }
+            .zt .terms-title { font-weight: bold; font-size: <t t-out="'%.1f' % (12.5 * (fl or 1))"/>px; margin-bottom: 3px; }
+            .zt .terms-body { vertical-align: top; font-size: <t t-out="'%.1f' % (12 * (fc or 1))"/>px; color: #4a5561; text-align: center; }
+
+            /* Footer */
+            .zt .ftr { border-top: 1px solid #dfe5ea; padding-top: 5px; font-size: <t t-out="'%.1f' % (11 * (fc or 1))"/>px; color: #6b7785; }
+        </style>
+    </template>
+
+
+    <!-- Amount with the official Saudi Riyal symbol (SAMA) when the currency is SAR -->
+    <template id="zatca_amount">
+        <t t-if="amount_currency.name == 'SAR'">
+            <span class="nowrap"><img t-att-src="'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0wLjAxIC05NjAuMDAgOTE2LjIxIDEwMjQuMDAiIHdpZHRoPSI4OS41IiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSIgZD0iTTU3MC4yMTQgNTIuODUxdjBjLTE2LjM1LTM2LjI1My0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDM0NS45OSA3My41NDljMTYuMzUgMzYuMjQ1IDI3LjE0OSA3NS41OTQgMzEuMjk3IDExNi44NTFsLTM0NS45OS03My41NDl6TTg4NC45MDYgMjI5Ljg5M2MxNi4zNSAzNi4yNDUgMjcuMTU3IDc1LjU5NCAzMS4yOTcgMTE2Ljg1MWwtMjY5LjUxNS01Ny4zMjF2MTEwLjE5M2wyMzguMjEgNTAuNjIyYzE2LjM1IDM2LjI0NSAyNy4xNTcgNzUuNTk0IDMxLjI5NyAxMTYuODUxbC0yNjkuNTE1LTU3LjI3MnYzOTYuMjg2Yy00MS4yOTgtMjMuMTg4LTc3Ljk3NC01NC4wNTMtMTA3Ljc4OC05MC40NjF2LTMyOC43NDRsLTEwNy43ODgtMjIuOTExdjQ5Ni4wMTNjLTQxLjI5OC0yMy4xOC03Ny45NzQtNTQuMDUzLTEwNy43ODgtOTAuNDYxdi00MjguNDU1bC0yNDEuMTc3LTUxLjI0OWMtMTYuMzUtMzYuMjQ1LTI3LjE2NS03NS41OTQtMzEuMzE0LTExNi44NTFsMjcyLjQ5IDU3LjkwOHYtMTM4Ljc2OGwtMjkyLjAyNy02Mi4wNTdjLTE2LjM1LTM2LjI0NS0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDMwNS42NyA2NC45NThjMjQuODgzIDUuMTc1IDQ2LjI2OSAxOS44ODcgNjAuMTc0IDQwLjEzMmw1Ni4wNTggODMuMTI1YzUuODE5IDguNTk5IDkuMjEgMTguOTY2IDkuMjEgMzAuMTMydjEyMi4yMzlsMTA3Ljc4OCAyMi45MTF2LTIyMC4zODVsMzQ2LjAwNiA3My41ODF6Ii8+PC9zdmc+' if amount_white else 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0wLjAxIC05NjAuMDAgOTE2LjIxIDEwMjQuMDAiIHdpZHRoPSI4OS41IiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzFmMjkzMyIgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSIgZD0iTTU3MC4yMTQgNTIuODUxdjBjLTE2LjM1LTM2LjI1My0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDM0NS45OSA3My41NDljMTYuMzUgMzYuMjQ1IDI3LjE0OSA3NS41OTQgMzEuMjk3IDExNi44NTFsLTM0NS45OS03My41NDl6TTg4NC45MDYgMjI5Ljg5M2MxNi4zNSAzNi4yNDUgMjcuMTU3IDc1LjU5NCAzMS4yOTcgMTE2Ljg1MWwtMjY5LjUxNS01Ny4zMjF2MTEwLjE5M2wyMzguMjEgNTAuNjIyYzE2LjM1IDM2LjI0NSAyNy4xNTcgNzUuNTk0IDMxLjI5NyAxMTYuODUxbC0yNjkuNTE1LTU3LjI3MnYzOTYuMjg2Yy00MS4yOTgtMjMuMTg4LTc3Ljk3NC01NC4wNTMtMTA3Ljc4OC05MC40NjF2LTMyOC43NDRsLTEwNy43ODgtMjIuOTExdjQ5Ni4wMTNjLTQxLjI5OC0yMy4xOC03Ny45NzQtNTQuMDUzLTEwNy43ODgtOTAuNDYxdi00MjguNDU1bC0yNDEuMTc3LTUxLjI0OWMtMTYuMzUtMzYuMjQ1LTI3LjE2NS03NS41OTQtMzEuMzE0LTExNi44NTFsMjcyLjQ5IDU3LjkwOHYtMTM4Ljc2OGwtMjkyLjAyNy02Mi4wNTdjLTE2LjM1LTM2LjI0NS0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDMwNS42NyA2NC45NThjMjQuODgzIDUuMTc1IDQ2LjI2OSAxOS44ODcgNjAuMTc0IDQwLjEzMmw1Ni4wNTggODMuMTI1YzUuODE5IDguNTk5IDkuMjEgMTguOTY2IDkuMjEgMzAuMTMydjEyMi4yMzlsMTA3Ljc4OCAyMi45MTF2LTIyMC4zODVsMzQ2LjAwNiA3My41ODF6Ii8+PC9zdmc+'" style="height: 0.82em; width: auto; vertical-align: -0.06em; margin-right: 4px;" alt="SAR"/><t t-out="amount" t-options="{'widget': 'float', 'precision': amount_currency.decimal_places}"/></span>
+        </t>
+        <t t-else="" t-out="amount" t-options="{'widget': 'monetary', 'display_currency': amount_currency}"/>
+    </template>
+
+    <!-- Terms & conditions: centered first, then Arabic (full width, right-aligned), then English (full width, left-aligned) -->
+    <template id="zatca_terms">
+        <t t-set="terms_ar" t-value="(cfg.x_terms_ar or '').strip()"/>
+        <t t-set="terms_en" t-value="(cfg.x_terms_en or '').strip()"/>
+        <t t-set="terms_c" t-value="(cfg.x_terms or '').strip()"/>
+        <div class="terms" t-if="terms_ar or terms_en or terms_c">
+            <div class="terms-title" t-attf-style="color: #{color};">البنود والشروط · Terms &amp; Conditions</div>
+            <div t-if="terms_c" class="terms-body" style="text-align: center; margin-top: 2px;">
+                <div t-foreach="terms_c.splitlines()" t-as="term_line" t-att-dir="'rtl' if any('ء' &lt;= c &lt;= 'ۿ' for c in term_line) else 'ltr'"><t t-out="term_line or '&#160;'"/></div>
+            </div>
+            <div t-if="terms_ar" class="terms-body" dir="rtl" style="text-align: right; margin-top: 4px;">
+                <div t-foreach="terms_ar.splitlines()" t-as="term_line"><t t-out="term_line or '&#160;'"/></div>
+            </div>
+            <div t-if="terms_en" class="terms-body" dir="ltr" style="text-align: left; margin-top: 4px;">
+                <div t-foreach="terms_en.splitlines()" t-as="term_line"><t t-out="term_line or '&#160;'"/></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ============================================================
+         Document
+         ============================================================ -->
+    <template id="report_invoice_zatca_document">
+        <t t-set="o" t-value="o.with_context(lang=lang)"/>
+        <t t-set="company" t-value="o.company_id"/>
+        <t t-set="cfg_model" t-value="o.env['x_odo20_invoice_settings'].sudo()"/>
+        <t t-set="cfg" t-value="cfg_model.search([('x_company_id', '=', company.id)], limit=1) or cfg_model.search([('x_company_id', '=', False)], limit=1)"/>
+        <!-- R (rtl, right to left) or L (ltr, left to right): set by the print option (Invoice 1 R / Invoice 1 L) -->
+        <t t-set="zdir" t-value="'ltr' if zdir == 'ltr' else 'rtl'"/>
+        <!-- padding on the inner side of the first / second cell of a mirrored two-cell row -->
+        <t t-set="pe" t-value="'padding-right' if zdir == 'ltr' else 'padding-left'"/>
+        <t t-set="ps" t-value="'padding-left' if zdir == 'ltr' else 'padding-right'"/>
+        <t t-set="color" t-value="(cfg.x_color or '').strip() or company.primary_color or '#0E5A6B'"/>
+        <t t-set="fl" t-value="1 + int(cfg.x_label_scale or 0) / 100.0"/>
+        <t t-set="fc" t-value="1 + int(cfg.x_font_scale or 0) / 100.0"/>
+        <t t-set="cur" t-value="o.currency_id"/>
+        <t t-set="prec" t-value="cur.decimal_places"/>
+        <t t-set="is_sale" t-value="o.move_type in ('out_invoice', 'out_refund', 'out_receipt')"/>
+        <t t-set="is_refund" t-value="o.move_type in ('out_refund', 'in_refund')"/>
+        <t t-set="is_debit" t-value="'debit_origin_id' in o._fields and o.debit_origin_id"/>
+        <t t-set="is_simplified" t-value="is_sale and (o.l10n_sa_invoice_type == 'simplified' if 'l10n_sa_invoice_type' in o else not o.commercial_partner_id.is_company)"/>
+        <t t-set="seller" t-value="company.partner_id if is_sale or not o.partner_id else o.partner_id.commercial_partner_id"/>
+        <t t-set="buyer" t-value="o.partner_id if is_sale or not o.partner_id else company.partner_id"/>
+        <t t-set="buyer_commercial" t-value="buyer.commercial_partner_id"/>
+        <t t-set="lines" t-value="o.invoice_line_ids.sorted(key=lambda l: (-l.sequence, l.date, l.move_name, -l.id), reverse=True)"/>
+        <t t-set="product_lines" t-value="lines.filtered(lambda l: l.display_type == 'product')"/>
+        <t t-set="has_discount" t-value="any(l.discount for l in product_lines)"/>
+        <t t-set="total_discount" t-value="sum(l.quantity * l.price_unit * l.discount / 100.0 for l in product_lines)"/>
+        <t t-set="amount_before_discount" t-value="sum((l.price_subtotal / (1 - l.discount / 100.0)) if l.discount &lt; 100 else (l.quantity * l.price_unit) for l in product_lines)"/>
+        <t t-set="foreign" t-value="cur != company.currency_id"/>
+
+        <!-- e-invoice data: UUID, ICV (invoice counter) and hash. From a field of the e-invoicing module when there is one
+             (Odoo l10n_sa_edi: l10n_sa_uuid, l10n_sa_chain_index; or the usual names of other ZATCA modules), otherwise
+             from the newest XML attached to the invoice: UUID = first cbc:UUID, ICV = the UUID of the reference "ICV",
+             hash = DigestValue of "invoiceSignedData". Shown only when found (sales documents). -->
+        <t t-set="pick" t-value="lambda names: ([n for n in names if n in o._fields and o[n]] or [False])[0]"/>
+        <t t-set="uuid_name" t-value="pick(['l10n_sa_uuid', 'zatca_uuid', 'zatca_invoice_uuid', 'invoice_uuid', 'l10n_sa_edi_uuid'])"/>
+        <t t-set="icv_name" t-value="pick(['l10n_sa_chain_index', 'zatca_icv_counter', 'zatca_icv', 'zatca_invoice_counter', 'l10n_sa_icv', 'icv'])"/>
+        <t t-set="hash_name" t-value="pick(['zatca_invoice_hash', 'zatca_hash', 'l10n_sa_invoice_hash', 'invoice_hash', 'zatca_hash_cleared_invoice'])"/>
+        <t t-set="xml_att" t-value="o.env['ir.attachment'].sudo().search([('res_model', '=', 'account.move'), ('res_id', '=', o.id), '|', ('name', '=ilike', '%.xml'), ('mimetype', 'in', ['application/xml', 'text/xml'])], order='id desc', limit=1) if is_sale and o.id and (not uuid_name or not icv_name or not hash_name) else False"/>
+        <t t-set="xml_txt" t-value="(xml_att.raw or b'').decode('utf-8', 'ignore') if xml_att else ''"/>
+        <t t-set="xuj" t-value="xml_txt.find('UUID') if xml_txt else -1"/>
+        <t t-set="xus" t-value="xml_txt.find('&gt;', xuj) + 1 if xuj &gt;= 0 else 0"/>
+        <t t-set="xue" t-value="xml_txt.find('&lt;', xus) if xus &gt; 0 else -1"/>
+        <t t-set="xuv" t-value="xml_txt[xus:xue].strip() if xus &gt; 0 and xue &gt; xus else ''"/>
+        <t t-set="xci" t-value="xml_txt.find('&gt;ICV&lt;') if xml_txt else -1"/>
+        <t t-set="xcj" t-value="xml_txt.find('UUID', xci) if xci &gt;= 0 else -1"/>
+        <t t-set="xcs" t-value="xml_txt.find('&gt;', xcj) + 1 if xcj &gt;= 0 else 0"/>
+        <t t-set="xce" t-value="xml_txt.find('&lt;', xcs) if xcs &gt; 0 else -1"/>
+        <t t-set="xcv" t-value="xml_txt[xcs:xce].strip() if xcs &gt; 0 and xce &gt; xcs else ''"/>
+        <t t-set="xhi" t-value="xml_txt.find('invoiceSignedData') if xml_txt else -1"/>
+        <t t-set="xhj" t-value="xml_txt.find('DigestValue', xhi) if xhi &gt;= 0 else -1"/>
+        <t t-set="xhs" t-value="xml_txt.find('&gt;', xhj) + 1 if xhj &gt;= 0 else 0"/>
+        <t t-set="xhe" t-value="xml_txt.find('&lt;', xhs) if xhs &gt; 0 else -1"/>
+        <t t-set="xhv" t-value="xml_txt[xhs:xhe].strip() if xhs &gt; 0 and xhe &gt; xhs else ''"/>
+        <t t-set="einv" t-value="[(k, v) for k, v in [('UUID', str(o[uuid_name]) if uuid_name else xuv), ('ICV', str(o[icv_name]) if icv_name else xcv), ('Hash', str(o[hash_name]) if hash_name else xhv)] if v] if is_sale else []"/>
+
+        <!-- Titles -->
+        <t t-if="is_refund">
+            <t t-set="title_en" t-value="'Simplified Return Invoice' if is_simplified else 'Return Invoice'"/>
+            <t t-set="title_ar" t-value="'فاتورة مرتجعات مبسطة' if is_simplified else 'فاتورة مرتجعات'"/>
+        </t>
+        <t t-elif="is_debit">
+            <t t-set="title_en" t-value="'Simplified Debit Note' if is_simplified else 'Debit Note'"/>
+            <t t-set="title_ar" t-value="'إشعار مدين مبسط' if is_simplified else 'إشعار مدين'"/>
+        </t>
+        <t t-elif="is_sale">
+            <t t-set="title_en" t-value="'Simplified Tax Invoice' if is_simplified else 'Tax Invoice'"/>
+            <t t-set="title_ar" t-value="'فاتورة ضريبية مبسطة' if is_simplified else 'فاتورة ضريبية'"/>
+        </t>
+        <t t-else="">
+            <t t-set="title_en" t-value="'Vendor Bill'"/>
+            <t t-set="title_ar" t-value="'فاتورة مورد'"/>
+        </t>
+
+        <!-- ================= HEADER =================
+             The header and the footer of the "Design" module (Settings > Design) when it is installed and the company
+             has a design; otherwise the company header / footer of this design. -->
+        <t t-set="o17_design" t-value="('x_odo20_design' in env) and env['x_odo20_design'].sudo().search([('x_company_id', '=', company.id)], limit=1)"/>
+        <t t-if="o17_design">
+            <t t-set="design" t-value="o17_design"/>
+            <t t-call="20_100_print_design.header"/>
+        </t>
+        <div t-else="" t-attf-class="header o_company_#{company.id}_layout">
+            <t t-call="20_202_invoice_layout.zatca_styles" fl="min(fl or 1, 1.15)" fc="min(fc or 1, 1.15)"/>
+            <div class="zt" dir="ltr">
+                <table>
+                    <tr>
+                        <td class="l" style="width: 38%; vertical-align: middle;">
+                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 70px; max-width: 230px;" alt="Logo"/>
+                        </td>
+                        <td class="r" style="width: 62%;">
+                            <div class="hdr-name" style="color: #0E5A6B;" t-out="company.name"/>
+                            <div class="hdr-line">
+                                <t t-out="', '.join(x for x in [company.street, company.street2, company.city, company.state_id.name, company.zip, company.country_id.name] if x)"/>
+                            </div>
+                            <div class="hdr-line">
+                                <t t-if="company.vat">
+                                    <span>VAT No.</span> <b t-out="company.vat"/> <span class="ar">الرقم الضريبي</span>
+                                </t>
+                                <t t-set="cr" t-value="'company_registry' in company and company.company_registry"/><t t-if="company.vat and cr"> &#160;|&#160; </t>
+                                <t t-if="cr">
+                                    <span>C.R.</span> <b t-out="cr"/> <span class="ar">السجل التجاري</span>
+                                </t>
+                            </div>
+                            <div class="hdr-line" t-if="company.phone or company.email">
+                                <t t-out="'  |  '.join(x for x in [company.phone, company.email, company.website] if x)"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <div class="hdr-bar" t-attf-style="background: #{color};"/>
+            </div>
+        </div>
+
+        <!-- ================= BODY ================= -->
+        <div t-attf-class="article o_company_#{company.id}_layout" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id" t-att-data-oe-lang="o.env.context.get('lang')">
+            <t t-call="20_202_invoice_layout.zatca_styles"/>
+            <div class="zt page" t-att-dir="zdir">
+
+                <!-- Title band -->
+                <div class="title" t-attf-style="background: #{color};">
+                    <table dir="ltr">
+                        <tr>
+                            <td style="width: 40%;">
+                                <div class="title-en" t-out="title_en"/>
+                                <div class="title-sub" t-if="is_sale and is_simplified">B2C</div>
+                                <div class="title-sub" t-elif="is_sale">B2B</div>
+                            </td>
+                            <td class="c" style="width: 20%;">
+                                <span class="badge-draft" t-if="o.state == 'draft'">DRAFT · مسودة</span>
+                                <span class="badge-draft" t-if="o.state == 'cancel'">CANCELLED · ملغاة</span>
+                            </td>
+                            <td class="r" style="width: 40%;">
+                                <div class="title-ar ar" t-out="title_ar"/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Invoice info + QR -->
+                <table>
+                    <tr>
+                        <td t-attf-style="width: 76%; #{pe}: 10px;">
+                            <div class="box">
+                                <div class="box-body">
+                                    <table class="kv" dir="ltr">
+                                        <tr>
+                                            <td class="k">Invoice No.</td>
+                                            <td class="v hl" t-out="o.name if o.name and o.name != '/' else 'Draft'"/>
+                                            <td class="ka">رقم الفاتورة</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="k">Issue Date</td>
+                                            <td class="v hl">
+                                                <t t-if="'l10n_sa_confirmation_datetime' in o._fields and o.l10n_sa_confirmation_datetime" t-out="o.get_l10n_sa_confirmation_datetime_sa_tz().replace('\n', '  ')"/>
+                                                <t t-elif="o.invoice_date" t-out="o.invoice_date.strftime('%Y-%m-%d')"/>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            <td class="ka">تاريخ الإصدار</td>
+                                        </tr>
+                                        <tr t-if="o.delivery_date">
+                                            <td class="k">Supply Date</td>
+                                            <td class="v" t-out="o.delivery_date.strftime('%Y-%m-%d')"/>
+                                            <td class="ka">تاريخ التوريد</td>
+                                        </tr>
+                                        <tr t-if="o.invoice_date_due and o.invoice_date_due != o.invoice_date and not is_refund">
+                                            <td class="k">Due Date</td>
+                                            <td class="v" t-out="o.invoice_date_due.strftime('%Y-%m-%d')"/>
+                                            <td class="ka">تاريخ الاستحقاق</td>
+                                        </tr>
+                                        <!-- returns: the source document always shown (the original invoice, or Odoo's source) -->
+                                        <tr t-if="is_refund">
+                                            <td class="k">Source Document</td>
+                                            <td class="v">
+                                                <t t-if="o.reversed_entry_id">
+                                                    <t t-out="o.reversed_entry_id.name"/>
+                                                    <t t-if="o.reversed_entry_id.invoice_date"> (<t t-out="o.reversed_entry_id.invoice_date.strftime('%Y-%m-%d')"/>)</t>
+                                                </t>
+                                                <t t-elif="o.invoice_origin" t-out="o.invoice_origin"/>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            <td class="ka">المستند المصدر</td>
+                                        </tr>
+                                        <tr t-if="is_debit">
+                                            <td class="k">Original Invoice</td>
+                                            <td class="v" t-out="o.debit_origin_id.name"/>
+                                            <td class="ka">الفاتورة الأصلية</td>
+                                        </tr>
+                                        <tr t-if="o.ref">
+                                            <td class="k" t-out="'Reason' if (is_refund or is_debit) else 'Reference'"/>
+                                            <td class="v" t-out="o.ref"/>
+                                            <td class="ka" t-out="'سبب الإشعار' if (is_refund or is_debit) else 'المرجع'"/>
+                                        </tr>
+                                        <tr t-if="o.invoice_origin and not (is_refund and not o.reversed_entry_id)">
+                                            <td class="k">Source</td>
+                                            <td class="v" t-out="o.invoice_origin"/>
+                                            <td class="ka">المصدر</td>
+                                        </tr>
+                                        <tr t-if="o.invoice_payment_term_id">
+                                            <td class="k">Payment Terms</td>
+                                            <td class="v" t-out="o.invoice_payment_term_id.name"/>
+                                            <td class="ka">شروط الدفع</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="width: 24%;">
+                            <div class="qr">
+                                <t t-if="'l10n_sa_qr_code_str' in o._fields and o.l10n_sa_qr_code_str">
+                                    <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('QR', quote_plus(o.l10n_sa_qr_code_str), 180, 180)" style="width: 140px; height: 140px;" alt="ZATCA QR"/>
+                                </t>
+                                <div t-else="" class="qr-empty">
+                                    QR code appears<br/>after posting
+                                    <div dir="rtl">يظهر الرمز بعد الترحيل</div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Seller / Buyer -->
+                <table style="margin-top: 10px;">
+                    <tr>
+                        <t t-foreach="[('Seller', 'البائع', seller, seller.commercial_partner_id), ('Buyer', 'المشتري', buyer, buyer_commercial)]" t-as="party">
+                            <td t-att-style="'width: 50%; ' + (pe if party_index == 0 else ps) + ': 5px;'">
+                                <div class="box">
+                                    <div class="box-head" t-attf-style="background: #f1f5f7; color: #{color};">
+                                        <table dir="ltr">
+                                            <tr>
+                                                <td t-out="party[0]"/>
+                                                <td class="r ar" t-out="party[1]"/>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="box-body">
+                                        <t t-set="p" t-value="party[2]"/>
+                                        <t t-set="pc" t-value="party[3]"/>
+                                        <table class="kv" dir="ltr">
+                                            <tr>
+                                                <td class="k">Name</td>
+                                                <t t-set="party_name" t-value="pc.name if party_index == 0 else (p.name if p.name and p.name != pc.name and not pc.is_company else pc.name)"/>
+                                                <td t-att-class="'v hl long' if len(party_name or '') &gt; 30 else 'v hl'" t-out="party_name"/>
+                                                <td class="ka">الاسم</td>
+                                            </tr>
+                                            <tr t-if="p.street or p.city or p.country_id">
+                                                <td class="k">Address</td>
+                                                <td class="v" style="font-weight: normal;">
+                                                    <div t-foreach="[x for x in ['، '.join(y for y in [p.street, p.street2] if y), '، '.join(y for y in [' '.join(z for z in [p.city, p.state_id.name] if z), p.zip, p.country_id.name] if y)] if x]" t-as="addr_part" t-att-dir="'rtl' if any('ء' &lt;= c &lt;= 'ۿ' for c in addr_part) else 'ltr'"><span t-out="addr_part"/></div>
+                                                </td>
+                                                <td class="ka">العنوان</td>
+                                            </tr>
+                                            <tr t-if="pc.vat or (party_index == 1 and not is_simplified)">
+                                                <td class="k">VAT No.</td>
+                                                <td class="v" t-out="pc.vat or '-'"/>
+                                                <td class="ka">الرقم الضريبي</td>
+                                            </tr>
+                                            <tr t-if="'company_registry' in pc and pc.company_registry">
+                                                <td class="k">C.R. No.</td>
+                                                <td class="v" t-out="pc.company_registry"/>
+                                                <td class="ka">السجل التجاري</td>
+                                            </tr>
+                                            <tr t-if="party_index == 1 and p.phone">
+                                                <td class="k">Phone</td>
+                                                <td class="v" t-out="p.phone"/>
+                                                <td class="ka">الجوال</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </td>
+                        </t>
+                    </tr>
+                </table>
+
+                <!-- Lines -->
+                <table class="lines">
+                    <thead>
+                        <tr t-attf-style="background: #{color};">
+                            <th style="width: 4%;"><span class="th-ar">م</span><span class="th-en">#</span></th>
+                            <th class="desc" t-attf-style="width: #{'26' if has_discount else '32'}%;"><span class="th-ar">الوصف</span><span class="th-en">Description</span></th>
+                            <th style="width: 8%;"><span class="th-ar">الكمية</span><span class="th-en">Qty</span></th>
+                            <th style="width: 10%;"><span class="th-ar">سعر الوحدة</span><span class="th-en">Unit Price</span></th>
+                            <th t-if="has_discount" style="width: 6%;"><span class="th-ar">الخصم</span><span class="th-en">Disc.</span></th>
+                            <th style="width: 12%;"><span class="th-ar">المبلغ الخاضع للضريبة</span><span class="th-en">Taxable Amount</span></th>
+                            <th style="width: 7%;"><span class="th-ar">النسبة</span><span class="th-en">VAT %</span></th>
+                            <th style="width: 10%;"><span class="th-ar">مبلغ الضريبة</span><span class="th-en">VAT Amount</span></th>
+                            <th style="width: 13%;"><span class="th-ar">الإجمالي شامل الضريبة</span><span class="th-en">Total incl. VAT</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="n" t-value="0"/>
+                        <t t-set="ncols" t-value="9 if has_discount else 8"/>
+                        <t t-foreach="lines" t-as="line">
+                            <tr t-if="line.display_type == 'line_section'" class="section">
+                                <td t-att-colspan="ncols" class="desc"><span t-out="line.name"/></td>
+                            </tr>
+                            <tr t-elif="line.display_type == 'line_note'" class="note">
+                                <td t-att-colspan="ncols" class="desc"><span t-out="line.name"/></td>
+                            </tr>
+                            <t t-elif="line.display_type == 'product'">
+                                <t t-set="n" t-value="n + 1"/>
+                                <tr t-att-class="'odd' if n % 2 == 0 else ''">
+                                    <td class="num muted" t-out="n"/>
+                                    <td class="desc">
+                                        <span t-out="line.name or line.product_id.display_name"/>
+                                    </td>
+                                    <td class="num">
+                                        <span t-out="line.quantity" t-options="{'widget': 'float', 'decimal_precision': 'Product Unit of Measure'}"/>
+                                        <div class="muted" t-attf-style="font-size: #{'%.1f' % (11 * (fc or 1))}px;" t-if="line.product_uom_id" t-out="line.product_uom_id.name"/>
+                                    </td>
+                                    <td class="num" t-out="line.price_unit" t-options="{'widget': 'float', 'decimal_precision': 'Product Price'}"/>
+                                    <td t-if="has_discount" class="num"><t t-if="line.discount"><!-- discount by amount (20_153_sales_discount): the amount, else the percent --><t t-if="'x_odo20_disc_mode' in line and line.x_odo20_disc_mode == 'fixed'"><t t-out="line.x_odo20_disc_value" t-options="{'widget': 'float', 'precision': cur.decimal_places}"/></t><t t-else=""><t t-out="line.discount" t-options="{'widget': 'float', 'precision': 2}"/>%</t></t></td>
+                                    <td class="num" t-out="line.price_subtotal" t-options="{'widget': 'float', 'precision': prec}"/>
+                                    <td class="num" t-out="', '.join(('%g' % t.amount) + '%' if t.amount_type == 'percent' else t.name for t in line.tax_ids) or '0%'"/>
+                                    <td class="num" t-out="line.price_total - line.price_subtotal" t-options="{'widget': 'float', 'precision': prec}"/>
+                                    <td class="num b" t-out="line.price_total" t-options="{'widget': 'float', 'precision': prec}"/>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Bottom: words / notes / bank + totals -->
+                <table style="margin-top: 12px; page-break-inside: avoid;">
+                    <tr>
+                        <td t-attf-style="width: 52%; #{pe}: 12px;">
+                            <t t-if="cfg.x_show_bank and is_sale and (cfg.x_bank_name or cfg.x_iban or cfg.x_beneficiary)">
+                                <div class="section-title" t-attf-style="color: #{color};">Bank Details · بيانات الحساب البنكي</div>
+                                <table class="kv" dir="ltr">
+                                    <tr t-if="cfg.x_bank_name">
+                                        <td class="k">Bank</td>
+                                        <td class="v" t-out="cfg.x_bank_name"/>
+                                        <td class="ka">البنك</td>
+                                    </tr>
+                                    <tr t-if="cfg.x_iban">
+                                        <td class="k">IBAN</td>
+                                        <td class="v iban" t-out="cfg.x_iban"/>
+                                        <td class="ka">الآيبان</td>
+                                    </tr>
+                                    <tr t-if="cfg.x_beneficiary">
+                                        <td class="k">Beneficiary</td>
+                                        <td class="v" t-out="cfg.x_beneficiary"/>
+                                        <td class="ka">المستفيد</td>
+                                    </tr>
+                                </table>
+                            </t>
+
+                            
+                            <!-- e-invoice data (ZATCA phase 2), only the ones the invoice has: fields of the e-invoicing module
+                                 (Odoo l10n_sa_edi or another), otherwise read from the newest XML attached to the invoice -->
+                            <table t-if="einv" class="kv einv" dir="ltr" t-attf-style="margin-top: #{'10px' if cfg.x_show_bank else '0'};">
+                                <tr t-foreach="einv" t-as="row">
+                                    <td class="k" style="width: 13%;" t-out="row[0]"/>
+                                    <td class="v ev" t-out="row[1]"/>
+                                </tr>
+                            </table>
+                        </td>
+                        <td style="width: 48%;">
+                            <div class="box" style="overflow: hidden;">
+                                <table class="totals" dir="ltr">
+                                    <t t-if="has_discount">
+                                    <tr>
+                                        <td class="t-en">Amount Before Discount</td>
+                                        <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="amount_before_discount" amount_currency="cur" amount_white="False"/></td>
+                                        <td class="t-ar">المبلغ قبل الخصم</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="t-en">Discount</td>
+                                        <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="amount_before_discount - o.amount_untaxed" amount_currency="cur" amount_white="False"/></td>
+                                        <td class="t-ar">مبلغ الخصم</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="t-en">Amount After Discount</td>
+                                        <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="o.amount_untaxed" amount_currency="cur" amount_white="False"/></td>
+                                        <td class="t-ar">المبلغ بعد الخصم</td>
+                                    </tr>
+                                    </t>
+                                    <tr t-if="not has_discount">
+                                        <td class="t-en">Total (Excl. VAT)</td>
+                                        <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="o.amount_untaxed" amount_currency="cur" amount_white="False"/></td>
+                                        <td class="t-ar">المبلغ غير شامل الضريبة</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="t-en">VAT Amount</td>
+                                        <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="o.amount_tax" amount_currency="cur" amount_white="False"/></td>
+                                        <td class="t-ar">مبلغ الضريبة</td>
+                                    </tr>
+                                    <!-- discount on the total (20_153_sales_discount): taken off the total with VAT, the invoice
+                                         itself is not changed; net due = total with VAT - discount on the total -->
+                                    <t t-set="tdisc" t-value="o.x_odo20_tdisc_amount if 'x_odo20_tdisc_amount' in o else 0"/>
+                                    <tr t-if="not tdisc" class="grand" t-attf-style="background: #{color};">
+                                        <td class="t-en b">Total (Incl. VAT)</td>
+                                        <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="o.amount_total" amount_currency="cur" amount_white="True"/></td>
+                                        <td class="t-ar b">الإجمالي مع الضريبة</td>
+                                    </tr>
+                                    <t t-if="tdisc">
+                                        <tr>
+                                            <td class="t-en b">Total (Incl. VAT)</td>
+                                            <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="o.amount_total" amount_currency="cur" amount_white="False"/></td>
+                                            <td class="t-ar b">الإجمالي مع الضريبة</td>
+                                        </tr>
+                                        <tr class="tdisc">
+                                            <td class="t-en">Total Discount</td>
+                                            <td class="t-v" style="color: #C92A2A;">- <t t-call="20_202_invoice_layout.zatca_amount" amount="tdisc" amount_currency="cur" amount_white="False"/></td>
+                                            <td class="t-ar">خصم على الإجمالي</td>
+                                        </tr>
+                                        <tr class="grand" t-attf-style="background: #{color};">
+                                            <td class="t-en b">Net Due</td>
+                                            <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="o.amount_total - tdisc" amount_currency="cur" amount_white="True"/></td>
+                                            <td class="t-ar b">الصافي المستحق</td>
+                                        </tr>
+                                    </t>
+                                    <t t-if="foreign">
+                                        <tr class="sar">
+                                            <td class="t-en">VAT in <t t-out="company.currency_id.name"/></td>
+                                            <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="abs(o.amount_tax_signed)" amount_currency="company.currency_id" amount_white="False"/></td>
+                                            <td class="t-ar">الضريبة بالعملة المحلية</td>
+                                        </tr>
+                                        <tr class="sar">
+                                            <td class="t-en">Total in <t t-out="company.currency_id.name"/></td>
+                                            <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="abs(o.amount_total_signed)" amount_currency="company.currency_id" amount_white="False"/></td>
+                                            <td class="t-ar">الإجمالي بالعملة المحلية</td>
+                                        </tr>
+                                    </t>
+                                    <tr t-if="o.state == 'posted' and o.payment_state in ('partial', 'in_payment', 'paid') and o.move_type == 'out_invoice' and not (tdisc and o.currency_id.is_zero(o.amount_residual - (o.amount_total - tdisc)))">
+                                        <td class="t-en">Amount Due</td>
+                                        <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="o.amount_residual" amount_currency="cur" amount_white="False"/></td>
+                                        <td class="t-ar">المبلغ المتبقي</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <!-- Signatures -->
+                <table class="sig">
+                    <tr>
+                        <td t-attf-style="width: 50%; #{pe}: 10px;">
+                            <div class="sig-box">
+                                <div class="sig-ar" t-attf-style="color: #{color};">البائع</div>
+                                <div class="sig-en">Salesperson</div>
+                                <div class="sig-name" t-out="o.invoice_user_id.name or ''"/>
+                            </div>
+                        </td>
+                        <td t-attf-style="width: 50%; #{ps}: 10px;">
+                            <div class="sig-box">
+                                <div class="sig-ar" t-attf-style="color: #{color};">توقيع العميل</div>
+                                <div class="sig-en">Customer Signature</div>
+                                <div class="sig-name">&#160;</div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Terms & conditions (from invoice settings) -->
+                <t t-call="20_202_invoice_layout.zatca_terms"/>
+            </div>
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+        <div t-if="o17_design" t-attf-class="footer o_company_#{company.id}_layout">
+            <t t-call="20_100_print_design.styles"/>
+            <t t-call="20_100_print_design.footer_html" footer_src="design.x_footer_image and image_data_uri(design.x_footer_image)"/>
+            <div t-if="report_type == 'pdf'" style="text-align: center; font-family: 'Tajawal', sans-serif; font-size: 8pt; color: #6b7785; margin-top: 1mm;">
+                <span class="page"/> / <span class="topage"/>
+            </div>
+        </div>
+        <div t-else="" t-attf-class="footer o_company_#{company.id}_layout">
+            <t t-call="20_202_invoice_layout.zatca_styles" fl="min(fl or 1, 1.15)" fc="min(fc or 1, 1.15)"/>
+            <div class="zt ftr" dir="ltr">
+                <table>
+                    <tr>
+                        <td style="width: 40%;"></td>
+                        <td class="c" style="width: 20%;">
+                            <t t-if="report_type == 'pdf'">
+                                <span class="page"/> / <span class="topage"/>
+                            </t>
+                        </td>
+                        <td style="width: 40%;"></td>
+                    </tr>
+                </table>
+                <div class="c" t-if="not is_html_empty(company.report_footer)" t-field="company.report_footer" style="margin-top: 2px;"/>
+            </div>
+        </div>
+    </template>
+
+    <!-- ============================================================
+         Report entry point
+         ============================================================ -->
+    <!-- Invoice 1 R: right to left -->
+    <template id="report_invoice_zatca">
+        <t t-call="web.html_container">
+            <t t-set="zdir" t-value="'rtl'"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.partner_id.lang or o.env.lang"/>
+                <t t-call="20_202_invoice_layout.report_invoice_zatca_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Invoice 1 L: left to right -->
+    <template id="report_invoice_zatca_l">
+        <t t-call="web.html_container">
+            <t t-set="zdir" t-value="'ltr'"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.partner_id.lang or o.env.lang"/>
+                <t t-call="20_202_invoice_layout.report_invoice_zatca_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

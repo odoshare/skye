@@ -1,0 +1,74 @@
+// Skye columns menu (20_127_columns_menu)
+// ---------------- Column chooser "View" / "عرض" in the control panel (columns_menu.js), after the pager ----------------
+html body.o_web_client .o_control_panel .o_odo20_cols {
+    display: flex;
+    align-items: center;
+    .o_odo20_cols_btn {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 11px !important;
+        border-radius: 10px !important;
+        border: 1px solid color-mix(in srgb, var(--odo20-new, #1971C2) 25%, #FFFFFF) !important;
+        background: color-mix(in srgb, var(--odo20-new, #1971C2) 9%, #FFFFFF) !important;
+        color: color-mix(in srgb, var(--odo20-new, #1971C2) 85%, #000) !important;
+        font-weight: 700;
+        font-size: 0.85rem;
+        &:hover, &.show {
+            background: color-mix(in srgb, var(--odo20-new, #1971C2) 16%, #FFFFFF) !important;
+        }
+        &::after { display: none !important; }
+        .oi { --oi-font-size: 17px; }
+    }
+}
+.dropdown-menu.o_odo20_cols_menu {
+    max-height: 70vh;
+    overflow-y: auto;
+    min-width: 220px;
+    border-radius: 12px !important;
+}
+// main lists: the chooser of the table header is replaced by the one of the control panel
+// (lists inside forms keep theirs)
+html body.o_web_client .o_list_view .o_list_renderer:not(.o_field_x2many .o_list_renderer) {
+    th.o_list_actions_header {
+        width: 6px !important;
+        min-width: 6px !important;
+        padding: 0 !important;
+    }
+    th.o_list_actions_header .o_optional_columns {
+        display: none !important;
+    }
+}
+
+// ---------------- Column chooser of the lists inside forms: the word "View" / "عرض" instead of the icon ----------------
+html body.o_web_client .o_field_x2many .o_list_renderer th.o_list_actions_header {
+    width: 64px !important;
+    min-width: 64px !important;
+    padding-inline: 6px !important;
+}
+html body.o_web_client .o_field_x2many .o_list_renderer .o_optional_columns {
+    > .btn, > .o-dropdown > .btn, .btn:has(> .o_optional_columns_dropdown_toggle) {
+        padding: 2px 9px !important;
+        border-radius: 8px !important;
+        background: color-mix(in srgb, var(--odo20-new, #1971C2) 9%, #FFFFFF) !important;
+        border: 1px solid color-mix(in srgb, var(--odo20-new, #1971C2) 22%, #FFFFFF) !important;
+        &:hover {
+            background: color-mix(in srgb, var(--odo20-new, #1971C2) 16%, #FFFFFF) !important;
+        }
+    }
+    i.o_optional_columns_dropdown_toggle {
+        --icon-font-family: inherit;
+        font-family: inherit !important;
+        width: auto !important;
+        font-size: 0.78rem;
+        font-weight: 700 !important;
+        color: color-mix(in srgb, var(--odo20-new, #1971C2) 85%, #000);
+        &::before {
+            content: "View";
+        }
+    }
+}
+html body.o_web_client.o_rtl .o_field_x2many .o_list_renderer i.o_optional_columns_dropdown_toggle::before {
+    content: "عرض";
+}

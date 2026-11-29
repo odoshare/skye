@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Custom model holding the statement of account settings (data-only, no Python) -->
+    <record id="model_x_odo20_statement_settings" model="ir.model">
+        <field name="name">Statement Settings</field>
+        <field name="model">x_odo20_statement_settings</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="settings_field_x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_statement_settings"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Name</field>
+        <field name="ttype">char</field>
+        <field name="translate" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="settings_field_x_company_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_statement_settings"/>
+        <field name="name">x_company_id</field>
+        <field name="field_description">Company</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.company</field>
+        <field name="on_delete">cascade</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="settings_field_x_color" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_statement_settings"/>
+        <field name="name">x_color</field>
+        <field name="field_description">Main Colour</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="settings_field_x_font_scale" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_statement_settings"/>
+        <field name="name">x_font_scale</field>
+        <field name="field_description">Content Scale</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('0', 'No enlargement'), ('5', '5%'), ('10', '10%'), ('15', '15%'), ('20', '20%'), ('25', '25%'), ('30', '30%'), ('35', '35%'), ('40', '40%'), ('45', '45%'), ('50', '50%')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="settings_field_x_label_scale" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_statement_settings"/>
+        <field name="name">x_label_scale</field>
+        <field name="field_description">Label Scale</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('0', 'No enlargement'), ('5', '5%'), ('10', '10%'), ('15', '15%'), ('20', '20%'), ('25', '25%'), ('30', '30%'), ('35', '35%'), ('40', '40%'), ('45', '45%'), ('50', '50%')]</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="access_x_odo20_statement_settings_manager" model="ir.access">
+        <field name="name">x_odo20_statement_settings manager</field>
+        <field name="model_id" ref="model_x_odo20_statement_settings"/>
+        <field name="group_id" ref="account.group_account_manager"/>
+        <field name="operation">crud</field>
+    </record>
+    <record id="access_x_odo20_statement_settings_user" model="ir.access">
+        <field name="name">x_odo20_statement_settings user</field>
+        <field name="model_id" ref="model_x_odo20_statement_settings"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">r</field>
+    </record>
+</odoo>

@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Server-side checks on ['out_invoice', 'out_refund', 'out_receipt']: the operation is refused with the permission number -->
+    <record id="rule_mv_create" model="base.automation">
+        <field name="name">Permissions: create</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_create</field>
+        <field name="filter_domain">[('move_type', 'in', ['out_invoice', 'out_refund', 'out_receipt'])]</field>
+    </record>
+    <record id="action_mv_create" model="ir.actions.server">
+        <field name="name">Permissions: create</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_mv_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_201_invoice_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+for rec in records:
+    if rec.move_type in ('out_invoice', 'out_receipt') and not ok('si_create'):
+        deny('si_create')
+    if rec.move_type == 'out_refund' and not ok('si_refund_create'):
+        deny('si_refund_create')
+]]></field>
+    </record>
+    <record id="rule_mv_edit" model="base.automation">
+        <field name="name">Permissions: edit drafts</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move__partner_id'), ref('account.field_account_move__invoice_line_ids'), ref('account.field_account_move__invoice_date'), ref('account.field_account_move__invoice_date_due'), ref('account.field_account_move__invoice_payment_term_id'), ref('account.field_account_move__ref'), ref('account.field_account_move__narration'), ref('account.field_account_move__journal_id'), ref('account.field_account_move__currency_id'), ref('account.field_account_move__delivery_date')])]"/>
+        <field name="filter_pre_domain">[('state', '=', 'draft'), ('move_type', 'in', ['out_invoice', 'out_refund', 'out_receipt'])]</field>
+        <field name="filter_domain">[('state', '=', 'draft')]</field>
+    </record>
+    <record id="action_mv_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit drafts</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_mv_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_201_invoice_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+for rec in records:
+    code = 'si_refund_edit' if rec.move_type == 'out_refund' else 'si_edit'
+    if not ok(code):
+        deny(code)
+]]></field>
+    </record>
+    <record id="rule_mv_post" model="base.automation">
+        <field name="name">Permissions: post</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move__state')])]"/>
+        <field name="filter_pre_domain">[('state', '=', 'draft'), ('move_type', 'in', ['out_invoice', 'out_refund', 'out_receipt'])]</field>
+        <field name="filter_domain">[('state', '=', 'posted')]</field>
+    </record>
+    <record id="action_mv_post" model="ir.actions.server">
+        <field name="name">Permissions: post</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_mv_post"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_201_invoice_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+for rec in records:
+    code = 'si_refund_post' if rec.move_type == 'out_refund' else 'si_post'
+    if not ok(code):
+        deny(code)
+]]></field>
+    </record>
+    <record id="rule_mv_draft" model="base.automation">
+        <field name="name">Permissions: reset to draft</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move__state')])]"/>
+        <field name="filter_pre_domain">[('state', 'in', ['posted', 'cancel']), ('move_type', 'in', ['out_invoice', 'out_refund', 'out_receipt'])]</field>
+        <field name="filter_domain">[('state', '=', 'draft')]</field>
+    </record>
+    <record id="action_mv_draft" model="ir.actions.server">
+        <field name="name">Permissions: reset to draft</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_mv_draft"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_201_invoice_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('si_draft'):
+    deny('si_draft')
+]]></field>
+    </record>
+    <record id="rule_mv_cancel" model="base.automation">
+        <field name="name">Permissions: cancel</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move__state')])]"/>
+        <field name="filter_pre_domain">[('state', '!=', 'cancel'), ('move_type', 'in', ['out_invoice', 'out_refund', 'out_receipt'])]</field>
+        <field name="filter_domain">[('state', '=', 'cancel')]</field>
+    </record>
+    <record id="action_mv_cancel" model="ir.actions.server">
+        <field name="name">Permissions: cancel</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_mv_cancel"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_201_invoice_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('si_cancel'):
+    deny('si_cancel')
+]]></field>
+    </record>
+    <record id="rule_mv_unlink" model="base.automation">
+        <field name="name">Permissions: delete drafts</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_unlink</field>
+        <field name="filter_domain">[('move_type', 'in', ['out_invoice', 'out_refund', 'out_receipt'])]</field>
+    </record>
+    <record id="action_mv_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete drafts</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_mv_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_201_invoice_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('si_delete'):
+    deny('si_delete')
+]]></field>
+    </record>
+    <record id="rule_mv_pay" model="base.automation">
+        <field name="name">Permissions: register a payment</field>
+        <field name="model_id" ref="account.model_account_payment_register"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_mv_pay" model="ir.actions.server">
+        <field name="name">Permissions: register a payment</field>
+        <field name="model_id" ref="account.model_account_payment_register"/>
+        <field name="base_automation_id" ref="rule_mv_pay"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_201_invoice_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('si_pay'):
+    for wiz in records:
+        if wiz.line_ids.move_id.filtered(lambda m: m.move_type in ('out_invoice', 'out_refund', 'out_receipt')):
+            deny('si_pay')
+]]></field>
+    </record>
+    <record id="rule_line_values" model="base.automation">
+        <field name="name">Permissions: price / discount / taxes of the lines</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move_line__price_unit'), ref('account.field_account_move_line__discount'), ref('account.field_account_move_line__tax_ids'), ref('account.field_account_move_line__product_id'), ref('account.field_account_move_line__quantity')])]"/>
+    </record>
+    <record id="action_line_values" model="ir.actions.server">
+        <field name="name">Permissions: price / discount / taxes of the lines</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="base_automation_id" ref="rule_line_values"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_201_invoice_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+# what Odoo itself gives the line (product price, product taxes with the fiscal position): a temporary line (new(),
+# not saved) with the same invoice, product, quantity and unit. Not checked: lines coming from an order (their price
+# comes from the order, checked there) and the lines of a return made from an invoice (copied from it).
+check_price, check_disc, check_tax = not ok('si_price'), not ok('si_discount'), not ok('si_tax')
+if check_price or check_disc or check_tax:
+    for line in records:
+        move = line.move_id
+        if move.move_type not in ('out_invoice', 'out_refund', 'out_receipt') or line.display_type != 'product' or not line.product_id:
+            continue
+        if line.sale_line_ids or move.reversed_entry_id:
+            continue
+        ref = env['account.move.line'].new({
+            'move_id': move.id, 'display_type': 'product', 'product_id': line.product_id.id,
+            'quantity': line.quantity, 'product_uom_id': line.product_uom_id.id, 'company_id': move.company_id.id,
+        })
+        name = ' (%s)' % line.product_id.display_name
+        if check_price and move.currency_id.compare_amounts(line.price_unit, ref.price_unit) != 0:
+            deny('si_price', name)
+        if check_disc and abs((line.discount or 0.0) - (ref.discount or 0.0)) > 0.001:
+            deny('si_discount', name)
+        if check_tax and set(line.tax_ids.ids) != set(ref.tax_ids.ids):
+            deny('si_tax', name)
+]]></field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="20_153_sales_discount.LineDiscount">
+        <span t-if="this.props.readonly" class="o_odo20_ld_ro">
+            <t t-if="this.value">
+                <span t-out="this.inputValue"/>
+                <span class="o_odo20_ld_tag" t-att-class="{ fixed: this.mode === 'fixed' }" t-out="this.modeLabel"/>
+            </t>
+        </span>
+        <div t-else="" class="o_odo20_ld">
+            <input class="o_input o_odo20_ld_input" inputmode="decimal" autocomplete="off"
+                   t-att-value="this.inputValue" t-on-change="(ev) => this.onChange(ev)"/>
+            <span class="o_odo20_ld_mode" t-att-class="{ fixed: this.mode === 'fixed' }" t-out="this.modeLabel"/>
+        </div>
+    </t>
+</templates>

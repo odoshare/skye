@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "More Actions" menu (Duplicate, the prints) in the buttons of the document -->
+    <record id="view_form_s275" model="ir.ui.view">
+        <field name="name">account.move.form.20_275_bill_dashboard</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <widget name="odo20_s275_more_actions" invisible="move_type != 'in_invoice'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

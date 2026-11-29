@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+{
+    'name': '151 · Permissions: Sales',
+    'summary': 'Permissions tab "Sales": access, create, edit, confirm, cancel, delete, own documents, price, discount, taxes, pricelists',
+    'description': 'Numbered permissions 101-118 of the Sales section, enforced on the server (rules and restrictions).',
+    'author': 'OdoShare company',
+    'website': 'https://odoshare.com',
+    'support': 'info@odoshare.com',
+    'license': 'LGPL-3',
+    'category': 'Skye/Sections',
+    'version': '20.0.1.4.1',
+    'depends': ['20_001_base', '20_002_permissions', 'sale_management'],
+    'data': [
+        'security/groups.xml',
+        'data/catalog.xml',
+        'data/flags.xml',
+        'security/restrictions.xml',
+        'views/users_page.xml',
+        'views/sale_views.xml',
+        'data/rules.xml',
+        'data/cleanup.xml',
+    ],
+    'installable': True,
+    'application': False,
+}

@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Excel export of the statement. Data-only module, so the .xlsx file is built by hand
+        inside the server action: the sheet is written as SpreadsheetML (XML) and packed into
+        a ZIP container (stored, no compression) with a hand-made CRC32. The result is a real
+        .xlsx file that opens in Excel, LibreOffice and Google Sheets.
+    -->
+    <record id="action_server_partner_statement_xlsx" model="ir.actions.server">
+        <field name="name">Statement of Account: export Excel</field>
+        <field name="model_id" ref="model_x_odo20_partner_statement"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+w = record
+company = env.company
+cfg_model = env['x_odo20_statement_settings'].sudo()
+cfg = cfg_model.search([('x_company_id', '=', company.id)], limit=1) or cfg_model.search([('x_company_id', '=', False)], limit=1)
+color = ((cfg.x_color or '').strip() or company.primary_color or '#0E5A6B').lstrip('#').upper()
+if len(color) != 6 or any(ch not in '0123456789ABCDEF' for ch in color):
+    color = '0E5A6B'
+rtl = (env['res.lang']._lang_get(env.user.lang or env.lang).direction or 'ltr') == 'rtl'
+type_names = {'out_invoice': 'فاتورة مبيعات', 'out_refund': 'إشعار دائن', 'in_invoice': 'فاتورة مشتريات', 'in_refund': 'إشعار مدين', 'out_receipt': 'إيصال مبيعات', 'in_receipt': 'إيصال مشتريات', 'inbound': 'سند قبض', 'outbound': 'سند صرف', 'journal': 'قيد يومية'} if rtl else {'out_invoice': 'Customer Invoice', 'out_refund': 'Credit Note', 'in_invoice': 'Vendor Bill', 'in_refund': 'Vendor Refund', 'out_receipt': 'Sales Receipt', 'in_receipt': 'Purchase Receipt', 'inbound': 'Payment Received', 'outbound': 'Payment Sent', 'journal': 'Journal Entry'}
+cur = company.currency_id
+prec = cur.decimal_places
+partner = w.x_partner_id.commercial_partner_id
+types = {'receivable': ['asset_receivable'], 'payable': ['liability_payable']}.get(w.x_account_type or 'both', ['asset_receivable', 'liability_payable'])
+type_label = {'receivable': 'حساب العميل (المدينون)', 'payable': 'حساب المورد (الدائنون)'}.get(w.x_account_type or 'both', 'حسابات العميل والمورد معاً')
+AML = env['account.move.line'].sudo()
+base = [('partner_id', 'child_of', partner.id), ('parent_state', '=', 'posted'), ('account_id.account_type', 'in', types), ('company_id', '=', company.id)]
+if w.x_hide_reversed:
+    Move = env['account.move'].sudo()
+    reversed_invoices = Move.search([('partner_id', 'child_of', partner.id), ('company_id', '=', company.id), ('state', '=', 'posted'), ('move_type', 'in', ('out_invoice', 'in_invoice')), ('payment_state', '=', 'reversed')])
+    if reversed_invoices:
+        reversal_moves = Move.search([('reversed_entry_id', 'in', reversed_invoices.ids), ('state', '=', 'posted')])
+        base.append(('move_id', 'not in', reversed_invoices.ids + reversal_moves.ids))
+opening = 0.0
+if w.x_date_from:
+    opening = sum(AML.search(base + [('date', '<', w.x_date_from)]).mapped('balance'))
+dom = list(base)
+if w.x_date_from:
+    dom.append(('date', '>=', w.x_date_from))
+if w.x_date_to:
+    dom.append(('date', '<=', w.x_date_to))
+mlines = AML.search(dom, order='date, move_name, id')
+total_debit = sum(mlines.mapped('debit'))
+total_credit = sum(mlines.mapped('credit'))
+closing = opening + total_debit - total_credit
+d_from = w.x_date_from and w.x_date_from.strftime('%Y-%m-%d') or ''
+d_to = w.x_date_to and w.x_date_to.strftime('%Y-%m-%d') or ''
+
+esc = lambda s: str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+cols = 'ABCDEF'
+lrm = chr(8206)
+num_fmt = '#,##0' + ('.' + '0' * prec if prec else '')
+
+# ---- rows: list of (row_height or None, [cells]); cell = (kind, value, style) ----
+rows = []
+rows.append((24, [('s', 'كشف حساب - Statement of Account', 1)]))
+rows.append((None, [('s', company.name or '', 7)]))
+rows.append((None, []))
+rows.append((None, [('s', 'الاسم / Name', 7), ('s', partner.name or '', 0)]))
+company_ids = ' - '.join(x for x in [partner.vat, ('company_registry' in partner and partner.company_registry)] if x)
+if company_ids:
+    rows.append((None, [('s', 'معرف الشركة / Company ID', 7), ('s', lrm + company_ids + lrm, 0)]))
+rows.append((None, [('s', 'من تاريخ / From Date', 7), ('s', d_from, 0)]))
+rows.append((None, [('s', 'إلى تاريخ / To Date', 7), ('s', d_to, 0)]))
+rows.append((None, [('s', 'العملة / Currency', 7), ('s', cur.name, 0)]))
+rows.append((None, []))
+header_row = len(rows) + 1
+rows.append((30, [('s', 'التاريخ\nDate', 2), ('s', 'رقم المستند\nDocument No.', 2), ('s', 'البيان\nDescription', 2), ('s', 'مدين\nDebit', 2), ('s', 'دائن\nCredit', 2), ('s', 'الرصيد\nBalance', 2)]))
+rows.append((None, [('s', d_from, 6), ('s', '', 6), ('s', 'رصيد افتتاحي / Opening Balance', 6), ('s', '', 6), ('s', '', 6), ('n', opening, 5)]))
+running = opening
+for ml in mlines:
+    running = running + ml.debit - ml.credit
+    mv = ml.move_id
+    mtype = type_names.get(mv.move_type) or ((type_names['inbound'] if mv.origin_payment_id.payment_type == 'inbound' else type_names['outbound']) if mv.origin_payment_id else type_names['journal'])
+    mref = mv.ref or (ml.name if ml.name and ml.name != ml.move_name and not mv.is_invoice(include_receipts=True) and not mv.origin_payment_id else '')
+    desc = mtype + (' - ' + mref if mref else '')
+    rows.append((None, [
+        ('s', ml.date.strftime('%Y-%m-%d'), 4),
+        ('s', ml.move_name or '', 4),
+        ('s', desc, 4),
+        ('n', ml.debit, 3) if ml.debit else ('s', '', 4),
+        ('n', ml.credit, 3) if ml.credit else ('s', '', 4),
+        ('n', running, 3),
+    ]))
+rows.append((None, [('s', '', 6), ('s', '', 6), ('s', 'الإجمالي / Total', 6), ('n', total_debit, 5), ('n', total_credit, 5), ('n', closing, 5)]))
+rows.append((None, []))
+rows.append((None, [('s', 'الرصيد الافتتاحي / Opening Balance', 7), ('n', opening, 8)]))
+rows.append((None, [('s', 'إجمالي المدين / Total Debit', 7), ('n', total_debit, 8)]))
+rows.append((None, [('s', 'إجمالي الدائن / Total Credit', 7), ('n', total_credit, 8)]))
+rows.append((None, [('s', 'الرصيد الختامي / Closing Balance', 7), ('n', closing, 8)]))
+
+# ---- sheet XML ----
+parts = []
+for idx, (height, cells) in enumerate(rows):
+    r = idx + 1
+    attrs = ' ht="%s" customHeight="1"' % height if height else ''
+    cx = []
+    for ci, (kind, val, style) in enumerate(cells):
+        ref = cols[ci] + str(r)
+        if kind == 'n':
+            cx.append('<c r="%s" s="%s"><v>%s</v></c>' % (ref, style, repr(round(val, prec))))
+        else:
+            cx.append('<c r="%s" s="%s" t="inlineStr"><is><t xml:space="preserve">%s</t></is></c>' % (ref, style, esc(val)))
+    parts.append('<row r="%s"%s>%s</row>' % (r, attrs, ''.join(cx)))
+sheet = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+    '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'
+    '<sheetViews><sheetView workbookViewId="0" rightToLeft="%s"><pane ySplit="%s" topLeftCell="A%s" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+    '<sheetFormatPr defaultRowHeight="16"/>'
+    '<cols><col min="1" max="1" width="26" customWidth="1"/><col min="2" max="2" width="20" customWidth="1"/><col min="3" max="3" width="42" customWidth="1"/>'
+    '<col min="4" max="6" width="17" customWidth="1"/></cols>'
+    '<sheetData>%s</sheetData>'
+    '<mergeCells count="1"><mergeCell ref="A1:F1"/></mergeCells>'
+    '<pageSetup orientation="portrait" paperSize="9" fitToWidth="1" fitToHeight="0"/>'
+    '</worksheet>') % ('1' if rtl else '0', header_row, header_row + 1, ''.join(parts))
+
+styles = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+    '<numFmts count="1"><numFmt numFmtId="164" formatCode="%s"/></numFmts>'
+    '<fonts count="4">'
+    '<font><sz val="11"/><name val="Calibri"/></font>'
+    '<font><b/><sz val="15"/><color rgb="FF' + color + '"/><name val="Calibri"/></font>'
+    '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>'
+    '<font><b/><sz val="11"/><name val="Calibri"/></font>'
+    '</fonts>'
+    '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF' + color + '"/><bgColor indexed="64"/></patternFill></fill>'
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFEEF3F5"/><bgColor indexed="64"/></patternFill></fill></fills>'
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'
+    '<border><left style="thin"><color rgb="FFDFE5EA"/></left><right style="thin"><color rgb="FFDFE5EA"/></right><top style="thin"><color rgb="FFDFE5EA"/></top><bottom style="thin"><color rgb="FFDFE5EA"/></bottom><diagonal/></border></borders>'
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+    '<cellXfs count="9">'
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+    '<xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'
+    '<xf numFmtId="164" fontId="3" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>'
+    '<xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'
+    '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
+    '<xf numFmtId="164" fontId="3" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyAlignment="1"><alignment horizontal="left"/></xf>'
+    '</cellXfs>'
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
+    '</styleSheet>') % num_fmt
+
+sheet_name = esc((partner.name or 'Statement')[:31]).replace('/', '-').replace('\\', '-').replace('?', '').replace('*', '').replace('[', '(').replace(']', ')').replace(':', '-')
+files = [
+    ('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        '<Default Extension="xml" ContentType="application/xml"/>'
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+        '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+        '</Types>'),
+    ('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+        '</Relationships>'),
+    ('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        '<bookViews><workbookView/></bookViews>'
+        '<sheets><sheet name="' + sheet_name + '" sheetId="1" r:id="rId1"/></sheets></workbook>'),
+    ('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'
+        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+        '</Relationships>'),
+    ('xl/styles.xml', styles),
+    ('xl/worksheets/sheet1.xml', sheet),
+]
+
+# ---- ZIP container (stored) with CRC32 ----
+crc_table = []
+for n in range(256):
+    c = n
+    for k in range(8):
+        c = (0xEDB88320 ^ (c >> 1)) if (c & 1) else (c >> 1)
+    crc_table.append(c)
+le2 = lambda v: (v).to_bytes(2, 'little')
+le4 = lambda v: (v).to_bytes(4, 'little')
+local_parts = []
+central_parts = []
+offset = 0
+for fname, text in files:
+    data = text.encode('utf-8')
+    crc = 0xFFFFFFFF
+    for byte in data:
+        crc = crc_table[(crc ^ byte) & 0xFF] ^ (crc >> 8)
+    crc = crc ^ 0xFFFFFFFF
+    nb = fname.encode('utf-8')
+    common = le2(20) + le2(0) + le2(0) + le2(0) + le2(33) + le4(crc) + le4(len(data)) + le4(len(data)) + le2(len(nb))
+    local = b'PK\x03\x04' + common + le2(0) + nb + data
+    central_parts.append(b'PK\x01\x02' + le2(20) + common + le2(0) + le2(0) + le2(0) + le2(0) + le4(0) + le4(offset) + nb)
+    local_parts.append(local)
+    offset += len(local)
+central = b''.join(central_parts)
+eocd = b'PK\x05\x06' + le2(0) + le2(0) + le2(len(files)) + le2(len(files)) + le4(len(central)) + le4(offset) + le2(0)
+xlsx = b''.join(local_parts) + central + eocd
+
+fname = ('كشف حساب - %s - %s إلى %s.xlsx' % (partner.name or '', w.x_date_from or '', w.x_date_to or '')).replace('/', '-')
+att = env['ir.attachment'].create({
+    'name': fname,
+    'raw': xlsx,  # Odoo 20: no 'datas' field, the content is given as bytes
+    'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+})
+action = {'type': 'ir.actions.act_url', 'url': '/web/content/%s?download=true' % att.id, 'target': 'self'}
+]]></field>
+    </record>
+</odoo>

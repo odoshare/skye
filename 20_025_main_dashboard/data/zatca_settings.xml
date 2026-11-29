@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ZATCA status used by the "Sent to ZATCA / Not sent to ZATCA" cards of the home page.
+         Empty = automatic detection (Odoo Saudi e-invoicing module l10n_sa_edi: edi_state = sent). -->
+    <record id="field_company_zatca_field" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="name">x_odo20_zatca_field</field>
+        <field name="field_description">ZATCA status field</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+        <field name="help">Technical name of the field on invoices (account.move) that holds the ZATCA status, e.g. x_zatca_status or edi_state. Leave empty for automatic detection of the Odoo Saudi e-invoicing module.</field>
+    </record>
+    <record id="field_company_zatca_sent_values" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="name">x_odo20_zatca_sent_values</field>
+        <field name="field_description">ZATCA "sent" values</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+        <field name="help">Values of the status field that mean the invoice was sent to ZATCA, separated by commas, e.g. sent,reported,cleared. Not needed for a yes/no field.</field>
+    </record>
+
+    <record id="view_company_form_zatca" model="ir.ui.view">
+        <field name="name">res.company.form.odo20.home.zatca</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="ZATCA (Home page)" name="odo20_home_zatca" groups="base.group_system">
+                    <group>
+                        <group>
+                            <field name="x_odo20_zatca_field" placeholder="edi_state"/>
+                            <field name="x_odo20_zatca_sent_values" placeholder="sent"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Used by the cards "Sent to ZATCA" and "Not sent to ZATCA" of the home page. Leave both empty when the Odoo Saudi e-invoicing module is installed: it is detected automatically.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

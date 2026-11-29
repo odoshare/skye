@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_si_access" model="res.groups">
+        <field name="name">301 - Sales invoices: Access the sales invoices</field>
+    </record>
+    <record id="g_si_create" model="res.groups">
+        <field name="name">302 - Sales invoices: Create sales invoices</field>
+    </record>
+    <record id="g_si_edit" model="res.groups">
+        <field name="name">303 - Sales invoices: Edit sales invoices (draft)</field>
+    </record>
+    <record id="g_si_post" model="res.groups">
+        <field name="name">304 - Sales invoices: Post (confirm) sales invoices</field>
+    </record>
+    <record id="g_si_send" model="res.groups">
+        <field name="name">305 - Sales invoices: Send &amp; print</field>
+    </record>
+    <record id="g_si_pay" model="res.groups">
+        <field name="name">306 - Sales invoices: Register a payment received on the invoice</field>
+    </record>
+    <record id="g_si_refund_create" model="res.groups">
+        <field name="name">307 - Sales invoices: Create sales returns (credit notes)</field>
+    </record>
+    <record id="g_si_refund_edit" model="res.groups">
+        <field name="name">308 - Sales invoices: Edit sales returns (credit notes) (draft)</field>
+    </record>
+    <record id="g_si_refund_post" model="res.groups">
+        <field name="name">309 - Sales invoices: Post sales returns (credit notes)</field>
+    </record>
+    <record id="g_si_draft" model="res.groups">
+        <field name="name">310 - Sales invoices: Reset a posted invoice to draft</field>
+    </record>
+    <record id="g_si_cancel" model="res.groups">
+        <field name="name">311 - Sales invoices: Cancel invoices</field>
+    </record>
+    <record id="g_si_delete" model="res.groups">
+        <field name="name">312 - Sales invoices: Delete drafts</field>
+    </record>
+    <record id="g_si_all_docs" model="res.groups">
+        <field name="name">313 - Sales invoices: See the documents of other users (without it: only his own)</field>
+    </record>
+    <record id="g_si_price" model="res.groups">
+        <field name="name">314 - Sales invoices: Change the sales price on the lines (without it: the product price is fixed)</field>
+    </record>
+    <record id="g_si_discount" model="res.groups">
+        <field name="name">315 - Sales invoices: Give a discount on the lines</field>
+    </record>
+    <record id="g_si_tax" model="res.groups">
+        <field name="name">316 - Sales invoices: Change the taxes on the lines (add, remove or replace)</field>
+    </record>
+    <record id="g_si_note_first" model="res.groups">
+        <field name="name">317 - Sales invoices: Add a note before the first product line (without it: &quot;Add a note&quot; shows once a product line is added)</field>
+    </record>
+    <record id="g_si_list_gear" model="res.groups">
+        <field name="name">318 - Sales invoices: Settings gear in the invoices and returns lists (print and more)</field>
+    </record>
+    <record id="g_si_list_export" model="res.groups">
+        <field name="name">319 - Sales invoices: Export from the invoices and returns lists (PDF / Excel / CSV)</field>
+    </record>
+    <record id="g_si_list_import" model="res.groups">
+        <field name="name">320 - Sales invoices: Import in the invoices and returns lists (upload files / import records)</field>
+    </record>
+    <record id="g_si_disc_line_pct" model="res.groups">
+        <field name="name">321 - Sales invoices: Discount by percent on the line in the sales invoices</field>
+    </record>
+    <record id="g_si_disc_line_amt" model="res.groups">
+        <field name="name">322 - Sales invoices: Discount by amount on the line in the sales invoices</field>
+    </record>
+    <record id="g_si_disc_total_pct" model="res.groups">
+        <field name="name">323 - Sales invoices: Discount by percent on the total in the sales invoices</field>
+    </record>
+    <record id="g_si_disc_total_amt" model="res.groups">
+        <field name="name">324 - Sales invoices: Discount by amount on the total in the sales invoices</field>
+    </record>
+</odoo>

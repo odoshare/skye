@@ -1,0 +1,34 @@
+// Skye user menu (20_056_user_menu): login email and database (info rows), Settings / Apps, Log out.
+// User menu: database name (info row, not clickable) + Log out
+html body.o_web_client .o_user_menu + .dropdown-menu, html body.o_web_client .dropdown-menu:has([data-menu="odo20_db"]) {
+    min-width: 240px; padding: 6px !important; border-radius: 12px !important;
+    border: 1px solid #E3EAF2 !important; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.10) !important;
+}
+// toggler: user name only (the database name is in the menu)
+html body.o_web_client .o_user_menu .oe_topbar_name mark { display: none !important; }
+html body.o_web_client .dropdown-item[data-menu="odo20_login"] { pointer-events: none; cursor: default; background: #F1F7FD !important; border-radius: 9px; margin-bottom: 4px; padding: 8px 10px !important; }
+html body.o_web_client .dropdown-item[data-menu="odo20_db"] {
+    pointer-events: none; cursor: default; background: #F1F7FD !important; border-radius: 9px; margin-bottom: 4px; padding: 8px 10px !important;
+}
+.o_odo20_um_info {
+    display: flex; align-items: center; gap: 10px;
+    > i { width: 30px; height: 30px; border-radius: 8px; background: #DCEBFA; color: #1971C2; display: inline-flex; align-items: center; justify-content: center; --oi-font-size: 17px; }
+    > span { display: flex; flex-direction: column; line-height: 1.25; }
+    small { color: #6B7785; font-size: 11px; }
+    b { color: #1F2933; font-size: 13px; direction: ltr; text-align: start; word-break: break-all; }
+}
+html body.o_web_client .dropdown-item[data-menu="logout"] { border-radius: 9px; padding: 8px 10px !important; color: #C92A2A !important; }
+html body.o_web_client .dropdown-item[data-menu="logout"]:hover { background: #FFF1F1 !important; }
+.o_odo20_um_out { display: flex; align-items: center; gap: 10px; i { width: 30px; text-align: center; --oi-font-size: 18px; } }
+// Settings / Apps (system administrators): clickable rows with an icon box
+html body.o_web_client .dropdown-item[data-menu="odo20_settings"],
+html body.o_web_client .dropdown-item[data-menu="odo20_apps"] {
+    border-radius: 9px; margin-bottom: 4px; padding: 8px 10px !important; color: #1F2933 !important; font-weight: 600;
+    &:hover, &:focus { background: #F1F7FD !important; }
+}
+.o_odo20_um_link {
+    display: flex; align-items: center; gap: 10px;
+    > i { width: 30px; height: 30px; border-radius: 8px; background: #EEF2F6; color: #495057; display: inline-flex; align-items: center; justify-content: center; --oi-font-size: 17px; }
+}
+html body.o_web_client .dropdown-item[data-menu="odo20_apps"] .o_odo20_um_link > i { background: #EFEBFF; color: #7048E8; }
+

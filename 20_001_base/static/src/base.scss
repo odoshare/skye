@@ -1,0 +1,41 @@
+// Skye base (20_001_base): typography of the whole program, the official Saudi Riyal symbol and the colours shared
+// by the other modules (CSS variables --odo20-*).
+
+// Tajawal: Arabic and Latin font of the program (shipped with Odoo)
+@font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Medium.ttf') format('truetype'); font-weight: 500; }
+@font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Bold.ttf') format('truetype'); font-weight: 700; }
+@font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+
+// Saudi Riyal: the official symbol (U+20C1) drawn by a font with this one glyph (unicode-range), first in the font
+// list: the other characters keep their font (riyal_symbol.js puts the symbol in the amounts)
+@font-face {
+    font-family: 'Odo20 Riyal';
+    src: url('data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmY4ZPwAAAEoAAAAYGNtYXAADCEUAAABkAAAADRnbHlmbk6tIAAAAcwAAACKaGVhZDBUiWMAAACsAAAANmhoZWEGawIgAAAA5AAAACRobXR4BNkAMgAAAYgAAAAIbG9jYQBFAAAAAAHEAAAABm1heHAABQAtAAABCAAAACBuYW1lp0PSKAAAAlgAAABscG9zdGp/Zt4AAALEAAAALAABAAAAAQAAYSarOV8PPPUAAwPoAAAAAOcsotsAAAAA5yyi2wAyAAACswLNAAAAAwACAAAAAAAAAAEAAAOE/wYAAALlADIAMgKzAAEAAAAAAAAAAAAAAAAAAAACAAEAAAACACsAAgAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJtAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAPz8/PwAAIMEgwQOE/wYAAAOEAPoAAAAAAAAAAAAAAAAAAAAgAAAB9AAAAuUAMgAAAAIAAAADAAAAFAADAAEAAAAUAAQAIAAAAAQABAABAAAgwf//AAAgwf//30AAAQAAAAAAAAAAAEUAAAACADIAAAKzAs0ABgAqAAAlNwYHBzY3NzEHNQcVFAcHBgcHNjc3NQc2NzcRNjcRNzU2NxE3BgcHFTcGAcHyBBLyBRHc8ksHJw8b1gQSzL4EEakgLEsgLLwEEqa8BFIzKigzKyd8NJoQVQwJOhcFLisnK2EoKyckASsnGf6lEOYnGP7rKCsnI04pKwAAAAAABAA2AAEAAAAAAAEACwAAAAEAAAAAAAIABwALAAMAAQQJAAEAFgASAAMAAQQJAAIADgAoT2RvMTcgUml5YWxSZWd1bGFyAE8AZABvADEANwAgAFIAaQB5AGEAbABSAGUAZwB1AGwAYQByAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAQIFcml5YWw=') format('truetype');
+    unicode-range: U+20C1;
+    font-weight: 100 900;
+    font-display: block;
+}
+
+:root {
+    --odo20-primary: #1971C2;
+    --odo20-primary-dark: #1864AB;
+    --odo20-accent: #E8590C;
+    --odo20-page: #F6F7F9;
+    --odo20-border: #E9ECEF;
+    --odo20-text: #1F2933;
+    --odo20-muted: #6B7785;
+    --odo20-radius: 14px;
+    --odo20-font: 'Odo20 Riyal', 'Tajawal', 'Roboto', 'Odoo Unicode Support Noto', sans-serif;
+}
+
+.o_web_client {
+    font-family: var(--odo20-font);
+    input, select, textarea, button, .btn, .dropdown-menu, .popover, .tooltip {
+        font-family: inherit;
+    }
+}
+// windows opened outside the web client (dialogs, popovers): the same fonts
+.modal, .popover, .o-dropdown--menu, .o_popover {
+    font-family: var(--odo20-font);
+}

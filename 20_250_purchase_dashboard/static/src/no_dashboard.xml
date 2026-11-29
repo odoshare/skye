@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Odoo's figures bar above the purchases lists / cards (New, RFQ sent, late RFQ, not acknowledged, late receipt,
+         on-time delivery, days to order): not shown in Skye -->
+    <t t-inherit="purchase.PurchaseDashboard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_purchase_dashboard')]" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+    </t>
+</templates>

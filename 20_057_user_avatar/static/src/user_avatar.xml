@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Picture of Skye for a user without a photo of his own (mail replaces Odoo's avatar by DiscussAvatar) -->
+    <t t-inherit="web.UserMenu" t-inherit-mode="extension">
+        <xpath expr="//DiscussAvatar" position="replace">
+            <img t-if="this.odo20Avatar.src" class="o_avatar o_user_avatar o_odo20_user_avatar rounded" t-att-src="this.odo20Avatar.src" alt="User"/>
+            <DiscussAvatar t-elif="this.store.self_user" record="this.store.self_user" size="26"/>
+        </xpath>
+    </t>
+
+</templates>

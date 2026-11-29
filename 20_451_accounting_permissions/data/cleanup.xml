@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Imported modules do not delete the records removed from their XML on update: remove them here -->
+    <record id="action_cleanup" model="ir.actions.server">
+        <field name="name">Permissions: 20_451_accounting_permissions clean-up</field>
+        <field name="model_id" ref="base.model_ir_actions_server"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+KEEP = ['action_catalog', 'action_cleanup', 'action_je_create', 'action_je_draft', 'action_je_edit', 'action_je_post', 'action_je_unlink', 'action_lock_dates', 'action_menus', 'action_o_account_create', 'action_o_account_edit', 'action_o_account_unlink', 'action_o_journal_create', 'action_o_journal_edit', 'action_o_journal_unlink', 'action_o_tax_create', 'action_o_tax_edit', 'action_o_tax_unlink', 'action_o_term_create', 'action_o_term_edit', 'action_o_term_unlink', 'field_account_move__x_odo20_can_acc_entry_draft', 'field_account_move__x_odo20_can_acc_entry_edit', 'field_account_move__x_odo20_can_acc_entry_post', 'field_account_move__x_odo20_can_acc_entry_reverse', 'g_acc_access', 'g_acc_account_create', 'g_acc_account_delete', 'g_acc_account_edit', 'g_acc_entry_all', 'g_acc_entry_create', 'g_acc_entry_delete', 'g_acc_entry_draft', 'g_acc_entry_edit', 'g_acc_entry_post', 'g_acc_entry_reverse', 'g_acc_journal_create', 'g_acc_journal_delete', 'g_acc_journal_edit', 'g_acc_lock_date', 'g_acc_reports', 'g_acc_tax_create', 'g_acc_tax_delete', 'g_acc_tax_edit', 'g_acc_term_create', 'g_acc_term_delete', 'g_acc_term_edit', 'restrict_acc_entry_own', 'rule_je_create', 'rule_je_draft', 'rule_je_edit', 'rule_je_post', 'rule_je_unlink', 'rule_lock_dates', 'rule_o_account_create', 'rule_o_account_edit', 'rule_o_account_unlink', 'rule_o_journal_create', 'rule_o_journal_edit', 'rule_o_journal_unlink', 'rule_o_tax_create', 'rule_o_tax_edit', 'rule_o_tax_unlink', 'rule_o_term_create', 'rule_o_term_edit', 'rule_o_term_unlink', 'view_move_form_odo20_perm_accounts', 'view_users_form_odo20_perm_accounts']
+models = ['base.automation', 'ir.actions.server', 'ir.access', 'ir.ui.view', 'res.groups', 'ir.model.fields']
+for d in env['ir.model.data'].sudo().search([('module', '=', '20_451_accounting_permissions'), ('model', 'in', models)]):
+    if d.name not in KEEP:
+        rec = env[d.model].sudo().browse(d.res_id).exists()
+        if rec:
+            rec.unlink()
+        d.unlink()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_cleanup')]"/>
+</odoo>

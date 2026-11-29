@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The permissions of this section: created / refreshed on every install or update -->
+    <record id="action_catalog" model="ir.actions.server">
+        <field name="name">Permissions: 20_376_voucher_permissions definitions</field>
+        <field name="model_id" ref="20_002_permissions.model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (801, 'pay_access', 'pay', 'general', 'الدخول للسندات (سندات القبض والصرف)', 'Access the payments (receipts and payment vouchers)', 'account.payment:read'),
+    (802, 'pay_in_create', 'pay', 'general', 'إنشاء سند قبض', 'Create a receipt', 'account.payment:create'),
+    (803, 'pay_out_create', 'pay', 'general', 'إنشاء سند صرف', 'Create a payment voucher', 'account.payment:create'),
+    (804, 'pay_edit', 'pay', 'general', 'تعديل السند (المسودة)', 'Edit a payment (draft)', 'account.payment:write'),
+    (805, 'pay_post', 'pay', 'general', 'اعتماد (تأكيد) السند', 'Confirm a payment', 'account.payment:write'),
+    (806, 'pay_send', 'pay', 'general', 'إرسال وطباعة السند', 'Send and print the payment', 'account.payment:read'),
+    (807, 'pay_cancel', 'pay', 'custom', 'إلغاء السند أو رفضه', 'Cancel or reject a payment', 'account.payment:write'),
+    (808, 'pay_draft', 'pay', 'custom', 'إعادة السند المعتمد إلى مسودة', 'Reset a confirmed payment to draft', 'account.payment:write'),
+    (809, 'pay_delete', 'pay', 'custom', 'حذف مسودات السندات', 'Delete draft payments', 'account.payment:unlink'),
+    (810, 'pay_all_docs', 'pay', 'custom', 'مشاهدة سندات المستخدمين الآخرين (بدونها: سنداته فقط)', 'See the payments of other users (without it: only his own)', 'account.payment:read'),
+    (811, 'pay_date', 'pay', 'custom', 'تسجيل السند بتاريخ غير تاريخ اليوم (سابق أو لاحق)', 'Record a payment on another date than today (earlier or later)', 'account.payment:write'),
+    (812, 'pay_list_gear', 'pay', 'custom', 'ترس الإعدادات في قائمة السندات (الطباعة وغيرها)', 'Settings gear in the vouchers lists (print and more)', 'account.payment:read'),
+    (813, 'pay_list_export', 'pay', 'custom', 'التصدير من قائمة السندات (PDF / Excel / CSV)', 'Export from the vouchers lists (PDF / Excel / CSV)', 'account.payment:read'),
+    (814, 'pay_list_import', 'pay', 'custom', 'الاستيراد في قائمة السندات (رفع ملفات / استيراد سجلات)', 'Import in the vouchers lists (upload files / import records)', 'none:none')
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_376_voucher_permissions', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog')]"/>
+</odoo>

@@ -1,0 +1,15 @@
+// Skye (20_128_hide_title): screen title + gear hidden on every list / kanban screen
+// A screen opened directly (one breadcrumb: "Receipt ⚙", "Products ⚙", ...): title and gear hidden.
+// A screen opened from another one (breadcrumb path, e.g. customer > invoices): the path stays (to go back),
+// only the gear is hidden. Forms keep their title and gear (delete, duplicate, archive, ...).
+html body.o_web_client .o_view_controller:is(.o_list_view, .o_kanban_view) > .o_control_panel {
+    .o_breadcrumb:not(:has(ol.breadcrumb)):not(:has(.o_back_button)) {
+        display: none !important;
+    }
+    .o_control_panel_breadcrumbs_actions {
+        display: none !important;
+    }
+}
+
+
+

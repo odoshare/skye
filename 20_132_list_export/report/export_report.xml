@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_portrait" model="report.paperformat">
+        <field name="name">List export (A4 portrait)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">46</field>
+        <field name="margin_bottom">24</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">40</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="paperformat_landscape" model="report.paperformat">
+        <field name="name">List export (A4 landscape)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">46</field>
+        <field name="margin_bottom">24</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">40</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <template id="report_list">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="company" t-value="env.company"/>
+                <t t-set="has_design" t-value="'x_odo20_design' in env and env['x_odo20_design'].sudo().search_count([('x_company_id', '=', company.id)])"/>
+                <!-- header: the "Design" module when installed, otherwise the company name -->
+                <t t-if="has_design">
+                    <t t-call="20_100_print_design.header"/>
+                </t>
+                <t t-else="">
+                    <div t-attf-class="header o_company_#{company.id}_layout">
+                        <div style="font-family: 'Tajawal', sans-serif; text-align: center; padding-top: 4mm;">
+                            <div style="font-size: 16pt; font-weight: 800; color: #1F2933;" t-out="company.name"/>
+                            <div style="height: 0.7mm; background-color: #1971C2; margin-top: 3mm;"/>
+                        </div>
+                    </div>
+                </t>
+                <div t-attf-class="article o_company_#{company.id}_layout" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id">
+                    <style>
+                        @font-face { font-family: 'Tajawal'; font-weight: 400; src: url('/web/static/fonts/google/Tajawal/Tajawal-Regular.ttf') format('truetype'); }
+                        @font-face { font-family: 'Tajawal'; font-weight: 700; src: url('/web/static/fonts/google/Tajawal/Tajawal-Bold.ttf') format('truetype'); }
+                        .o20lx { font-family: 'Tajawal', sans-serif; color: #1F2933; }
+                        .o20lx h2 { font-size: 15pt; font-weight: 700; margin: 0 0 1mm 0; color: #1864AB; }
+                        .o20lx .o20lx-sub { font-size: 8.5pt; color: #6B7785; margin-bottom: 3mm; }
+                        .o20lx table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+                        .o20lx th { background-color: #E7F1FB; color: #1864AB; font-weight: 700; padding: 2mm 1.6mm; border: 0.3mm solid #C9DCEF; }
+                        .o20lx td { padding: 1.5mm 1.6mm; border: 0.3mm solid #E3E8EE; vertical-align: top; }
+                        .o20lx tr.o20lx-even td { background-color: #F7F9FB; }
+                        .o20lx td.o20lx-num { white-space: nowrap; direction: ltr; }
+                        .o20lx tr.o20lx-total td { font-weight: 700; background-color: #EEF3F8; border-top: 0.5mm solid #1971C2; }
+                        .o20lx thead { display: table-header-group; }
+                        .o20lx tr { page-break-inside: avoid; }
+                    </style>
+                    <div class="page o20lx" t-att-dir="'rtl' if doc.x_rtl else 'ltr'">
+                        <h2 t-out="doc.x_name"/>
+                        <div class="o20lx-sub" t-out="doc.x_subtitle"/>
+                        <t t-out="doc.x_html"/>
+                    </div>
+                </div>
+                <t t-if="has_design">
+                    <t t-call="20_100_print_design.footer"/>
+                </t>
+                <t t-else="">
+                    <div t-attf-class="footer o_company_#{company.id}_layout">
+                        <div style="font-family: 'Tajawal', sans-serif; text-align: center; font-size: 8pt; color: #6B7785; border-top: 0.3mm solid #DEE2E6; padding-top: 2mm;">
+                            <span class="page"/> / <span class="topage"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="report_list_portrait" model="ir.actions.report">
+        <field name="name">List (PDF)</field>
+        <field name="model">x_odo20_list_export</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">20_132_list_export.report_list</field>
+        <field name="paperformat_id" ref="paperformat_portrait"/>
+        <field name="print_report_name">object.x_name</field>
+    </record>
+    <record id="report_list_landscape" model="ir.actions.report">
+        <field name="name">List (PDF, landscape)</field>
+        <field name="model">x_odo20_list_export</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">20_132_list_export.report_list</field>
+        <field name="paperformat_id" ref="paperformat_landscape"/>
+        <field name="print_report_name">object.x_name</field>
+    </record>
+</odoo>

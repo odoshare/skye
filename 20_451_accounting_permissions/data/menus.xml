@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 901 / 905: the accounting menus get (only) the hidden group of the permission; their parent menus keep
+         the rights of the accounting app (Odoo's own groups of these menus are covered by the default ticks) -->
+    <record id="action_menus" model="ir.actions.server">
+        <field name="name">Permissions: accounting menus</field>
+        <field name="model_id" ref="base.model_ir_ui_menu"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+for code, xids in {'acc_access': ['account.menu_action_move_journal_line_form', 'account.menu_action_account_moves_all', 'account.menu_action_account_form'], 'acc_reports': ['account.menu_finance_reports']}.items():
+    g = env.ref('20_451_accounting_permissions.g_' + code)
+    for xid in xids:
+        m = env.ref(xid, raise_if_not_found=False)
+        if m and m.group_ids != g:
+            m.sudo().write({'group_ids': [(6, 0, [g.id])]})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_menus')]"/>
+</odoo>

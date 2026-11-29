@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Level of a user, used to hide the users from the searches of the interface (static/src/hidden_users.js):
+        2 = support account (SUPPORT below), 1 = administrator (Settings, or the system user), 0 = the others.
+    -->
+    <record id="field_res_users__x_odo20_admin_level" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="name">x_odo20_admin_level</field>
+        <field name="field_description">Admin Level</field>
+        <field name="ttype">integer</field>
+        <field name="store" eval="True"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="depends">login,group_ids</field>
+        <field name="compute"><![CDATA[
+for rec in self:
+    if rec.login in ['info@saudiodoo.com', 'odoo@saudiodoo.com', 'help@saudiodoo.com']:
+        rec['x_odo20_admin_level'] = 2
+    elif rec.id == 1 or rec.sudo().has_group('base.group_system'):
+        rec['x_odo20_admin_level'] = 1
+    else:
+        rec['x_odo20_admin_level'] = 0
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <!--
+        Server: nobody can create, edit or delete a user he must not see (the support accounts for the other
+        administrators, the administrators for the other users). Reading stays allowed: the name and the picture of
+        an administrator are shown on the documents he made (salesperson, created by, messages); hiding them from
+        reading breaks those screens.
+    -->
+    <record id="access_users_hidden_admins" model="ir.access">
+        <field name="name">Admin Access: hidden administrators (create / edit / delete)</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="operation">cud</field>
+        <field name="domain">[(1, '=', 1)] if (user.id == 1 or user.login in ['info@saudiodoo.com', 'odoo@saudiodoo.com', 'help@saudiodoo.com']) else ([('login', 'not in', ['info@saudiodoo.com', 'odoo@saudiodoo.com', 'help@saudiodoo.com'])] if user.has_group('base.group_system') else ['|', ('id', '=', user.id), '&amp;', ('login', 'not in', ['info@saudiodoo.com', 'odoo@saudiodoo.com', 'help@saudiodoo.com']), '!', ('all_group_ids', 'in', [user.env.ref('base.group_system').id])])</field>
+    </record>
+
+    <!-- This module itself (Apps): shown to the support accounts only -->
+    <record id="access_module_hidden" model="ir.access">
+        <field name="name">Admin Access: module shown to the support accounts only</field>
+        <field name="model_id" ref="base.model_ir_module_module"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.id == 1 or user.login in ['info@saudiodoo.com', 'odoo@saudiodoo.com', 'help@saudiodoo.com']) else [('name', '!=', '20_075_admin_access')]</field>
+    </record>
+</odoo>

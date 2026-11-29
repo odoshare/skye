@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="statement_styles">
+        <style>
+            .st, .st * { font-family: 'Tajawal', 'Lato', 'DejaVu Sans', sans-serif; }
+            .st { font-size: <t t-out="'%.1f' % (13 * (fc or 1))"/>px; color: #1f2933; line-height: 1.35; }
+            .st table { width: 100%; border-collapse: collapse; }
+            .st tbody, .st thead, .st tfoot, .st tr, .st td, .st th { border-style: none; }
+            .st td, .st th { vertical-align: top; }
+            .st .r { text-align: right; } .st .l { text-align: left; } .st .c { text-align: center; }
+            .st .b { font-weight: bold; } .st .nowrap { white-space: nowrap; }
+            .st .muted { color: #6b7785; }
+            .st .hdr-name { font-size: <t t-out="'%.1f' % (22 * (fc or 1))"/>px; font-weight: bold; margin-bottom: 2px; }
+            .st .hdr-line { font-size: <t t-out="'%.1f' % (12 * (fc or 1))"/>px; color: #4a5561; }
+            .st .hdr-bar { height: 4px; border-radius: 2px; margin-top: 8px; }
+            .st .title { border-radius: 8px; color: #ffffff; padding: 9px 16px; margin-bottom: 12px; }
+            .st .title td { vertical-align: middle; }
+            .st .title-en { font-size: <t t-out="'%.1f' % (20 * (fl or 1))"/>px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+            .st .title-ar { font-size: <t t-out="'%.1f' % (24 * (fl or 1))"/>px; font-weight: bold; }
+            .st .box { border: 1px solid #dfe5ea; border-radius: 8px; }
+            .st .box-body { padding: 4px 10px 6px 10px; }
+            .st .kv { table-layout: fixed; }
+            .st .kv td { padding: 3px 0; border-bottom: 1px dashed #e6ebef; }
+            .st .kv tr:last-child td { border-bottom: none; }
+            .st .kv .k { width: 18%; color: #6b7785; white-space: nowrap; font-size: <t t-out="'%.1f' % (12 * (fl or 1))"/>px; }
+            .st .kv .v { font-weight: bold; text-align: center; padding: 3px 6px; word-wrap: break-word; }
+            .st .kv .v.hl { font-size: <t t-out="'%.1f' % (15 * (fc or 1))"/>px; }
+            .st .kv .ka { width: 18%; color: #6b7785; text-align: right; direction: rtl; white-space: nowrap; font-size: <t t-out="'%.1f' % (12 * (fl or 1))"/>px; }
+            .st .lines { margin-top: 12px; table-layout: fixed; }
+            .st .lines thead { display: table-header-group; }
+            .st .lines th { color: #ffffff; padding: 6px 4px; text-align: center; vertical-align: middle; border-left: 1px solid rgba(255,255,255,0.25); }
+            .st .lines th:first-child { border-left: none; }
+            .st .lines th .th-ar { display: block; font-size: <t t-out="'%.1f' % (12.5 * (fl or 1))"/>px; font-weight: bold; }
+            .st .lines th .th-en { display: block; font-size: <t t-out="'%.1f' % (11 * (fl or 1))"/>px; font-weight: normal; opacity: 0.9; direction: ltr; unicode-bidi: embed; }
+            .st .lines td { padding: 5px 4px; border-bottom: 1px solid #e6ebef; font-size: <t t-out="'%.1f' % (13 * (fc or 1))"/>px; }
+            .st .lines tr { page-break-inside: avoid; }
+            .st .lines tr.odd td { background: #f8fafb; }
+            .st .lines tr.special td { background: #eef3f5; font-weight: bold; }
+            .st .lines td.num { text-align: center; white-space: nowrap; direction: ltr; }
+            .st .lines td.desc { text-align: right; }
+            .st .sum td { padding: 6px 10px; border-bottom: 1px solid #e6ebef; vertical-align: middle; }
+            .st .sum .t-en { color: #4a5561; white-space: nowrap; font-size: <t t-out="'%.1f' % (12.5 * (fl or 1))"/>px; }
+            .st .sum .t-ar { color: #4a5561; text-align: right; direction: rtl; white-space: nowrap; font-size: <t t-out="'%.1f' % (12.5 * (fl or 1))"/>px; }
+            .st .sum .t-v { text-align: center; font-weight: bold; white-space: nowrap; font-size: <t t-out="'%.1f' % (15.5 * (fc or 1))"/>px; }
+            .st .sum tr.grand td { color: #ffffff; border-bottom: none; }
+            .st .sum tr.grand .t-en, .st .sum tr.grand .t-ar { color: #ffffff; font-size: <t t-out="'%.1f' % (13.5 * (fl or 1))"/>px; }
+            .st .sum tr.grand .t-v { font-size: <t t-out="'%.1f' % (17 * (fc or 1))"/>px; }
+            .st a.st-link { color: inherit; text-decoration: underline; text-decoration-style: dotted; }
+            .st a.st-link:hover { color: #0E5A6B; text-decoration-style: solid; }
+            .st .ftr { border-top: 1px solid #dfe5ea; padding-top: 5px; font-size: <t t-out="'%.1f' % (11 * (fc or 1))"/>px; color: #6b7785; }
+        </style>
+    </template>
+
+    <template id="statement_amount">
+        <t t-if="amount_currency.name == 'SAR'">
+            <span class="nowrap"><img t-att-src="'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0wLjAxIC05NjAuMDAgOTE2LjIxIDEwMjQuMDAiIHdpZHRoPSI4OS41IiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSIgZD0iTTU3MC4yMTQgNTIuODUxdjBjLTE2LjM1LTM2LjI1My0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDM0NS45OSA3My41NDljMTYuMzUgMzYuMjQ1IDI3LjE0OSA3NS41OTQgMzEuMjk3IDExNi44NTFsLTM0NS45OS03My41NDl6TTg4NC45MDYgMjI5Ljg5M2MxNi4zNSAzNi4yNDUgMjcuMTU3IDc1LjU5NCAzMS4yOTcgMTE2Ljg1MWwtMjY5LjUxNS01Ny4zMjF2MTEwLjE5M2wyMzguMjEgNTAuNjIyYzE2LjM1IDM2LjI0NSAyNy4xNTcgNzUuNTk0IDMxLjI5NyAxMTYuODUxbC0yNjkuNTE1LTU3LjI3MnYzOTYuMjg2Yy00MS4yOTgtMjMuMTg4LTc3Ljk3NC01NC4wNTMtMTA3Ljc4OC05MC40NjF2LTMyOC43NDRsLTEwNy43ODgtMjIuOTExdjQ5Ni4wMTNjLTQxLjI5OC0yMy4xOC03Ny45NzQtNTQuMDUzLTEwNy43ODgtOTAuNDYxdi00MjguNDU1bC0yNDEuMTc3LTUxLjI0OWMtMTYuMzUtMzYuMjQ1LTI3LjE2NS03NS41OTQtMzEuMzE0LTExNi44NTFsMjcyLjQ5IDU3LjkwOHYtMTM4Ljc2OGwtMjkyLjAyNy02Mi4wNTdjLTE2LjM1LTM2LjI0NS0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDMwNS42NyA2NC45NThjMjQuODgzIDUuMTc1IDQ2LjI2OSAxOS44ODcgNjAuMTc0IDQwLjEzMmw1Ni4wNTggODMuMTI1YzUuODE5IDguNTk5IDkuMjEgMTguOTY2IDkuMjEgMzAuMTMydjEyMi4yMzlsMTA3Ljc4OCAyMi45MTF2LTIyMC4zODVsMzQ2LjAwNiA3My41ODF6Ii8+PC9zdmc+' if amount_white else 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0wLjAxIC05NjAuMDAgOTE2LjIxIDEwMjQuMDAiIHdpZHRoPSI4OS41IiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzFmMjkzMyIgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSIgZD0iTTU3MC4yMTQgNTIuODUxdjBjLTE2LjM1LTM2LjI1My0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDM0NS45OSA3My41NDljMTYuMzUgMzYuMjQ1IDI3LjE0OSA3NS41OTQgMzEuMjk3IDExNi44NTFsLTM0NS45OS03My41NDl6TTg4NC45MDYgMjI5Ljg5M2MxNi4zNSAzNi4yNDUgMjcuMTU3IDc1LjU5NCAzMS4yOTcgMTE2Ljg1MWwtMjY5LjUxNS01Ny4zMjF2MTEwLjE5M2wyMzguMjEgNTAuNjIyYzE2LjM1IDM2LjI0NSAyNy4xNTcgNzUuNTk0IDMxLjI5NyAxMTYuODUxbC0yNjkuNTE1LTU3LjI3MnYzOTYuMjg2Yy00MS4yOTgtMjMuMTg4LTc3Ljk3NC01NC4wNTMtMTA3Ljc4OC05MC40NjF2LTMyOC43NDRsLTEwNy43ODgtMjIuOTExdjQ5Ni4wMTNjLTQxLjI5OC0yMy4xOC03Ny45NzQtNTQuMDUzLTEwNy43ODgtOTAuNDYxdi00MjguNDU1bC0yNDEuMTc3LTUxLjI0OWMtMTYuMzUtMzYuMjQ1LTI3LjE2NS03NS41OTQtMzEuMzE0LTExNi44NTFsMjcyLjQ5IDU3LjkwOHYtMTM4Ljc2OGwtMjkyLjAyNy02Mi4wNTdjLTE2LjM1LTM2LjI0NS0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDMwNS42NyA2NC45NThjMjQuODgzIDUuMTc1IDQ2LjI2OSAxOS44ODcgNjAuMTc0IDQwLjEzMmw1Ni4wNTggODMuMTI1YzUuODE5IDguNTk5IDkuMjEgMTguOTY2IDkuMjEgMzAuMTMydjEyMi4yMzlsMTA3Ljc4OCAyMi45MTF2LTIyMC4zODVsMzQ2LjAwNiA3My41ODF6Ii8+PC9zdmc+'" style="height: 0.82em; width: auto; vertical-align: -0.06em; margin-right: 4px;" alt="SAR"/><t t-out="amount" t-options="{'widget': 'float', 'precision': amount_currency.decimal_places}"/></span>
+        </t>
+        <t t-else="" t-out="amount" t-options="{'widget': 'monetary', 'display_currency': amount_currency}"/>
+    </template>
+
+    <!-- Statement content (title, partner info, movements table, summary).
+         Shared by the PDF document and the on-screen preview. Expects `o` (the wizard record). -->
+    <template id="statement_body">
+        <t t-set="company" t-value="o.env.company"/>
+        <t t-set="rtl" t-value="(o.env['res.lang']._lang_get(o.env.user.lang or o.env.lang).direction or 'ltr') == 'rtl'"/>
+        <t t-set="cfg_model" t-value="o.env['x_odo20_statement_settings'].sudo()"/>
+        <t t-set="cfg" t-value="cfg_model.search([('x_company_id', '=', company.id)], limit=1) or cfg_model.search([('x_company_id', '=', False)], limit=1)"/>
+        <t t-set="color" t-value="(cfg.x_color or '').strip() or company.primary_color or '#0E5A6B'"/>
+        <t t-set="fl" t-value="1 + int(cfg.x_label_scale or 0) / 100.0"/>
+        <t t-set="fc" t-value="1 + int(cfg.x_font_scale or 0) / 100.0"/>
+        <t t-set="cur" t-value="company.currency_id"/>
+        <t t-set="prec" t-value="cur.decimal_places"/>
+        <t t-set="partner" t-value="o.x_partner_id.commercial_partner_id"/>
+        <t t-set="types" t-value="{'receivable': ['asset_receivable'], 'payable': ['liability_payable']}.get(o.x_account_type or 'both', ['asset_receivable', 'liability_payable'])"/>
+        <t t-set="type_label" t-value="{'receivable': 'حساب العميل (المدينون)', 'payable': 'حساب المورد (الدائنون)'}.get(o.x_account_type or 'both', 'حسابات العميل والمورد معاً')"/>
+        <t t-set="type_names" t-value="{'out_invoice': 'فاتورة مبيعات', 'out_refund': 'إشعار دائن', 'in_invoice': 'فاتورة مشتريات', 'in_refund': 'إشعار مدين', 'out_receipt': 'إيصال مبيعات', 'in_receipt': 'إيصال مشتريات', 'inbound': 'سند قبض', 'outbound': 'سند صرف', 'journal': 'قيد يومية'} if rtl else {'out_invoice': 'Customer Invoice', 'out_refund': 'Credit Note', 'in_invoice': 'Vendor Bill', 'in_refund': 'Vendor Refund', 'out_receipt': 'Sales Receipt', 'in_receipt': 'Purchase Receipt', 'inbound': 'Payment Received', 'outbound': 'Payment Sent', 'journal': 'Journal Entry'}"/>
+        <t t-set="AML" t-value="o.env['account.move.line'].sudo()"/>
+        <t t-set="base_domain" t-value="[('partner_id', 'child_of', partner.id), ('parent_state', '=', 'posted'), ('account_id.account_type', 'in', types), ('company_id', '=', company.id)]"/>
+        <t t-if="o.x_hide_reversed">
+            <t t-set="reversed_invoices" t-value="o.env['account.move'].sudo().search([('partner_id', 'child_of', partner.id), ('company_id', '=', company.id), ('state', '=', 'posted'), ('move_type', 'in', ('out_invoice', 'in_invoice')), ('payment_state', '=', 'reversed')])"/>
+            <t t-set="reversal_moves" t-value="o.env['account.move'].sudo().search([('reversed_entry_id', 'in', reversed_invoices.ids), ('state', '=', 'posted')]) if reversed_invoices else reversed_invoices"/>
+            <t t-set="hidden_move_ids" t-value="reversed_invoices.ids + reversal_moves.ids"/>
+            <t t-set="base_domain" t-value="base_domain + [('move_id', 'not in', hidden_move_ids)] if hidden_move_ids else base_domain"/>
+        </t>
+        <t t-set="opening" t-value="sum(AML.search(base_domain + [('date', '&lt;', o.x_date_from)]).mapped('balance')) if o.x_date_from else 0.0"/>
+        <t t-set="period_domain" t-value="base_domain + ([('date', '&gt;=', o.x_date_from)] if o.x_date_from else []) + ([('date', '&lt;=', o.x_date_to)] if o.x_date_to else [])"/>
+        <t t-set="mlines" t-value="AML.search(period_domain, order='date, move_name, id')"/>
+        <t t-set="total_debit" t-value="sum(mlines.mapped('debit'))"/>
+        <t t-set="total_credit" t-value="sum(mlines.mapped('credit'))"/>
+        <t t-set="closing" t-value="opening + total_debit - total_credit"/>
+
+            <div class="st page" t-att-dir="'rtl' if rtl else 'ltr'">
+
+                <!-- Title band and partner info: printed in PDF only, hidden in the on-screen page -->
+                <t t-if="not screen">
+                <div class="title" t-attf-style="background: #{color};">
+                    <table dir="ltr">
+                        <tr>
+                            <td style="width: 50%;"><div class="title-en" t-out="'Statement of Account'"/></td>
+                            <td class="r" style="width: 50%;"><div class="title-ar" dir="rtl">كشف حساب</div></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="box">
+                    <div class="box-body">
+                        <table class="kv" dir="ltr">
+                            <tr>
+                                <td class="k">Name</td>
+                                <td class="v hl" t-out="partner.name"/>
+                                <td class="ka">الاسم</td>
+                            </tr>
+                            <t t-set="company_ids" t-value="' - '.join(x for x in [partner.vat, ('company_registry' in partner and partner.company_registry)] if x)"/>
+                            <tr t-if="company_ids">
+                                <td class="k">Company ID</td>
+                                <td class="v" style="direction: ltr;" t-out="company_ids"/>
+                                <td class="ka">معرف الشركة</td>
+                            </tr>
+                            <tr>
+                                <td class="k">From Date</td>
+                                <td class="v hl" t-out="o.x_date_from and o.x_date_from.strftime('%Y-%m-%d') or '-'"/>
+                                <td class="ka">من تاريخ</td>
+                            </tr>
+                            <tr>
+                                <td class="k">To Date</td>
+                                <td class="v hl" t-out="o.x_date_to and o.x_date_to.strftime('%Y-%m-%d') or '-'"/>
+                                <td class="ka">إلى تاريخ</td>
+                            </tr>
+                            <tr>
+                                <td class="k">Issue Date</td>
+                                <td class="v" t-out="issue_date or context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                                <td class="ka">تاريخ الإصدار</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                </t>
+
+                <table class="lines">
+                    <colgroup>
+                        <col style="width: 12%;"/><col style="width: 17%;"/><col style="width: 29%;"/>
+                        <col style="width: 14%;"/><col style="width: 14%;"/><col style="width: 14%;"/>
+                    </colgroup>
+                    <thead>
+                        <tr t-attf-style="background: #{color};">
+                            <th><span class="th-ar">التاريخ</span><span class="th-en">Date</span></th>
+                            <th><span class="th-ar">رقم المستند</span><span class="th-en">Document No.</span></th>
+                            <th><span class="th-ar">البيان</span><span class="th-en">Description</span></th>
+                            <th><span class="th-ar">مدين</span><span class="th-en">Debit</span></th>
+                            <th><span class="th-ar">دائن</span><span class="th-en">Credit</span></th>
+                            <th><span class="th-ar">الرصيد</span><span class="th-en">Balance</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="special">
+                            <td class="num" t-out="o.x_date_from and o.x_date_from.strftime('%Y-%m-%d') or ''"/>
+                            <td/>
+                            <td class="desc" t-att-style="'text-align: right;' if rtl else 'text-align: left;'">رصيد افتتاحي · Opening Balance</td>
+                            <td/>
+                            <td/>
+                            <td class="num" t-out="opening" t-options="{'widget': 'float', 'precision': prec}"/>
+                        </tr>
+                        <t t-set="running" t-value="opening"/>
+                        <t t-foreach="mlines" t-as="ml">
+                            <t t-set="running" t-value="running + ml.debit - ml.credit"/>
+                            <t t-set="mv" t-value="ml.move_id"/>
+                            <t t-set="ml_type" t-value="(type_names.get(mv.move_type) or ((type_names['inbound'] if mv.origin_payment_id.payment_type == 'inbound' else type_names['outbound']) if mv.origin_payment_id else type_names['journal']))"/>
+                            <t t-set="ml_ref" t-value="mv.ref or (ml.name if ml.name and ml.name != ml.move_name and not mv.is_invoice(include_receipts=True) and not mv.origin_payment_id else '')"/>
+                            <t t-set="ml_desc" t-value="ml_type + (' - ' + ml_ref if ml_ref else '')"/>
+                            <tr t-att-class="'odd' if ml_index % 2 == 1 else ''">
+                                <td class="num" t-out="ml.date.strftime('%Y-%m-%d')"/>
+                                <td class="num">
+                                    <a t-if="screen" class="st-link" target="_blank" t-att-title="'فتح المستند' if rtl else 'Open document'"
+                                       t-att-href="('/web#id=%s&amp;model=account.payment&amp;view_type=form' % mv.origin_payment_id.id) if mv.origin_payment_id else ('/web#id=%s&amp;model=account.move&amp;view_type=form' % mv.id)"
+                                       t-out="ml.move_name"/>
+                                    <t t-else="" t-out="ml.move_name"/>
+                                </td>
+                                <td class="desc" t-att-dir="'rtl' if rtl else 'ltr'" t-att-style="'text-align: right;' if rtl else 'text-align: left;'"><span t-out="ml_desc"/></td>
+                                <td class="num"><t t-if="ml.debit" t-out="ml.debit" t-options="{'widget': 'float', 'precision': prec}"/></td>
+                                <td class="num"><t t-if="ml.credit" t-out="ml.credit" t-options="{'widget': 'float', 'precision': prec}"/></td>
+                                <td class="num b" t-out="running" t-options="{'widget': 'float', 'precision': prec}"/>
+                            </tr>
+                        </t>
+                        <tr t-if="not mlines">
+                            <td colspan="6" class="c muted">لا توجد حركات خلال الفترة المحددة · No transactions in this period</td>
+                        </tr>
+                        <tr class="special">
+                            <td/>
+                            <td/>
+                            <td class="desc" t-att-style="'text-align: right;' if rtl else 'text-align: left;'">الإجمالي · Total</td>
+                            <td class="num" t-out="total_debit" t-options="{'widget': 'float', 'precision': prec}"/>
+                            <td class="num" t-out="total_credit" t-options="{'widget': 'float', 'precision': prec}"/>
+                            <td class="num" t-out="closing" t-options="{'widget': 'float', 'precision': prec}"/>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table style="margin-top: 12px; page-break-inside: avoid;">
+                    <tr>
+                        <td style="width: 52%;"/>
+                        <td style="width: 48%;">
+                            <div class="box" style="overflow: hidden;">
+                                <table class="sum" dir="ltr">
+                                    <tr>
+                                        <td class="t-en">Opening Balance</td>
+                                        <td class="t-v"><t t-call="20_327_statement_layout.statement_amount" amount="opening" amount_currency="cur" amount_white="False"/></td>
+                                        <td class="t-ar">الرصيد الافتتاحي</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="t-en">Total Debit</td>
+                                        <td class="t-v"><t t-call="20_327_statement_layout.statement_amount" amount="total_debit" amount_currency="cur" amount_white="False"/></td>
+                                        <td class="t-ar">إجمالي المدين</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="t-en">Total Credit</td>
+                                        <td class="t-v"><t t-call="20_327_statement_layout.statement_amount" amount="total_credit" amount_currency="cur" amount_white="False"/></td>
+                                        <td class="t-ar">إجمالي الدائن</td>
+                                    </tr>
+                                    <tr class="grand" t-attf-style="background: #{color};">
+                                        <td class="t-en b">Closing Balance</td>
+                                        <td class="t-v"><t t-call="20_327_statement_layout.statement_amount" amount="closing" amount_currency="cur" amount_white="True"/></td>
+                                        <td class="t-ar b">الرصيد الختامي</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+    </template>
+
+    <template id="report_partner_statement_document">
+        <t t-set="company" t-value="o.env.company"/>
+        <t t-set="rtl" t-value="(o.env['res.lang']._lang_get(o.env.user.lang or o.env.lang).direction or 'ltr') == 'rtl'"/>
+        <t t-set="cfg_model" t-value="o.env['x_odo20_statement_settings'].sudo()"/>
+        <t t-set="cfg" t-value="cfg_model.search([('x_company_id', '=', company.id)], limit=1) or cfg_model.search([('x_company_id', '=', False)], limit=1)"/>
+        <t t-set="color" t-value="(cfg.x_color or '').strip() or company.primary_color or '#0E5A6B'"/>
+        <t t-set="fl" t-value="1 + int(cfg.x_label_scale or 0) / 100.0"/>
+        <t t-set="fc" t-value="1 + int(cfg.x_font_scale or 0) / 100.0"/>
+        <t t-set="cur" t-value="company.currency_id"/>
+        <t t-set="prec" t-value="cur.decimal_places"/>
+        <t t-set="partner" t-value="o.x_partner_id.commercial_partner_id"/>
+        <t t-set="types" t-value="{'receivable': ['asset_receivable'], 'payable': ['liability_payable']}.get(o.x_account_type or 'both', ['asset_receivable', 'liability_payable'])"/>
+        <t t-set="type_label" t-value="{'receivable': 'حساب العميل (المدينون)', 'payable': 'حساب المورد (الدائنون)'}.get(o.x_account_type or 'both', 'حسابات العميل والمورد معاً')"/>
+        <t t-set="type_names" t-value="{'out_invoice': 'فاتورة مبيعات', 'out_refund': 'إشعار دائن', 'in_invoice': 'فاتورة مشتريات', 'in_refund': 'إشعار مدين', 'out_receipt': 'إيصال مبيعات', 'in_receipt': 'إيصال مشتريات', 'inbound': 'سند قبض', 'outbound': 'سند صرف', 'journal': 'قيد يومية'} if rtl else {'out_invoice': 'Customer Invoice', 'out_refund': 'Credit Note', 'in_invoice': 'Vendor Bill', 'in_refund': 'Vendor Refund', 'out_receipt': 'Sales Receipt', 'in_receipt': 'Purchase Receipt', 'inbound': 'Payment Received', 'outbound': 'Payment Sent', 'journal': 'Journal Entry'}"/>
+        <t t-set="AML" t-value="o.env['account.move.line'].sudo()"/>
+        <t t-set="base_domain" t-value="[('partner_id', 'child_of', partner.id), ('parent_state', '=', 'posted'), ('account_id.account_type', 'in', types), ('company_id', '=', company.id)]"/>
+        <t t-if="o.x_hide_reversed">
+            <t t-set="reversed_invoices" t-value="o.env['account.move'].sudo().search([('partner_id', 'child_of', partner.id), ('company_id', '=', company.id), ('state', '=', 'posted'), ('move_type', 'in', ('out_invoice', 'in_invoice')), ('payment_state', '=', 'reversed')])"/>
+            <t t-set="reversal_moves" t-value="o.env['account.move'].sudo().search([('reversed_entry_id', 'in', reversed_invoices.ids), ('state', '=', 'posted')]) if reversed_invoices else reversed_invoices"/>
+            <t t-set="hidden_move_ids" t-value="reversed_invoices.ids + reversal_moves.ids"/>
+            <t t-set="base_domain" t-value="base_domain + [('move_id', 'not in', hidden_move_ids)] if hidden_move_ids else base_domain"/>
+        </t>
+        <t t-set="opening" t-value="sum(AML.search(base_domain + [('date', '&lt;', o.x_date_from)]).mapped('balance')) if o.x_date_from else 0.0"/>
+        <t t-set="period_domain" t-value="base_domain + ([('date', '&gt;=', o.x_date_from)] if o.x_date_from else []) + ([('date', '&lt;=', o.x_date_to)] if o.x_date_to else [])"/>
+        <t t-set="mlines" t-value="AML.search(period_domain, order='date, move_name, id')"/>
+        <t t-set="total_debit" t-value="sum(mlines.mapped('debit'))"/>
+        <t t-set="total_credit" t-value="sum(mlines.mapped('credit'))"/>
+        <t t-set="closing" t-value="opening + total_debit - total_credit"/>
+
+        <!-- ================= HEADER =================
+             The header and the footer of the "Design" module (Settings > Design) when it is installed and the company
+             has a design; otherwise the company header / footer of this design. -->
+        <t t-set="o17_design" t-value="('x_odo20_design' in env) and env['x_odo20_design'].sudo().search([('x_company_id', '=', company.id)], limit=1)"/>
+        <t t-if="o17_design">
+            <t t-set="design" t-value="o17_design"/>
+            <t t-call="20_100_print_design.header"/>
+        </t>
+        <div t-else="" t-attf-class="header o_company_#{company.id}_layout">
+            <t t-call="20_327_statement_layout.statement_styles" fl="min(fl or 1, 1.15)" fc="min(fc or 1, 1.15)"/>
+            <div class="st" dir="ltr">
+                <table>
+                    <tr>
+                        <td class="l" style="width: 38%; vertical-align: middle;">
+                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 70px; max-width: 230px;" alt="Logo"/>
+                        </td>
+                        <td class="r" style="width: 62%;">
+                            <div class="hdr-name" style="color: #0E5A6B;" t-out="company.name"/>
+                            <div class="hdr-line">
+                                <t t-out="', '.join(x for x in [company.street, company.street2, company.city, company.state_id.name, company.zip, company.country_id.name] if x)"/>
+                            </div>
+                            <div class="hdr-line">
+                                <t t-if="company.vat">
+                                    <span>VAT No.</span> <b t-out="company.vat"/> <span>الرقم الضريبي</span>
+                                </t>
+                                <t t-set="cr" t-value="'company_registry' in company and company.company_registry"/>
+                                <t t-if="company.vat and cr"> &#160;|&#160; </t>
+                                <t t-if="cr">
+                                    <span>C.R.</span> <b t-out="cr"/> <span>السجل التجاري</span>
+                                </t>
+                            </div>
+                            <div class="hdr-line" t-if="company.phone or company.email">
+                                <t t-out="'  |  '.join(x for x in [company.phone, company.email, company.website] if x)"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <div class="hdr-bar" t-attf-style="background: #{color};"/>
+            </div>
+        </div>
+
+        <!-- ================= BODY ================= -->
+        <div t-attf-class="article o_company_#{company.id}_layout" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id">
+            <t t-call="20_327_statement_layout.statement_styles"/>
+            <t t-call="20_327_statement_layout.statement_body"/>
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+        <div t-if="o17_design" t-attf-class="footer o_company_#{company.id}_layout">
+            <t t-call="20_100_print_design.styles"/>
+            <t t-call="20_100_print_design.footer_html" footer_src="design.x_footer_image and image_data_uri(design.x_footer_image)"/>
+            <div t-if="report_type == 'pdf'" style="text-align: center; font-family: 'Tajawal', sans-serif; font-size: 8pt; color: #6b7785; margin-top: 1mm;">
+                <span class="page"/> / <span class="topage"/>
+            </div>
+        </div>
+        <div t-else="" t-attf-class="footer o_company_#{company.id}_layout">
+            <t t-call="20_327_statement_layout.statement_styles" fl="min(fl or 1, 1.15)" fc="min(fc or 1, 1.15)"/>
+            <div class="st ftr" dir="ltr" style="text-align: center;">
+                <t t-if="report_type == 'pdf'"><span class="page"/> / <span class="topage"/></t>
+            </div>
+        </div>
+    </template>
+
+    <!-- On-screen preview, rendered by the server actions into the wizard field x_preview -->
+    <template id="statement_screen">
+        <t t-set="company" t-value="o.env.company"/>
+        <t t-set="cfg_model" t-value="o.env['x_odo20_statement_settings'].sudo()"/>
+        <t t-set="cfg" t-value="cfg_model.search([('x_company_id', '=', company.id)], limit=1) or cfg_model.search([('x_company_id', '=', False)], limit=1)"/>
+        <t t-set="fl" t-value="1 + int(cfg.x_label_scale or 0) / 100.0"/>
+        <t t-set="fc" t-value="1 + int(cfg.x_font_scale or 0) / 100.0"/>
+        <div class="o_odo20_statement_preview">
+            <style>
+                @font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Regular.ttf') format('truetype'); font-weight: normal; }
+                @font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Bold.ttf') format('truetype'); font-weight: bold; }
+                .o_odo20_statement_preview { background: #ffffff; max-width: 1050px; margin: 0 auto; padding: 24px 28px; border: 1px solid #dfe5ea; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+                .o_odo20_statement_preview .lines thead { display: table-header-group; }
+            </style>
+            <t t-call="20_327_statement_layout.statement_styles"/>
+            <t t-call="20_327_statement_layout.statement_body" screen="True"/>
+        </div>
+    </template>
+
+    <template id="report_partner_statement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="20_327_statement_layout.report_partner_statement_document"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

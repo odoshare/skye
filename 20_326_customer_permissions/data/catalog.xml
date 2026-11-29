@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The permissions of this section: created / refreshed on every install or update -->
+    <record id="action_catalog" model="ir.actions.server">
+        <field name="name">Permissions: 20_326_customer_permissions definitions</field>
+        <field name="model_id" ref="20_002_permissions.model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (601, 'cust_access', 'customer', 'general', 'الدخول لشاشة العملاء (القوائم)', 'Open the customers screens (menus)', 'res.partner:read'),
+    (602, 'cust_create', 'customer', 'general', 'إضافة العميل جديد', 'Add a new customer', 'res.partner:create'),
+    (603, 'cust_edit', 'customer', 'general', 'تعديل بيانات العملاء (الاسم والعنوان والرقم الضريبي والتواصل)', 'Edit customer data (name, address, VAT, contact)', 'res.partner:write'),
+    (604, 'cust_all', 'customer', 'custom', 'مشاهدة كل العملاء (بدونها: عملاؤه فقط، اللي هو مندوبهم أو اللي أنشأهم)', 'See all customers (without it: only his own, where he is the salesperson or the creator)', 'res.partner:read'),
+    (605, 'cust_archive', 'customer', 'custom', 'أرشفة العملاء وإلغاء أرشفتهم', 'Archive and unarchive customers', 'res.partner:write'),
+    (606, 'cust_delete', 'customer', 'custom', 'حذف العملاء', 'Delete customers', 'res.partner:unlink'),
+    (607, 'cust_terms', 'customer', 'custom', 'تغيير شروط الدفع للعميل', 'Change the payment terms of the customer', 'res.partner:write'),
+    (608, 'cust_accounts', 'customer', 'custom', 'تغيير الحساب المحاسبي للعميل', 'Change the accounting account of the customer', 'group:account.group_account_manager'),
+    (609, 'cust_balance', 'customer', 'custom', 'مشاهدة رصيد العميل ومعاملاته', 'See the balance and the transactions of the customer', 'account.move:read'),
+    (610, 'cust_pricelist', 'customer', 'custom', 'تغيير قائمة الأسعار للعميل', 'Change the pricelist of the customer', 'product.pricelist:read')
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_326_customer_permissions', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog')]"/>
+</odoo>

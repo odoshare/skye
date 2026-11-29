@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Restrictions (AND-ed for every user; portal users not concerned):
+         1001 no point of sale at all, 1009 only the assigned points of sale, 1011 only his own orders / sessions -->
+    <record id="restrict_pos_config_access" model="ir.access">
+        <field name="name">Permissions 1001: points of sale (config)</field>
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_176_pos_permissions.g_pos_access')) else [('id', '=', 0)]</field>
+    </record>
+    <record id="restrict_pos_config_assigned" model="ir.access">
+        <field name="name">Permissions 1009: assigned points of sale (config)</field>
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_176_pos_permissions.g_pos_all_configs')) else [('id', 'in', user.x_odo20_pos_config_ids.ids)]</field>
+    </record>
+    <record id="restrict_pos_session_access" model="ir.access">
+        <field name="name">Permissions 1001: points of sale (session)</field>
+        <field name="model_id" ref="point_of_sale.model_pos_session"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_176_pos_permissions.g_pos_access')) else [('id', '=', 0)]</field>
+    </record>
+    <record id="restrict_pos_session_assigned" model="ir.access">
+        <field name="name">Permissions 1009: assigned points of sale (session)</field>
+        <field name="model_id" ref="point_of_sale.model_pos_session"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_176_pos_permissions.g_pos_all_configs')) else [('config_id', 'in', user.x_odo20_pos_config_ids.ids)]</field>
+    </record>
+    <record id="restrict_pos_order_access" model="ir.access">
+        <field name="name">Permissions 1001: points of sale (order)</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_176_pos_permissions.g_pos_access')) else [('id', '=', 0)]</field>
+    </record>
+    <record id="restrict_pos_order_assigned" model="ir.access">
+        <field name="name">Permissions 1009: assigned points of sale (order)</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_176_pos_permissions.g_pos_all_configs')) else [('config_id', 'in', user.x_odo20_pos_config_ids.ids)]</field>
+    </record>
+    <record id="restrict_pos_order_own" model="ir.access">
+        <field name="name">Permissions 1011: own orders</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="operation">r</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_176_pos_permissions.g_pos_all_orders')) else [('user_id', '=', user.id)]</field>
+    </record>
+    <record id="restrict_pos_session_own" model="ir.access">
+        <field name="name">Permissions 1011: own sessions</field>
+        <field name="model_id" ref="point_of_sale.model_pos_session"/>
+        <field name="operation">r</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_176_pos_permissions.g_pos_all_orders')) else [('user_id', '=', user.id)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,164 @@
+// Skye Sales Discount
+
+// discount cell of a line: value + the way (% / amount) of the section
+html body.o_web_client .o_odo20_ld {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 92px;
+    .o_odo20_ld_input {
+        flex: 1 1 auto;
+        min-width: 0;
+        text-align: end;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+    .o_odo20_ld_mode {
+        flex: 0 0 auto;
+        border: 1px solid color-mix(in srgb, var(--odo20-new, #1971C2) 40%, #FFFFFF);
+        background: color-mix(in srgb, var(--odo20-new, #1971C2) 8%, #FFFFFF);
+        color: var(--odo20-new, #1971C2);
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1;
+        padding: 4px 6px;
+        min-width: 30px;
+        &.fixed {
+            background: var(--odo20-new, #1971C2);
+            color: #FFFFFF;
+        }
+    }
+}
+
+// totals table: discount on the total (type + value + amount)
+html body.o_web_client .o_odo20_tt .o_odo20_tdisc_in {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    > .o_field_widget[name="x_odo20_tdisc_mode"] {
+        width: 74px !important;
+    }
+    > .o_field_widget[name="x_odo20_tdisc_value"] {
+        width: 80px !important;
+    }
+    :is(select, input) {
+        background-color: #F1F4F7 !important;
+        border: 1px solid #D9E1E8 !important;
+        border-radius: 8px !important;
+        padding: 2px 6px !important;
+        text-align: center;
+        font-weight: 700;
+    }
+    .o_odo20_tdisc_amt {
+        color: #C92A2A;
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        white-space: nowrap;
+    }
+}
+html body.o_web_client .o_odo20_tt tr.o_odo20_tt_tdisc td {
+    background: color-mix(in srgb, #FA5252 6%, #FFFFFF);
+}
+
+// the discount column: room for the value and the way
+html body.o_web_client .o_form_view :is(.o_field_widget[name="order_line"], .o_field_widget[name="invoice_line_ids"]) .o_list_table {
+    th[data-name="discount"] {
+        min-width: 124px !important;
+        width: 124px !important;
+    }
+    td.o_data_cell[name="discount"] {
+        min-width: 124px;
+    }
+}
+
+// discount of a line not being edited: value + small tag (% or amount)
+html body.o_web_client .o_odo20_ld_ro {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    .o_odo20_ld_tag {
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 1px 5px;
+        border-radius: 5px;
+        color: var(--odo20-new, #1971C2);
+        background: color-mix(in srgb, var(--odo20-new, #1971C2) 10%, #FFFFFF);
+        &.fixed {
+            color: #FFFFFF;
+            background: var(--odo20-new, #1971C2);
+        }
+    }
+}
+
+// the way of the discount on the total (% / amount), next to its value
+html body.o_web_client .o_odo20_tt .o_odo20_tdisc_way {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 6px;
+    color: var(--odo20-new, #1971C2);
+    background: color-mix(in srgb, var(--odo20-new, #1971C2) 10%, #FFFFFF);
+    &.fixed {
+        color: #FFFFFF;
+        background: var(--odo20-new, #1971C2);
+    }
+}
+
+// discount settings of the section (tab "Discount" of the settings page)
+html body.o_web_client .o_odo20_disc_cfg {
+    .o_odo20_dc_row {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    .o_odo20_dc_box {
+        flex: 1 1 260px;
+        border: 1px solid #E9ECEF;
+        border-radius: 12px;
+        padding: 12px 14px;
+        background: #FBFCFD;
+    }
+    .o_odo20_dc_title {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: #343A40;
+        margin-bottom: 8px;
+        span {
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #868E96;
+            margin-inline-start: 6px;
+        }
+    }
+    .o_field_radio .o_radio_item {
+        margin-bottom: 6px;
+    }
+    .o_odo20_dc_hint, .o_odo20_dc_note {
+        color: #868E96;
+        font-size: 0.85rem;
+        margin-top: 6px;
+    }
+    .o_odo20_dc_note {
+        margin-top: 12px;
+    }
+}
+
+html body.o_web_client .o_odo20_disc_cfg .o_odo20_dc_acc {
+    margin-top: 14px;
+    .o_odo20_dc_fields {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+        > div {
+            flex: 1 1 240px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+    }
+}

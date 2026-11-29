@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Flags for the views: may the CURRENT user ...? (computed, not stored) -->
+    <record id="field_res_partner__x_odo20_can_cust_edit" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_can_cust_edit</field>
+        <field name="field_description">Can cust_edit</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_326_customer_permissions.g_cust_edit')
+for rec in self:
+    rec['x_odo20_can_cust_edit'] = v or not rec.customer_rank
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_res_partner__x_odo20_can_cust_archive" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_can_cust_archive</field>
+        <field name="field_description">Can cust_archive</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_326_customer_permissions.g_cust_archive')
+for rec in self:
+    rec['x_odo20_can_cust_archive'] = v or not rec.customer_rank
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_res_partner__x_odo20_can_cust_terms" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_can_cust_terms</field>
+        <field name="field_description">Can cust_terms</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_326_customer_permissions.g_cust_terms')
+for rec in self:
+    rec['x_odo20_can_cust_terms'] = v or not rec.customer_rank
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_res_partner__x_odo20_can_cust_accounts" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_can_cust_accounts</field>
+        <field name="field_description">Can cust_accounts</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_326_customer_permissions.g_cust_accounts')
+for rec in self:
+    rec['x_odo20_can_cust_accounts'] = v or not rec.customer_rank
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_res_partner__x_odo20_can_cust_balance" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_can_cust_balance</field>
+        <field name="field_description">Can cust_balance</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_326_customer_permissions.g_cust_balance')
+for rec in self:
+    rec['x_odo20_can_cust_balance'] = v or not rec.customer_rank
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_res_partner__x_odo20_can_cust_pricelist" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_can_cust_pricelist</field>
+        <field name="field_description">Can cust_pricelist</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_326_customer_permissions.g_cust_pricelist')
+for rec in self:
+    rec['x_odo20_can_cust_pricelist'] = v or not rec.customer_rank
+]]></field>
+        <field name="state">manual</field>
+    </record>
+</odoo>

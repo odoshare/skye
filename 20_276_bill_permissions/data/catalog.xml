@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The permissions of this section: created / refreshed on every install or update -->
+    <record id="action_catalog" model="ir.actions.server">
+        <field name="name">Permissions: 20_276_bill_permissions definitions</field>
+        <field name="model_id" ref="20_002_permissions.model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (401, 'pb_access', 'pb', 'general', 'الدخول لقسم فواتير المشتريات', 'Access the purchase invoices', 'account.move:read'),
+    (402, 'pb_create', 'pb', 'general', 'إنشاء فواتير المشتريات', 'Create purchase invoices', 'account.move:create'),
+    (403, 'pb_edit', 'pb', 'general', 'تعديل فواتير المشتريات (المسودة)', 'Edit purchase invoices (draft)', 'account.move:write'),
+    (404, 'pb_post', 'pb', 'general', 'اعتماد (ترحيل) فواتير المشتريات', 'Post (confirm) purchase invoices', 'account.move:write'),
+    (405, 'pb_send', 'pb', 'general', 'إرسال وطباعة', 'Send & print', 'account.move:read'),
+    (406, 'pb_pay', 'pb', 'general', 'تسجيل سداد على الفاتورة', 'Register a payment made on the bill', 'account.payment:create'),
+    (407, 'pb_refund_create', 'pb', 'general', 'إنشاء مرتجعات المشتريات (الإشعارات المدينة)', 'Create purchase returns (refunds)', 'account.move:create'),
+    (408, 'pb_refund_edit', 'pb', 'custom', 'تعديل مرتجعات المشتريات (الإشعارات المدينة) (المسودة)', 'Edit purchase returns (refunds) (draft)', 'account.move:write'),
+    (409, 'pb_refund_post', 'pb', 'custom', 'اعتماد (ترحيل) مرتجعات المشتريات (الإشعارات المدينة)', 'Post purchase returns (refunds)', 'account.move:write'),
+    (410, 'pb_draft', 'pb', 'custom', 'إعادة الفاتورة المعتمدة إلى مسودة', 'Reset a posted invoice to draft', 'account.move:write'),
+    (411, 'pb_cancel', 'pb', 'custom', 'إلغاء الفواتير', 'Cancel invoices', 'account.move:write'),
+    (412, 'pb_delete', 'pb', 'custom', 'حذف المسودات', 'Delete drafts', 'account.move:unlink'),
+    (413, 'pb_all_docs', 'pb', 'custom', 'مشاهدة مستندات المستخدمين الآخرين (بدونها: مستنداته فقط)', 'See the documents of other users (without it: only his own)', 'account.move:read'),
+    (414, 'pb_price', 'pb', 'custom', 'تغيير سعر الشراء في البنود (بدونها: السعر ثابت على سعر التكلفة)', 'Change the purchase price on the lines (without it: the cost is fixed)', 'account.move:write'),
+    (415, 'pb_discount', 'pb', 'custom', 'إعطاء خصم في البنود', 'Give a discount on the lines', 'account.move:write'),
+    (416, 'pb_tax', 'pb', 'custom', 'تغيير الضرائب في البنود (إضافة أو حذف أو استبدال)', 'Change the taxes on the lines (add, remove or replace)', 'account.move:write'),
+    (417, 'pb_note_first', 'pb', 'custom', 'إضافة ملاحظة قبل أول بند منتج (بدونها: «إضافة ملاحظة» تظهر بعد إضافة أول منتج)', 'Add a note before the first product line (without it: "Add a note" shows once a product line is added)', 'none:none'),
+    (418, 'pb_list_gear', 'pb', 'custom', 'ترس الإعدادات في قائمة فواتير ومرتجعات المشتريات (الطباعة وغيرها)', 'Settings gear in the bills and purchase returns lists (print and more)', 'account.move:read'),
+    (419, 'pb_list_export', 'pb', 'custom', 'التصدير من قائمة فواتير ومرتجعات المشتريات (PDF / Excel / CSV)', 'Export from the bills and purchase returns lists (PDF / Excel / CSV)', 'account.move:read'),
+    (420, 'pb_list_import', 'pb', 'custom', 'الاستيراد في قائمة فواتير ومرتجعات المشتريات (رفع ملفات / استيراد سجلات)', 'Import in the bills and purchase returns lists (upload files / import records)', 'none:none')
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_276_bill_permissions', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog')]"/>
+</odoo>

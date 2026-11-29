@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_x_odo20_invoice_settings_form" model="ir.ui.view">
+        <field name="name">x_odo20_invoice_settings.form</field>
+        <field name="model">x_odo20_invoice_settings</field>
+        <field name="arch" type="xml">
+            <form string="Invoice Settings">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Invoice Settings</h1>
+                        <div class="text-muted">Design "Tax Invoice 1"</div>
+                    </div>
+                    <div class="alert alert-info mt-3" role="alert">يُؤخذ رأس الفاتورة وتذييلها من <b>الإعدادات ← التصميم</b> (وحدة «التصميم»)، وإذا لم تكن مثبتة يُستخدم رأس الشركة الخاص بهذا التصميم.<br/>في قائمة طباعة الفواتير: <b>فاتورة 1 R</b> (من اليمين إلى اليسار) و<b>فاتورة 1 L</b> (من اليسار إلى اليمين).</div>
+                    <group>
+                        <group string="Colour">
+                            <field name="x_color" widget="color" placeholder="#0E5A6B"/>
+                            <field name="x_label_scale" placeholder="No enlargement"/>
+                            <field name="x_font_scale" placeholder="No enlargement"/>
+                            <div class="text-muted" colspan="2">Label scale: fixed labels such as "Address", "VAT Number", "Description" and "Total excluding VAT".<br/>Content scale: the data itself, such as names, item descriptions, numbers and amounts.<br/>Colour of the title bar, the table header and the total. If left empty, the company colour or the default petrol colour is used.</div>
+                        </group>
+                        <group string="Company" groups="base.group_multi_company">
+                            <field name="x_company_id" placeholder="All companies"/>
+                        </group>
+                    </group>
+                    <group string="Printing">
+                        <field name="x_show_print_button" widget="boolean_toggle"/>
+                        <field name="x_replace_standard" widget="boolean_toggle"/>
+                        <field name="x_direction" widget="radio" options="{'horizontal': true}"/>
+                    </group>
+                    <group string="Bank Details">
+                        <field name="x_show_bank" widget="boolean_toggle"/>
+                        <field name="x_bank_name" invisible="not x_show_bank" required="x_show_bank" placeholder="e.g. Al Rajhi Bank"/>
+                        <field name="x_iban" invisible="not x_show_bank" required="x_show_bank" placeholder="SA00 0000 0000 0000 0000 0000"/>
+                        <field name="x_beneficiary" invisible="not x_show_bank" required="x_show_bank" placeholder="Account holder name as registered at the bank"/>
+                    </group>
+                    <group string="Terms and Conditions">
+                        <div class="text-muted" colspan="2">Fixed texts shown on all documents below the seller and customer boxes. Each box can hold several lines; leave a box empty if it is not needed.</div>
+                        <field name="x_terms" placeholder="Text shown first, centred on the page."/>
+                        <field name="x_terms_ar" dir="rtl" style="text-align: right;" placeholder="Arabic text, shown after the centred text, full width, right to left."/>
+                        <field name="x_terms_en" dir="ltr" style="text-align: left;" placeholder="English text, shown last, full width, left to right."/>
+                    </group>
+                    <field name="x_name" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_x_odo20_invoice_settings_tree" model="ir.ui.view">
+        <field name="name">x_odo20_invoice_settings.tree</field>
+        <field name="model">x_odo20_invoice_settings</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="x_name"/>
+                <field name="x_company_id"/>
+                <field name="x_color" widget="color"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_x_odo20_invoice_settings" model="ir.actions.act_window">
+        <field name="name">Invoice Settings</field>
+        <field name="res_model">x_odo20_invoice_settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_x_odo20_invoice_settings_form"/>
+        <field name="res_id" ref="invoice_settings_default"/>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_x_odo20_invoice_settings"
+              name="Invoice Settings"
+              parent="account.menu_finance_configuration"
+              action="action_x_odo20_invoice_settings"
+              groups="account.group_account_manager"
+              sequence="1"/>
+</odoo>

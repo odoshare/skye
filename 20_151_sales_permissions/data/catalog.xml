@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The permissions of this section: created / refreshed on every install or update -->
+    <record id="action_catalog" model="ir.actions.server">
+        <field name="name">Permissions: 20_151_sales_permissions definitions</field>
+        <field name="model_id" ref="20_002_permissions.model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (101, 'sale_access', 'sale', 'general', 'الدخول لقسم المبيعات (عروض الأسعار وأوامر البيع)', 'Access the Sales section (quotations and sales orders)', 'sale.order:read'),
+    (102, 'sale_create', 'sale', 'general', 'إنشاء عروض الأسعار', 'Create quotations', 'sale.order:create'),
+    (103, 'sale_edit', 'sale', 'general', 'تعديل عروض الأسعار', 'Edit quotations', 'sale.order:write'),
+    (104, 'sale_confirm', 'sale', 'general', 'اعتماد عرض السعر (تحويله إلى أمر بيع)', 'Confirm a quotation (turn it into a sales order)', 'sale.order:write'),
+    (105, 'sale_send', 'sale', 'general', 'إرسال عرض السعر بالبريد الإلكتروني', 'Send the quotation by e-mail', 'sale.order:read'),
+    (106, 'sale_invoice', 'sale', 'general', 'إنشاء الفاتورة من أمر البيع', 'Create the invoice from the sales order', 'account.move:create'),
+    (107, 'sale_cancel', 'sale', 'custom', 'إلغاء عروض الأسعار وأوامر البيع', 'Cancel quotations and sales orders', 'sale.order:write'),
+    (108, 'sale_delete', 'sale', 'custom', 'حذف عروض الأسعار', 'Delete quotations', 'sale.order:unlink'),
+    (109, 'sale_all_docs', 'sale', 'custom', 'مشاهدة مستندات المستخدمين الآخرين (بدونها: مستنداته فقط)', 'See the documents of other users (without it: only his own)', 'sale.order:read'),
+    (110, 'sale_edit_confirmed', 'sale', 'custom', 'تعديل أمر البيع بعد اعتماده', 'Edit a sales order after confirmation', 'sale.order:write'),
+    (111, 'sale_draft', 'sale', 'custom', 'إعادة الأمر الملغى إلى عرض سعر', 'Set a cancelled order back to quotation', 'sale.order:write'),
+    (112, 'sale_price', 'sale', 'custom', 'تغيير سعر البيع في البنود (بدونها: السعر ثابت على سعر المنتج)', 'Change the sales price on the lines (without it: the product price is fixed)', 'sale.order:write'),
+    (113, 'sale_discount', 'sale', 'custom', 'إعطاء خصم في البنود', 'Give a discount on the lines', 'sale.order:write'),
+    (114, 'sale_tax', 'sale', 'custom', 'تغيير الضرائب في البنود (إضافة أو حذف أو استبدال)', 'Change the taxes on the lines (add, remove or replace)', 'sale.order:write'),
+    (115, 'sale_pl_show', 'sale', 'custom', 'إظهار قائمة الأسعار في عرض السعر', 'Show the pricelist on the quotation', 'product.pricelist:read'),
+    (116, 'sale_pl_change', 'sale', 'custom', 'تغيير قائمة الأسعار في عرض السعر', 'Change the pricelist on the quotation', 'sale.order:write'),
+    (117, 'sale_pl_create', 'sale', 'custom', 'إنشاء قائمة أسعار جديدة', 'Create a new pricelist', 'product.pricelist:create'),
+    (118, 'sale_pl_edit', 'sale', 'custom', 'تعديل قوائم الأسعار الموجودة وقواعدها', 'Edit existing pricelists and their rules', 'product.pricelist:write'),
+    (119, 'sale_pl_delete', 'sale', 'custom', 'حذف قوائم الأسعار', 'Delete pricelists', 'product.pricelist:unlink'),
+    (120, 'sale_note_first', 'sale', 'custom', 'إضافة ملاحظة قبل أول بند منتج (بدونها: «إضافة ملاحظة» تظهر بعد إضافة أول منتج)', 'Add a note before the first product line (without it: "Add a note" shows once a product line is added)', 'none:none'),
+    (121, 'sale_list_gear', 'sale', 'custom', 'ترس الإعدادات في قائمة عروض الأسعار (الطباعة وغيرها)', 'Settings gear in the quotations list (print and more)', 'sale.order:read'),
+    (122, 'sale_list_export', 'sale', 'custom', 'التصدير من قائمة عروض الأسعار (PDF / Excel / CSV)', 'Export from the quotations list (PDF / Excel / CSV)', 'sale.order:read'),
+    (123, 'sale_list_import', 'sale', 'custom', 'الاستيراد في قائمة عروض الأسعار (رفع ملفات / استيراد سجلات)', 'Import in the quotations list (upload files / import records)', 'none:none'),
+    (124, 'sale_disc_line_pct', 'sale', 'custom', 'خصم بالنسبة على البند في عروض الأسعار', 'Discount by percent on the line in the quotations', 'none:none'),
+    (125, 'sale_disc_line_amt', 'sale', 'custom', 'خصم بالقيمة على البند في عروض الأسعار', 'Discount by amount on the line in the quotations', 'none:none'),
+    (126, 'sale_disc_total_pct', 'sale', 'custom', 'خصم بالنسبة على الإجمالي في عروض الأسعار', 'Discount by percent on the total in the quotations', 'none:none'),
+    (127, 'sale_disc_total_amt', 'sale', 'custom', 'خصم بالقيمة على الإجمالي في عروض الأسعار', 'Discount by amount on the total in the quotations', 'none:none')
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_151_sales_permissions', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog')]"/>
+</odoo>

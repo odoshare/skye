@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Creates the default tiles once (only for screens that exist in this database), in English and Arabic -->
+    <record id="action_server_default_tiles" model="ir.actions.server">
+        <field name="name">Skye tiles: create the default tiles</field>
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+# Default tiles, in their order: (screen, English title, Arabic title, English subtitle, Arabic subtitle, icon, colour,
+# show app menus). Order 2 (20.0.1.2.0): Purchases before Purchase Invoice, Inventory after Accounts.
+DEFAULTS = [
+    ('sale.action_quotations_with_onboarding', 'Quotations', 'عروض الأسعار', 'Create and follow quotations sent to customers', 'إنشاء ومتابعة عروض الأسعار المُرسلة للعملاء', 'description', '#E8590C', False),
+    ('point_of_sale.action_pos_config_kanban', 'Point of Sale', 'نقاط البيع', 'Manage points of sale and their sessions', 'إدارة نقاط البيع وجلساتها', 'storefront', '#9C36B5', True),
+    ('account.action_move_out_invoice_type', 'Sales Invoice', 'فاتورة مبيعات', 'Issue and follow sales invoices', 'إصدار ومتابعة فواتير المبيعات', 'receipt_long', '#2B8A3E', False),
+    ('account.action_move_out_refund_type', 'Sales Return', 'مرتجع مبيعات', 'Credit notes and customer returns', 'إشعارات الدائن ومرتجعات العملاء', 'undo', '#C92A2A', False),
+    ('purchase.purchase_rfq', 'Purchases', 'المشتريات', 'Requests for quotation and purchase orders', 'طلبات عروض الأسعار وأوامر الشراء', 'shopping_cart', '#5F3DC4', False),
+    ('account.action_move_in_invoice_type', 'Purchase Invoice', 'فاتورة مشتريات', 'Record and follow vendor bills', 'تسجيل ومتابعة فواتير الموردين', 'shopping_bag', '#1C7ED6', False),
+    ('account.action_move_in_refund_type', 'Purchase Return', 'مرتجع مشتريات', 'Debit notes and vendor returns', 'إشعارات المدين ومرتجعات الموردين', 'reply', '#A61E4D', False),
+    ('account.res_partner_action_customer', 'Customers', 'العملاء', 'Customers and their statements', 'بيانات العملاء وكشوف حساباتهم', 'group', '#364FC7', False),
+    ('account.res_partner_action_supplier', 'Vendors', 'الموردون', 'Vendors and their statements', 'بيانات الموردين وكشوف حساباتهم', 'local_shipping', '#0B7285', False),
+    ('account.action_account_payments', 'Receipt', 'سند قبض', 'Amounts received from customers', 'المبالغ المستلمة من العملاء', 'arrow_downward', '#495057', False),
+    ('account.action_account_payments_payable', 'Payment', 'سند صرف', 'Amounts paid to vendors', 'المبالغ المدفوعة للموردين', 'arrow_upward', '#212529', False),
+    ('account.product_product_action_sellable', 'Products', 'المنتجات', 'Products, services and their prices', 'المنتجات والخدمات وأسعارها', 'deployed_code', '#D6336C', False),
+    ('account.action_account_form', 'Accounts', 'الحسابات', 'Chart of accounts', 'دليل الحسابات', 'account_tree', '#8B5A2B', True),
+    ('stock.stock_picking_type_action', 'Inventory', 'المخزون', 'Receipts, deliveries, stock and inventory reports', 'الاستلام والتسليم والأرصدة وتقارير المخزون', 'inventory_2', '#F08C00', True),
+    ('account.action_account_invoice_report_all', 'Reports', 'تقارير', 'Invoice and sales analysis', 'تحليل الفواتير والمبيعات', 'bar_chart', '#0C8599', False),
+]
+ar_langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+Tile = env['x_odo20_tile'].sudo().with_context(lang='en_US', active_test=False)
+ICP = env['ir.config_parameter'].sudo()
+
+def make(row, seq):
+    xmlid, en, ar, en_sub, ar_sub, icon, color, menus = row
+    act = env.ref(xmlid, raise_if_not_found=False)
+    if act and act._name == 'ir.actions.act_window' and not Tile.search_count([('x_action_id', '=', act.id)]):
+        Tile.create({'x_name': en, 'x_subtitle': en_sub, 'x_icon': icon, 'x_color': color, 'x_action_id': act.id,
+                     'x_sequence': seq, 'x_active': True, 'x_admin_only': False, 'x_show_menus': menus})
+
+# First run: every default tile whose screen exists (sequence 10, 20, ...)
+if not ICP.get_bool('20_051_tiles.defaults_created'):
+    for i, row in enumerate(DEFAULTS):
+        make(row, (i + 1) * 10)
+    ICP.set_bool('20_051_tiles.defaults_created', True)
+else:
+    # Apps installed later (Sales, Inventory, Point of Sale...): their tile is added once, in its default place
+    for i, row in enumerate(DEFAULTS):
+        key = '20_051_tiles.added.' + row[0]
+        act = env.ref(row[0], raise_if_not_found=False)
+        if act and not ICP.get_bool(key):
+            make(row, (i + 1) * 10 + 1)
+# Order 2 (once per database): the default tiles take the order of DEFAULTS (10, 20, ...). Tiles added by the user
+# keep their sequence.
+if not ICP.get_bool('20_051_tiles.order_v2'):
+    for i, row in enumerate(DEFAULTS):
+        act = env.ref(row[0], raise_if_not_found=False)
+        if act:
+            Tile.search([('x_action_id', '=', act.id)]).write({'x_sequence': (i + 1) * 10})
+    ICP.set_bool('20_051_tiles.order_v2', True)
+# A tile created (or present) once is never added again, even if the user deletes it
+for row in DEFAULTS:
+    if env.ref(row[0], raise_if_not_found=False):
+        ICP.set_bool('20_051_tiles.added.' + row[0], True)
+
+# Odoo 20 has no Font Awesome: Font Awesome names of the default icons become Material Symbols names
+FA_TO_OI = {'fa-file-text': 'description', 'fa-file-text-o': 'receipt_long', 'fa-calculator': 'storefront',
+            'fa-undo': 'undo', 'fa-shopping-bag': 'shopping_bag', 'fa-reply': 'reply', 'fa-cubes': 'inventory_2',
+            'fa-users': 'group', 'fa-truck': 'local_shipping', 'fa-arrow-down': 'arrow_downward',
+            'fa-arrow-up': 'arrow_upward', 'fa-cube': 'deployed_code', 'fa-list': 'account_tree',
+            'fa-bar-chart': 'bar_chart', 'fa-exchange': 'swap_horiz', 'fa-cog': 'settings', 'fa-th-large': 'apps'}
+for tile in Tile.search([('x_icon', 'in', list(FA_TO_OI))]):
+    tile.write({'x_icon': FA_TO_OI[tile.x_icon]})
+
+# Bilingual default texts: English source + Arabic for every active Arabic language, written explicitly for each
+# language (also when English is not active). Tiles whose text is still a default one (in every language) get both;
+# texts edited by the user are kept.
+for xmlid, en, ar, en_sub, ar_sub, icon, color, menus in DEFAULTS:
+    act = env.ref(xmlid, raise_if_not_found=False)
+    if not act:
+        continue
+    for tile in Tile.search([('x_action_id', '=', act.id)]):
+        for field, e_txt, a_txt in (('x_name', en, ar), ('x_subtitle', en_sub, ar_sub)):
+            values = set(tile.with_context(lang=code)[field] for code in ['en_US'] + ar_langs)
+            if values <= {e_txt, a_txt, False, ''}:
+                translations = {'en_US': e_txt}
+                translations.update((code, a_txt) for code in ar_langs)
+                tile.update_field_translations(field, translations)
+]]></field>
+    </record>
+
+    <function model="ir.actions.server" name="run" eval="[ref('action_server_default_tiles')]"/>
+
+    <!-- An app installed later (Sales, Inventory, Point of Sale): add its tile -->
+    <record id="rule_app_installed" model="base.automation">
+        <field name="name">Skye tiles: app installed</field>
+        <field name="model_id" ref="base.model_ir_module_module"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('base.field_ir_module_module__state')])]"/>
+        <field name="filter_domain">[('name', 'in', ['sale', 'sale_management', 'stock', 'point_of_sale', 'account']), ('state', '=', 'installed')]</field>
+    </record>
+    <record id="action_app_installed" model="ir.actions.server">
+        <field name="name">Skye tiles: app installed</field>
+        <field name="model_id" ref="base.model_ir_module_module"/>
+        <field name="base_automation_id" ref="rule_app_installed"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code">env.ref('20_051_tiles.action_server_default_tiles').sudo().run()</field>
+    </record>
+
+    <!-- Odoo does not always run automation rules while installing an app: an hourly job adds the missing tiles -->
+    <record id="cron_default_tiles" model="ir.cron">
+        <field name="name">Skye tiles: tiles of apps installed later</field>
+        <field name="model_id" ref="model_x_odo20_tile"/>
+        <field name="state">code</field>
+        <field name="code">env.ref('20_051_tiles.action_server_default_tiles').sudo().run()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- A language activated later: write the Arabic default texts for it too -->
+    <record id="rule_lang_activated" model="base.automation">
+        <field name="name">Skye tiles: language activated</field>
+        <field name="model_id" ref="base.model_res_lang"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('base.field_res_lang__active')])]"/>
+        <field name="filter_domain">[('active', '=', True), ('code', '=like', 'ar%')]</field>
+    </record>
+    <record id="action_lang_activated" model="ir.actions.server">
+        <field name="name">Skye tiles: language activated</field>
+        <field name="model_id" ref="base.model_res_lang"/>
+        <field name="base_automation_id" ref="rule_lang_activated"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code">env.ref('20_051_tiles.action_server_default_tiles').sudo().run()</field>
+    </record>
+</odoo>

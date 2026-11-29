@@ -1,0 +1,21 @@
+# Arabic translation of 20_451_accounting_permissions
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+
+#. module: 20_451_accounting_permissions
+#: model_terms:ir.ui.view,arch_db:20_451_accounting_permissions.view_users_form_odo20_perm_accounts
+msgid "Accounts"
+msgstr "الحسابات"
+
+#. module: 20_451_accounting_permissions
+#: model_terms:ir.ui.view,arch_db:20_451_accounting_permissions.view_users_form_odo20_perm_accounts
+msgid "General permissions"
+msgstr "صلاحيات عامة"
+
+#. module: 20_451_accounting_permissions
+#: model_terms:ir.ui.view,arch_db:20_451_accounting_permissions.view_users_form_odo20_perm_accounts
+msgid "Custom permissions"
+msgstr "صلاحيات مخصصة"

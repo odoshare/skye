@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_x_20_277_bill_layout_settings_form" model="ir.ui.view">
+        <field name="name">x_20_277_bill_layout_settings.form</field>
+        <field name="model">x_20_277_bill_layout_settings</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Invoice Settings">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Purchase Invoice Settings</h1>
+                        <div class="text-muted">Design "Purchase Invoice 1"</div>
+                    </div>
+                    <div class="alert alert-info mt-3" role="alert">يُؤخذ رأس الفاتورة وتذييلها من <b>الإعدادات ← التصميم</b> (وحدة «التصميم»)، وإذا لم تكن مثبتة يُستخدم رأس الشركة الخاص بهذا التصميم.<br/>في قائمة طباعة فواتير المشتريات: <b>فاتورة مشتريات 1 R</b> (من اليمين إلى اليسار) و<b>فاتورة مشتريات 1 L</b> (من اليسار إلى اليمين).</div>
+                    <group>
+                        <group string="Colour">
+                            <field name="x_color" widget="color" placeholder="#1C7ED6"/>
+                            <field name="x_label_scale" placeholder="No enlargement"/>
+                            <field name="x_font_scale" placeholder="No enlargement"/>
+                            <div class="text-muted" colspan="2">Colour of the title bar, the table header and the total. If left empty, the blue of the purchases is used.</div>
+                        </group>
+                        <group string="Company" groups="base.group_multi_company">
+                            <field name="x_company_id" placeholder="All companies"/>
+                        </group>
+                    </group>
+                    <group string="Printing">
+                        <field name="x_show_print_button" widget="boolean_toggle"/>
+                        <field name="x_direction" widget="radio" options="{'horizontal': true}"/>
+                    </group>
+                    <group string="Terms and Conditions">
+                        <div class="text-muted" colspan="2">Fixed texts shown on all purchase invoices below the vendor and company boxes. Each box can hold several lines; leave a box empty if it is not needed.</div>
+                        <field name="x_terms" placeholder="Text shown first, centred on the page."/>
+                        <field name="x_terms_ar" dir="rtl" style="text-align: right;" placeholder="Arabic text, shown after the centred text, full width, right to left."/>
+                        <field name="x_terms_en" dir="ltr" style="text-align: left;" placeholder="English text, shown last, full width, left to right."/>
+                    </group>
+                    <field name="x_name" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_x_20_277_bill_layout_settings" model="ir.actions.act_window">
+        <field name="name">Purchase Invoice Settings</field>
+        <field name="res_model">x_20_277_bill_layout_settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_x_20_277_bill_layout_settings_form"/>
+        <field name="res_id" ref="purchase_invoice_settings_default"/>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_x_20_277_bill_layout_settings"
+              name="Purchase Invoice Settings"
+              parent="account.menu_finance_configuration"
+              action="action_x_20_277_bill_layout_settings"
+              groups="account.group_account_manager"
+              sequence="2"/>
+</odoo>

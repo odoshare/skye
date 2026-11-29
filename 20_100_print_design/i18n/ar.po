@@ -1,0 +1,365 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_100_print_design
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-22 03:59+0000\n"
+"PO-Revision-Date: 2026-11-22 03:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid ""
+"Activity, VAT number, commercial registration, phones, ... (one line each, small text)"
+msgstr "النشاط، والرقم الضريبي، والسجل التجاري، والهواتف، ... (كل بند في سطر، بخط صغير)"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Address, phones, e-mail, website, ... (one line each)"
+msgstr "العنوان، والهواتف، والبريد، والموقع، ... (كل بند في سطر)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_name_ar
+msgid "Company name (Arabic)"
+msgstr "اسم الشركة (عربي)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_name_en
+msgid "Company name (English)"
+msgstr "اسم الشركة (إنجليزي)"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Company name in English"
+msgstr "Company name in English"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Content"
+msgstr "المحتوى"
+
+#. module: 20_100_print_design
+#: model:ir.actions.server,name:20_100_print_design.action_open_design
+#: model:ir.model,name:20_100_print_design.model_x_odo20_design
+#: model:ir.ui.menu,name:20_100_print_design.menu_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Design"
+msgstr "التصميم"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Design of the printed documents"
+msgstr "تصميم المستندات المطبوعة"
+
+#. module: 20_100_print_design
+#: model:ir.actions.report,name:20_100_print_design.report_design_preview
+msgid "Design preview"
+msgstr "معاينة التصميم"
+
+#. module: 20_100_print_design
+#: model:ir.actions.server,name:20_100_print_design.action_ensure_designs
+msgid "Design: create the designs of the companies"
+msgstr "التصميم: إنشاء تصاميم الشركات"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_details
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_details_size
+msgid "Details size (pt)"
+msgstr "حجم التفاصيل (نقطة)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_font_en
+msgid "English font"
+msgstr "الخط الإنجليزي"
+
+#. module: 20_100_print_design
+#: model:ir.actions.server,name:20_100_print_design.action_i18n_apply_lang
+#: model:ir.actions.server,name:20_100_print_design.action_i18n_lang_activated
+#: model:ir.actions.server,name:20_100_print_design.action_i18n_module_meta
+msgid "Execute Code"
+msgstr "تنفيذ الكود"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_footer_image
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Footer image"
+msgstr "صورة الفوتر"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_footer_img_align
+msgid "Footer image alignment"
+msgstr "محاذاة صورة الفوتر"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_footer_img_height
+msgid "Footer image height (mm)"
+msgstr "ارتفاع صورة الفوتر (مم)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_footer_img_shift
+msgid "Footer image shift (mm)"
+msgstr "إزاحة صورة الفوتر (مم)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_footer_text
+msgid "Footer text"
+msgstr "نص الفوتر"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_footer_align
+msgid "Footer text alignment"
+msgstr "محاذاة نص الفوتر"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_footer_shift
+msgid "Footer text shift (mm)"
+msgstr "إزاحة نص الفوتر (مم)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_footer_size
+msgid "Footer text size (pt)"
+msgstr "حجم نص الفوتر (نقطة)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_footer_mode
+msgid "Footer type"
+msgstr "نوع الفوتر"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Format"
+msgstr "التنسيق"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid ""
+"Header and footer used by the printed documents (invoices, quotations, "
+"statements, ...). Each print module chooses the image or the text."
+msgstr ""
+"الهيدر والفوتر المستخدمان في المستندات المطبوعة (الفواتير، وعروض الأسعار، "
+"وكشوف الحساب، ...). وكل وحدة طباعة تختار الصورة أو النص."
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_header_image
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Header image"
+msgstr "صورة الهيدر"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_header_img_align
+msgid "Header image alignment"
+msgstr "محاذاة صورة الهيدر"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_header_img_height
+msgid "Header image height (mm)"
+msgstr "ارتفاع صورة الهيدر (مم)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_header_img_shift
+msgid "Header image shift (mm)"
+msgstr "إزاحة صورة الهيدر (مم)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_text_shift
+msgid "Header text shift (mm)"
+msgstr "إزاحة نص الهيدر (مم)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_header_mode
+msgid "Header type"
+msgstr "نوع الهيدر"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_text_layout
+msgid "Layout"
+msgstr "التخطيط"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_footer_line
+msgid "Line above the footer"
+msgstr "خط أعلى الفوتر"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_accent_color
+msgid "Line colour"
+msgstr "لون الخط"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_show_line
+msgid "Line under the header"
+msgstr "خط أسفل الهيدر"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Live preview"
+msgstr "معاينة مباشرة"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_name_size
+msgid "Name size (pt)"
+msgstr "حجم الاسم (نقطة)"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "PDF preview"
+msgstr "معاينة PDF"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_preview
+msgid "Preview"
+msgstr "المعاينة"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Shift: millimetres to the right (positive) or to the left (negative)."
+msgstr "الإزاحة: بالمليمتر إلى اليمين (موجب) أو إلى اليسار (سالب)."
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_show_logo
+msgid "Show the company logo"
+msgstr "إظهار شعار الشركة"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Suggested size: 2000 × 160 px (PNG or JPG)."
+msgstr "المقاس المقترح: 2000 × 160 بكسل (PNG أو JPG)."
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Suggested size: 2000 × 240 px (PNG or JPG)."
+msgstr "المقاس المقترح: 2000 × 240 بكسل (PNG أو JPG)."
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_text_color
+msgid "Text colour"
+msgstr "لون النص"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Text footer"
+msgstr "فوتر نصي"
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Text header"
+msgstr "هيدر نصي"
+
+#. module: 20_100_print_design
+#: model:ir.actions.server,name:20_100_print_design.action_i18n_selections
+msgid "20_100_print_design: Arabic selection labels"
+msgstr "20_100_print_design: ترجمة خيارات الاختيار إلى العربية"
+
+#. module: 20_100_print_design
+#: model:ir.actions.server,name:20_100_print_design.action_i18n_apply
+msgid "20_100_print_design: apply the Arabic translations"
+msgstr "20_100_print_design: تطبيق الترجمة العربية"
+
+#. module: 20_100_print_design
+#: model:base.automation,name:20_100_print_design.rule_i18n_lang_activated
+msgid "20_100_print_design: language activated"
+msgstr "20_100_print_design: تفعيل لغة"
+
+#. module: 20_100_print_design
+#: model:base.automation,name:20_100_print_design.rule_i18n_module_meta
+msgid "20_100_print_design: module name and summary"
+msgstr "20_100_print_design: اسم الوحدة ووصفها"
+
+#. module: 20_100_print_design
+#: model:ir.module.module,shortdesc:base.module_odo20_print_design
+msgid "Design"
+msgstr "التصميم"
+
+#. module: 20_100_print_design
+#: model:ir.module.module,summary:base.module_odo20_print_design
+msgid ""
+"Central header and footer of the printed documents: images or formatted text"
+" (Arabic / English names, details)"
+msgstr ""
+"الهيدر والفوتر المركزيان للمستندات المطبوعة: صور أو نص منسق (اسم الشركة "
+"بالعربية والإنجليزية والتفاصيل)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_name_en_size
+msgid "English name size (pt)"
+msgstr "حجم الاسم الإنجليزي (نقطة)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,help:20_100_print_design.field_x_name_en_size
+msgid "Empty: a size proportional to the Arabic name."
+msgstr "فارغ: حجم متناسب مع الاسم العربي."
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_logo_height
+msgid "Logo height (mm)"
+msgstr "ارتفاع الشعار (مم)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,help:20_100_print_design.field_x_logo_height
+msgid "Empty: 18 mm."
+msgstr "فارغ: 18 مم."
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Proportional"
+msgstr "متناسب"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_name_ar_color
+msgid "Arabic name colour"
+msgstr "لون الاسم العربي"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_name_en_color
+msgid "English name colour"
+msgstr "لون الاسم الإنجليزي"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_details_color
+msgid "Details colour"
+msgstr "لون التفاصيل"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,help:20_100_print_design.field_x_name_ar_color
+#: model:ir.model.fields,help:20_100_print_design.field_x_name_en_color
+#: model:ir.model.fields,help:20_100_print_design.field_x_details_color
+msgid "Empty: the text colour."
+msgstr "فارغ: لون النص."
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,field_description:20_100_print_design.field_x_header_area
+msgid "Header height (mm)"
+msgstr "ارتفاع الهيدر (مم)"
+
+#. module: 20_100_print_design
+#: model:ir.model.fields,help:20_100_print_design.field_x_header_area
+msgid "Height of the header in the printed documents; the documents start right under it. Empty: calculated from the header (texts, logo or image)."
+msgstr "ارتفاع الهيدر في المستندات المطبوعة، ويبدأ المستند تحته مباشرة. فارغ: يُحسب من الهيدر (النصوص أو الشعار أو الصورة)."
+
+#. module: 20_100_print_design
+#: model_terms:ir.ui.view,arch_db:20_100_print_design.view_x_odo20_design_form
+msgid "Automatic"
+msgstr "تلقائي"

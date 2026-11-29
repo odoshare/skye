@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- "Export" menu after the main buttons (New / Upload), on list screens -->
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_control_panel_main_buttons')]" position="after">
+            <Odo20ListExport t-if="this.odo20ListExport"/>
+        </xpath>
+    </t>
+
+    <t t-name="20_132_list_export.Menu">
+        <div t-if="this.renderer" class="o_odo20_lx">
+            <Dropdown menuClass="'o_odo20_lx_menu'">
+                <button class="btn o_odo20_lx_btn">
+                    <i t-att-class="this.state.busy ? 'oi oi-spin' : 'oi'" t-att-data-icon="this.state.busy ? 'progress_activity' : 'download'"/>
+                    <span t-out="this.state.busy ? this.t.busy : this.t.export"/>
+                    <i class="oi o_odo20_lx_caret" data-icon="keyboard_arrow_down"/>
+                </button>
+                <t t-set-slot="content">
+                    <div class="o_odo20_lx_scope"><i class="oi" data-icon="format_list_bulleted"/><span t-out="this.scopeLabel"/></div>
+                    <DropdownItem class="'o_odo20_lx_item o_odo20_lx_pdf'" onSelected="() => this.exportPdf()">
+                        <i class="oi" data-icon="picture_as_pdf"/><span t-out="this.t.pdf"/>
+                    </DropdownItem>
+                    <DropdownItem class="'o_odo20_lx_item o_odo20_lx_excel'" onSelected="() => this.exportFile('xlsx')">
+                        <i class="oi" data-icon="table"/><span t-out="this.t.excel"/>
+                    </DropdownItem>
+                    <DropdownItem class="'o_odo20_lx_item o_odo20_lx_csv'" onSelected="() => this.exportFile('csv')">
+                        <i class="oi" data-icon="description"/><span t-out="this.t.csv"/>
+                    </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+</templates>

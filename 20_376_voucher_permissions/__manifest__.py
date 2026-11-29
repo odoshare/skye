@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+{
+    'name': '376 · Permissions: Payments',
+    'summary': 'Permissions tab "Payments": access, receipts, payment vouchers, edit, confirm, send, cancel, reset, delete, own payments, date',
+    'description': 'Numbered permissions 801-811 of the Payments section, enforced on the server (rules and restrictions).',
+    'author': 'OdoShare company',
+    'website': 'https://odoshare.com',
+    'support': 'info@odoshare.com',
+    'license': 'LGPL-3',
+    'category': 'Skye/Sections',
+    'version': '20.0.1.2.1',
+    'depends': ['20_001_base', '20_002_permissions', 'account'],
+    'data': [
+        'security/groups.xml',
+        'data/catalog.xml',
+        'data/flags.xml',
+        'security/restrictions.xml',
+        'views/users_page.xml',
+        'views/payment_views.xml',
+        'data/rules.xml',
+        'data/cleanup.xml',
+    ],
+    'installable': True,
+    'application': False,
+}

@@ -1,0 +1,1158 @@
+/* Accounts dashboard */
+$ad-ink: #1F2933;
+$ad-muted: #6B7785;
+$ad-line: #E3EAF2;
+
+html .o_web_client > .o_action_manager > .o_action.o_odo20_ad {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #EEF5FC 0%, #F4F7FB 280px);
+}
+.o_odo20_ad {
+    color: $ad-ink;
+    .o_odo20_n {
+        /*rtl:ignore*/
+        direction: ltr;
+        unicode-bidi: isolate;
+        font-variant-numeric: tabular-nums;
+    }
+    a {
+        text-decoration: none !important;
+        color: inherit;
+    }
+}
+.o_odo20_ad_layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+    align-items: start;
+}
+
+// ---------------- side panel ----------------
+.o_odo20_ad_side {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(180deg, #0B4F8A 0%, #1971C2 100%);
+    border-radius: 18px;
+    padding: 16px 12px;
+    color: #FFFFFF;
+    box-shadow: 0 10px 28px rgba(25, 113, 194, 0.28);
+}
+.o_odo20_ad_brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+.o_odo20_ad_brand_icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+.o_odo20_ad_brand_name {
+    font-weight: 800;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+.o_odo20_ad_brand_sub {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+.o_odo20_ad_side_title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    opacity: 0.75;
+    margin: 14px 8px 6px;
+}
+.o_odo20_ad_links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.o_odo20_ad .o_odo20_ad_link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: background 0.15s;
+    i {
+        width: 18px;
+        text-align: center;
+        opacity: 0.9;
+    }
+    &:hover {
+        background: rgba(255, 255, 255, 0.14);
+    }
+    &.o_odo20_ad_link_primary {
+        background: #FFFFFF;
+        color: #1971C2 !important;
+        margin-bottom: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        &:hover {
+            background: #F1F7FD;
+        }
+    }
+}
+.o_odo20_ad_updated {
+    margin: 14px 8px 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    opacity: 0.85;
+}
+
+// ---------------- header ----------------
+.o_odo20_ad_main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+.o_odo20_ad_hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: #FFFFFF;
+    border: 1px solid $ad-line;
+    border-radius: 14px;
+    padding: 7px 14px;
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+    h1 {
+        margin: 0;
+        font-size: 1.2rem;
+        white-space: nowrap;
+        font-weight: 800;
+        color: #0B4F8A;
+    }
+}
+// one line: the title, then the subtitle and the period beside it
+.o_odo20_ad_hero_text {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+.o_odo20_ad_hero_sub {
+    color: $ad-muted;
+    font-size: 0.82rem;
+}
+.o_odo20_ad_hero_tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.o_odo20_ad_presets {
+    display: inline-flex;
+    background: #F1F5F9;
+    border-radius: 10px;
+    padding: 3px;
+    gap: 2px;
+}
+.o_odo20_ad .o_odo20_ad_preset {
+    border: 0;
+    background: transparent;
+    color: $ad-muted;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 4px 11px;
+    border-radius: 8px;
+    &.active {
+        background: #FFFFFF;
+        color: #1971C2;
+        box-shadow: 0 2px 6px rgba(16, 24, 40, 0.08);
+    }
+}
+.o_odo20_ad_dates {
+    display: flex;
+    gap: 6px;
+    input {
+        width: 130px;
+        border: 1px solid #CED4DA;
+        border-radius: 9px;
+        padding: 5px 9px;
+    }
+}
+.o_odo20_ad .o_odo20_ad_refresh {
+    border: 1px solid $ad-line;
+    background: #FFFFFF;
+    border-radius: 9px;
+    padding: 4px 12px;
+    font-weight: 700;
+    color: $ad-ink;
+    &:hover {
+        border-color: #1971C2;
+        color: #1971C2;
+    }
+}
+.o_odo20_ad_msg {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    color: $ad-muted;
+    font-weight: 600;
+    &.o_odo20_ad_msg_error {
+        color: #B42318;
+        background: #FEF3F2;
+    }
+}
+.o_odo20_ad_body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    &.o_odo20_ad_busy {
+        opacity: 0.6;
+        pointer-events: none;
+    }
+}
+
+// ---------------- figures ----------------
+.o_odo20_ad_kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+.o_odo20_ad_kpi {
+    --c: #1971C2;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "icon label" "value value" "sub sub";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid $ad-line;
+    border-radius: 16px;
+    padding: 16px 18px 14px;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+    &::before {
+        content: "";
+        position: absolute;
+        top: 14px;
+        bottom: 14px;
+        width: 4px;
+        border-radius: 4px;
+        background: var(--c);
+    }
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px color-mix(in srgb, var(--c) 18%, transparent);
+    }
+}
+.o_odo20_ad_kpi_icon {
+    grid-area: icon;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 12%, #FFFFFF);
+    font-size: 1rem;
+}
+.o_odo20_ad_kpi_label {
+    grid-area: label;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: $ad-muted;
+}
+.o_odo20_ad_kpi_value {
+    grid-area: value;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: $ad-ink;
+    text-align: start;
+}
+.o_odo20_ad_kpi_sub {
+    grid-area: sub;
+    font-size: 0.76rem;
+    color: $ad-muted;
+    font-weight: 600;
+    &.up {
+        color: #2B8A3E;
+    }
+    &.down {
+        color: #C92A2A;
+    }
+}
+.o_odo20_ad_kpi.o_odo20_ad_kpi_solid {
+    --c: #2B8A3E;
+    background: linear-gradient(135deg, #2F9E44, #237032);
+    border-color: transparent;
+    &::before {
+        display: none;
+    }
+    .o_odo20_ad_kpi_icon {
+        background: rgba(255, 255, 255, 0.18);
+        color: #FFFFFF;
+    }
+    .o_odo20_ad_kpi_label,
+    .o_odo20_ad_kpi_sub,
+    .o_odo20_ad_kpi_value {
+        color: #FFFFFF;
+    }
+    &.o_odo20_ad_kpi_loss {
+        --c: #C92A2A;
+        background: linear-gradient(135deg, #E03131, #A61E1E);
+    }
+}
+
+// accent bar of the figures on the start side (right in Arabic)
+.o_odo20_ad[dir="ltr"] .o_odo20_ad_kpi::before {
+    /*rtl:ignore*/
+    left: 0;
+}
+.o_odo20_ad[dir="rtl"] .o_odo20_ad_kpi::before {
+    /*rtl:ignore*/
+    right: 0;
+}
+
+// ---------------- cards ----------------
+.o_odo20_ad_row {
+    display: grid;
+    gap: 16px;
+    &.o_odo20_ad_row_wide {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+}
+.o_odo20_ad_grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+// cash and banks / custodies and advances / fixed assets under the purchase invoices: always three cards of the same height
+.o_odo20_ad_grid3.o_odo20_ad_money3 {
+    align-items: stretch;
+    margin-bottom: 16px;
+}
+// journal entries and budgets: two cards side by side
+.o_odo20_ad_grid3.o_odo20_ad_grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.o_odo20_ad_card {
+    --c: #1971C2;
+    background: #FFFFFF;
+    border: 1px solid $ad-line;
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+    min-width: 0;
+}
+.o_odo20_ad_card_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    h3 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 800;
+        color: $ad-ink;
+        i {
+            color: var(--c);
+            margin-inline-end: 4px;
+        }
+    }
+}
+.o_odo20_ad_head_val {
+    font-weight: 800;
+    color: var(--c);
+}
+.o_odo20_ad_keys {
+    display: flex;
+    gap: 12px;
+    font-size: 0.78rem;
+    color: $ad-muted;
+    font-weight: 600;
+    span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    i {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        display: inline-block;
+        &.line {
+            height: 3px;
+        }
+    }
+}
+.o_odo20_ad_chart {
+    width: 100%;
+    height: 250px;
+    display: block;
+    &.o_odo20_ad_chart_sm {
+        height: 210px;
+    }
+}
+.o_odo20_ad_grid {
+    stroke: #EEF2F6;
+    stroke-width: 1;
+}
+.o_odo20_ad_axis {
+    fill: #8A96A3;
+    font-size: 10px;
+    font-weight: 600;
+}
+.o_odo20_ad_barg {
+    cursor: pointer;
+    rect {
+        transition: opacity 0.15s;
+    }
+    &:hover rect {
+        opacity: 0.8;
+    }
+}
+
+// donut
+.o_odo20_ad_donut {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.o_odo20_ad_donut_svg {
+    width: 150px;
+    height: 150px;
+    flex: 0 0 auto;
+}
+.o_odo20_ad_arc {
+    cursor: pointer;
+    transition: stroke-width 0.15s;
+    &:hover {
+        stroke-width: 24;
+    }
+}
+.o_odo20_ad_donut_total {
+    font-size: 17px;
+    font-weight: 800;
+    fill: $ad-ink;
+    dominant-baseline: middle;
+}
+.o_odo20_ad_legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    li {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 0;
+        font-size: 0.8rem;
+        cursor: pointer;
+        &:hover .o_odo20_ad_legend_label {
+            color: #1971C2;
+        }
+    }
+}
+.o_odo20_ad_dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+}
+.o_odo20_ad_legend_label {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.o_odo20_ad_legend_val {
+    font-weight: 800;
+}
+
+// small figure tiles
+.o_odo20_ad_tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    &.o_odo20_ad_tiles2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.o_odo20_ad_mini {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--c) 6%, #FFFFFF);
+    border: 1px solid color-mix(in srgb, var(--c) 14%, #FFFFFF);
+    transition: border-color 0.15s;
+    span {
+        font-size: 0.76rem;
+        color: $ad-muted;
+        font-weight: 700;
+    }
+    b {
+        font-size: 1.05rem;
+        font-weight: 800;
+        text-align: start;
+    }
+    small {
+        font-size: 0.72rem;
+        color: $ad-muted;
+    }
+    &:hover {
+        border-color: var(--c);
+    }
+    &.o_odo20_ad_mini_warn {
+        background: #FFF5F5;
+        border-color: #FFC9C9;
+        b {
+            color: #C92A2A;
+        }
+    }
+    &.o_odo20_ad_mini_block {
+        margin-bottom: 10px;
+    }
+}
+.o_odo20_ad_subtitle {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: $ad-muted;
+    margin: 14px 0 8px;
+    &.o_odo20_ad_warn {
+        color: #C92A2A;
+    }
+}
+.o_odo20_ad_bars {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.o_odo20_ad_barrow {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    &:hover .o_odo20_ad_barrow_label {
+        color: var(--c);
+    }
+}
+.o_odo20_ad_barrow_label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+}
+.o_odo20_ad_barrow_track {
+    height: 8px;
+    border-radius: 6px;
+    background: #F1F5F9;
+    overflow: hidden;
+    span {
+        display: block;
+        height: 100%;
+        border-radius: 6px;
+        background: linear-gradient(90deg, color-mix(in srgb, var(--c) 60%, #FFFFFF), var(--c));
+    }
+}
+.o_odo20_ad_barrow_val {
+    font-weight: 800;
+    min-width: 54px;
+    text-align: end;
+}
+.o_odo20_ad_list {
+    display: flex;
+    flex-direction: column;
+}
+.o_odo20_ad_listrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 4px;
+    border-bottom: 1px dashed #EEF2F6;
+    &:last-child {
+        border-bottom: 0;
+    }
+    &:hover {
+        background: #F8FAFC;
+    }
+}
+.o_odo20_ad_listrow_icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 10%, #FFFFFF);
+}
+.o_odo20_ad_listrow_main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    b {
+        font-size: 0.84rem;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    small {
+        color: $ad-muted;
+        font-size: 0.74rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+.o_odo20_ad_listrow_side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    b {
+        font-size: 0.86rem;
+        font-weight: 800;
+    }
+    small {
+        color: $ad-muted;
+        font-size: 0.72rem;
+    }
+    &.neg b {
+        color: #C92A2A;
+    }
+}
+
+// fixed assets
+.o_odo20_ad_assets {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.o_odo20_ad_ring {
+    --p: 0;
+    flex: 0 0 auto;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: conic-gradient(var(--c) calc(var(--p) * 1%), #EEF2F6 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border-radius: 50%;
+        background: #FFFFFF;
+    }
+    span {
+        position: relative;
+        font-weight: 800;
+        font-size: 1.05rem;
+        color: var(--c);
+    }
+}
+.o_odo20_ad_kv {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    > * {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.8rem;
+        span {
+            color: $ad-muted;
+            font-weight: 600;
+        }
+        b {
+            font-weight: 800;
+        }
+    }
+}
+
+// budgets
+.o_odo20_ad_budget {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid $ad-line;
+    margin-bottom: 8px;
+    &:hover {
+        border-color: var(--c);
+    }
+}
+.o_odo20_ad_budget_head,
+.o_odo20_ad_budget_foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.82rem;
+}
+.o_odo20_ad_budget_head b {
+    font-weight: 800;
+}
+.o_odo20_ad_budget_head span {
+    font-weight: 800;
+    color: var(--c);
+}
+.o_odo20_ad_budget_foot {
+    color: $ad-muted;
+    font-size: 0.74rem;
+    b {
+        color: $ad-ink;
+    }
+}
+.o_odo20_ad_progress {
+    height: 9px;
+    border-radius: 6px;
+    background: #F1F5F9;
+    margin: 7px 0;
+    overflow: hidden;
+    span {
+        display: block;
+        height: 100%;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #FFC078, var(--c));
+        &.over {
+            background: linear-gradient(90deg, #FF8787, #C92A2A);
+        }
+    }
+}
+.o_odo20_ad_empty {
+    color: $ad-muted;
+    font-size: 0.82rem;
+    padding: 12px 4px;
+    text-align: center;
+}
+.o_odo20_ad_hint {
+    font-size: 0.8rem;
+    color: $ad-muted;
+    background: #F8FAFC;
+    border-radius: 10px;
+    padding: 10px 12px;
+    line-height: 1.6;
+    i {
+        color: var(--c);
+    }
+}
+
+// ---------------- smaller screens ----------------
+@media (max-width: 1400px) {
+    .o_odo20_ad_grid3:not(.o_odo20_ad_money3):not(.o_odo20_ad_grid2) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 1200px) {
+    .o_odo20_ad_layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .o_odo20_ad_side {
+        position: static;
+    }
+    .o_odo20_ad_links {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .o_odo20_ad_kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .o_odo20_ad_row.o_odo20_ad_row_wide {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 768px) {
+    .o_odo20_ad_grid3,
+    .o_odo20_ad_kpis {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+// no side panel (17.0.1.7.0): the quick links panel of the dashboard is hidden and the figures take the whole width
+html body.o_web_client .o_odo20_ad_layout {
+    grid-template-columns: minmax(0, 1fr);
+}
+html body.o_web_client .o_odo20_ad_side {
+    display: none !important;
+}
+
+// ---------------- Invoicing panel (sales invoices / sales returns) + top customers: one row ----------------
+.o_odo20_ad_billrow {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch; // the top customers card has the height of the invoicing panel
+}
+.o_odo20_ad_bill .o_odo20_ad_card_head {
+    margin-bottom: 10px;
+}
+// period of the section: two date fields (own period, starting with the period of the dashboard)
+.o_odo20_ad_bill_period {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #F1F5F9;
+    border-radius: 10px;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: $ad-muted;
+    input {
+        width: 108px;
+        border: 1px solid #D5DEE8;
+        border-radius: 7px;
+        background: #FFFFFF;
+        padding: 2px 8px;
+        min-height: 26px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: $ad-ink;
+        direction: ltr;
+        text-align: center;
+    }
+}
+.o_odo20_ad_bill_cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+// --b: colour of the side (sales green, sales returns red, purchases blue, purchase returns crimson: the tile colours)
+.o_odo20_ad_bill_panel {
+    --b: #2B8A3E;
+    --b2: color-mix(in srgb, var(--b) 78%, #FFFFFF);
+    --bsoft: color-mix(in srgb, var(--b) 9%, #FFFFFF);
+    --bink: color-mix(in srgb, var(--b) 85%, #000000);
+    border: 1px solid $ad-line;
+    border-radius: 14px;
+    overflow: hidden;
+    min-width: 0;
+}
+.o_odo20_ad_bill_title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    background: linear-gradient(135deg, var(--b2), var(--b));
+}
+.o_odo20_ad_bill_cnt {
+    margin-inline-start: auto;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 20px;
+    padding: 0 10px;
+    font-size: 0.76rem;
+}
+.o_odo20_ad_bill_legend {
+    display: flex;
+    gap: 14px;
+    padding: 6px 12px 0;
+    font-size: 0.72rem;
+    color: $ad-muted;
+    span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+}
+.o_odo20_ad_bill_bar {
+    display: flex;
+    height: 6px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #EEF2F6;
+    margin: 4px 12px 6px;
+    i {
+        display: block;
+    }
+}
+.o_odo20_ad_bill_bar_paid {
+    background: #2B8A3E;
+}
+.o_odo20_ad_bill_bar_unpaid {
+    background: #F08C00;
+}
+.o_odo20_ad_dot {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #CBD5E1;
+}
+.o_odo20_ad_dot_paid {
+    background: #2B8A3E;
+}
+.o_odo20_ad_dot_unpaid {
+    background: #F08C00;
+}
+.o_odo20_ad_bill_row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-top: 1px solid #EEF2F6;
+    font-size: 0.84rem;
+    color: $ad-ink !important;
+    text-decoration: none !important;
+    b {
+        font-weight: 800;
+        text-align: end;
+    }
+    &:hover {
+        background: #F8FAFC;
+    }
+}
+.o_odo20_ad_bill_lbl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: #3B4652;
+    min-width: 0;
+    white-space: nowrap;
+}
+.o_odo20_ad_pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: $ad-muted;
+    background: #F1F5F9;
+    border-radius: 20px;
+    padding: 1px 9px;
+    white-space: nowrap;
+}
+.o_odo20_ad_bill_net {
+    background: var(--bsoft);
+    .o_odo20_ad_bill_lbl,
+    b {
+        color: var(--bink);
+    }
+    b {
+        font-size: 0.98rem;
+    }
+    .o_odo20_ad_dot {
+        background: var(--b);
+    }
+    &:hover {
+        background: var(--bsoft);
+    }
+}
+.o_odo20_ad_bill_paid {
+    .o_odo20_ad_dot { background: #2B8A3E; }
+    b { color: #2B8A3E; }
+}
+.o_odo20_ad_bill_unpaid {
+    .o_odo20_ad_dot { background: #F08C00; }
+    b { color: #D9480F; }
+}
+.o_odo20_ad_bill_draft {
+    .o_odo20_ad_dot { background: #ADB5BD; }
+    b { color: #6B7785; }
+}
+.o_odo20_ad_bill_foot {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--c) 80%, #000000), var(--c));
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 8px 14px;
+}
+.o_odo20_ad_bill_foot_t {
+    font-weight: 800;
+}
+.o_odo20_ad_bill_foot_eq {
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+.o_odo20_ad_bill_foot_v {
+    margin-inline-start: auto;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+// top customers: two lists (sales, returns) sharing the height of the card
+.o_odo20_ad_topc {
+    display: flex;
+    flex-direction: column;
+    .o_odo20_ad_card_head {
+        margin-bottom: 4px;
+    }
+}
+.o_odo20_ad_topc_blk {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    .o_odo20_ad_subtitle {
+        margin: 6px 0 6px;
+    }
+    & + .o_odo20_ad_topc_blk {
+        border-top: 1px dashed $ad-line;
+        margin-top: 6px;
+        padding-top: 4px;
+    }
+}
+.o_odo20_ad_topc_blk .o_odo20_ad_subtitle {
+    color: color-mix(in srgb, var(--c) 85%, #000000);
+}
+.o_odo20_ad_topc_list {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex: 1 1 auto;
+    gap: 8px;
+}
+.o_odo20_ad_topc_row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 9px;
+    color: $ad-ink !important;
+    text-decoration: none !important;
+    font-size: 0.82rem;
+    b {
+        font-weight: 800;
+    }
+    &:hover .o_odo20_ad_topc_name > span {
+        color: var(--c);
+    }
+}
+.o_odo20_ad_topc_rank {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 12%, #FFFFFF);
+}
+.o_odo20_ad_topc_main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    .o_odo20_ad_barrow_track {
+        height: 5px;
+    }
+}
+.o_odo20_ad_topc_name {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    > span {
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    small {
+        color: $ad-muted;
+        font-size: 0.7rem;
+        white-space: nowrap;
+    }
+}
+@media (max-width: 1200px) {
+    .o_odo20_ad_billrow {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 768px) {
+    .o_odo20_ad_bill_cols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+// ---------------- Odoo 20 has no Font Awesome: the "fa fa-..." classes of this page are drawn with Odoo's
+// Material Symbols font (ligatures), same names as in Odoo 17
+.o_odo20_ad .fa {
+    display: inline-block;
+    font-family: var(--icon-font-family, 'Material Symbols Outlined') !important;
+    font-style: normal;
+    font-weight: 400 !important;
+    font-size: 1.15em;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    vertical-align: -0.15em;
+    &::before {
+        display: inline-block;
+        text-rendering: geometricPrecision;
+        word-break: keep-all;
+    }
+}
+.o_odo20_ad .fa-arrow-down::before { content: "arrow_downward"; }
+.o_odo20_ad .fa-arrow-up::before { content: "arrow_upward"; }
+.o_odo20_ad .fa-balance-scale::before { content: "balance"; }
+.o_odo20_ad .fa-bar-chart::before { content: "bar_chart"; }
+.o_odo20_ad .fa-book::before { content: "book"; }
+.o_odo20_ad .fa-briefcase::before { content: "work"; }
+.o_odo20_ad .fa-building::before { content: "business"; }
+.o_odo20_ad .fa-circle-o-notch::before { content: "progress_activity"; }
+.o_odo20_ad .fa-clock-o::before { content: "schedule"; }
+.o_odo20_ad .fa-credit-card::before { content: "credit_card"; }
+.o_odo20_ad .fa-cubes::before { content: "inventory_2"; }
+.o_odo20_ad .fa-exchange::before { content: "swap_horiz"; }
+.o_odo20_ad .fa-exclamation-triangle::before { content: "warning"; }
+.o_odo20_ad .fa-file-text-o::before { content: "receipt_long"; }
+.o_odo20_ad .fa-info-circle::before { content: "info"; }
+.o_odo20_ad .fa-line-chart::before { content: "show_chart"; }
+.o_odo20_ad .fa-list::before { content: "format_list_bulleted"; }
+.o_odo20_ad .fa-list-alt::before { content: "list_alt"; }
+.o_odo20_ad .fa-money::before { content: "payments"; }
+.o_odo20_ad .fa-percent::before { content: "percent"; }
+.o_odo20_ad .fa-pie-chart::before { content: "pie_chart"; }
+.o_odo20_ad .fa-plus-circle::before { content: "add_circle"; }
+.o_odo20_ad .fa-refresh::before { content: "refresh"; }
+.o_odo20_ad .fa-reply::before { content: "reply"; }
+.o_odo20_ad .fa-shopping-bag::before { content: "shopping_bag"; }
+.o_odo20_ad .fa-sitemap::before { content: "account_tree"; }
+.o_odo20_ad .fa-th-list::before { content: "view_list"; }
+.o_odo20_ad .fa-trophy::before { content: "trophy"; }
+.o_odo20_ad .fa-truck::before { content: "local_shipping"; }
+.o_odo20_ad .fa-undo::before { content: "undo"; }
+.o_odo20_ad .fa-university::before { content: "account_balance"; }
+.o_odo20_ad .fa-users::before { content: "group"; }
+.o_odo20_ad .fa-spin { animation: o_odo20_ad_spin 1s linear infinite; }
+@keyframes o_odo20_ad_spin { to { transform: rotate(360deg); } }

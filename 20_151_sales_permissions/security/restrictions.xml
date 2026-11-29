@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Restrictions (ir.access without group = AND-ed for every user; portal users are not concerned):
+         101 no access to the section at all, 109 only his own documents (salesperson or creator) -->
+    <record id="restrict_sale_order_access" model="ir.access">
+        <field name="name">Permissions 101: sales section</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_151_sales_permissions.g_sale_access')) else [('id', '=', 0)]</field>
+    </record>
+    <record id="restrict_sale_line_access" model="ir.access">
+        <field name="name">Permissions 101: sales section (lines)</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_151_sales_permissions.g_sale_access')) else [('id', '=', 0)]</field>
+    </record>
+    <record id="restrict_sale_order_own" model="ir.access">
+        <field name="name">Permissions 109: own sales documents</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_151_sales_permissions.g_sale_all_docs')) else ['|', ('user_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="restrict_sale_line_own" model="ir.access">
+        <field name="name">Permissions 109: own sales documents (lines)</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_151_sales_permissions.g_sale_all_docs')) else ['|', ('order_id.user_id', '=', user.id), ('order_id.create_uid', '=', user.id)]</field>
+    </record>
+</odoo>

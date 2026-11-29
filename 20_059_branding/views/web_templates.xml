@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Browser tab: default title and icon (all pages: back end, login, portal) -->
+    <template id="layout_brand" inherit_id="web.layout" name="Skye: browser title and icon">
+        <xpath expr="//head/title" position="replace">
+            <title t-out="title or 'Skye'"/>
+        </xpath>
+        <xpath expr="//head/link[@rel='shortcut icon']" position="replace">
+            <link type="image/x-icon" rel="shortcut icon" t-att-href="x_icon or '/20_059_branding/static/img/favicon.ico'"/>
+            <link rel="icon" type="image/png" sizes="64x64" href="/20_059_branding/static/img/favicon.png"/>
+        </xpath>
+    </template>
+
+    <!-- Back end: browser bar colour, installable app (manifest) and home screen icon -->
+    <template id="webclient_bootstrap_brand" inherit_id="web.webclient_bootstrap" name="Skye: app icon and colour">
+        <xpath expr="//meta[@name='theme-color']" position="attributes">
+            <attribute name="content">#1971C2</attribute>
+        </xpath>
+        <xpath expr="//link[@rel='manifest']" position="attributes">
+            <attribute name="href">/20_059_branding/static/manifest.json</attribute>
+        </xpath>
+        <xpath expr="//link[@rel='apple-touch-icon']" position="attributes">
+            <attribute name="href">/20_059_branding/static/img/skye-icon-ios.png</attribute>
+        </xpath>
+    </template>
+
+    <!-- Login, sign-up and password reset pages: Skye logo and "Powered by Skye" -->
+    <template id="login_layout_brand" inherit_id="web.login_layout" name="Skye: login page">
+        <!-- Odoo 20: the company logo is shown only when the company has its own logo: the Skye logo always -->
+        <xpath expr="//img[contains(@t-attf-src, '/web/binary/company_logo')]/.." position="replace">
+            <div class="text-center pb-3 border-bottom mb-4">
+                <img src="/20_059_branding/static/img/skye_logo.png" alt="Skye" class="o_skye_login_logo"/>
+            </div>
+        </xpath>
+        <xpath expr="//a[@href='/web/database/manager']" position="replace"/>
+        <xpath expr="//a[@href='https://www.odoo.com?utm_source=db&amp;utm_medium=auth']" position="replace">
+            <a href="https://skyesystem.com" target="_blank" class="o_skye_powered">Powered by <span>Skye</span></a>
+        </xpath>
+    </template>
+
+    <!-- "Powered by …" in the portal and website footers -->
+    <template id="brand_promotion_message_brand" inherit_id="web.brand_promotion_message" name="Skye: powered by">
+        <xpath expr="//t[@t-set='odoo_logo']" position="replace">
+            <t t-set="odoo_logo">
+                <strong><a target="_blank" href="https://skyesystem.com">Skye</a></strong>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Portal document sidebar (invoices, quotations…) -->
+    <template id="portal_record_sidebar_brand" inherit_id="portal.portal_record_sidebar" name="Skye: portal sidebar">
+        <xpath expr="//a[contains(@href, 'utm_medium=portal')]" position="replace">
+            <a target="_blank" href="https://skyesystem.com" title="Skye"><img src="/20_059_branding/static/img/skye_logo.png" alt="Skye" height="22"/></a>
+        </xpath>
+    </template>
+</odoo>

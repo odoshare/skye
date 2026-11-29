@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Flags for the views: may the CURRENT user ...? (computed, not stored) -->
+    <record id="field_sale_order__x_odo20_can_sale_edit" model="ir.model.fields">
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="name">x_odo20_can_sale_edit</field>
+        <field name="field_description">Can sale_edit</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_151_sales_permissions.g_sale_edit')
+for rec in self:
+    rec['x_odo20_can_sale_edit'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_sale_order__x_odo20_can_sale_confirm" model="ir.model.fields">
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="name">x_odo20_can_sale_confirm</field>
+        <field name="field_description">Can sale_confirm</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_151_sales_permissions.g_sale_confirm')
+for rec in self:
+    rec['x_odo20_can_sale_confirm'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_sale_order__x_odo20_can_sale_send" model="ir.model.fields">
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="name">x_odo20_can_sale_send</field>
+        <field name="field_description">Can sale_send</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_151_sales_permissions.g_sale_send')
+for rec in self:
+    rec['x_odo20_can_sale_send'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_sale_order__x_odo20_can_sale_invoice" model="ir.model.fields">
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="name">x_odo20_can_sale_invoice</field>
+        <field name="field_description">Can sale_invoice</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_151_sales_permissions.g_sale_invoice')
+for rec in self:
+    rec['x_odo20_can_sale_invoice'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_sale_order__x_odo20_can_sale_cancel" model="ir.model.fields">
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="name">x_odo20_can_sale_cancel</field>
+        <field name="field_description">Can sale_cancel</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_151_sales_permissions.g_sale_cancel')
+for rec in self:
+    rec['x_odo20_can_sale_cancel'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_sale_order__x_odo20_can_sale_edit_confirmed" model="ir.model.fields">
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="name">x_odo20_can_sale_edit_confirmed</field>
+        <field name="field_description">Can sale_edit_confirmed</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_151_sales_permissions.g_sale_edit_confirmed')
+for rec in self:
+    rec['x_odo20_can_sale_edit_confirmed'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_sale_order__x_odo20_can_sale_draft" model="ir.model.fields">
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="name">x_odo20_can_sale_draft</field>
+        <field name="field_description">Can sale_draft</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_151_sales_permissions.g_sale_draft')
+for rec in self:
+    rec['x_odo20_can_sale_draft'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_sale_order__x_odo20_can_sale_price" model="ir.model.fields">
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="name">x_odo20_can_sale_price</field>
+        <field name="field_description">Can sale_price</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_151_sales_permissions.g_sale_price')
+for rec in self:
+    rec['x_odo20_can_sale_price'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_sale_order__x_odo20_can_sale_discount" model="ir.model.fields">
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="name">x_odo20_can_sale_discount</field>
+        <field name="field_description">Can sale_discount</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_151_sales_permissions.g_sale_discount')
+for rec in self:
+    rec['x_odo20_can_sale_discount'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_sale_order__x_odo20_can_sale_tax" model="ir.model.fields">
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="name">x_odo20_can_sale_tax</field>
+        <field name="field_description">Can sale_tax</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_151_sales_permissions.g_sale_tax')
+for rec in self:
+    rec['x_odo20_can_sale_tax'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_sale_order__x_odo20_can_sale_pl_show" model="ir.model.fields">
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="name">x_odo20_can_sale_pl_show</field>
+        <field name="field_description">Can sale_pl_show</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_151_sales_permissions.g_sale_pl_show')
+for rec in self:
+    rec['x_odo20_can_sale_pl_show'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_sale_order__x_odo20_can_sale_pl_change" model="ir.model.fields">
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="name">x_odo20_can_sale_pl_change</field>
+        <field name="field_description">Can sale_pl_change</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_151_sales_permissions.g_sale_pl_change')
+for rec in self:
+    rec['x_odo20_can_sale_pl_change'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+</odoo>

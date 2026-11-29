@@ -1,0 +1,279 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_076_subscription
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-22 04:30+0000\n"
+"PO-Revision-Date: 2026-11-22 04:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_076_subscription
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid ""
+"\"Renew Subscription\" adds a new period (a month, 6 months or a year) "
+"starting the day after the current end date, or from today if the "
+"subscription has expired. For \"Specific date\", edit the end date directly."
+msgstr ""
+"«تجديد الاشتراك» يضيف مدة جديدة (شهراً أو 6 أشهر أو سنة) تبدأ في اليوم "
+"التالي لتاريخ الانتهاء الحالي، أو من اليوم إذا كان الاشتراك منتهياً. وفي "
+"حالة «تاريخ محدد» عدّل تاريخ الانتهاء مباشرةً."
+
+#. module: 20_076_subscription
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid ""
+"\"Technical support\" appears in the top bar, with the WhatsApp icon, before"
+" \"Subscription end\", for all users; clicking it opens this link (for "
+"example the invitation link of the WhatsApp group) in a new tab. Empty: it "
+"is not shown."
+msgstr ""
+"تظهر عبارة «الدعم الفني» بأيقونة واتساب في الشريط العلوي قبل «نهاية "
+"الاشتراك» لجميع المستخدمين، وعند الضغط عليها يُفتح هذا الرابط (مثل رابط "
+"الدعوة لمجموعة واتساب) في تبويب جديد. إذا تُرك فارغاً لا تظهر."
+
+#. module: 20_076_subscription
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid ""
+"A new period will be added after the current end date (or from today if it "
+"has expired). Do you want to continue?"
+msgstr ""
+"سيُضاف إلى الاشتراك مدة جديدة بعد تاريخ الانتهاء الحالي (أو من اليوم إذا كان"
+" منتهياً). هل تريد المتابعة؟"
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_contact
+msgid "Contact details for renewal"
+msgstr "بيانات التواصل للتجديد"
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_days_left
+msgid "Days Left"
+msgstr "الأيام المتبقية"
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_end_date
+msgid "End Date"
+msgstr "تاريخ الانتهاء"
+
+#. module: 20_076_subscription
+#: model:ir.actions.server,name:20_076_subscription.action_guard_uninstall
+#: model:ir.actions.server,name:20_076_subscription.action_i18n_apply_lang
+#: model:ir.actions.server,name:20_076_subscription.action_i18n_lang_activated
+#: model:ir.actions.server,name:20_076_subscription.action_i18n_module_meta
+#: model:ir.actions.server,name:20_076_subscription.action_lang_activated
+#: model:ir.actions.server,name:20_076_subscription.action_period_changed
+msgid "Execute Code"
+msgstr "تنفيذ الكود"
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_expired_message
+msgid "Expiry message"
+msgstr "رسالة انتهاء الاشتراك"
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_unset_message
+msgid "Message when the subscription is not set"
+msgstr "رسالة عدم تحديد الاشتراك"
+
+#. module: 20_076_subscription
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_warning_days
+msgid "Notice before the end (days)"
+msgstr "بدء التنبيه قبل الانتهاء (يوماً)"
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_warning_message
+msgid "Notice message before the end"
+msgstr "رسالة التنبيه قبل الانتهاء"
+
+#. module: 20_076_subscription
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid "Period"
+msgstr "المدة"
+
+#. module: 20_076_subscription
+#: model:ir.actions.server,name:20_076_subscription.action_renew
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid "Renew Subscription"
+msgstr "تجديد الاشتراك"
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_start_date
+msgid "Start Date"
+msgstr "تاريخ البداية"
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_status
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid "Status"
+msgstr "الحالة"
+
+#. module: 20_076_subscription
+#: model:res.groups,name:20_076_subscription.group_subscription_manager
+msgid "Subscription Manager"
+msgstr "مدير الاشتراك"
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_period
+msgid "Subscription Period"
+msgstr "مدة الاشتراك"
+
+#. module: 20_076_subscription
+#: model:ir.actions.act_window,name:20_076_subscription.action_subscription
+#: model:ir.model,name:20_076_subscription.model_x_odo20_subscription
+#: model:ir.ui.menu,name:20_076_subscription.menu_subscription
+#: model:x_odo20_subscription,x_name:20_076_subscription.subscription_main
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid "System Subscription"
+msgstr "اشتراك النظام"
+
+#. module: 20_076_subscription
+#: model:base.automation,name:20_076_subscription.rule_guard_group_users
+#: model:ir.actions.server,name:20_076_subscription.action_guard_group_users
+msgid ""
+"System subscription: changing the members of the Subscription Manager group"
+msgstr "اشتراك النظام: تعديل أعضاء مجموعة مدير الاشتراك"
+
+#. module: 20_076_subscription
+#: model:base.automation,name:20_076_subscription.rule_period_changed
+msgid "System subscription: compute the end date"
+msgstr "اشتراك النظام: حساب تاريخ الانتهاء"
+
+#. module: 20_076_subscription
+#: model:ir.actions.server,name:20_076_subscription.action_compute_status
+msgid "System subscription: compute the status"
+msgstr "اشتراك النظام: حساب الحالة"
+
+#. module: 20_076_subscription
+#: model:ir.actions.server,name:20_076_subscription.action_ensure_subscription
+msgid "System subscription: create the subscription record"
+msgstr "اشتراك النظام: إنشاء سجل الاشتراك"
+
+#. module: 20_076_subscription
+#: model:base.automation,name:20_076_subscription.rule_guard_user_group
+#: model:ir.actions.server,name:20_076_subscription.action_guard_user_group
+msgid ""
+"System subscription: granting the Subscription Manager group from the user "
+"form"
+msgstr "اشتراك النظام: منح مجموعة مدير الاشتراك من نموذج المستخدم"
+
+#. module: 20_076_subscription
+#: model:base.automation,name:20_076_subscription.rule_lang_activated
+msgid "System subscription: language activated"
+msgstr "اشتراك النظام: تفعيل لغة"
+
+#. module: 20_076_subscription
+#: model:base.automation,name:20_076_subscription.rule_guard_uninstall
+msgid "System subscription: prevent uninstalling the module"
+msgstr "اشتراك النظام: منع إزالة الوحدة"
+
+#. module: 20_076_subscription
+#: model:ir.actions.server,name:20_076_subscription.action_assign_manager
+msgid "System subscription: set the subscription manager"
+msgstr "اشتراك النظام: تعيين مدير الاشتراك"
+
+#. module: 20_076_subscription
+#: model:ir.actions.server,name:20_076_subscription.cron_status_ir_actions_server
+msgid "System subscription: update the status"
+msgstr "اشتراك النظام: تحديث الحالة"
+
+#. module: 20_076_subscription
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid "Technical support"
+msgstr "الدعم الفني"
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_support_link
+msgid "Technical support link (WhatsApp group)"
+msgstr "رابط الدعم الفني (مجموعة واتساب)"
+
+#. module: 20_076_subscription
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid ""
+"The subscription is not set yet: users (other than administrators) cannot "
+"use the system until the \"Start Date\" is set, or the \"End Date\" for "
+"\"Specific date\"."
+msgstr ""
+"لم يُحدَّد الاشتراك بعد: المستخدمون (غير مديري النظام) لا يستطيعون استخدام "
+"النظام حتى يُحدَّد «تاريخ البداية»، أو «تاريخ الانتهاء» في حالة «تاريخ "
+"محدد»."
+
+#. module: 20_076_subscription
+#: model:ir.model.fields,field_description:20_076_subscription.sub_field_x_today
+msgid "Today (server date)"
+msgstr "تاريخ اليوم حسب الخادم"
+
+#. module: 20_076_subscription
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid "Use {date} for the end date"
+msgstr "يمكن استخدام {date} لتاريخ الانتهاء"
+
+#. module: 20_076_subscription
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid "Use {date} for the end date and {days} for the time left"
+msgstr "يمكن استخدام {date} لتاريخ الانتهاء و {days} للمدة المتبقية"
+
+#. module: 20_076_subscription
+#: model_terms:ir.ui.view,arch_db:20_076_subscription.view_subscription_form
+msgid ""
+"Users (Access Rights and ordinary users) see the notice during the set "
+"period before the end; once closed, it comes back only after 24 hours. After"
+" the end, or while the subscription is not set, they only see the blocking "
+"message and cannot use the system. Administrators see a side notice and use "
+"the system normally."
+msgstr ""
+"يظهر التنبيه للمستخدمين (حقوق الوصول والمستخدم العادي) خلال المدة المحددة "
+"قبل الانتهاء، وإذا أُغلق لا يظهر مرة أخرى إلا بعد 24 ساعة. وبعد الانتهاء، أو"
+" ما دام الاشتراك غير محدد، تظهر لهم رسالة الحجب فقط، ولا يستطيعون استخدام "
+"النظام. أما مديرو النظام فيرون تنبيهاً جانبياً، ويستخدمون النظام كالمعتاد."
+
+#. module: 20_076_subscription
+#: model:ir.actions.server,name:20_076_subscription.action_i18n_selections
+msgid "20_076_subscription: Arabic selection labels"
+msgstr "20_076_subscription: ترجمة خيارات الاختيار إلى العربية"
+
+#. module: 20_076_subscription
+#: model:ir.actions.server,name:20_076_subscription.action_i18n_apply
+msgid "20_076_subscription: apply the Arabic translations"
+msgstr "20_076_subscription: تطبيق الترجمة العربية"
+
+#. module: 20_076_subscription
+#: model:base.automation,name:20_076_subscription.rule_i18n_lang_activated
+msgid "20_076_subscription: language activated"
+msgstr "20_076_subscription: تفعيل لغة"
+
+#. module: 20_076_subscription
+#: model:base.automation,name:20_076_subscription.rule_i18n_module_meta
+msgid "20_076_subscription: module name and summary"
+msgstr "20_076_subscription: اسم الوحدة ووصفها"
+
+#. module: 20_076_subscription
+#: model:ir.module.module,shortdesc:base.module_odo20_subscription
+msgid "System Subscription"
+msgstr "اشتراك النظام"
+
+#. module: 20_076_subscription
+#: model:ir.module.module,summary:base.module_odo20_subscription
+msgid ""
+"Subscription end date (monthly, 6 months, yearly or a set date): notice "
+"during the last month, full lock for non-administrators after expiry"
+msgstr ""
+"تاريخ انتهاء الاشتراك (شهري أو 6 أشهر أو سنوي أو تاريخ محدد): تنبيه خلال "
+"الشهر الأخير، وقفل كامل لغير مديري النظام بعد الانتهاء"

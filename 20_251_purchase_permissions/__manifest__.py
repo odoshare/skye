@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+{
+    'name': '251 · Permissions: Purchases',
+    'summary': 'Permissions tab "Purchases": access, create, edit, confirm, approve, cancel, delete, own documents, price, discount, taxes, vendor prices',
+    'description': 'Numbered permissions 201-219 of the Purchases section, enforced on the server (rules and restrictions).',
+    'author': 'OdoShare company',
+    'website': 'https://odoshare.com',
+    'support': 'info@odoshare.com',
+    'license': 'LGPL-3',
+    'category': 'Skye/Sections',
+    'version': '20.0.1.3.1',
+    'depends': ['20_001_base', '20_002_permissions', 'purchase'],
+    'data': [
+        'security/groups.xml',
+        'data/catalog.xml',
+        'data/flags.xml',
+        'security/restrictions.xml',
+        'views/users_page.xml',
+        'views/purchase_views.xml',
+        'data/rules.xml',
+        'data/cleanup.xml',
+    ],
+    'installable': True,
+    'application': False,
+}

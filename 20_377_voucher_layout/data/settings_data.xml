@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Default settings record (all companies); created once, kept on update -->
+    <record id="action_ensure_settings" model="ir.actions.server">
+        <field name="name">Voucher settings: create the settings record</field>
+        <field name="model_id" ref="model_x_odo20_voucher_settings"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.ref('20_377_voucher_layout.voucher_settings_default', raise_if_not_found=False):
+    rec = env['x_odo20_voucher_settings'].sudo().create({
+        'x_name': 'Voucher Settings',
+        'x_color_in': '#2F9E44',
+        'x_color_out': '#E03131',
+        'x_color_transfer': '#7048E8',
+        'x_label_scale': '0',
+        'x_font_scale': '0',
+        'x_show_invoices': True,
+        'x_show_signatures': True,
+        'x_show_print_button': True,
+        'x_direction': 'rtl',
+    })
+    env['ir.model.data'].sudo().create({
+        'module': '20_377_voucher_layout', 'name': 'voucher_settings_default',
+        'model': 'x_odo20_voucher_settings', 'res_id': rec.id, 'noupdate': True,
+    })
+    langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+    if langs:
+        rec.update_field_translations('x_name', dict((code, 'إعدادات السندات') for code in langs))
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_ensure_settings')]"/>
+</odoo>

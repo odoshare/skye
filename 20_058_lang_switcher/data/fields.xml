@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Labels in Arabic / English (selection labels of a manual field cannot be translated by an imported module).
+         Flag of the language in the top-bar menu: automatic (by language code), a built-in flag
+         (static/src/img/<code>.svg), the image of the language form (Odoo's own "flag_image"), or none. -->
+    <record id="field_res_lang__x_odo20_flag" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_lang"/>
+        <field name="name">x_odo20_flag</field>
+        <field name="field_description">Flag in the language menu</field>
+        <field name="help">Flag shown for this language in the language menu of the top bar. Automatic: Arabic = Saudi Arabia, English (US) = United States, English (UK) = United Kingdom, and the country of the language code for the others. "Image of this language" uses the image in the round box at the top of this form.</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('auto', 'تلقائي (حسب رمز اللغة) / Automatic (by language code)'), ('image', 'صورة هذه اللغة (الدائرة أعلى النموذج) / Image of this language'), ('none', 'بدون علم (يظهر الرمز) / No flag (show the code)'), ('sa', 'السعودية / Saudi Arabia'), ('eg', 'مصر / Egypt'), ('ae', 'الإمارات / United Arab Emirates'), ('kw', 'الكويت / Kuwait'), ('qa', 'قطر / Qatar'), ('bh', 'البحرين / Bahrain'), ('om', 'عُمان / Oman'), ('jo', 'الأردن / Jordan'), ('iq', 'العراق / Iraq'), ('sy', 'سوريا / Syria'), ('lb', 'لبنان / Lebanon'), ('ps', 'فلسطين / Palestine'), ('ye', 'اليمن / Yemen'), ('sd', 'السودان / Sudan'), ('ly', 'ليبيا / Libya'), ('tn', 'تونس / Tunisia'), ('dz', 'الجزائر / Algeria'), ('ma', 'المغرب / Morocco'), ('us', 'الولايات المتحدة / United States'), ('gb', 'المملكة المتحدة / United Kingdom'), ('au', 'أستراليا / Australia'), ('ca', 'كندا / Canada'), ('in', 'الهند / India'), ('fr', 'فرنسا / France'), ('de', 'ألمانيا / Germany'), ('es', 'إسبانيا / Spain'), ('it', 'إيطاليا / Italy'), ('tr', 'تركيا / Turkey'), ('pk', 'باكستان / Pakistan')]</field>
+        <field name="state">manual</field>
+    </record>
+</odoo>

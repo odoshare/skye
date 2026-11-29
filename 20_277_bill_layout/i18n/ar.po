@@ -1,0 +1,184 @@
+#. module: 20_277_bill_layout
+#: model:ir.actions.server,name:20_277_bill_layout.action_ensure_settings
+msgid "Purchase invoice settings: create the settings record"
+msgstr "إعدادات فاتورة المشتريات: إنشاء سجل الإعدادات"
+
+#. module: 20_277_bill_layout
+#: model:ir.model,name:20_277_bill_layout.model_x_20_277_bill_layout_settings
+msgid "Purchase Invoice Settings"
+msgstr "إعدادات فاتورة المشتريات"
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,field_description:20_277_bill_layout.field_x_name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,field_description:20_277_bill_layout.field_x_company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,field_description:20_277_bill_layout.field_x_color
+msgid "Main Colour"
+msgstr "اللون الأساسي"
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,field_description:20_277_bill_layout.field_x_terms
+msgid "Terms and Conditions (centred)"
+msgstr "البنود والشروط (في الوسط)"
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,field_description:20_277_bill_layout.field_x_font_scale
+msgid "Content Scale"
+msgstr "تكبير المحتوى"
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,field_description:20_277_bill_layout.field_x_label_scale
+msgid "Label Scale"
+msgstr "تكبير العناوين"
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,field_description:20_277_bill_layout.field_x_terms_ar
+msgid "Terms and Conditions in Arabic"
+msgstr "البنود والشروط بالعربية"
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,field_description:20_277_bill_layout.field_x_terms_en
+msgid "Terms and Conditions in English"
+msgstr "البنود والشروط بالإنجليزية"
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,field_description:20_277_bill_layout.field_x_show_print_button
+msgid "Blue Print button in purchase invoices"
+msgstr "زر الطباعة الأزرق في فواتير المشتريات"
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,help:20_277_bill_layout.field_x_show_print_button
+msgid "Shows a blue \"Print\" button in purchase invoices and purchase returns, which prints this design (Purchase Invoice 1) directly."
+msgstr "يُظهر زر «طباعة» أزرق في فواتير ومرتجعات المشتريات يطبع هذا التصميم (فاتورة مشتريات 1) مباشرة."
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,field_description:20_277_bill_layout.field_x_direction
+msgid "Direction of the Print button"
+msgstr "اتجاه زر الطباعة"
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,help:20_277_bill_layout.field_x_direction
+msgid "R: right to left (Purchase Invoice 1 R). L: left to right (Purchase Invoice 1 L). Used by the blue Print button. Both are always in the \"Invoices\" menu of purchase invoices."
+msgstr "R: من اليمين إلى اليسار (فاتورة مشتريات 1 R). L: من اليسار إلى اليمين (فاتورة مشتريات 1 L). يستخدمه زر الطباعة الأزرق. والاثنان دائماً في قائمة «الفواتير» لفواتير المشتريات."
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,field_description:20_277_bill_layout.field_move_x_odo20_show_print_p1
+msgid "Show the blue Print button (Purchase Invoice 1)"
+msgstr "إظهار زر الطباعة الأزرق (فاتورة مشتريات 1)"
+
+#. module: 20_277_bill_layout
+#: model:ir.model.fields,field_description:20_277_bill_layout.field_move_x_odo20_print_p1_ltr
+msgid "Blue Print button prints L (Purchase Invoice 1)"
+msgstr "زر الطباعة الأزرق يطبع L (فاتورة مشتريات 1)"
+
+#. module: 20_277_bill_layout
+#: model:ir.actions.act_window,name:20_277_bill_layout.action_x_20_277_bill_layout_settings
+msgid "Purchase Invoice Settings"
+msgstr "إعدادات فاتورة المشتريات"
+
+#. module: 20_277_bill_layout
+#: model:ir.ui.menu,name:20_277_bill_layout.menu_x_20_277_bill_layout_settings
+msgid "Purchase Invoice Settings"
+msgstr "إعدادات فاتورة المشتريات"
+
+#. module: 20_277_bill_layout
+#: model:ir.actions.report,name:20_277_bill_layout.action_report_purchase_invoice
+msgid "Purchase Invoice 1 R"
+msgstr "فاتورة مشتريات 1 R"
+
+#. module: 20_277_bill_layout
+#: model:ir.actions.report,name:20_277_bill_layout.action_report_purchase_invoice_l
+msgid "Purchase Invoice 1 L"
+msgstr "فاتورة مشتريات 1 L"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_move_form_print_p1
+msgid "Print"
+msgstr "طباعة"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_in_invoice_bill_tree_source
+msgid "Source Document"
+msgstr "المستند المصدر"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Purchase Invoice Settings"
+msgstr "إعدادات فاتورة المشتريات"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Design \"Purchase Invoice 1\""
+msgstr "تصميم «فاتورة مشتريات 1»"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Purchase Invoice 1 R"
+msgstr "فاتورة مشتريات 1 R"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Purchase Invoice 1 L"
+msgstr "فاتورة مشتريات 1 L"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Colour"
+msgstr "اللون"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "No enlargement"
+msgstr "بدون تكبير"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Colour of the title bar, the table header and the total. If left empty, the blue of the purchases is used."
+msgstr "لون شريط العنوان ورأس الجدول والإجمالي. إذا تُرك فارغاً يُستخدم أزرق المشتريات."
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Company"
+msgstr "الشركة"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "All companies"
+msgstr "كل الشركات"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Printing"
+msgstr "الطباعة"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Terms and Conditions"
+msgstr "البنود والشروط"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Fixed texts shown on all purchase invoices below the vendor and company boxes. Each box can hold several lines; leave a box empty if it is not needed."
+msgstr "نصوص ثابتة تظهر في كل فواتير المشتريات تحت مربعي المورد والشركة. كل خانة تقبل عدة أسطر؛ اترك الخانة فارغة إذا لم تكن مطلوبة."
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Text shown first, centred on the page."
+msgstr "نص يظهر أولاً في وسط الصفحة."
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Arabic text, shown after the centred text, full width, right to left."
+msgstr "نص عربي يظهر بعد النص الأوسط بعرض الصفحة من اليمين إلى اليسار."
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "English text, shown last, full width, left to right."
+msgstr "نص إنجليزي يظهر في الآخر بعرض الصفحة من اليسار إلى اليمين."

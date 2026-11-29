@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Custom model holding the purchase invoice print settings (data-only, no Python) -->
+    <record id="model_x_20_277_bill_layout_settings" model="ir.model">
+        <field name="name">Purchase Invoice Settings</field>
+        <field name="model">x_20_277_bill_layout_settings</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Name</field>
+        <field name="ttype">char</field>
+        <field name="translate" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_company_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="name">x_company_id</field>
+        <field name="field_description">Company</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.company</field>
+        <field name="on_delete">cascade</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_color" model="ir.model.fields">
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="name">x_color</field>
+        <field name="field_description">Main Colour</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+
+
+    <record id="field_x_terms" model="ir.model.fields">
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="name">x_terms</field>
+        <field name="field_description">Terms and Conditions (centred)</field>
+        <field name="ttype">text</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_font_scale" model="ir.model.fields">
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="name">x_font_scale</field>
+        <field name="field_description">Content Scale</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('0', 'No enlargement'), ('5', '5%'), ('10', '10%'), ('15', '15%'), ('20', '20%'), ('25', '25%'), ('30', '30%'), ('35', '35%'), ('40', '40%'), ('45', '45%'), ('50', '50%')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_label_scale" model="ir.model.fields">
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="name">x_label_scale</field>
+        <field name="field_description">Label Scale</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('0', 'No enlargement'), ('5', '5%'), ('10', '10%'), ('15', '15%'), ('20', '20%'), ('25', '25%'), ('30', '30%'), ('35', '35%'), ('40', '40%'), ('45', '45%'), ('50', '50%')]</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_terms_ar" model="ir.model.fields">
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="name">x_terms_ar</field>
+        <field name="field_description">Terms and Conditions in Arabic</field>
+        <field name="ttype">text</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_terms_en" model="ir.model.fields">
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="name">x_terms_en</field>
+        <field name="field_description">Terms and Conditions in English</field>
+        <field name="ttype">text</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_show_print_button" model="ir.model.fields">
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="name">x_show_print_button</field>
+        <field name="field_description">Blue Print button in purchase invoices</field>
+        <field name="help">Shows a blue "Print" button in purchase invoices and purchase returns, which prints this design (Purchase Invoice 1) directly.</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_direction" model="ir.model.fields">
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="name">x_direction</field>
+        <field name="field_description">Direction of the Print button</field>
+        <field name="help">R: right to left (Purchase Invoice 1 R). L: left to right (Purchase Invoice 1 L). Used by the blue Print button. Both are always in the "Invoices" menu of purchase invoices.</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('rtl', 'R - right to left'), ('ltr', 'L - left to right')]</field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- Vendor bills: the blue Print button is shown (option of the settings, read on every display) -->
+    <record id="field_move_x_odo20_show_print_p1" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_show_print_p1</field>
+        <field name="field_description">Show the blue Print button (Purchase Invoice 1)</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="compute"><![CDATA[
+Cfg = self.env['x_20_277_bill_layout_settings'].sudo()
+for rec in self:
+    company = rec.company_id.id or self.env.company.id
+    cfg = Cfg.search([('x_company_id', '=', company)], limit=1) or Cfg.search([('x_company_id', '=', False)], limit=1)
+    rec['x_odo20_show_print_p1'] = bool(cfg.x_show_print_button)
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <!-- Vendor bills: the blue Print button prints the L version (direction of the settings) -->
+    <record id="field_move_x_odo20_print_p1_ltr" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_print_p1_ltr</field>
+        <field name="field_description">Blue Print button prints L (Purchase Invoice 1)</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="compute"><![CDATA[
+Cfg = self.env['x_20_277_bill_layout_settings'].sudo()
+for rec in self:
+    company = rec.company_id.id or self.env.company.id
+    cfg = Cfg.search([('x_company_id', '=', company)], limit=1) or Cfg.search([('x_company_id', '=', False)], limit=1)
+    rec['x_odo20_print_p1_ltr'] = cfg.x_direction == 'ltr'
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="access_x_20_277_bill_layout_settings_manager" model="ir.access">
+        <field name="name">x_20_277_bill_layout_settings manager</field>
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="group_id" ref="account.group_account_manager"/>
+        <field name="operation">crud</field>
+    </record>
+    <record id="access_x_20_277_bill_layout_settings_user" model="ir.access">
+        <field name="name">x_20_277_bill_layout_settings user</field>
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">r</field>
+    </record>
+</odoo>

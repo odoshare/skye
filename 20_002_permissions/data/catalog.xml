@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Used by every section module (odo20_perm_*):
+           env.ref('20_002_permissions.action_apply_catalog').with_context(
+               odo20_perm_module='20_151_sales_permissions', odo20_perm_specs=SPECS).sudo().run()
+         SPECS: [(number, code, section, level, Arabic label, English label, probe), ...]; the hidden group of each
+         permission is <module>.g_<code>; probe = "model:operation" = the usual Odoo right that gives the
+         permission by default (see data/sync_groups.xml). A NEW permission is ticked at once for the users whose
+         permissions are already enabled and who have its usual Odoo right, so installing a section changes nothing. Number, label, section and group are refreshed on every update;
+         "Type" (general / custom) is set only when the permission is created and "Hide" is never changed
+         (both are the administrator's choices). Then all users are synchronised. -->
+    <record id="action_apply_catalog" model="ir.actions.server">
+        <field name="name">Permissions: apply the permissions of a section</field>
+        <field name="model_id" ref="model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+module = env.context.get('odo20_perm_module')
+specs = env.context.get('odo20_perm_specs') or []
+Perm = env['x_odo20_perm'].sudo().with_context(lang='en_US', active_test=False)
+ar_langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+def has_right(u, probe):
+    if not probe:
+        return True
+    if probe.startswith('group:'):
+        return u.has_group(probe[6:])
+    model, op = probe.split(':')
+    if model not in env:
+        return False
+    return env[model].with_user(u).has_access(op)
+enabled_users = env['res.users'].sudo().with_context(active_test=False).search([('share', '=', False), ('x_odo20_perm_enabled', '=', True)])
+created = env['x_odo20_perm']
+for spec in specs:
+    number, code, section, level, label, label_en = spec[:6]
+    probe = spec[6] if len(spec) > 6 else False
+    vals = {
+        'x_name': '%s - %s' % (number, label_en),
+        'x_number': number,
+        'x_label': label_en,
+        'x_section': section,
+        'x_group_id': env.ref('%s.g_%s' % (module, code)).id,
+        'x_probe': probe,
+    }
+    p = Perm.search([('x_code', '=', code)], limit=1)
+    if p:
+        changed = {}
+        for k, v in vals.items():
+            cur = p[k].id if k == 'x_group_id' else p[k]
+            if cur != v:
+                changed[k] = v
+        if changed:
+            p.write(changed)
+    else:
+        vals.update({'x_code': code, 'x_level': level, 'x_hidden': False})
+        p = Perm.create(vals)
+        created |= p
+    if ar_langs:
+        p.update_field_translations('x_name', dict((c, '%s - %s' % (number, label)) for c in ar_langs))
+        p.update_field_translations('x_label', dict((c, label) for c in ar_langs))
+# users whose permissions are enabled: each section is prepared ONCE with EVERY permission ticked (the administrator
+# then unticks what the user must not do; permissions marked never-automatic, probe none:none, stay unticked)
+# (also users enabled before this section, or before the automatic ticks existed); a section already prepared
+# is never filled again, so what the administrator unticked stays unticked. New permissions of a prepared
+# section are ticked the same way (only the new ones).
+sections = list(set(spec[2] for spec in specs))
+for u in enabled_users:
+    done = set(filter(None, (u.x_odo20_perm_sections or '').split(',')))
+    add = env['x_odo20_perm']
+    for sec in sections:
+        sec_perms = Perm.search([('x_section', '=', sec)])
+        if sec not in done:
+            # a section where the user already has ticks (set up before this rule existed) is left as it is
+            if not (u.x_odo20_perm_ids & sec_perms):
+                add |= sec_perms.filtered(lambda p: p.x_probe != 'none:none')
+            done.add(sec)
+        else:
+            add |= sec_perms.filtered(lambda p: p.id in created.ids and p.x_probe != 'none:none')
+    vals = {'x_odo20_perm_sections': ','.join(sorted(done))}
+    if add:
+        vals['x_odo20_perm_ids'] = [(4, p.id) for p in add]
+    u.write(vals)
+# permissions of these sections that are not in the list any more (split / renamed) are removed
+codes = [spec[1] for spec in specs]
+Perm.search([('x_section', 'in', sections), ('x_code', 'not in', codes)]).unlink()
+env.ref('20_002_permissions.action_sync_all_users').sudo().run()
+]]></field>
+    </record>
+
+    <!-- The single settings record (created once, never overwritten) -->
+    <record id="action_ensure_settings" model="ir.actions.server">
+        <field name="name">Permissions: settings record</field>
+        <field name="model_id" ref="model_x_odo20_perm_settings"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+s = env.ref('20_002_permissions.perm_settings', raise_if_not_found=False)
+if not s:
+    s = env['x_odo20_perm_settings'].sudo().with_context(lang='en_US').create({'x_name': 'Permission Settings', 'x_ar_scope': 'general'})
+    env['ir.model.data'].sudo().create({
+        'module': '20_002_permissions', 'name': 'perm_settings',
+        'model': 'x_odo20_perm_settings', 'res_id': s.id, 'noupdate': True,
+    })
+ar_langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+if ar_langs:
+    s.sudo().update_field_translations('x_name', dict((c, 'إعدادات الصلاحيات') for c in ar_langs))
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_ensure_settings')]"/>
+
+    <!-- On update of this base module: re-apply the sections already installed (their action_catalog), so the
+         enabled users get the default ticks of the sections not prepared yet without re-importing each tab -->
+    <record id="action_apply_installed_sections" model="ir.actions.server">
+        <field name="name">Permissions: apply the installed sections</field>
+        <field name="model_id" ref="model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+for d in env['ir.model.data'].sudo().search([('module', '=like', '20\\_%\\_permissions'), ('name', '=', 'action_catalog'), ('model', '=', 'ir.actions.server')]):
+    env['ir.actions.server'].sudo().browse(d.res_id).exists().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_apply_installed_sections')]"/>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "Powered by Odoo" at the bottom of the e-mails sent by the program -->
+    <template id="mail_notification_layout_brand" inherit_id="mail.mail_notification_layout" name="Skye: e-mail footer">
+        <xpath expr="//a[@href='https://www.odoo.com?utm_source=db&amp;utm_medium=email']" position="replace">
+            <a target="_blank" href="https://skyesystem.com" t-att-style="'color: ' + (company.email_secondary_color or '#1971C2') + ';'">Skye</a>
+        </xpath>
+    </template>
+
+    <template id="mail_notification_light_brand" inherit_id="mail.mail_notification_light" name="Skye: e-mail footer (light)">
+        <xpath expr="//a[@href='https://www.odoo.com?utm_source=db&amp;utm_medium=email']" position="replace">
+            <a target="_blank" href="https://skyesystem.com" t-att-style="'color: ' + (company.email_secondary_color or '#1971C2') + ';'">Skye</a>
+        </xpath>
+    </template>
+</odoo>

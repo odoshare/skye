@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 604: without it the user sees only his own customers (AND-ed for every user; portal users not concerned;
+         the other partners - companies, contacts, users, the other kind - are not concerned) -->
+    <record id="restrict_customer_own" model="ir.access">
+        <field name="name">Permissions 604: own customers</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_326_customer_permissions.g_cust_all')) else ['|', '|', ('customer_rank', '=', 0), ('user_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+    </record>
+</odoo>

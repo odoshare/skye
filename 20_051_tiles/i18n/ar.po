@@ -1,0 +1,112 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_051_tiles
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_051_tiles
+#: model:ir.actions.server,name:20_051_tiles.action_server_default_tiles
+msgid "Skye tiles: create the default tiles"
+msgstr "مربعات سكاي: إنشاء المربعات الافتراضية"
+
+#. module: 20_051_tiles
+#: model:ir.actions.server,name:20_051_tiles.action_app_installed
+msgid "Skye tiles: app installed"
+msgstr "مربعات سكاي: تثبيت تطبيق"
+
+#. module: 20_051_tiles
+#: model:ir.actions.server,name:20_051_tiles.action_lang_activated
+msgid "Skye tiles: language activated"
+msgstr "مربعات سكاي: تفعيل لغة"
+
+#. module: 20_051_tiles
+#: model:ir.model,name:20_051_tiles.model_x_odo20_tile
+msgid "Interface Shortcuts"
+msgstr "اختصارات الواجهة"
+
+#. module: 20_051_tiles
+#: model:ir.model.fields,field_description:20_051_tiles.tile_field_x_name
+msgid "Title"
+msgstr "العنوان"
+
+#. module: 20_051_tiles
+#: model:ir.model.fields,field_description:20_051_tiles.tile_field_x_subtitle
+msgid "Subtitle"
+msgstr "الوصف"
+
+#. module: 20_051_tiles
+#: model:ir.model.fields,field_description:20_051_tiles.tile_field_x_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: 20_051_tiles
+#: model:ir.model.fields,field_description:20_051_tiles.tile_field_x_color
+msgid "Colour"
+msgstr "اللون"
+
+#. module: 20_051_tiles
+#: model:ir.model.fields,field_description:20_051_tiles.tile_field_x_action_id
+msgid "Screen"
+msgstr "الشاشة"
+
+#. module: 20_051_tiles
+#: model:ir.model.fields,field_description:20_051_tiles.tile_field_x_sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: 20_051_tiles
+#: model:ir.model.fields,field_description:20_051_tiles.tile_field_x_active
+msgid "Visible"
+msgstr "ظاهر"
+
+#. module: 20_051_tiles
+#: model:ir.model.fields,field_description:20_051_tiles.tile_field_x_admin_only
+msgid "Administrators only"
+msgstr "للمديرين فقط"
+
+#. module: 20_051_tiles
+#: model:ir.model.fields,field_description:20_051_tiles.tile_field_x_show_menus
+msgid "Show app menus"
+msgstr "إظهار قوائم التطبيق"
+
+#. module: 20_051_tiles
+#: model:ir.model.fields,help:20_051_tiles.tile_field_x_show_menus
+msgid "Show the menus of the app (row under the coloured line) when this tile is opened. Only in the apps that have such a row: Accounting / Invoicing, Inventory, Settings, Apps, Point of Sale."
+msgstr "إظهار قوائم التطبيق (الصف تحت الخط الملوّن) عند فتح هذا المربع. فقط في التطبيقات التي لها هذا الصف: الحسابات / الفوترة، والمخزون، والإعدادات، والتطبيقات، ونقاط البيع."
+
+#. module: 20_051_tiles
+#: model:ir.actions.act_window,name:20_051_tiles.action_x_odo20_tile
+msgid "Interface Shortcuts"
+msgstr "اختصارات الواجهة"
+
+#. module: 20_051_tiles
+#: model:ir.ui.menu,name:20_051_tiles.menu_x_odo20_tile
+msgid "Interface Shortcuts"
+msgstr "اختصارات الواجهة"
+
+#. module: 20_051_tiles
+#: model_terms:ir.ui.view,arch_db:20_051_tiles.view_x_odo20_tile_list
+msgid "Interface Shortcuts"
+msgstr "اختصارات الواجهة"
+
+#. module: 20_051_tiles
+#: model_terms:ir.ui.view,arch_db:20_051_tiles.view_x_odo20_tile_list
+msgid "receipt_long"
+msgstr "receipt_long"
+
+#. module: 20_051_tiles
+#: model_terms:ir.actions.act_window,help:20_051_tiles.action_x_odo20_tile
+msgid "Add a new shortcut"
+msgstr "أضف اختصاراً جديداً"
+
+#. module: 20_051_tiles
+#: model_terms:ir.actions.act_window,help:20_051_tiles.action_x_odo20_tile
+msgid "Each shortcut appears as a coloured tile below the top bar and opens the selected screen when clicked. The icon is a Material Symbols name (fonts.google.com/icons) such as receipt_long, group or shopping_cart. After saving, reload the page to see the changes."
+msgstr "كل اختصار يظهر مربعاً ملوّناً تحت الشريط العلوي ويفتح الشاشة المختارة عند الضغط عليه. الأيقونة اسم من Material Symbols ‏(fonts.google.com/icons) مثل receipt_long أو group أو shopping_cart. بعد الحفظ أعد تحميل الصفحة لترى التغييرات."

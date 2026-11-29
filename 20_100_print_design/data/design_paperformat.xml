@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        The documents start right under the header: the top margin of the paper formats of the printed documents is
+        set from the height of the header of the design (of the current company; for one company per database):
+          header_spacing = header height + 1 mm, margin_top = header height + 5 mm.
+        Header height: the field "Header height (mm)" when filled, otherwise calculated:
+          - image: its height (mm), or for "full width" the width of the page (210 - side margins) x the ratio of the
+            image (read from its PNG / JPEG header);
+          - text: the names (and the small details under them) or the logo, the taller; plus the line under it.
+        Paper formats: those of our print modules that are installed (Tax Invoice 1, Quotation R / L, Statement of
+        Account, Journal Entry, the PDF of the Reports), and the paper format of the company when "Odoo Documents Header from Design"
+        (odo20_design_layout) is installed. Run when the design changes, when one of these paper formats is
+        written (an update of its module resets it), and at install / update.
+    -->
+    <record id="action_sync_paperformats" model="ir.actions.server">
+        <field name="name">Design: top margin of the documents from the header height</field>
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+PT = 0.3528 * 0.85  # mm per point, as measured in the PDF engine (texts are a little smaller than in theory)
+
+
+def image_ratio(data):
+    # height / width of a PNG or JPEG image, None when unknown (Odoo 20: raw content, not base64)
+    try:
+        raw = b64decode(data) if isinstance(data, str) else data.content
+    except Exception:
+        return None
+    if raw[:8] == b'\x89PNG\r\n\x1a\n' and len(raw) > 24:
+        w = int.from_bytes(raw[16:20], 'big')
+        h = int.from_bytes(raw[20:24], 'big')
+        return h / w if w else None
+    if raw[:2] == b'\xff\xd8':
+        i = 2
+        while i + 9 < len(raw):
+            if raw[i] != 0xFF:
+                i += 1
+                continue
+            marker = raw[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                h = int.from_bytes(raw[i + 5:i + 7], 'big')
+                w = int.from_bytes(raw[i + 7:i + 9], 'big')
+                return h / w if w else None
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                i += 2
+                continue
+            i += 2 + int.from_bytes(raw[i + 2:i + 4], 'big')
+    return None
+
+
+design = env['x_odo20_design'].sudo().search([('x_company_id', '=', env.company.id)], limit=1) or env['x_odo20_design'].sudo().search([], limit=1)
+if design:
+    d = design.with_context(bin_size=False)
+    if d.x_header_area:
+        height = d.x_header_area
+    elif d.x_header_mode == 'image':
+        if d.x_header_image and d.x_header_img_align == 'full':
+            ratio = image_ratio(d.x_header_image)
+            height = (210 - 16) * ratio if ratio else 25
+        else:
+            height = d.x_header_img_height or 25
+    else:
+        layout = d.x_text_layout or 'stack_right'
+        name_pt = d.x_name_size or 18
+        en_pt = d.x_name_en_size or name_pt * (0.7 if layout == 'center' else 0.85)
+        lines = len([x for x in (d.x_details or '').splitlines() if x.strip()])
+        details = (lines * (d.x_details_size or 9) * 1.35 * PT + 1) if lines else 0
+        logo = (d.x_logo_height or 18) if d.x_show_logo and (d.x_company_id or env.company).logo else 0
+        if layout in ('stack_right', 'stack_left'):
+            height = max(logo, (name_pt + en_pt) * 1.25 * PT + details)
+        elif layout == 'sides':
+            height = max(logo, name_pt * 1.35 * PT) + details
+        else:
+            height = (logo + 1.5 if logo else 0) + (name_pt + en_pt) * 1.35 * PT + details
+        if d.x_show_line:
+            height += 4.5
+    height = int(height + 0.99)
+    formats = env['report.paperformat']
+    # every paper format of the Skye print modules (odo20_* and the numbered 20_* modules)
+    fmt_ids = env['ir.model.data'].sudo().search([('model', '=', 'report.paperformat'), '|', ('module', '=like', 'odo20_%'), ('module', '=like', '20\\_%')]).mapped('res_id')
+    formats |= env['report.paperformat'].sudo().browse(fmt_ids).exists()
+    if env['ir.module.module'].sudo().search_count([('name', '=', '20_101_print_layout'), ('state', '=', 'installed')]):
+        company_format = env.company.paperformat_id or env.ref('base.paperformat_euro', raise_if_not_found=False)
+        if company_format:
+            formats |= company_format
+    for fmt in formats.sudo():
+        vals = {'margin_top': height + 5, 'header_spacing': height + 1}
+        if fmt.margin_top != vals['margin_top'] or fmt.header_spacing != vals['header_spacing']:
+            fmt.write(vals)
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_sync_paperformats')]"/>
+
+    <!-- when the design changes -->
+    <record id="rule_sync_paperformats_design" model="base.automation">
+        <field name="name">Design: top margin of the documents (design changed)</field>
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_sync_paperformats')])]"/>
+    </record>
+    <record id="action_sync_paperformats_format" model="ir.actions.server">
+        <field name="name">Design: top margin of the documents (paper format changed)</field>
+        <field name="model_id" ref="base.model_report_paperformat"/>
+        <field name="state">code</field>
+        <field name="code">env.ref('20_100_print_design.action_sync_paperformats').sudo().run()</field>
+    </record>
+    <!-- when a paper format is written (an update of its module resets the margins) -->
+    <record id="rule_sync_paperformats_format" model="base.automation">
+        <field name="name">Design: top margin of the documents (paper format changed)</field>
+        <field name="model_id" ref="base.model_report_paperformat"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('base.field_report_paperformat__margin_top'), ref('base.field_report_paperformat__header_spacing')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_sync_paperformats_format')])]"/>
+    </record>
+</odoo>

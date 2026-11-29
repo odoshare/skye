@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- User page, "Permissions" tab: Reports -->
+    <record id="view_users_form_odo20_perm_reports" model="ir.ui.view">
+        <field name="name">res.users.form.20_501_reports_permissions</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="20_002_permissions.view_users_form_odo20_permissions"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook[@name='odo20_perm_notebook']" position="inside">
+                <page string="Reports" name="20_501_reports_permissions">
+                    <div invisible="x_odo20_perm_scope == 'custom'">
+                        <h5 class="mt-2 mb-2">General permissions</h5>
+                        <field name="x_odo20_perm_ids" widget="many2many_checkboxes" nolabel="1" class="o_odo20_perm_list" domain="[('x_section', '=', 'report'), ('x_level', '=', 'general')]" groups="base.group_system"/>
+                        <field name="x_odo20_perm_ids" widget="many2many_checkboxes" nolabel="1" class="o_odo20_perm_list" domain="[('x_section', '=', 'report'), ('x_level', '=', 'general'), ('x_hidden', '=', False)]" groups="!base.group_system"/>
+                    </div>
+                    <hr invisible="x_odo20_perm_scope != 'both'"/>
+                    <div invisible="x_odo20_perm_scope == 'general'">
+                        <h5 class="mt-2 mb-2">Custom permissions</h5>
+                        <field name="x_odo20_perm_ids" widget="many2many_checkboxes" nolabel="1" class="o_odo20_perm_list" domain="[('x_section', '=', 'report'), ('x_level', '=', 'custom'), ('x_number', '&lt;', 1120)]" groups="base.group_system"/>
+                        <field name="x_odo20_perm_ids" widget="many2many_checkboxes" nolabel="1" class="o_odo20_perm_list" domain="[('x_section', '=', 'report'), ('x_level', '=', 'custom'), ('x_number', '&lt;', 1120), ('x_hidden', '=', False)]" groups="!base.group_system"/>
+                        <h5 class="mt-3 mb-1">Each report</h5>
+                        <p class="text-muted mb-2">A report is shown when its section (1102-1110) and its own permission are both ticked.</p>
+                        <field name="x_odo20_perm_ids" widget="many2many_checkboxes" nolabel="1" class="o_odo20_perm_list" domain="[('x_section', '=', 'report'), ('x_level', '=', 'custom'), ('x_number', '&gt;', 1120)]" groups="base.group_system"/>
+                        <field name="x_odo20_perm_ids" widget="many2many_checkboxes" nolabel="1" class="o_odo20_perm_list" domain="[('x_section', '=', 'report'), ('x_level', '=', 'custom'), ('x_number', '&gt;', 1120), ('x_hidden', '=', False)]" groups="!base.group_system"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

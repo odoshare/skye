@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "More Actions" menu (Duplicate, the prints) in the buttons of the document -->
+    <record id="view_form_s150" model="ir.ui.view">
+        <field name="name">sale.order.form.20_150_sales_dashboard</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <widget name="odo20_s150_more_actions" invisible="False"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_sale_access" model="res.groups">
+        <field name="name">101 - Sales: Access the Sales section (quotations and sales orders)</field>
+    </record>
+    <record id="g_sale_create" model="res.groups">
+        <field name="name">102 - Sales: Create quotations</field>
+    </record>
+    <record id="g_sale_edit" model="res.groups">
+        <field name="name">103 - Sales: Edit quotations</field>
+    </record>
+    <record id="g_sale_confirm" model="res.groups">
+        <field name="name">104 - Sales: Confirm a quotation (turn it into a sales order)</field>
+    </record>
+    <record id="g_sale_send" model="res.groups">
+        <field name="name">105 - Sales: Send the quotation by e-mail</field>
+    </record>
+    <record id="g_sale_invoice" model="res.groups">
+        <field name="name">106 - Sales: Create the invoice from the sales order</field>
+    </record>
+    <record id="g_sale_cancel" model="res.groups">
+        <field name="name">107 - Sales: Cancel quotations and sales orders</field>
+    </record>
+    <record id="g_sale_delete" model="res.groups">
+        <field name="name">108 - Sales: Delete quotations</field>
+    </record>
+    <record id="g_sale_all_docs" model="res.groups">
+        <field name="name">109 - Sales: See the documents of other users (without it: only his own)</field>
+    </record>
+    <record id="g_sale_edit_confirmed" model="res.groups">
+        <field name="name">110 - Sales: Edit a sales order after confirmation</field>
+    </record>
+    <record id="g_sale_draft" model="res.groups">
+        <field name="name">111 - Sales: Set a cancelled order back to quotation</field>
+    </record>
+    <record id="g_sale_price" model="res.groups">
+        <field name="name">112 - Sales: Change the sales price on the lines (without it: the product price is fixed)</field>
+    </record>
+    <record id="g_sale_discount" model="res.groups">
+        <field name="name">113 - Sales: Give a discount on the lines</field>
+    </record>
+    <record id="g_sale_tax" model="res.groups">
+        <field name="name">114 - Sales: Change the taxes on the lines (add, remove or replace)</field>
+    </record>
+    <record id="g_sale_pl_show" model="res.groups">
+        <field name="name">115 - Sales: Show the pricelist on the quotation</field>
+    </record>
+    <record id="g_sale_pl_change" model="res.groups">
+        <field name="name">116 - Sales: Change the pricelist on the quotation</field>
+    </record>
+    <record id="g_sale_pl_create" model="res.groups">
+        <field name="name">117 - Sales: Create a new pricelist</field>
+    </record>
+    <record id="g_sale_pl_edit" model="res.groups">
+        <field name="name">118 - Sales: Edit existing pricelists and their rules</field>
+    </record>
+    <record id="g_sale_pl_delete" model="res.groups">
+        <field name="name">119 - Sales: Delete pricelists</field>
+    </record>
+    <record id="g_sale_note_first" model="res.groups">
+        <field name="name">120 - Sales: Add a note before the first product line (without it: &quot;Add a note&quot; shows once a product line is added)</field>
+    </record>
+    <record id="g_sale_list_gear" model="res.groups">
+        <field name="name">121 - Sales: Settings gear in the quotations list (print and more)</field>
+    </record>
+    <record id="g_sale_list_export" model="res.groups">
+        <field name="name">122 - Sales: Export from the quotations list (PDF / Excel / CSV)</field>
+    </record>
+    <record id="g_sale_list_import" model="res.groups">
+        <field name="name">123 - Sales: Import in the quotations list (upload files / import records)</field>
+    </record>
+    <record id="g_sale_disc_line_pct" model="res.groups">
+        <field name="name">124 - Sales: Discount by percent on the line in the quotations</field>
+    </record>
+    <record id="g_sale_disc_line_amt" model="res.groups">
+        <field name="name">125 - Sales: Discount by amount on the line in the quotations</field>
+    </record>
+    <record id="g_sale_disc_total_pct" model="res.groups">
+        <field name="name">126 - Sales: Discount by percent on the total in the quotations</field>
+    </record>
+    <record id="g_sale_disc_total_amt" model="res.groups">
+        <field name="name">127 - Sales: Discount by amount on the total in the quotations</field>
+    </record>
+</odoo>

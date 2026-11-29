@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A new invoice (customer / vendor, invoice / credit note) shows today's date as its Invoice Date and its Supply
+         Date (Odoo leaves them empty). Runs in the form, when the invoice opens (and when its customer changes), each only if
+         empty. -->
+    <record id="action_default_invoice_date" model="ir.actions.server">
+        <field name="name">Invoice Form: today as Invoice Date and Supply Date</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if record and record.move_type in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund') and record.state == 'draft':
+    today = datetime.datetime.now(timezone(env.user.tz or 'Asia/Riyadh')).date()
+    values = {}
+    if not record.invoice_date:
+        values['invoice_date'] = today
+    if not record.delivery_date:
+        values['delivery_date'] = today
+    if values:
+        record.update(values)
+]]></field>
+    </record>
+    <record id="automation_default_invoice_date" model="base.automation">
+        <field name="name">Invoice Form: today as Invoice Date and Supply Date</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_change</field>
+        <field name="on_change_field_ids" eval="[(6, 0, [ref('account.field_account_move__move_type'), ref('account.field_account_move__partner_id')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_default_invoice_date')])]"/>
+    </record>
+</odoo>

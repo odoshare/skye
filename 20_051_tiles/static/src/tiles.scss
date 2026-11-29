@@ -1,0 +1,112 @@
+// Skye tiles (20_051_tiles): tiles bar, coloured line of the open tile, background behind the tiles and
+// control panel tinted with its colour.
+
+// ---------------- Shortcut tiles ----------------
+.o_odo20_bar {
+    /* above the screen content, so the drop-downs of the app menus are not covered */
+    position: relative;
+    z-index: 20;
+    background: var(--odo20-page);
+    padding: 6px 16px 0;
+    flex: 0 0 auto;
+}
+// background behind the tiles: tinted with the colour of the active tile (body.o_odo20_tinted, --odo20-new)
+html body.o_web_client.o_odo20_tinted .o_odo20_bar {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--odo20-new) 16%, #FFFFFF) 0%, color-mix(in srgb, var(--odo20-new) 7%, #FFFFFF) 100%);
+}
+.o_odo20_bar {
+    transition: background 0.25s ease;
+}
+// tiles centred (auto margins: when they do not fit, they scroll from the start without being cut)
+.o_odo20_tiles {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 2px 7px;
+    scrollbar-width: thin;
+    > :first-child { margin-inline-start: auto; }
+    > :last-child { margin-inline-end: auto; }
+}
+.o_odo20_tile {
+    --odo20-tile-color: var(--odo20-primary);
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 68px;
+    padding: 0 6px;
+    height: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    /* very light tint of the tile's own colour */
+    background: color-mix(in srgb, var(--odo20-tile-color) 7%, #FFFFFF);
+    border: 1px solid color-mix(in srgb, var(--odo20-tile-color) 16%, #FFFFFF);
+    border-radius: var(--odo20-radius);
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+    color: var(--odo20-text) !important;
+    text-decoration: none !important;
+    transition: box-shadow .12s ease, border-color .12s ease, background .12s ease;
+    &:hover {
+        box-shadow: 0 4px 12px rgba(16, 24, 40, 0.10);
+        background: color-mix(in srgb, var(--odo20-tile-color) 11%, #FFFFFF);
+        border-color: color-mix(in srgb, var(--odo20-tile-color) 30%, #FFFFFF);
+    }
+}
+.o_odo20_tile_icon {
+    width: 21px; height: 21px;
+    border-radius: 6px;
+    background: var(--odo20-tile-color);
+    color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+    .oi { --oi-font-size: 15px; }
+}
+.o_odo20_tile_name {
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+}
+.o_odo20_tile_active {
+    border: 2px solid var(--odo20-tile-color);
+    background: color-mix(in srgb, var(--odo20-tile-color) 11%, #FFFFFF);
+    .o_odo20_tile_name { color: var(--odo20-tile-color); }
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: -7px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-top: 5px solid var(--odo20-tile-color);
+    }
+}
+
+// ---------------- Section line (colored bold line under the tiles, color of the open section) ----------------
+.o_odo20_line {
+    --odo20-tile-color: #DEE2E6;
+    height: 3px;
+    border-radius: 3px;
+    margin: 2px 0 0;
+    background: var(--odo20-tile-color);
+}
+
+// ---------------- Control panel tinted with the colour of the open tile (light) ----------------
+html body.o_web_client.o_odo20_tinted .o_action_manager .o_control_panel {
+    background: color-mix(in srgb, var(--odo20-new) 11%, #FFFFFF) !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--odo20-new) 18%, #FFFFFF) !important;
+    .o_searchview,
+    .o_odo20_inv_dates,
+    .o_odo20_inv_btn,
+    nav.o_cp_switch_buttons,
+    .o_pager .btn {
+        border-color: color-mix(in srgb, var(--odo20-new) 22%, #FFFFFF) !important;
+    }
+    nav.o_cp_switch_buttons {
+        background: color-mix(in srgb, var(--odo20-new) 12%, #FFFFFF);
+    }
+}

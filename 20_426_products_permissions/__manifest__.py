@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+{
+    'name': '426 · Permissions: Products',
+    'summary': 'Permissions tab "Products": screens, create, edit, sales price, cost, taxes, reference / barcode, archive, delete, categories',
+    'description': 'Numbered permissions 501-513 of the Products section, enforced on the server (rules) and on the screens.',
+    'author': 'OdoShare company',
+    'website': 'https://odoshare.com',
+    'support': 'info@odoshare.com',
+    'license': 'LGPL-3',
+    'category': 'Skye/Sections',
+    'version': '20.0.1.0.1',
+    'depends': ['20_001_base', '20_002_permissions', 'product', 'account'],
+    'data': [
+        'security/groups.xml',
+        'data/catalog.xml',
+        'data/flags.xml',
+        'data/menus.xml',
+        'views/users_page.xml',
+        'views/product_views.xml',
+        'data/rules.xml',
+        'data/cleanup.xml',
+    ],
+    'installable': True,
+    'application': False,
+}

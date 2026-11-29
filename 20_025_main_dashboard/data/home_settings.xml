@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Background colour of the top section (hero) of the home page, per company.
+         Empty = default Skye blue gradient. Edited in Settings > General Settings > Home page. -->
+    <record id="field_company_home_color" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="name">x_odo20_home_color</field>
+        <field name="field_description">Home page colour</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+        <field name="help">Background colour of the top section of the home page. Leave empty for the default blue.</field>
+    </record>
+    <record id="field_settings_home_color" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings"/>
+        <field name="name">x_odo20_home_color</field>
+        <field name="field_description">Home page colour</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+        <field name="related">company_id.x_odo20_home_color</field>
+        <field name="readonly" eval="False"/>
+        <field name="store" eval="False"/>
+        <field name="help">Background colour of the top section of the home page. Leave empty for the default blue.</field>
+    </record>
+
+    <!-- "Default colour" button: clears the colour of the current company -->
+    <record id="action_reset_home_color" model="ir.actions.server">
+        <field name="name">Home page: default colour</field>
+        <field name="model_id" ref="base.model_res_config_settings"/>
+        <field name="state">code</field>
+        <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+        <field name="code"><![CDATA[
+env.company.sudo().write({'x_odo20_home_color': False})
+action = {'type': 'ir.actions.client', 'tag': 'reload'}
+]]></field>
+    </record>
+
+    <record id="res_config_settings_view_form_home" model="ir.ui.view">
+        <field name="name">res.config.settings.form.odo20.home</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='companies_setting_container']" position="after">
+                <block title="Home page" name="odo20_home_setting_container">
+                    <setting id="odo20_home_color_setting" string="Background colour" help="Colour of the top section of the home page (greeting and figures). Leave empty for the default blue.">
+                        <field name="x_odo20_home_color" widget="color" class="o_odo20_home_color_input"/>
+                        <button name="%(20_025_main_dashboard.action_reset_home_color)d" type="action" string="Default colour" icon="fa-undo" class="btn-link ms-2"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Receipt / payment voucher screen, in the style of the invoice screen. Applied after the
+         other modules (priority 100). Odoo's fields are kept where they are: the grid is made in CSS
+         (invoice_form.scss, o_odo20_payform). -->
+    <record id="view_payment_form_voucher_form" model="ir.ui.view">
+        <field name="name">account.payment.form.20_134_invoice_form</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="attributes">
+                <attribute name="class" add="o_odo20_payform" separator=" "/>
+            </xpath>
+            <!-- number on one side, the amount on the other -->
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
+                <div class="o_odo20_ig_top" name="odo20_pf_top">
+                    <div class="o_odo20_ig_totals">
+                        <div class="o_odo20_ig_total">
+                            <div class="o_odo20_ig_tlabel">Amount</div>
+                            <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_top']" position="inside">
+                <xpath expr="//div[hasclass('oe_title')]" position="move"/>
+            </xpath>
+            <!-- no "Journal Entry" smart button on the voucher (the entry: "More Actions" > linked entry print) -->
+            <xpath expr="//button[@name='button_open_journal_entry']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!-- the fields (Odoo 20: label and field are separate cells of Odoo's grid, so they are moved into our cells):
+                 line 1: customer / vendor, amount, date, "Receive In" / "Pay From", payment method
+                 line 2: memo (half of the page), bank account, payment type. Odoo's group is hidden. -->
+            <xpath expr="//group[@name='main_group']" position="before">
+                <div class="o_odo20_pf" name="odo20_pf">
+                    <div class="o_odo20_pf_line">
+                        <div class="o_odo20_pf_cell o_odo20_pf_partner" name="odo20_pf_partner">
+                            <label for="partner_id" string="Customer" invisible="partner_type != 'customer'"/>
+                            <label for="partner_id" string="Vendor" invisible="partner_type != 'supplier'"/>
+                        </div>
+                        <div class="o_odo20_pf_cell o_odo20_pf_amount" name="odo20_pf_amount"><label for="amount" string="Amount"/></div>
+                        <div class="o_odo20_pf_cell o_odo20_pf_date" name="odo20_pf_date"><label for="date" string="Date"/></div>
+                        <div class="o_odo20_pf_cell o_odo20_pf_journal" name="odo20_pf_journal">
+                            <label for="journal_id" string="Receive In" invisible="payment_type != 'inbound'"/>
+                            <label for="journal_id" string="Pay From" invisible="payment_type != 'outbound'"/>
+                        </div>
+                        <div class="o_odo20_pf_cell o_odo20_pf_method" name="odo20_pf_method"><label for="payment_method_line_id" string="Payment Method"/></div>
+                    </div>
+                    <div class="o_odo20_pf_line">
+                        <div class="o_odo20_pf_cell o_odo20_pf_memo_cell" name="odo20_pf_memo"><label for="memo" string="Memo"/></div>
+                        <div class="o_odo20_pf_cell o_odo20_pf_bank" name="odo20_pf_bank" invisible="not show_partner_bank_account">
+                            <label for="partner_bank_id" string="Bank Account"/>
+                        </div>
+                        <!-- Payment Type (Send / Receive): not shown, the type comes from the screen (receipt / payment voucher) -->
+                        <div class="o_odo20_pf_cell o_odo20_pf_type" name="odo20_pf_type" invisible="1"><label for="payment_type" string="Payment Type"/></div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_partner']" position="inside">
+                <xpath expr="//group[@name='group1']/field[@name='partner_id']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_partner']" position="inside">
+                <xpath expr="//group[@name='group1']/field[@name='partner_id']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_amount']" position="inside">
+                <xpath expr="//group[@name='group1']/div[@name='amount_div']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_date']" position="inside">
+                <xpath expr="//group[@name='group1']/field[@name='date']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_journal']" position="inside">
+                <xpath expr="//group[@name='group2']/field[@name='journal_id']" position="move"/>
+                <field name="journal_id" string="Pay From" domain="[('id', 'in', available_journal_ids)]"
+                       readonly="state != 'draft'" invisible="payment_type != 'outbound'"/>
+            </xpath>
+            <!-- the journal: "Receive In" on a receipt, "Pay From" (the second field) on a payment voucher -->
+            <xpath expr="//div[@name='odo20_pf_journal']/field[@name='journal_id'][1]" position="attributes">
+                <attribute name="string">Receive In</attribute>
+                <attribute name="invisible">payment_type != 'inbound'</attribute>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_method']" position="inside">
+                <xpath expr="//group[@name='group2']/field[@name='payment_method_line_id']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_memo']" position="inside">
+                <xpath expr="//group[@name='group1']/field[@name='memo']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_bank']" position="inside">
+                <xpath expr="//group[@name='group2']/field[@name='partner_bank_id']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_bank']" position="inside">
+                <xpath expr="//group[@name='group2']/field[@name='partner_bank_id']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_bank']" position="inside">
+                <xpath expr="//group[@name='group2']/field[@name='partner_bank_id']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_type']" position="inside">
+                <xpath expr="//group[@name='group1']/field[@name='payment_type']" position="move"/>
+            </xpath>
+            <!-- memo: a long text goes on to the next line (the box grows) -->
+            <xpath expr="//div[@name='odo20_pf_memo']/field[@name='memo']" position="attributes">
+                <attribute name="widget">text</attribute>
+                <attribute name="options">{'line_breaks': False}</attribute>
+            </xpath>
+            <xpath expr="//group[@name='main_group']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

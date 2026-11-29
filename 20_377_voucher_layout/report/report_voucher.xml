@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Styles (header, article and footer each get them: wkhtmltopdf renders them apart) -->
+    <template id="voucher_styles">
+        <style>
+            .zt, .zt * { font-family: 'Tajawal', 'Lato', 'DejaVu Sans', sans-serif; }
+            .zt { font-size: <t t-out="'%.1f' % (15 * (fc or 1))"/>px; color: #1f2933; line-height: 1.4; }
+            .zt table { width: 100%; border-collapse: collapse; }
+            .zt tbody, .zt thead, .zt tfoot, .zt tr, .zt td, .zt th { border-style: none; }
+            .zt td, .zt th { vertical-align: top; }
+            .zt .ar { direction: rtl; unicode-bidi: embed; }
+            .zt .r { text-align: right; }
+            .zt .l { text-align: left; }
+            .zt .c { text-align: center; }
+            .zt .nowrap { white-space: nowrap; }
+            .zt .hdr-name { font-size: <t t-out="'%.1f' % (22 * (fc or 1))"/>px; font-weight: bold; margin-bottom: 2px; }
+            .zt .hdr-line { font-size: <t t-out="'%.1f' % (13.5 * (fc or 1))"/>px; color: #4a5561; }
+            .zt .hdr-bar { height: 4px; border-radius: 2px; margin-top: 8px; }
+
+            /* title */
+            .zt .v-title { border-radius: 14px; color: #ffffff; padding: 12px 18px; }
+            .zt .v-title td { vertical-align: middle; }
+            .zt .v-title-ar { font-size: <t t-out="'%.1f' % (27 * (fl or 1))"/>px; font-weight: bold; direction: rtl; }
+            .zt .v-title-en { font-size: <t t-out="'%.1f' % (17 * (fl or 1))"/>px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; opacity: 0.95; }
+            .zt .v-draft { display: inline-block; background: #fff4e5; color: #b42318; border-radius: 20px; padding: 2px 12px; font-weight: bold; font-size: <t t-out="'%.1f' % (13.5 * (fc or 1))"/>px; margin-top: 4px; }
+
+            /* meta strip */
+            .zt .v-meta { margin-top: 12px; border: 1px solid #e3e8ee; border-radius: 12px; background: #ffffff; }
+            .zt .v-no { display: block; font-weight: 800; font-size: <t t-out="'%.1f' % (24 * (fc or 1))"/>px; color: #000000; margin-top: 3px; white-space: nowrap; direction: ltr; }
+            .zt[dir=rtl] .v-no { text-align: right; }
+            .zt .v-meta td { padding: 10px 14px; }
+            .zt[dir=rtl] .v-meta td + td { border-right: 1px solid #e3e8ee; }
+            .zt[dir=ltr] .v-meta td + td { border-left: 1px solid #e3e8ee; }
+            .zt .lab-ar { display: block; color: #4a5561; font-weight: bold; font-size: <t t-out="'%.1f' % (14.5 * (fl or 1))"/>px; direction: rtl; }
+            .zt .lab-en { display: block; color: #6b7785; font-size: <t t-out="'%.1f' % (12 * (fl or 1))"/>px; text-transform: uppercase; letter-spacing: 0.5px; }
+            .zt[dir=ltr] .lab-ar { text-align: left; }
+            .zt[dir=rtl] .lab-en { text-align: right; direction: ltr; }
+            .zt .v-amount-card .lab-ar, .zt .v-amount-card .lab-en, .zt .v-inv th .lab-ar, .zt .v-inv th .lab-en,
+            .zt .v-sig .lab-ar, .zt .v-sig .lab-en { text-align: center; }
+            .zt .val { display: block; font-weight: bold; font-size: <t t-out="'%.1f' % (18 * (fc or 1))"/>px; margin-top: 4px; word-wrap: break-word; color: #111827; }
+
+            /* cards */
+            .zt .v-card { border: 1px solid #e3e8ee; border-radius: 12px; padding: 12px 14px; }
+            .zt .v-party { font-size: <t t-out="'%.1f' % (21 * (fc or 1))"/>px; font-weight: bold; margin-top: 4px; }
+            .zt .v-sub { color: #374151; font-size: <t t-out="'%.1f' % (15 * (fc or 1))"/>px; margin-top: 4px; }
+            .zt .v-amount-card { border-radius: 12px; padding: 12px 14px; text-align: center; }
+            .zt .v-amount { font-size: <t t-out="'%.1f' % (32 * (fc or 1))"/>px; font-weight: bold; margin-top: 4px; white-space: nowrap; direction: ltr; }
+            .zt .v-arrow { font-size: <t t-out="'%.1f' % (26 * (fc or 1))"/>px; font-weight: bold; text-align: center; vertical-align: middle; }
+
+            /* memo (the description): its own box, large text, easy to read */
+            .zt .v-memo { margin-top: 14px; border: 1px solid #e3e8ee; border-radius: 12px; padding: 10px 14px; }
+            .zt .v-memo .lab-ar { font-size: <t t-out="'%.1f' % (16 * (fl or 1))"/>px; }
+            .zt .v-memo .val { font-weight: 600; font-size: <t t-out="'%.1f' % (18.5 * (fc or 1))"/>px; line-height: 1.6; white-space: pre-wrap; }
+
+            /* paid invoices */
+            .zt .v-sec { margin-top: 18px; font-weight: bold; font-size: <t t-out="'%.1f' % (16 * (fl or 1))"/>px; }
+            .zt .v-inv { margin-top: 6px; border: 1px solid #e3e8ee; border-radius: 10px; }
+            .zt .v-inv th { padding: 6px 8px; text-align: center; font-size: <t t-out="'%.1f' % (14 * (fl or 1))"/>px; border-bottom: 1px solid #e3e8ee; }
+            .zt .v-inv th .lab-en { font-weight: normal; }
+            .zt .v-inv td { padding: 8px 8px; text-align: center; border-bottom: 1px solid #eef2f5; font-size: <t t-out="'%.1f' % (15.5 * (fc or 1))"/>px; }
+            .zt .v-inv tr:last-child td { border-bottom: none; }
+
+            /* notes and signatures */
+            .zt .v-notes { margin-top: 16px; color: #374151; font-size: <t t-out="'%.1f' % (14.5 * (fc or 1))"/>px; text-align: center; }
+            .zt .v-sig { margin-top: 34px; }
+            .zt .v-sig td { padding: 0 10px; text-align: center; }
+            .zt .v-sig-line { border-top: 1.5px solid #9aa5b1; margin: 0 6px; padding-top: 6px; }
+            .zt .v-sig .lab-ar { color: #1f2933; font-weight: bold; font-size: <t t-out="'%.1f' % (16 * (fl or 1))"/>px; }
+            .zt .v-sig-name { color: #374151; font-size: <t t-out="'%.1f' % (14.5 * (fc or 1))"/>px; margin-top: 3px; min-height: 16px; }
+
+            .zt .ftr { border-top: 1px solid #dfe5ea; padding-top: 5px; font-size: <t t-out="'%.1f' % (12.5 * (fc or 1))"/>px; color: #6b7785; }
+        </style>
+    </template>
+
+    <!-- Amount with the official Saudi Riyal symbol when the currency is SAR -->
+    <template id="voucher_amount">
+        <t t-if="amount_currency.name == 'SAR'">
+            <span class="nowrap"><img t-att-src="'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0wLjAxIC05NjAuMDAgOTE2LjIxIDEwMjQuMDAiIHdpZHRoPSI4OS41IiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSIgZD0iTTU3MC4yMTQgNTIuODUxdjBjLTE2LjM1LTM2LjI1My0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDM0NS45OSA3My41NDljMTYuMzUgMzYuMjQ1IDI3LjE0OSA3NS41OTQgMzEuMjk3IDExNi44NTFsLTM0NS45OS03My41NDl6TTg4NC45MDYgMjI5Ljg5M2MxNi4zNSAzNi4yNDUgMjcuMTU3IDc1LjU5NCAzMS4yOTcgMTE2Ljg1MWwtMjY5LjUxNS01Ny4zMjF2MTEwLjE5M2wyMzguMjEgNTAuNjIyYzE2LjM1IDM2LjI0NSAyNy4xNTcgNzUuNTk0IDMxLjI5NyAxMTYuODUxbC0yNjkuNTE1LTU3LjI3MnYzOTYuMjg2Yy00MS4yOTgtMjMuMTg4LTc3Ljk3NC01NC4wNTMtMTA3Ljc4OC05MC40NjF2LTMyOC43NDRsLTEwNy43ODgtMjIuOTExdjQ5Ni4wMTNjLTQxLjI5OC0yMy4xOC03Ny45NzQtNTQuMDUzLTEwNy43ODgtOTAuNDYxdi00MjguNDU1bC0yNDEuMTc3LTUxLjI0OWMtMTYuMzUtMzYuMjQ1LTI3LjE2NS03NS41OTQtMzEuMzE0LTExNi44NTFsMjcyLjQ5IDU3LjkwOHYtMTM4Ljc2OGwtMjkyLjAyNy02Mi4wNTdjLTE2LjM1LTM2LjI0NS0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDMwNS42NyA2NC45NThjMjQuODgzIDUuMTc1IDQ2LjI2OSAxOS44ODcgNjAuMTc0IDQwLjEzMmw1Ni4wNTggODMuMTI1YzUuODE5IDguNTk5IDkuMjEgMTguOTY2IDkuMjEgMzAuMTMydjEyMi4yMzlsMTA3Ljc4OCAyMi45MTF2LTIyMC4zODVsMzQ2LjAwNiA3My41ODF6Ii8+PC9zdmc+' if amount_white else 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0wLjAxIC05NjAuMDAgOTE2LjIxIDEwMjQuMDAiIHdpZHRoPSI4OS41IiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzFmMjkzMyIgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSIgZD0iTTU3MC4yMTQgNTIuODUxdjBjLTE2LjM1LTM2LjI1My0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDM0NS45OSA3My41NDljMTYuMzUgMzYuMjQ1IDI3LjE0OSA3NS41OTQgMzEuMjk3IDExNi44NTFsLTM0NS45OS03My41NDl6TTg4NC45MDYgMjI5Ljg5M2MxNi4zNSAzNi4yNDUgMjcuMTU3IDc1LjU5NCAzMS4yOTcgMTE2Ljg1MWwtMjY5LjUxNS01Ny4zMjF2MTEwLjE5M2wyMzguMjEgNTAuNjIyYzE2LjM1IDM2LjI0NSAyNy4xNTcgNzUuNTk0IDMxLjI5NyAxMTYuODUxbC0yNjkuNTE1LTU3LjI3MnYzOTYuMjg2Yy00MS4yOTgtMjMuMTg4LTc3Ljk3NC01NC4wNTMtMTA3Ljc4OC05MC40NjF2LTMyOC43NDRsLTEwNy43ODgtMjIuOTExdjQ5Ni4wMTNjLTQxLjI5OC0yMy4xOC03Ny45NzQtNTQuMDUzLTEwNy43ODgtOTAuNDYxdi00MjguNDU1bC0yNDEuMTc3LTUxLjI0OWMtMTYuMzUtMzYuMjQ1LTI3LjE2NS03NS41OTQtMzEuMzE0LTExNi44NTFsMjcyLjQ5IDU3LjkwOHYtMTM4Ljc2OGwtMjkyLjAyNy02Mi4wNTdjLTE2LjM1LTM2LjI0NS0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDMwNS42NyA2NC45NThjMjQuODgzIDUuMTc1IDQ2LjI2OSAxOS44ODcgNjAuMTc0IDQwLjEzMmw1Ni4wNTggODMuMTI1YzUuODE5IDguNTk5IDkuMjEgMTguOTY2IDkuMjEgMzAuMTMydjEyMi4yMzlsMTA3Ljc4OCAyMi45MTF2LTIyMC4zODVsMzQ2LjAwNiA3My41ODF6Ii8+PC9zdmc+'" style="height: 0.82em; width: auto; vertical-align: -0.06em; margin-right: 4px;" alt="SAR"/><t t-out="amount" t-options="{'widget': 'float', 'precision': amount_currency.decimal_places}"/></span>
+        </t>
+        <t t-else="" t-out="amount" t-options="{'widget': 'monetary', 'display_currency': amount_currency}"/>
+    </template>
+
+    <!-- ============================================================
+         Voucher: receipt voucher (inbound), payment voucher (outbound), internal transfer
+         ============================================================ -->
+    <template id="report_voucher_document">
+        <t t-set="o" t-value="o.with_context(lang=lang)"/>
+        <t t-set="company" t-value="o.company_id"/>
+        <t t-set="cfg_model" t-value="o.env['x_odo20_voucher_settings'].sudo()"/>
+        <t t-set="cfg" t-value="cfg_model.search([('x_company_id', '=', company.id)], limit=1) or cfg_model.search([('x_company_id', '=', False)], limit=1)"/>
+        <!-- R (rtl) or L (ltr): set by the print option (Voucher 1 R / Voucher 1 L) -->
+        <t t-set="zdir" t-value="'ltr' if zdir == 'ltr' else 'rtl'"/>
+        <t t-set="kind" t-value="'transfer' if ('is_internal_transfer' in o and o.is_internal_transfer) else ('in' if o.payment_type == 'inbound' else 'out')"/>
+        <t t-set="color" t-value="((cfg.x_color_transfer if kind == 'transfer' else cfg.x_color_in if kind == 'in' else cfg.x_color_out) or '').strip() or ('#7048E8' if kind == 'transfer' else '#2F9E44' if kind == 'in' else '#E03131')"/>
+        <t t-set="color" t-value="color if (len(color) == 7 and color.startswith('#')) else '#1971C2'"/>
+        <!-- light tint of the colour (8%) for the backgrounds -->
+        <t t-set="tint" t-value="'#' + ''.join('%02x' % int(255 - (255 - int(color[k:k + 2], 16)) * 0.08) for k in (1, 3, 5))"/>
+        <t t-set="tint2" t-value="'#' + ''.join('%02x' % int(255 - (255 - int(color[k:k + 2], 16)) * 0.16) for k in (1, 3, 5))"/>
+        <t t-set="fl" t-value="1 + int(cfg.x_label_scale or 0) / 100.0"/>
+        <t t-set="fc" t-value="1 + int(cfg.x_font_scale or 0) / 100.0"/>
+        <t t-set="cur" t-value="o.currency_id"/>
+        <t t-set="is_sar" t-value="cur.name == 'SAR'"/>
+        <t t-set="title_ar" t-value="'تحويل داخلي' if kind == 'transfer' else 'سند قبض' if kind == 'in' else 'سند صرف'"/>
+        <t t-set="title_en" t-value="'Internal Transfer' if kind == 'transfer' else 'Receipt Voucher' if kind == 'in' else 'Payment Voucher'"/>
+        <t t-set="partner" t-value="o.partner_id"/>
+        <t t-set="partner_c" t-value="o.partner_id.commercial_partner_id"/>
+        <t t-set="invoices" t-value="(o.reconciled_invoice_ids if kind == 'in' else o.reconciled_bill_ids if kind == 'out' else o.reconciled_invoice_ids.browse()) if cfg.x_show_invoices else o.reconciled_invoice_ids.browse()"/>
+
+        <!-- ================= HEADER ================= -->
+        <t t-set="o17_design" t-value="('x_odo20_design' in env) and env['x_odo20_design'].sudo().search([('x_company_id', '=', company.id)], limit=1)"/>
+        <t t-if="o17_design">
+            <t t-set="design" t-value="o17_design"/>
+            <t t-call="20_100_print_design.header"/>
+        </t>
+        <div t-else="" t-attf-class="header o_company_#{company.id}_layout">
+            <t t-call="20_377_voucher_layout.voucher_styles" fl="min(fl or 1, 1.15)" fc="min(fc or 1, 1.15)"/>
+            <div class="zt" dir="ltr">
+                <table>
+                    <tr>
+                        <td class="l" style="width: 38%; vertical-align: middle;">
+                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 70px; max-width: 230px;" alt="Logo"/>
+                        </td>
+                        <td class="r" style="width: 62%;">
+                            <div class="hdr-name" t-attf-style="color: #{color};" t-out="company.name"/>
+                            <div class="hdr-line">
+                                <t t-out="', '.join(x for x in [company.street, company.street2, company.city, company.state_id.name, company.zip, company.country_id.name] if x)"/>
+                            </div>
+                            <div class="hdr-line">
+                                <t t-if="company.vat">
+                                    <span>VAT No.</span> <b t-out="company.vat"/> <span class="ar">الرقم الضريبي</span>
+                                </t>
+                                <t t-if="company.vat and ('company_registry' in company and company.company_registry)"> &#160;|&#160; </t>
+                                <t t-if="('company_registry' in company and company.company_registry)">
+                                    <span>C.R.</span> <b t-out="('company_registry' in company and company.company_registry)"/> <span class="ar">السجل التجاري</span>
+                                </t>
+                            </div>
+                            <div class="hdr-line" t-if="company.phone or company.email">
+                                <t t-out="'  |  '.join(x for x in [company.phone, company.email, company.website] if x)"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <div class="hdr-bar" t-attf-style="background: #{color};"/>
+            </div>
+        </div>
+
+        <!-- ================= BODY ================= -->
+        <div t-attf-class="article o_company_#{company.id}_layout" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id" t-att-data-oe-lang="o.env.context.get('lang')">
+            <t t-call="20_377_voucher_layout.voucher_styles"/>
+            <div class="zt page" t-att-dir="zdir">
+
+                <!-- Title: Arabic | number | English -->
+                <div class="v-title" t-attf-style="background: #{color};">
+                    <table dir="ltr">
+                        <tr>
+                            <td style="width: 34%;"><div class="v-title-en" t-out="title_en"/></td>
+                            <td class="c" style="width: 32%;">
+                                <span t-if="o.state == 'draft'" class="v-draft">DRAFT · مسودة</span>
+                                <span t-if="o.state == 'cancel'" class="v-draft">CANCELLED · ملغى</span>
+                            </td>
+                            <td class="r" style="width: 34%;"><div class="v-title-ar" t-out="title_ar"/></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Date | journal / method | reference -->
+                <div class="v-meta">
+                    <table>
+                        <tr>
+                            <!-- the voucher number: on white, large, bold, black -->
+                            <td class="v-no-cell" style="width: 27%;">
+                                <span class="lab-ar">رقم السند</span><span class="lab-en">Voucher No.</span>
+                                <span class="v-no" t-out="o.name if o.name and o.name != '/' else '-'"/>
+                            </td>
+                            <td style="width: 19%;">
+                                <span class="lab-ar">التاريخ</span><span class="lab-en">Date</span>
+                                <span class="val" t-out="o.date.strftime('%Y-%m-%d') if o.date else '-'"/>
+                            </td>
+                            <td t-attf-style="width: #{'36%' if kind == 'transfer' else '28%'};">
+                                <span class="lab-ar">طريقة الدفع</span><span class="lab-en">Payment Method</span>
+                                <span class="val"><t t-out="o.journal_id.name"/><t t-if="o.payment_method_line_id"> · <t t-out="o.payment_method_line_id.name"/></t></span>
+                            </td>
+                            <td t-if="kind != 'transfer'" style="width: 26%;">
+                                <span class="lab-ar" t-out="'الرقم الضريبي للعميل' if kind == 'in' else 'الرقم الضريبي للمورد'"/><span class="lab-en" t-out="'Customer VAT No.' if kind == 'in' else 'Vendor VAT No.'"/>
+                                <span class="val" t-out="partner_c.vat or '-'"/>
+                            </td>
+                            <td t-if="kind == 'transfer'" style="width: 18%;">
+                                <span class="lab-ar">العملة</span><span class="lab-en">Currency</span>
+                                <span class="val" t-out="cur.name"/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Party (or journals of the transfer) | amount -->
+                <table style="margin-top: 12px;">
+                    <tr>
+                        <td t-attf-style="width: 58%; #{'padding-right' if zdir == 'ltr' else 'padding-left'}: 6px;">
+                            <div class="v-card" style="min-height: 84px;">
+                                <t t-if="kind != 'transfer'">
+                                    <span class="lab-ar" t-out="'استلمنا من السيد / السادة' if kind == 'in' else 'صرفنا إلى السيد / السادة'"/>
+                                    <span class="lab-en" t-out="'Received from' if kind == 'in' else 'Paid to'"/>
+                                    <div class="v-party" t-out="partner_c.name or partner.name or '-'"/>
+                                    <div class="v-sub" t-if="partner.phone or partner.email" dir="ltr" t-att-style="'text-align: right;' if zdir == 'rtl' else ''">
+                                        <t t-out="'  ·  '.join(x for x in [partner.phone, partner.email] if x)"/>
+                                    </div>
+                                </t>
+                                <table t-if="kind == 'transfer'">
+                                    <tr>
+                                        <td style="width: 44%;">
+                                            <span class="lab-ar">من يومية</span><span class="lab-en">From</span>
+                                            <div class="v-party" t-out="o.journal_id.name"/>
+                                        </td>
+                                        <td class="v-arrow" t-attf-style="width: 12%; color: #{color};" t-out="'←' if zdir == 'rtl' else '→'"/>
+                                        <td style="width: 44%;">
+                                            <span class="lab-ar">إلى يومية</span><span class="lab-en">To</span>
+                                            <div class="v-party" t-out="o.destination_journal_id.name or '-'"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                        <td t-attf-style="width: 42%; #{'padding-left' if zdir == 'ltr' else 'padding-right'}: 6px;">
+                            <div class="v-amount-card" t-attf-style="background: #{tint}; border: 1.5px solid #{color}; min-height: 84px;">
+                                <span class="lab-ar">المبلغ</span><span class="lab-en">Amount</span>
+                                <div class="v-amount" t-attf-style="color: #{color};">
+                                    <t t-call="20_377_voucher_layout.voucher_amount" amount="o.amount" amount_currency="cur" amount_white="False"/>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Memo (description) -->
+                <div class="v-memo" t-if="o.memo">
+                    <span class="lab-ar">البيان</span><span class="lab-en">Description</span>
+                    <span class="val" t-out="o.memo"/>
+                </div>
+
+                <!-- Paid invoices / bills -->
+                <t t-if="invoices">
+                    <div class="v-sec" t-attf-style="color: #{color};">
+                        <span class="ar" t-out="'الفواتير المسددة' if kind == 'in' else 'فواتير الموردين المسددة'"/>
+                        <span style="color: #98a2ad; font-weight: normal;"> · </span>
+                        <span dir="ltr" style="font-weight: normal;" t-out="'Paid Invoices' if kind == 'in' else 'Paid Bills'"/>
+                    </div>
+                    <table class="v-inv">
+                        <thead>
+                            <tr t-attf-style="background: #{tint2};">
+                                <th><span class="lab-ar">رقم الفاتورة</span><span class="lab-en">Invoice No.</span></th>
+                                <th t-if="kind == 'out'"><span class="lab-ar">رقم فاتورة المورد</span><span class="lab-en">Vendor Bill No.</span></th>
+                                <th><span class="lab-ar">التاريخ</span><span class="lab-en">Date</span></th>
+                                <th><span class="lab-ar">الإجمالي</span><span class="lab-en">Total</span></th>
+                                <th><span class="lab-ar">المتبقي</span><span class="lab-en">Amount Due</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="invoices" t-as="inv">
+                                <td style="font-weight: bold;" t-out="inv.name"/>
+                                <td t-if="kind == 'out'" t-out="inv.ref or '-'"/>
+                                <td t-out="inv.invoice_date.strftime('%Y-%m-%d') if inv.invoice_date else '-'"/>
+                                <td class="nowrap"><t t-call="20_377_voucher_layout.voucher_amount" amount="inv.amount_total" amount_currency="inv.currency_id" amount_white="False"/></td>
+                                <td class="nowrap"><t t-call="20_377_voucher_layout.voucher_amount" amount="inv.amount_residual" amount_currency="inv.currency_id" amount_white="False"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+
+                <!-- Notes (settings) -->
+                <div class="v-notes" t-if="(cfg.x_notes or '').strip()">
+                    <div t-foreach="cfg.x_notes.strip().splitlines()" t-as="note_line" t-att-dir="'rtl' if any('ء' &lt;= c &lt;= 'ۿ' for c in note_line) else 'ltr'"><t t-out="note_line or '&#160;'"/></div>
+                </div>
+
+                <!-- Signatures -->
+                <table class="v-sig" t-if="cfg.x_show_signatures">
+                    <tr>
+                        <td>
+                            <div class="v-sig-line">
+                                <span class="lab-ar">المحاسب</span><span class="lab-en">Accountant</span>
+                                <div class="v-sig-name" t-out="o.create_uid.name or ''"/>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="v-sig-line">
+                                <span class="lab-ar">المدير</span><span class="lab-en">Manager</span>
+                                <div class="v-sig-name"/>
+                            </div>
+                        </td>
+                        <td t-if="kind != 'transfer'">
+                            <div class="v-sig-line">
+                                <span class="lab-ar">المستلم</span><span class="lab-en">Receiver</span>
+                                <div class="v-sig-name"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+        <div t-if="o17_design" t-attf-class="footer o_company_#{company.id}_layout">
+            <t t-call="20_100_print_design.styles"/>
+            <t t-call="20_100_print_design.footer_html" footer_src="design.x_footer_image and image_data_uri(design.x_footer_image)"/>
+            <div t-if="report_type == 'pdf'" style="text-align: center; font-family: 'Tajawal', sans-serif; font-size: 8pt; color: #6b7785; margin-top: 1mm;">
+                <span class="page"/> / <span class="topage"/>
+            </div>
+        </div>
+        <div t-else="" t-attf-class="footer o_company_#{company.id}_layout">
+            <t t-call="20_377_voucher_layout.voucher_styles" fl="min(fl or 1, 1.15)" fc="min(fc or 1, 1.15)"/>
+            <div class="zt ftr" dir="ltr">
+                <table>
+                    <tr>
+                        <td style="width: 40%;"></td>
+                        <td class="c" style="width: 20%;">
+                            <t t-if="report_type == 'pdf'">
+                                <span class="page"/> / <span class="topage"/>
+                            </t>
+                        </td>
+                        <td style="width: 40%;"></td>
+                    </tr>
+                </table>
+                <div class="c" t-if="not is_html_empty(company.report_footer)" t-field="company.report_footer" style="margin-top: 2px;"/>
+            </div>
+        </div>
+    </template>
+
+    <!-- Voucher 1 R: right to left -->
+    <template id="report_voucher">
+        <t t-call="web.html_container">
+            <t t-set="zdir" t-value="'rtl'"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.partner_id.lang or o.env.lang"/>
+                <t t-call="20_377_voucher_layout.report_voucher_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Voucher 1 L: left to right -->
+    <template id="report_voucher_l">
+        <t t-call="web.html_container">
+            <t t-set="zdir" t-value="'ltr'"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.partner_id.lang or o.env.lang"/>
+                <t t-call="20_377_voucher_layout.report_voucher_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

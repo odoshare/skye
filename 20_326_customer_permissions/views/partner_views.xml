@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Partner form: lock / hide what the current user may not use (only on partners of this kind; a partner
+         being created stays editable) -->
+    <record id="view_partner_form_odo20_perm_customers" model="ir.ui.view">
+        <field name="name">res.partner.form.20_326_customer_permissions</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="x_odo20_can_cust_edit" invisible="1"/>
+                <field name="x_odo20_can_cust_archive" invisible="1"/>
+                <field name="x_odo20_can_cust_terms" invisible="1"/>
+                <field name="x_odo20_can_cust_accounts" invisible="1"/>
+                <field name="x_odo20_can_cust_balance" invisible="1"/>
+                <field name="x_odo20_can_cust_pricelist" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='street']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='street2']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='city']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='state_id']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='zip']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='country_id']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='email']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='website']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//button[@name='action_view_partner_invoices']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_cust_balance" separator=" or "/>
+            </xpath>
+        </field>
+    </record>
+    <!-- Accounting tab of the partner: payment terms, account, pricelist -->
+    <record id="view_partner_property_form_odo20_perm_customers" model="ir.ui.view">
+        <field name="name">res.partner.property.form.20_326_customer_permissions</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='property_payment_term_id']" position="before">
+                <field name="x_odo20_can_cust_edit" invisible="1"/>
+                <field name="x_odo20_can_cust_archive" invisible="1"/>
+                <field name="x_odo20_can_cust_terms" invisible="1"/>
+                <field name="x_odo20_can_cust_accounts" invisible="1"/>
+                <field name="x_odo20_can_cust_balance" invisible="1"/>
+                <field name="x_odo20_can_cust_pricelist" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='property_payment_term_id']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_terms" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='property_account_receivable_id']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_accounts" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='property_product_pricelist']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_cust_pricelist" separator=" or "/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

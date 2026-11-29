@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Under the form (not in dialogs, not for a new record) -->
+    <t t-inherit="web.FormView" t-inherit-mode="extension">
+        <xpath expr="//t[@t-component='this.props.Renderer'][@archInfo='this.archInfo']" position="after">
+            <t t-if="!this.env.inDialog and this.model.root.resId">
+                <Odo20DocActivityLog t-key="this.model.root.resModel + '_' + this.model.root.resId" record="this.model.root"/>
+            </t>
+        </xpath>
+    </t>
+
+    <t t-name="20_077_activity_log.Log">
+        <div class="o_odo20_dlog d-print-none" t-if="this.state.available and this.state.rows.length">
+            <div class="o_odo20_dlog_head">
+                <span class="o_odo20_dlog_title"><i class="oi" data-icon="history"/><t t-out="this.tx.title"/></span>
+                <button type="button" class="btn o_odo20_dlog_refresh" t-att-title="this.tx.refresh" t-on-click="() => this.load()">
+                    <i t-att-class="this.state.loading ? 'oi oi-spin' : 'oi'" t-att-data-icon="this.state.loading ? 'progress_activity' : 'refresh'"/>
+                </button>
+            </div>
+            <table class="o_odo20_dlog_table">
+                <thead>
+                    <tr>
+                        <th class="o_odo20_dlog_date" t-out="this.tx.date"/>
+                        <th class="o_odo20_dlog_time" t-out="this.tx.time"/>
+                        <th class="o_odo20_dlog_user" t-out="this.tx.user"/>
+                        <th t-out="this.tx.op"/>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="this.state.rows" t-as="row" t-key="row.id">
+                        <tr>
+                            <td class="o_odo20_dlog_date" t-out="row.date"/>
+                            <td class="o_odo20_dlog_time" t-out="row.time"/>
+                            <td class="o_odo20_dlog_user" t-out="row.user"/>
+                            <td class="o_odo20_dlog_op" t-out="row.op"/>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+            <div class="o_odo20_dlog_more" t-if="this.state.hasMore">
+                <button type="button" class="btn btn-link" t-on-click="() => this.more()" t-out="this.tx.more"/>
+            </div>
+        </div>
+    </t>
+
+</templates>

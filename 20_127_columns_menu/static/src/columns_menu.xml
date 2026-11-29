@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- "View" column chooser: after the pager, before the view switcher -->
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_cp_pager')]" position="after">
+            <Odo20ColumnsMenu t-if="this.odo20ColumnsMenu"/>
+        </xpath>
+    </t>
+
+    <t t-name="20_127_columns_menu.ColumnsMenu">
+        <div class="o_odo20_cols" t-if="this.groups.length">
+            <Dropdown menuClass="'o_odo20_cols_menu'" position="'bottom-end'">
+                <button class="btn o_odo20_cols_btn">
+                    <i class="oi" data-icon="view_column"/><span t-out="this.label"/>
+                </button>
+                <t t-set-slot="content">
+                    <t t-foreach="this.groups" t-as="group" t-key="group_index">
+                        <div t-if="!group_first" role="separator" class="dropdown-divider"/>
+                        <DropdownItem t-if="group.displayName" closingMode="'none'" onSelected="() => this.toggleGroup(group.id)">
+                            <div class="fw-bold" t-out="group.displayName"/>
+                        </DropdownItem>
+                        <t t-foreach="group.optionalFields" t-as="field" t-key="field.name">
+                            <DropdownItem closingMode="'none'" onSelected="() => this.toggleField(field.name)">
+                                <CheckBox onChange="() => this.toggleField(field.name)" value="field.value" name="field.name">
+                                    <span class="text-truncate" t-out="field.label"/>
+                                </CheckBox>
+                            </DropdownItem>
+                        </t>
+                    </t>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+
+</templates>

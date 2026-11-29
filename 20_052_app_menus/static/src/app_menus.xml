@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- App menus (moved here from the header) in a row under the coloured line of the tiles -->
+    <t t-inherit="20_051_tiles.TilesBar" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_odo20_line')]" position="after">
+                <nav class="o_odo20_sections" t-if="this.showSections" t-att-style="this.sectionsStyle">
+                    <div class="o_odo20_app">
+                        <span class="o_odo20_app_icon"><i class="oi" t-att-data-icon="this.appIcon"/></span>
+                        <span class="o_odo20_app_name" t-out="this.currentApp.name"/>
+                    </div>
+                    <div class="o_odo20_section_list">
+                        <t t-foreach="this.appSections" t-as="section" t-key="section.id">
+                            <t t-if="!section.childrenTree.length">
+                                <a href="#" t-att-class="this.sectionClass(section)"
+                                   t-att-data-menu-xmlid="section.xmlid"
+                                   t-on-click.prevent="() => this.onMenuSelected(section)" t-out="section.name"/>
+                            </t>
+                            <t t-else="">
+                                <Dropdown menuClass="'o_odo20_menu'">
+                                    <button t-att-class="this.sectionClass(section)" t-att-data-menu-xmlid="section.xmlid">
+                                        <span t-out="section.name"/>
+                                        <i class="oi o_odo20_caret" data-icon="keyboard_arrow_down"/>
+                                    </button>
+                                    <t t-set-slot="content">
+                                        <t t-foreach="section.childrenTree" t-as="item" t-key="item.id">
+                                            <t t-if="!item.childrenTree.length">
+                                                <DropdownItem class="this.itemClass(item, false)" onSelected="() => this.onMenuSelected(item)">
+                                                    <span class="o_odo20_menu_dot"/><t t-out="item.name"/>
+                                                </DropdownItem>
+                                            </t>
+                                            <t t-else="">
+                                                <div class="o_odo20_menu_group" t-out="item.name"/>
+                                                <t t-foreach="item.childrenTree" t-as="sub" t-key="sub.id">
+                                                    <DropdownItem class="this.itemClass(sub, true)" onSelected="() => this.onMenuSelected(sub)">
+                                                        <span class="o_odo20_menu_dot"/><t t-out="sub.name"/>
+                                                    </DropdownItem>
+                                                </t>
+                                            </t>
+                                        </t>
+                                    </t>
+                                </Dropdown>
+                            </t>
+                        </t>
+                    </div>
+                </nav>
+        </xpath>
+    </t>
+
+</templates>

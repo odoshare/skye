@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- "Filter by" / "Group by" of the documents lists, in the control panel next to the search bar -->
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_control_panel_actions')]" position="inside">
+            <Odo20ListFilters t-if="this.odo20ListFilters"/>
+        </xpath>
+    </t>
+
+    <t t-name="20_133_list_filters.ListFilters">
+        <div class="o_odo20_filters_bar">
+            <!-- filter by -->
+            <div class="o_odo20_inv_dd" t-if="this.filterSections.length">
+                <Dropdown menuClass="'o_odo20_inv_menu'" position="'bottom-end'">
+                    <button t-att-class="this.btnClass(this.activeFilterCount)">
+                        <i class="oi" data-icon="filter_alt"/>
+                        <span t-out="this.tx.filterBy"/>
+                        <span class="o_odo20_inv_count" t-if="this.activeFilterCount" t-out="this.activeFilterCount"/>
+                        <i class="oi o_odo20_caret" data-icon="keyboard_arrow_down"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <t t-foreach="this.filterSections" t-as="section" t-key="section.key">
+                            <div class="o_odo20_inv_group" t-out="section.label"/>
+                            <div class="o_odo20_inv_hint" t-if="section.hint" t-out="section.hint"/>
+                            <t t-foreach="section.items" t-as="item" t-key="item.key">
+                                <DropdownItem class="this.itemClass(item.active)" closingMode="'none'" onSelected="() => this.toggleFilter(item.id)">
+                                    <span class="o_odo20_inv_dot" t-att-style="'background:' + item.dot"/>
+                                    <span class="o_odo20_inv_label" t-out="item.label"/>
+                                    <i t-att-class="'oi o_odo20_inv_star' + (item.pinned ? ' oi-filled o_odo20_pinned' : '')" data-icon="star"
+                                       t-att-title="item.pinned ? this.tx.unpin : this.tx.pin"
+                                       t-on-click.stop.prevent="() => this.togglePin('filters', item.key)"/>
+                                    <i t-att-class="'oi o_odo20_inv_check' + (item.active ? ' oi-filled' : '')" t-att-data-icon="item.active ? 'check_circle' : 'radio_button_unchecked'"/>
+                                </DropdownItem>
+                            </t>
+                        </t>
+                        <div class="o_odo20_inv_menu_foot" t-if="this.activeFilterCount">
+                            <a href="#" t-on-click.prevent="() => this.clearAll()"><i class="oi me-1" data-icon="ink_eraser"/><t t-out="this.tx.clear"/></a>
+                        </div>
+                    </t>
+                </Dropdown>
+            </div>
+
+            <!-- group by -->
+            <div class="o_odo20_inv_dd" t-if="this.groupByOptions.length">
+                <Dropdown menuClass="'o_odo20_inv_menu'" position="'bottom-end'">
+                    <button t-att-class="this.btnClass(this.activeGroupCount)">
+                        <i class="oi" data-icon="stacks"/>
+                        <span t-out="this.tx.groupBy"/>
+                        <span class="o_odo20_inv_count" t-if="this.activeGroupCount" t-out="this.activeGroupCount"/>
+                        <i class="oi o_odo20_caret" data-icon="keyboard_arrow_down"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <t t-foreach="this.groupByOptions" t-as="g" t-key="g.field">
+                            <DropdownItem class="this.itemClass(g.active)" closingMode="'none'" onSelected="() => this.toggleGroupBy(g.field)">
+                                <i class="oi o_odo20_inv_gicon" t-att-data-icon="g.icon"/>
+                                <span class="o_odo20_inv_label" t-out="g.label"/>
+                                <i t-att-class="'oi o_odo20_inv_star' + (g.pinned ? ' oi-filled o_odo20_pinned' : '')" data-icon="star"
+                                   t-att-title="g.pinned ? this.tx.unpin : this.tx.pin"
+                                   t-on-click.stop.prevent="() => this.togglePin('groups', g.field)"/>
+                                <i t-att-class="'oi o_odo20_inv_check' + (g.active ? ' oi-filled' : '')" t-att-data-icon="g.active ? 'check_circle' : 'radio_button_unchecked'"/>
+                            </DropdownItem>
+                        </t>
+                    </t>
+                </Dropdown>
+            </div>
+        </div>
+    </t>
+
+</templates>

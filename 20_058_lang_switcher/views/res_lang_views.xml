@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Settings > Languages > language: choice of the flag of the top-bar menu -->
+    <record id="res_lang_form_odo20_lang_switcher" model="ir.ui.view">
+        <field name="name">res.lang.form.odo20.lang.switcher</field>
+        <field name="model">res.lang</field>
+        <field name="inherit_id" ref="base.res_lang_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='active']" position="after">
+                <field name="x_odo20_flag"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="res_lang_tree_odo20_lang_switcher" model="ir.ui.view">
+        <field name="name">res.lang.tree.odo20.lang.switcher</field>
+        <field name="model">res.lang</field>
+        <field name="inherit_id" ref="base.res_lang_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="x_odo20_flag" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

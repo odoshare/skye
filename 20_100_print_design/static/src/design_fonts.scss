@@ -1,0 +1,18 @@
+// Fonts of the live preview of the design (the same files as the PDF)
+@font-face { font-family: 'Montserrat'; src: url('/web/static/fonts/google/Montserrat/Montserrat-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Montserrat'; src: url('/web/static/fonts/google/Montserrat/Montserrat-Bold.ttf') format('truetype'); font-weight: 700; }
+@font-face { font-family: 'Open Sans'; src: url('/web/static/fonts/google/Open_Sans/Open_Sans-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Open Sans'; src: url('/web/static/fonts/google/Open_Sans/Open_Sans-Bold.ttf') format('truetype'); font-weight: 700; }
+@font-face { font-family: 'Raleway'; src: url('/web/static/fonts/google/Raleway/Raleway-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Raleway'; src: url('/web/static/fonts/google/Raleway/Raleway-Bold.ttf') format('truetype'); font-weight: 700; }
+@font-face { font-family: 'Oswald'; src: url('/web/static/fonts/google/Oswald/Oswald-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Oswald'; src: url('/web/static/fonts/google/Oswald/Oswald-Bold.ttf') format('truetype'); font-weight: 700; }
+@font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+.o_odo20_design_preview {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 16px;
+    background: #EEF2F6;
+    border-radius: 12px;
+}

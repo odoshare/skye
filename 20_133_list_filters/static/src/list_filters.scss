@@ -1,0 +1,211 @@
+// Skye list filters (20_133_list_filters): "Filter by" / "Group by" menus with pins, in the documents lists
+// Control panel of the documents lists: dates, search bar and the buttons of the Skye modules centred on one line
+html body.o_web_client .o_control_panel:has(.o_odo20_filters_bar) {
+    .o_control_panel_actions {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex-grow: 1;
+    }
+    // "New", "Upload" and the export buttons stay on one line, with the room they need
+    .o_control_panel_breadcrumbs {
+        flex: 0 0 auto;
+    }
+    .o_control_panel_main_buttons,
+    .o_control_panel_main_buttons > div,
+    .o_control_panel_main_buttons .o_list_buttons,
+    .o_control_panel_main_buttons .o_list_buttons > div {
+        flex-wrap: nowrap !important;
+        align-items: center;
+    }
+    .o_searchview {
+        border-radius: 12px !important;
+    }
+    // search bar narrower (about half of Odoo's width); it grows with its filters (up to 480px)
+    .o_cp_searchview {
+        order: 1;
+        flex: 0 1 auto;
+        min-width: 260px;
+        max-width: 480px;
+        width: auto !important;
+    }
+    // no arrow / Odoo filter menu at the end of the search bar ("Filter by" / "Group by" replace it)
+    .o_searchview_dropdown_toggler,
+    .o_cp_searchview > .o-dropdown {
+        display: none !important;
+    }
+}
+.o_odo20_filters_bar {
+    display: contents;
+    --odo20-inv: var(--odo20-new, #1971C2);
+}
+.o_odo20_inv_dd {
+    order: 2;
+}
+.o_odo20_inv_btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 10px !important;
+    border: 1px solid #DCE7F3 !important;
+    border-radius: 11px !important;
+    background: #FFFFFF !important;
+    color: #3B4652 !important;
+    font-weight: 600;
+    font-size: 0.82rem;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    > .oi:first-child {
+        color: var(--odo20-inv);
+        --oi-font-size: 17px;
+    }
+    .o_odo20_caret {
+        --oi-font-size: 16px;
+        opacity: 0.6;
+        transition: transform 0.15s ease;
+    }
+    &::after {
+        display: none !important;
+    }
+    &:hover,
+    &.show {
+        background: color-mix(in srgb, var(--odo20-inv) 7%, #FFFFFF) !important;
+        border-color: color-mix(in srgb, var(--odo20-inv) 35%, #FFFFFF) !important;
+    }
+    &.o_odo20_on {
+        background: color-mix(in srgb, var(--odo20-inv) 10%, #FFFFFF) !important;
+        border-color: color-mix(in srgb, var(--odo20-inv) 40%, #FFFFFF) !important;
+        color: color-mix(in srgb, var(--odo20-inv) 80%, #000) !important;
+    }
+    &.show .o_odo20_caret {
+        transform: rotate(180deg);
+    }
+}
+.o_odo20_inv_count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: var(--odo20-inv);
+}
+.dropdown-menu.o_odo20_inv_menu {
+    min-width: 250px;
+    .o_odo20_inv_item {
+        gap: 10px;
+    }
+}
+.o_odo20_inv_dot {
+    flex: 0 0 auto;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+}
+.o_odo20_inv_gicon {
+    --oi-font-size: 17px;
+    width: 18px;
+    text-align: center;
+    color: #8A97A6;
+}
+.o_odo20_inv_label {
+    flex: 1 1 auto;
+}
+.o_odo20_inv_check {
+    color: #CBD5E1;
+    --oi-font-size: 18px;
+}
+.o_odo20_menu_item_active {
+    .o_odo20_inv_check {
+        color: #1971C2;
+    }
+    .o_odo20_inv_gicon {
+        color: #1971C2;
+    }
+}
+.o_odo20_inv_hint {
+    margin: 2px 8px 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #FFF8EB;
+    color: #9C5700;
+    font-size: 0.78rem;
+}
+.o_odo20_inv_menu_foot {
+    margin-top: 6px;
+    padding: 8px 10px 2px;
+    border-top: 1px solid #EEF2F7;
+    .oi { --oi-font-size: 15px; vertical-align: -3px; }
+    a {
+        color: #C92A2A !important;
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-decoration: none !important;
+    }
+}
+
+
+
+// Star of the toolbar menus: pin a filter / group-by to the user's account (invoice_toolbar.js)
+.o_odo20_inv_menu .o_odo20_inv_star {
+    --oi-font-size: 18px;
+    color: #CED4DA;
+    padding: 2px 4px;
+    margin-inline-start: auto;
+    cursor: pointer;
+    transition: color .12s ease, transform .12s ease;
+    &:hover { color: #F59F00; transform: scale(1.15); }
+    &.o_odo20_pinned { color: #F59F00; }
+}
+
+
+// Drop-down of "Filter by" / "Group by"
+.dropdown-menu.o_odo20_inv_menu {
+    padding: 8px;
+    margin-top: 6px !important;
+    border: 1px solid #E7EEF6;
+    border-radius: 14px;
+    box-shadow: 0 16px 36px rgba(16, 24, 40, 0.14);
+    background: #FFFFFF;
+    .o_odo20_inv_item {
+        display: flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 9px;
+        color: #3B4652;
+        font-size: 0.9rem;
+        &:hover, &:focus {
+            background: #EEF5FC;
+            color: #1864AB;
+        }
+        &.o_odo20_menu_item_active {
+            background: #E7F1FB;
+            color: #1864AB;
+            font-weight: 700;
+        }
+    }
+    .o_odo20_inv_group {
+        margin: 8px 6px 4px;
+        padding: 0 6px 6px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        color: #8A97A6;
+        border-bottom: 1px dashed #E7EEF6;
+        &:first-child { margin-top: 2px; }
+    }
+}
+
+// Odoo's figures boxes above the documents lists (To Confirm / To Deliver / revenue of the quotations, purchase
+// figures): removed from every documents screen
+html body.o_web_client {
+    .o_website_sale_dashboard,
+    .o_purchase_dashboard {
+        display: none !important;
+    }
+}

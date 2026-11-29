@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vouchers: "Print" button (option of the settings) printing this design (Voucher 1), R or L as set in the
+         settings, in the colour of the voucher (receipt green, payment red). Odoo 20: no internal transfer on payments (own screen) -->
+    <record id="view_payment_form_print_v1" model="ir.ui.view">
+        <field name="name">account.payment.form.odo20_print_v1</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="x_odo20_show_print_v1" invisible="1"/>
+                <field name="x_odo20_print_v1_ltr" invisible="1"/>
+                <button name="%(20_377_voucher_layout.action_report_voucher)d" type="action" string="Print"
+                        icon="print" class="btn o_odo20_print_v1 o_odo20_print_v1_in"
+                        invisible="not x_odo20_show_print_v1 or x_odo20_print_v1_ltr or payment_type != 'inbound'"/>
+                <button name="%(20_377_voucher_layout.action_report_voucher_l)d" type="action" string="Print"
+                        icon="print" class="btn o_odo20_print_v1 o_odo20_print_v1_in"
+                        invisible="not x_odo20_show_print_v1 or not x_odo20_print_v1_ltr or payment_type != 'inbound'"/>
+                <button name="%(20_377_voucher_layout.action_report_voucher)d" type="action" string="Print"
+                        icon="print" class="btn o_odo20_print_v1 o_odo20_print_v1_out"
+                        invisible="not x_odo20_show_print_v1 or x_odo20_print_v1_ltr or payment_type != 'outbound'"/>
+                <button name="%(20_377_voucher_layout.action_report_voucher_l)d" type="action" string="Print"
+                        icon="print" class="btn o_odo20_print_v1 o_odo20_print_v1_out"
+                        invisible="not x_odo20_show_print_v1 or not x_odo20_print_v1_ltr or payment_type != 'outbound'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,131 @@
+/* Skye language switcher (20_058_lang_switcher): language menu in the top bar */
+.o_odo20_ls_toggler { border: 0; background: transparent; }
+.o_odo20_ls_toggler {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    padding: 0 10px;
+    .o_odo20_ls_flag {
+        width: 24px;
+        height: 16px;
+        border-radius: 3px;
+        object-fit: cover;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+    }
+    .o_odo20_ls_globe {
+        --oi-font-size: 19px;
+        opacity: 0.85;
+    }
+    .o_odo20_ls_badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 26px;
+        height: 20px;
+        padding: 0 6px;
+        border-radius: 10px;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        line-height: 1;
+        border: 1px solid currentColor;
+        opacity: 0.9;
+    }
+}
+.o_odo20_ls_menu {
+    min-width: 230px;
+    padding: 6px 0;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    .o_odo20_ls_head {
+        padding: 6px 16px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #8a94a6;
+    }
+    .o_odo20_ls_item {
+        display: flex !important;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 16px;
+        cursor: pointer;
+    }
+    .o_odo20_ls_code {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 26px;
+        border-radius: 7px;
+        background: #eef1f6;
+        color: #3d4a5c;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+    .o_odo20_ls_item_flag {
+        flex: 0 0 auto;
+        width: 34px;
+        height: 23px;
+        border-radius: 5px;
+        object-fit: cover;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+    }
+    .o_odo20_ls_active .o_odo20_ls_item_flag {
+        box-shadow: 0 0 0 2px #1b8a5a;
+    }
+    .o_odo20_ls_names {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+        min-width: 0;
+    }
+    .o_odo20_ls_native {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #1f2933;
+    }
+    .o_odo20_ls_english {
+        font-size: 11px;
+        color: #8a94a6;
+    }
+    .o_odo20_ls_check {
+        --oi-font-size: 18px;
+        flex: 0 0 auto;
+        color: #1b8a5a;
+    }
+    .o_odo20_ls_active {
+        background: #f3f8f5;
+        .o_odo20_ls_code {
+            background: #1b8a5a;
+            color: #fff;
+        }
+    }
+    .o_odo20_ls_admin {
+        padding: 7px 16px;
+        font-size: 12.5px;
+        color: #5f6b76;
+    }
+}
+/* The odo20 backend theme has its own one-button switch: this menu replaces it */
+.o_odo20_lang {
+    display: none !important;
+}
+
+/* Place in the top bar: right after the apps button, before the company name */
+.o_main_navbar .o_odo20_ls_nav {
+    height: 100%;
+    margin-inline-start: 4px;
+    > .o_odo20_ls { height: 100%; display: flex; align-items: center; }
+    .o_odo20_ls_toggler {
+        color: var(--odo20-text, var(--NavBar-entry-color, rgba(255, 255, 255, 0.9))) !important;
+        background: transparent !important;
+        border-radius: 10px;
+    }
+    .o_odo20_ls_toggler:hover { background: rgba(0, 0, 0, 0.04) !important; }
+}

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_rep_access" model="res.groups">
+        <field name="name">1101 - Reports: Open the reports page</field>
+    </record>
+    <record id="g_rep_sec_tax" model="res.groups">
+        <field name="name">1102 - Reports: VAT report section and the home page (quarterly return)</field>
+    </record>
+    <record id="g_rep_sec_sales" model="res.groups">
+        <field name="name">1103 - Reports: Sales reports section</field>
+    </record>
+    <record id="g_rep_sec_purchases" model="res.groups">
+        <field name="name">1104 - Reports: Purchase reports section</field>
+    </record>
+    <record id="g_rep_sec_pos" model="res.groups">
+        <field name="name">1105 - Reports: Point of sale reports section</field>
+    </record>
+    <record id="g_rep_sec_sales_invoices" model="res.groups">
+        <field name="name">1106 - Reports: Sales invoice reports section</field>
+    </record>
+    <record id="g_rep_sec_purchase_invoices" model="res.groups">
+        <field name="name">1107 - Reports: Purchase invoice reports section</field>
+    </record>
+    <record id="g_rep_sec_finance" model="res.groups">
+        <field name="name">1108 - Reports: Financial reports section (statements, collections, ageing)</field>
+    </record>
+    <record id="g_rep_sec_stock" model="res.groups">
+        <field name="name">1109 - Reports: Inventory reports section</field>
+    </record>
+    <record id="g_rep_sec_accounting" model="res.groups">
+        <field name="name">1110 - Reports: Accounting section (P&amp;L, balance sheet, trial balance, ledgers)</field>
+    </record>
+    <record id="g_rep_export_xlsx" model="res.groups">
+        <field name="name">1111 - Reports: Export the reports to Excel</field>
+    </record>
+    <record id="g_rep_export_pdf" model="res.groups">
+        <field name="name">1112 - Reports: Export and print the reports as PDF</field>
+    </record>
+    <record id="g_rep_margin" model="res.groups">
+        <field name="name">1113 - Reports: See the margin and the stock value (without it: margin columns and the stock valuation report are hidden)</field>
+    </record>
+    <record id="g_rep_all_users" model="res.groups">
+        <field name="name">1114 - Reports: Reports of all users (without it: his own documents only; reports without a user are hidden)</field>
+    </record>
+    <record id="g_rep_open_docs" model="res.groups">
+        <field name="name">1115 - Reports: Open the documents and journal items from a report (click on an amount or a line)</field>
+    </record>
+    <record id="g_rep_r_tax_sales" model="res.groups">
+        <field name="name">1121 - Reports: VAT report &gt; Sales invoices</field>
+    </record>
+    <record id="g_rep_r_tax_sales_refunds" model="res.groups">
+        <field name="name">1122 - Reports: VAT report &gt; Sales returns</field>
+    </record>
+    <record id="g_rep_r_tax_purchases" model="res.groups">
+        <field name="name">1123 - Reports: VAT report &gt; Purchase invoices</field>
+    </record>
+    <record id="g_rep_r_tax_purchase_refunds" model="res.groups">
+        <field name="name">1124 - Reports: VAT report &gt; Purchase returns</field>
+    </record>
+    <record id="g_rep_r_tax_return" model="res.groups">
+        <field name="name">1125 - Reports: VAT report &gt; VAT return</field>
+    </record>
+    <record id="g_rep_r_quotations" model="res.groups">
+        <field name="name">1126 - Reports: Sales &gt; Quotations</field>
+    </record>
+    <record id="g_rep_r_sale_orders" model="res.groups">
+        <field name="name">1127 - Reports: Sales &gt; Sales orders</field>
+    </record>
+    <record id="g_rep_r_sale_to_invoice" model="res.groups">
+        <field name="name">1128 - Reports: Sales &gt; Orders to invoice</field>
+    </record>
+    <record id="g_rep_r_sale_to_deliver" model="res.groups">
+        <field name="name">1129 - Reports: Sales &gt; Orders not fully delivered</field>
+    </record>
+    <record id="g_rep_r_sales_by_customer" model="res.groups">
+        <field name="name">1130 - Reports: Sales &gt; Sales by customer</field>
+    </record>
+    <record id="g_rep_r_sales_by_product" model="res.groups">
+        <field name="name">1131 - Reports: Sales &gt; Sales by product</field>
+    </record>
+    <record id="g_rep_r_sales_by_category" model="res.groups">
+        <field name="name">1132 - Reports: Sales &gt; Sales by product category</field>
+    </record>
+    <record id="g_rep_r_sales_by_salesperson" model="res.groups">
+        <field name="name">1133 - Reports: Sales &gt; Sales by salesperson</field>
+    </record>
+    <record id="g_rep_r_sales_by_month" model="res.groups">
+        <field name="name">1134 - Reports: Sales &gt; Monthly sales</field>
+    </record>
+    <record id="g_rep_r_rfqs" model="res.groups">
+        <field name="name">1135 - Reports: Purchases &gt; Requests for quotation</field>
+    </record>
+    <record id="g_rep_r_purchase_orders" model="res.groups">
+        <field name="name">1136 - Reports: Purchases &gt; Purchase orders</field>
+    </record>
+    <record id="g_rep_r_po_to_bill" model="res.groups">
+        <field name="name">1137 - Reports: Purchases &gt; Orders to bill</field>
+    </record>
+    <record id="g_rep_r_po_to_receive" model="res.groups">
+        <field name="name">1138 - Reports: Purchases &gt; Orders not fully received</field>
+    </record>
+    <record id="g_rep_r_purchases_by_vendor" model="res.groups">
+        <field name="name">1139 - Reports: Purchases &gt; Purchases by vendor</field>
+    </record>
+    <record id="g_rep_r_purchases_by_product" model="res.groups">
+        <field name="name">1140 - Reports: Purchases &gt; Purchases by product</field>
+    </record>
+    <record id="g_rep_r_purchases_by_category" model="res.groups">
+        <field name="name">1141 - Reports: Purchases &gt; Purchases by product category</field>
+    </record>
+    <record id="g_rep_r_purchases_by_month" model="res.groups">
+        <field name="name">1142 - Reports: Purchases &gt; Monthly purchases</field>
+    </record>
+    <record id="g_rep_r_pos_orders" model="res.groups">
+        <field name="name">1143 - Reports: Point of sale &gt; Point of sale orders</field>
+    </record>
+    <record id="g_rep_r_pos_refunds" model="res.groups">
+        <field name="name">1144 - Reports: Point of sale &gt; Point of sale returns</field>
+    </record>
+    <record id="g_rep_r_pos_sessions" model="res.groups">
+        <field name="name">1145 - Reports: Point of sale &gt; Register sessions</field>
+    </record>
+    <record id="g_rep_r_pos_by_payment" model="res.groups">
+        <field name="name">1146 - Reports: Point of sale &gt; Sales by payment method</field>
+    </record>
+    <record id="g_rep_r_pos_daily" model="res.groups">
+        <field name="name">1147 - Reports: Point of sale &gt; Daily sales</field>
+    </record>
+    <record id="g_rep_r_pos_by_product" model="res.groups">
+        <field name="name">1148 - Reports: Point of sale &gt; Sales by product</field>
+    </record>
+    <record id="g_rep_r_pos_by_category" model="res.groups">
+        <field name="name">1149 - Reports: Point of sale &gt; Sales by product category</field>
+    </record>
+    <record id="g_rep_r_pos_by_config" model="res.groups">
+        <field name="name">1150 - Reports: Point of sale &gt; Sales by branch</field>
+    </record>
+    <record id="g_rep_r_pos_by_cashier" model="res.groups">
+        <field name="name">1151 - Reports: Point of sale &gt; Sales by cashier</field>
+    </record>
+    <record id="g_rep_r_pos_discounts" model="res.groups">
+        <field name="name">1152 - Reports: Point of sale &gt; Discounts</field>
+    </record>
+    <record id="g_rep_r_sales_invoices" model="res.groups">
+        <field name="name">1153 - Reports: Sales invoices &gt; Sales invoices report</field>
+    </record>
+    <record id="g_rep_r_sales_refunds" model="res.groups">
+        <field name="name">1154 - Reports: Sales invoices &gt; Sales returns</field>
+    </record>
+    <record id="g_rep_r_sales_unpaid" model="res.groups">
+        <field name="name">1155 - Reports: Sales invoices &gt; Unpaid invoices</field>
+    </record>
+    <record id="g_rep_r_sales_overdue" model="res.groups">
+        <field name="name">1156 - Reports: Sales invoices &gt; Overdue invoices</field>
+    </record>
+    <record id="g_rep_r_aged_receivable" model="res.groups">
+        <field name="name">1157 - Reports: Sales invoices / Financial reports &gt; Aged receivables</field>
+    </record>
+    <record id="g_rep_r_sinv_by_customer" model="res.groups">
+        <field name="name">1158 - Reports: Sales invoices &gt; Sales invoices by customer</field>
+    </record>
+    <record id="g_rep_r_sinv_by_product" model="res.groups">
+        <field name="name">1159 - Reports: Sales invoices &gt; Sales invoices by product</field>
+    </record>
+    <record id="g_rep_r_sinv_by_category" model="res.groups">
+        <field name="name">1160 - Reports: Sales invoices &gt; Sales invoices by product category</field>
+    </record>
+    <record id="g_rep_r_sinv_by_salesperson" model="res.groups">
+        <field name="name">1161 - Reports: Sales invoices &gt; Sales invoices by salesperson</field>
+    </record>
+    <record id="g_rep_r_sinv_by_month" model="res.groups">
+        <field name="name">1162 - Reports: Sales invoices &gt; Monthly sales invoices</field>
+    </record>
+    <record id="g_rep_r_purchase_invoices" model="res.groups">
+        <field name="name">1163 - Reports: Purchase invoices &gt; Purchase invoices report</field>
+    </record>
+    <record id="g_rep_r_purchase_refunds" model="res.groups">
+        <field name="name">1164 - Reports: Purchase invoices &gt; Purchase returns</field>
+    </record>
+    <record id="g_rep_r_purchase_unpaid" model="res.groups">
+        <field name="name">1165 - Reports: Purchase invoices &gt; Unpaid bills</field>
+    </record>
+    <record id="g_rep_r_purchase_overdue" model="res.groups">
+        <field name="name">1166 - Reports: Purchase invoices &gt; Overdue bills</field>
+    </record>
+    <record id="g_rep_r_aged_payable" model="res.groups">
+        <field name="name">1167 - Reports: Purchase invoices / Financial reports &gt; Aged payables</field>
+    </record>
+    <record id="g_rep_r_pinv_by_vendor" model="res.groups">
+        <field name="name">1168 - Reports: Purchase invoices &gt; Purchase invoices by vendor</field>
+    </record>
+    <record id="g_rep_r_pinv_by_product" model="res.groups">
+        <field name="name">1169 - Reports: Purchase invoices &gt; Purchase invoices by product</field>
+    </record>
+    <record id="g_rep_r_pinv_by_category" model="res.groups">
+        <field name="name">1170 - Reports: Purchase invoices &gt; Purchase invoices by product category</field>
+    </record>
+    <record id="g_rep_r_pinv_by_month" model="res.groups">
+        <field name="name">1171 - Reports: Purchase invoices &gt; Monthly purchase invoices</field>
+    </record>
+    <record id="g_rep_r_customer_statement" model="res.groups">
+        <field name="name">1172 - Reports: Financial reports &gt; Customer statement</field>
+    </record>
+    <record id="g_rep_r_vendor_statement" model="res.groups">
+        <field name="name">1173 - Reports: Financial reports &gt; Vendor statement</field>
+    </record>
+    <record id="g_rep_r_customer_payments" model="res.groups">
+        <field name="name">1174 - Reports: Financial reports &gt; Receipts for a period</field>
+    </record>
+    <record id="g_rep_r_vendor_payments" model="res.groups">
+        <field name="name">1175 - Reports: Financial reports &gt; Payments for a period</field>
+    </record>
+    <record id="g_rep_r_collections" model="res.groups">
+        <field name="name">1176 - Reports: Financial reports &gt; Collections by salesperson</field>
+    </record>
+    <record id="g_rep_r_customer_balances" model="res.groups">
+        <field name="name">1177 - Reports: Financial reports &gt; Customer balances</field>
+    </record>
+    <record id="g_rep_r_vendor_balances" model="res.groups">
+        <field name="name">1178 - Reports: Financial reports &gt; Vendor balances</field>
+    </record>
+    <record id="g_rep_r_stock_on_hand" model="res.groups">
+        <field name="name">1179 - Reports: Inventory &gt; Stock on hand</field>
+    </record>
+    <record id="g_rep_r_stock_by_location" model="res.groups">
+        <field name="name">1180 - Reports: Inventory &gt; Stock by location</field>
+    </record>
+    <record id="g_rep_r_stock_valuation" model="res.groups">
+        <field name="name">1181 - Reports: Inventory &gt; Stock valuation</field>
+    </record>
+    <record id="g_rep_r_product_movement" model="res.groups">
+        <field name="name">1182 - Reports: Inventory &gt; Product movement</field>
+    </record>
+    <record id="g_rep_r_stock_moves" model="res.groups">
+        <field name="name">1183 - Reports: Inventory &gt; Stock moves history</field>
+    </record>
+    <record id="g_rep_r_moves_analysis" model="res.groups">
+        <field name="name">1184 - Reports: Inventory &gt; Moves analysis</field>
+    </record>
+    <record id="g_rep_r_receipts" model="res.groups">
+        <field name="name">1185 - Reports: Inventory &gt; Receipts</field>
+    </record>
+    <record id="g_rep_r_deliveries" model="res.groups">
+        <field name="name">1186 - Reports: Inventory &gt; Deliveries</field>
+    </record>
+    <record id="g_rep_r_internal_transfers" model="res.groups">
+        <field name="name">1187 - Reports: Inventory &gt; Internal transfers</field>
+    </record>
+    <record id="g_rep_r_negative_stock" model="res.groups">
+        <field name="name">1188 - Reports: Inventory &gt; Negative stock</field>
+    </record>
+    <record id="g_rep_r_pnl" model="res.groups">
+        <field name="name">1189 - Reports: Accounting &gt; Profit and loss</field>
+    </record>
+    <record id="g_rep_r_balance_sheet" model="res.groups">
+        <field name="name">1190 - Reports: Accounting &gt; Balance sheet</field>
+    </record>
+    <record id="g_rep_r_trial_balance" model="res.groups">
+        <field name="name">1191 - Reports: Accounting &gt; Trial balance</field>
+    </record>
+    <record id="g_rep_r_general_ledger" model="res.groups">
+        <field name="name">1192 - Reports: Accounting &gt; General ledger</field>
+    </record>
+    <record id="g_rep_r_cash_book" model="res.groups">
+        <field name="name">1193 - Reports: Accounting &gt; Cash and bank book</field>
+    </record>
+    <record id="g_rep_r_partner_ledger" model="res.groups">
+        <field name="name">1194 - Reports: Accounting &gt; Partner ledger</field>
+    </record>
+    <record id="g_rep_r_journal_audit" model="res.groups">
+        <field name="name">1195 - Reports: Accounting &gt; Journal audit</field>
+    </record>
+    <record id="g_rep_r_account_analysis" model="res.groups">
+        <field name="name">1196 - Reports: Accounting &gt; Accounts analysis</field>
+    </record>
+</odoo>

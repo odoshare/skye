@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The header / footer images of the settings were removed (the header and the footer come from the "Design"
+         module): their fields are deleted from databases that still have them (after the form, which used them) -->
+    <record id="action_remove_old_images" model="ir.actions.server">
+        <field name="name">Statement: remove the old header / footer image fields</field>
+        <field name="model_id" ref="20_327_statement_layout.model_x_odo20_statement_settings"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+old = env['ir.model.fields'].sudo().search([('model', '=', 'x_odo20_statement_settings'), ('name', 'in', ['x_header_image', 'x_footer_image'])])
+if old:
+    env['ir.model.data'].sudo().search([('model', '=', 'ir.model.fields'), ('res_id', 'in', old.ids)]).unlink()
+    old.unlink()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_remove_old_images')]"/>
+</odoo>

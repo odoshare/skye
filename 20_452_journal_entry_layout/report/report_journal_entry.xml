@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Journal Entry print (bilingual, right to left).
+        Header / footer: the "Design" module (20_100_print_design) when installed and the company has a design,
+        otherwise the company layout of Odoo (web.external_layout). Tables only (wkhtmltopdf).
+        Selectors .je.je.je: stronger than the CSS of Odoo's company layouts (boxed, bold, striped).
+    -->
+    <template id="journal_entry_styles">
+        <style>
+            @font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Regular.ttf') format('truetype'); font-weight: 400; }
+            @font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Bold.ttf') format('truetype'); font-weight: 700; }
+            .je.je.je { font-family: 'Tajawal', sans-serif; font-size: 12px; color: #1F2933; direction: rtl; }
+            .je.je.je table { width: 100%; border-collapse: collapse; margin: 0; background: transparent; }
+            .je.je.je td, .je.je.je th { border: 0 none; background: transparent; text-transform: none; box-shadow: none; }
+            .je.je.je .je-title td { padding: 0 0 6px; vertical-align: bottom; }
+            .je.je.je .je-ttl-ar { font-size: 20px; font-weight: 700; white-space: nowrap; }
+            .je.je.je .je-ttl-en { font-size: 16px; font-weight: 700; white-space: nowrap; }
+            .je.je.je .je-num { font-size: 15px; font-weight: 700; white-space: nowrap; }
+            .je.je.je .je-state { display: inline-block; padding: 1px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; color: #FFFFFF; }
+            .je.je.je .je-info td { border: 1px solid #D0D7DE; padding: 4px 6px 2px; vertical-align: middle; height: 22px; }
+            .je.je.je .je-info .lab { font-weight: 700; white-space: nowrap; width: 12%; }
+            .je.je.je .je-info .lab-en { font-size: 11px; color: #5C6773; white-space: nowrap; width: 11%; text-align: left; }
+            .je.je.je .je-info .val { text-align: center; width: 27%; }
+            .je.je.je .je-lines { margin-top: 10px; }
+            .je.je.je .je-lines th { color: #FFFFFF; font-weight: 700; padding: 5px 5px 3px; vertical-align: middle; border: 1px solid #FFFFFF; white-space: nowrap; }
+            .je.je.je .je-lines th .en { display: block; font-size: 10px; font-weight: 400; }
+            .je.je.je .je-lines td { border-bottom: 1px solid #E3E8EE; padding: 5px 5px 3px; vertical-align: middle; }
+            .je.je.je .je-lines tr.alt td { background-color: #F7F9FB; }
+            .je.je.je .je-lines .n { text-align: left; white-space: nowrap; direction: ltr; }
+            .je.je.je .je-lines .c { text-align: center; white-space: nowrap; }
+            .je.je.je .je-lines .code { white-space: nowrap; direction: ltr; text-align: right; }
+            .je.je.je .je-lines tr.tot td { font-weight: 700; border-top: 2px solid #1F2933; border-bottom: 0 none; padding-top: 6px; }
+            .je.je.je .je-notes { margin-top: 8px; font-size: 11px; color: #3D4752; }
+            .je.je.je .je-sign { margin-top: 26px; }
+            .je.je.je .je-sign td { width: 33.3%; text-align: center; vertical-align: top; padding: 0 10px; }
+            .je.je.je .je-sign .s-line { border-top: 1px solid #ADB5BD; margin-top: 30px; padding-top: 4px; }
+            .je.je.je .je-sign .s-en { font-size: 10px; color: #5C6773; }
+        </style>
+    </template>
+
+    <!-- The entry (variables: o, company, accent) -->
+    <template id="journal_entry_body">
+        <t t-set="rlm" t-value="'‏'"/>
+        <t t-set="ccy" t-value="company.currency_id"/>
+        <t t-set="lines" t-value="o.line_ids.filtered(lambda l: l.display_type not in ('line_section', 'line_note')).sorted(lambda l: (-l.debit, l.credit, l.id))"/>
+        <t t-set="tot_debit" t-value="sum(lines.mapped('debit'))"/>
+        <t t-set="tot_credit" t-value="sum(lines.mapped('credit'))"/>
+        <t t-set="fmt" t-value="lambda v: '{:,.{}f}'.format(v, ccy.decimal_places)"/>
+        <t t-set="show_partner" t-value="any(lines.mapped('partner_id'))"/>
+        <t t-set="state_ar" t-value="{'draft': 'مسودة', 'posted': 'مرحّل', 'cancel': 'ملغى'}.get(o.state, o.state)"/>
+        <t t-set="state_en" t-value="{'draft': 'Draft', 'posted': 'Posted', 'cancel': 'Cancelled'}.get(o.state, o.state)"/>
+        <t t-set="state_color" t-value="{'draft': '#F08C00', 'posted': '#2B8A3E', 'cancel': '#C92A2A'}.get(o.state, '#868E96')"/>
+        <div class="je" dir="rtl">
+            <t t-call="20_452_journal_entry_layout.journal_entry_styles"/>
+            <!-- title: Arabic | number + status | English -->
+            <table class="je-title">
+                <tr>
+                    <td style="width: 34%; text-align: right;"><span class="je-ttl-ar" t-attf-style="color: #{accent};">قيد يومية</span></td>
+                    <td style="width: 32%; text-align: center;">
+                        <span class="je-num" t-out="o.name if o.name and o.name != '/' else 'مسودة · Draft'"/>
+                        <span class="je-state" t-attf-style="background-color: #{state_color};" t-out="state_ar + ' · ' + state_en"/>
+                    </td>
+                    <td style="width: 34%; text-align: left;"><span class="je-ttl-en" t-attf-style="color: #{accent};">Journal Entry</span></td>
+                </tr>
+            </table>
+            <div t-attf-style="height: 2px; background-color: #{accent}; margin-bottom: 8px;"/>
+            <!-- information -->
+            <table class="je-info">
+                <tr>
+                    <td class="lab" t-attf-style="background-color: #{accent_light};" t-out="rlm + 'التاريخ'"/>
+                    <td class="val" t-out="o.date and o.date.strftime('%d/%m/%Y') or ''"/>
+                    <td class="lab-en" t-attf-style="background-color: #{accent_light};">Date</td>
+                    <td class="lab" t-attf-style="background-color: #{accent_light};" t-out="rlm + 'دفتر اليومية'"/>
+                    <td class="val" t-out="rlm + (o.journal_id.name or '')"/>
+                    <td class="lab-en" t-attf-style="background-color: #{accent_light};">Journal</td>
+                </tr>
+                <tr>
+                    <td class="lab" t-attf-style="background-color: #{accent_light};" t-out="rlm + 'المرجع'"/>
+                    <td class="val" t-out="o.ref or ''"/>
+                    <td class="lab-en" t-attf-style="background-color: #{accent_light};">Reference</td>
+                    <td class="lab" t-attf-style="background-color: #{accent_light};" t-out="rlm + 'الشريك'"/>
+                    <td class="val" t-out="rlm + (o.partner_id.display_name or '')"/>
+                    <td class="lab-en" t-attf-style="background-color: #{accent_light};">Partner</td>
+                </tr>
+                <tr>
+                    <td class="lab" t-attf-style="background-color: #{accent_light};" t-out="rlm + 'العملة'"/>
+                    <td class="val" t-out="(o.currency_id or ccy).name"/>
+                    <td class="lab-en" t-attf-style="background-color: #{accent_light};">Currency</td>
+                    <td class="lab" t-attf-style="background-color: #{accent_light};" t-out="rlm + 'أُنشئ بواسطة'"/>
+                    <td class="val" t-out="rlm + (o.create_uid.name or '')"/>
+                    <td class="lab-en" t-attf-style="background-color: #{accent_light};">Created by</td>
+                </tr>
+            </table>
+            <!-- lines -->
+            <table class="je-lines">
+                <thead>
+                    <tr t-attf-style="background-color: #{accent};">
+                        <th class="c" t-attf-style="background-color: #{accent}; width: 4%;">م<span class="en">#</span></th>
+                        <th t-attf-style="background-color: #{accent}; text-align: right;">الحساب<span class="en">Account</span></th>
+                        <th t-if="show_partner" t-attf-style="background-color: #{accent}; text-align: right;">الشريك<span class="en">Partner</span></th>
+                        <th t-attf-style="background-color: #{accent}; text-align: right;">البيان<span class="en">Label</span></th>
+                        <th class="n" t-attf-style="background-color: #{accent}; width: 13%; text-align: left;">مدين<span class="en">Debit</span></th>
+                        <th class="n" t-attf-style="background-color: #{accent}; width: 13%; text-align: left;">دائن<span class="en">Credit</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="lines" t-as="l">
+                        <tr t-att-class="'alt' if l_index % 2 else None">
+                            <td class="c" t-out="l_index + 1"/>
+                            <td><span class="code" t-out="l.account_id.code or ''"/> <t t-out="rlm + (l.account_id.name or '')"/></td>
+                            <td t-if="show_partner" t-out="rlm + (l.partner_id.display_name or '')"/>
+                            <td t-out="rlm + (l.name or '')"/>
+                            <td class="n" t-out="fmt(l.debit) if l.debit else ''"/>
+                            <td class="n" t-out="fmt(l.credit) if l.credit else ''"/>
+                        </tr>
+                    </t>
+                    <tr class="tot">
+                        <td t-att-colspan="4 if show_partner else 3" t-out="rlm + 'الإجمالي · Total (' + ccy.name + ')'"/>
+                        <td class="n" t-out="fmt(tot_debit)"/>
+                        <td class="n" t-out="fmt(tot_credit)"/>
+                    </tr>
+                </tbody>
+            </table>
+            <div t-if="o.narration" class="je-notes">
+                <b>ملاحظات · Notes:</b>
+                <div t-out="o.narration"/>
+            </div>
+            <!-- signatures -->
+            <table class="je-sign">
+                <tr>
+                    <td><div class="s-line">المحاسب<div class="s-en">Prepared by</div></div></td>
+                    <td><div class="s-line">المراجع<div class="s-en">Reviewed by</div></div></td>
+                    <td><div class="s-line">المعتمد<div class="s-en">Approved by</div></div></td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- One entry with its header and footer -->
+    <template id="report_journal_entry_document">
+        <t t-set="o" t-value="o.with_context(lang=lang)"/>
+        <t t-set="company" t-value="o.company_id"/>
+        <t t-set="o17_design" t-value="('x_odo20_design' in env) and env['x_odo20_design'].sudo().search([('x_company_id', '=', company.id)], limit=1)"/>
+        <t t-set="accent" t-value="company.primary_color or '#1971C2'"/>
+        <t t-set="accent_light" t-value="'#EEF3F8'"/>
+        <!-- header and footer of the Design module -->
+        <t t-if="o17_design">
+            <t t-set="design" t-value="o17_design"/>
+            <t t-call="20_100_print_design.header"/>
+            <div t-attf-class="article o_company_#{company.id}_layout" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id" t-att-data-oe-lang="o.env.context.get('lang')">
+                <t t-call="20_452_journal_entry_layout.journal_entry_body"/>
+            </div>
+            <div t-attf-class="footer o_company_#{company.id}_layout">
+                <t t-call="20_100_print_design.styles"/>
+                <t t-call="20_100_print_design.footer_html" footer_src="design.x_footer_image and image_data_uri(design.x_footer_image)"/>
+                <div class="text-center" style="font-family: 'Tajawal', sans-serif; font-size: 8pt; color: #868E96; margin-top: 1mm;">
+                    <span class="page"/> / <span class="topage"/>
+                </div>
+            </div>
+        </t>
+        <!-- otherwise the company layout of Odoo -->
+        <t t-else="">
+            <t t-call="web.external_layout">
+                <t t-call="20_452_journal_entry_layout.journal_entry_body"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_journal_entry">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.env.lang"/>
+                <t t-call="20_452_journal_entry_layout.report_journal_entry_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

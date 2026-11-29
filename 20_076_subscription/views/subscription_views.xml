@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_subscription_form" model="ir.ui.view">
+        <field name="name">x_odo20_subscription.form</field>
+        <field name="model">x_odo20_subscription</field>
+        <field name="arch" type="xml">
+            <form string="System Subscription" create="0" delete="0">
+                <header>
+                    <button name="%(action_renew)d" type="action" string="Renew Subscription" class="btn-primary"
+                            invisible="x_period == 'date'"
+                            confirm="A new period will be added after the current end date (or from today if it has expired). Do you want to continue?"/>
+                    <field name="x_status" widget="statusbar" statusbar_visible="unset,active,warning,expired"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="x_status != 'unset'">
+                        The subscription is not set yet: users (other than administrators) cannot use the system until the "Start Date" is set, or the "End Date" for "Specific date".
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="x_name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Period">
+                            <field name="x_period" required="1"/>
+                            <field name="x_start_date"/>
+                            <field name="x_end_date" readonly="x_period != 'date'"/>
+                        </group>
+                        <group string="Status">
+                            <field name="x_days_left" readonly="1"/>
+                            <field name="x_today" readonly="1"/>
+                            <field name="x_warning_days"/>
+                        </group>
+                    </group>
+                    <group string="Messages">
+                        <field name="x_warning_message" placeholder="Use {date} for the end date and {days} for the time left"/>
+                        <field name="x_expired_message" placeholder="Use {date} for the end date"/>
+                        <field name="x_unset_message"/>
+                        <field name="x_contact"/>
+                    </group>
+                    <group string="Technical support">
+                        <field name="x_support_link" widget="url" placeholder="https://chat.whatsapp.com/..."/>
+                        <div class="text-muted" colspan="2">"Technical support" appears in the top bar, with the WhatsApp icon, before "Subscription end", for all users; clicking it opens this link (for example the invitation link of the WhatsApp group) in a new tab. Empty: it is not shown.</div>
+                    </group>
+                    <div class="text-muted">
+                        <p>"Renew Subscription" adds a new period (a month, 6 months or a year) starting the day after the current end date, or from today if the subscription has expired. For "Specific date", edit the end date directly.</p>
+                        <p>Users (Access Rights and ordinary users) see the notice during the set period before the end; once closed, it comes back only after 24 hours. After the end, or while the subscription is not set, they only see the blocking message and cannot use the system. Administrators see a side notice and use the system normally.</p>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_subscription" model="ir.actions.act_window">
+        <field name="name">System Subscription</field>
+        <field name="res_model">x_odo20_subscription</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="subscription_main"/>
+        <field name="view_id" ref="view_subscription_form"/>
+    </record>
+
+    <menuitem id="menu_subscription" name="System Subscription" parent="base.menu_administration"
+              action="action_subscription" groups="group_subscription_manager" sequence="200"/>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="20_058_lang_switcher.LangSwitcher">
+        <div class="o_odo20_ls" t-if="this.state.langs.length">
+            <Dropdown position="'bottom-start'" menuClass="'o_odo20_ls_menu'">
+                <button class="o_odo20_ls_toggler" t-att-title="this.tx.tooltip">
+                    <img t-if="this.currentFlag" class="o_odo20_ls_flag" t-att-src="this.currentFlag" alt=""/>
+                    <i t-else="" class="oi o_odo20_ls_globe" data-icon="public" aria-hidden="true"/>
+                    <span class="o_odo20_ls_badge" t-out="this.currentBadge"/>
+                </button>
+                <t t-set-slot="content">
+                    <div class="o_odo20_ls_head" t-out="this.tx.title"/>
+                    <t t-foreach="this.state.langs" t-as="lang" t-key="lang.code">
+                        <DropdownItem class="'o_odo20_ls_item' + (lang.code === this.current ? ' o_odo20_ls_active' : '')"
+                                      onSelected="() => this.switchTo(lang.code)">
+                            <img t-if="lang.flag" class="o_odo20_ls_item_flag" t-att-src="lang.flag" t-att-alt="lang.badge"/>
+                            <span t-else="" class="o_odo20_ls_code" t-out="lang.badge"/>
+                            <span class="o_odo20_ls_names">
+                                <span class="o_odo20_ls_native" t-att-dir="lang.dir" t-out="lang.native"/>
+                                <span class="o_odo20_ls_english" t-if="this.showSecondLine(lang)" t-out="lang.english"/>
+                            </span>
+                            <i t-if="lang.code === this.current" class="oi o_odo20_ls_check" data-icon="check" t-att-title="this.tx.current"/>
+                        </DropdownItem>
+                    </t>
+                    <t t-if="this.isSystem">
+                        <div class="dropdown-divider"/>
+                        <DropdownItem class="'o_odo20_ls_admin'" onSelected="() => this.addLanguage()">
+                            <i class="oi me-2" data-icon="add"/><t t-out="this.tx.add"/>
+                        </DropdownItem>
+                        <DropdownItem class="'o_odo20_ls_admin'" onSelected="() => this.manageLanguages()">
+                            <i class="oi me-2" data-icon="settings"/><t t-out="this.tx.manage"/>
+                        </DropdownItem>
+                    </t>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+
+    <!-- In the top bar right after the apps button: far right in Arabic, before the company name -->
+    <t t-inherit="web.NavBar" t-inherit-mode="extension">
+        <xpath expr="//t[@t-call='web.NavBar.AppsMenu']" position="after">
+            <div class="o_odo20_ls_nav d-flex align-items-center"><Odo20LangSwitcher/></div>
+        </xpath>
+    </t>
+</templates>

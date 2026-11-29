@@ -1,0 +1,216 @@
+// 400 · Payment Dashboard
+$s400-c: var(--odo20-new, #E03131);
+
+// ---------------- the Odoo menu bar of the app: hidden on this screen ----------------
+// (Skye shows it in its own bar o_odo20_bar, 20_052_app_menus; Odoo's own items too)
+body.o_odo20_s400 {
+    .o_odo20_bar .o_odo20_sections,
+    .o_main_navbar .o_menu_brand,
+    .o_main_navbar .o_menu_sections {
+        display: none !important;
+    }
+}
+
+// ---------------- form ----------------
+html body.o_web_client .o_odo20_s400_form {
+    // no gear menu, no breadcrumb (the list button goes back), no small save / discard icons
+    .o_control_panel :is(.o_cp_action_menus, .o_breadcrumb, .o_form_status_indicator) {
+        display: none !important;
+    }
+    .o_control_panel :is(.o_odo20_sec_list, .o_odo20_sec_save, .o_odo20_sec_discard) {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 800;
+        border-radius: 9px;
+        padding: 6px 14px;
+        margin-inline-end: 6px;
+        white-space: nowrap;
+    }
+    .o_odo20_sec_list {
+        color: $s400-c !important;
+        background: color-mix(in srgb, #{$s400-c} 8%, #FFFFFF) !important;
+        border: 1px solid color-mix(in srgb, #{$s400-c} 35%, #FFFFFF) !important;
+    }
+    .o_odo20_sec_save {
+        background: $s400-c !important;
+        border-color: $s400-c !important;
+        color: #FFFFFF !important;
+    }
+    .o_odo20_sec_discard {
+        background: #FFFFFF !important;
+        border: 1px solid #DEE2E6 !important;
+        color: #212529 !important;
+    }
+    .o_statusbar_buttons {
+        > .o_widget_odo20_s400_more_actions {
+            order: 5 !important;
+        }
+        > .o_widget_odo20_invoice_more {
+            order: 6 !important;
+        }
+        > button[name="action_post"] {
+            order: 1 !important;
+        }
+    }
+}
+// while the document is new or changed: "Save" / "Discard" instead of "New"
+html body.o_web_client .o_odo20_s400_dirty .o_control_panel .o_form_button_create {
+    display: none !important;
+}
+.o_odo20_sec_hdr {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #868E96;
+}
+// "Confirm" reads "Post"
+html body.o_web_client .o_odo20_s400_form .o_statusbar_buttons button[name="action_post"] {
+    > span {
+        display: none;
+    }
+    &::after {
+        content: "Post";
+    }
+}
+html body.o_web_client.o_rtl .o_odo20_s400_form .o_statusbar_buttons button[name="action_post"]::after {
+    content: "ترحيل";
+}
+
+// ---------------- gear of the list ----------------
+html body.o_web_client .o_control_panel .o_odo20_gear .o_odo20_gear_btn {
+    height: 34px;
+    width: 38px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: var(--odo20-new, #1971C2) !important;
+    background: color-mix(in srgb, var(--odo20-new, #1971C2) 8%, #FFFFFF) !important;
+    border: 1px solid color-mix(in srgb, var(--odo20-new, #1971C2) 35%, #FFFFFF) !important;
+    .oi {
+        font-size: 1.25rem;
+    }
+    &:hover {
+        background: color-mix(in srgb, var(--odo20-new, #1971C2) 16%, #FFFFFF) !important;
+    }
+}
+
+// ---------------- settings page of the section ----------------
+html body.o_web_client .o_odo20_secset {
+    height: 100%;
+    overflow: auto;
+    padding: 14px 18px 24px;
+    background: #F6F7F9;
+    .o_odo20_secset_head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+    .o_odo20_secset_back {
+        height: 36px;
+        border-radius: 10px;
+        border: 1px solid #DEE2E6;
+        background: #FFFFFF;
+        color: #495057;
+        font-weight: 600;
+        padding-inline: 12px;
+    }
+    .o_odo20_secset_title {
+        flex: 1;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--odo20-new, #1971C2);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .o_odo20_secset_save {
+        height: 40px;
+        min-width: 120px;
+        border-radius: 10px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #FFFFFF !important;
+        background: var(--odo20-new, #1971C2) !important;
+        border: 0;
+    }
+    .o_odo20_secset_body {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+    }
+    .o_odo20_secset_tabs {
+        flex: 0 0 200px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        background: #FFFFFF;
+        border-radius: 14px;
+        border: 1px solid #E9ECEF;
+        padding: 8px;
+        position: sticky;
+        top: 0;
+    }
+    .o_odo20_secset_tab {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: flex-start;
+        border-radius: 10px;
+        padding: 9px 12px;
+        font-weight: 600;
+        color: #495057;
+        border: 0;
+        &.active {
+            color: var(--odo20-new, #1971C2);
+            background: color-mix(in srgb, var(--odo20-new, #1971C2) 10%, #FFFFFF);
+        }
+    }
+    .o_odo20_secset_content {
+        flex: 1;
+        min-width: 0;
+    }
+    .o_odo20_secset_card {
+        background: #FFFFFF;
+        border-radius: 14px;
+        border: 1px solid #E9ECEF;
+        padding: 14px 16px;
+    }
+    .o_odo20_secset_card_title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #343A40;
+        padding-bottom: 8px;
+        border-bottom: 2px solid color-mix(in srgb, var(--odo20-new, #1971C2) 30%, #FFFFFF);
+        margin-bottom: 10px;
+    }
+    .o_odo20_secset_note {
+        color: #868E96;
+        margin-bottom: 8px;
+    }
+    .o_odo20_secset_missing {
+        padding: 18px;
+        border-radius: 10px;
+        background: #FFF9DB;
+        color: #946800;
+    }
+    // the form inside the card: no sheet frame, no control panel
+    .o_odo20_secset_form {
+        .o_control_panel {
+            display: none !important;
+        }
+        .o_form_sheet_bg {
+            background: transparent !important;
+            padding: 0 !important;
+        }
+        .o_form_sheet {
+            border: 0 !important;
+            box-shadow: none !important;
+            margin: 0 !important;
+            max-width: none !important;
+            padding: 4px 0 !important;
+        }
+    }
+}

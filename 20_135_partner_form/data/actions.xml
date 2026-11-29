@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Buttons of the customer / vendor: the lists of its documents only (its company and its contacts), with the
+         usual screens of each document -->
+    <record id="action_partner_quotations" model="ir.actions.server">
+        <field name="name">Customer / vendor: quotations</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+partner = record.commercial_partner_id or record
+action = env['ir.actions.actions']._for_xml_id('sale.action_quotations_with_onboarding')
+action['domain'] = [('partner_id', 'child_of', partner.ids)] + []
+action['context'] = {'default_partner_id': record.id, 'search_default_my_quotation': 0}
+action['display_name'] = '%s - %s' % (action.get('name') or '', partner.display_name)
+]]></field>
+    </record>
+    <record id="action_partner_invoices" model="ir.actions.server">
+        <field name="name">Customer / vendor: invoices</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+partner = record.commercial_partner_id or record
+is_vendor = (partner.supplier_rank or 0) > (partner.customer_rank or 0)
+action = env['ir.actions.actions']._for_xml_id('account.action_move_in_invoice_type' if is_vendor else 'account.action_move_out_invoice_type')
+action['domain'] = [('partner_id', 'child_of', partner.ids)] + [('move_type', 'in', ('out_invoice', 'out_refund', 'in_invoice', 'in_refund'))]
+action['context'] = {'default_partner_id': record.id, 'default_move_type': 'in_invoice' if is_vendor else 'out_invoice'}
+action['display_name'] = '%s - %s' % (action.get('name') or '', partner.display_name)
+]]></field>
+    </record>
+    <record id="action_partner_receipts" model="ir.actions.server">
+        <field name="name">Customer / vendor: receipt vouchers</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+partner = record.commercial_partner_id or record
+action = env['ir.actions.actions']._for_xml_id('account.action_account_payments')
+action['domain'] = [('partner_id', 'child_of', partner.ids)] + [('payment_type', '=', 'inbound')]
+action['context'] = {'default_partner_id': record.id, 'default_payment_type': 'inbound', 'default_partner_type': 'customer'}
+action['display_name'] = '%s - %s' % (action.get('name') or '', partner.display_name)
+]]></field>
+    </record>
+    <record id="action_partner_payments" model="ir.actions.server">
+        <field name="name">Customer / vendor: payment vouchers</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+partner = record.commercial_partner_id or record
+action = env['ir.actions.actions']._for_xml_id('account.action_account_payments_payable')
+action['domain'] = [('partner_id', 'child_of', partner.ids)] + [('payment_type', '=', 'outbound')]
+action['context'] = {'default_partner_id': record.id, 'default_payment_type': 'outbound', 'default_partner_type': 'supplier'}
+action['display_name'] = '%s - %s' % (action.get('name') or '', partner.display_name)
+]]></field>
+    </record>
+</odoo>

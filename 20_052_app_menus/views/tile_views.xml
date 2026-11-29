@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "Show app menus" column in Settings > Interface Shortcuts (field x_show_menus of the tiles) -->
+    <record id="view_x_odo20_tile_list_app_menus" model="ir.ui.view">
+        <field name="name">x_odo20_tile.list.app_menus</field>
+        <field name="model">x_odo20_tile</field>
+        <field name="inherit_id" ref="20_051_tiles.view_x_odo20_tile_list"/>
+        <field name="arch" type="xml">
+            <field name="x_admin_only" position="after">
+                <field name="x_show_menus" widget="boolean_toggle"/>
+            </field>
+        </field>
+    </record>
+</odoo>

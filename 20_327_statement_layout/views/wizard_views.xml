@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Statement page: filters + export buttons on top, statement preview below -->
+    <record id="view_x_odo20_partner_statement_form" model="ir.ui.view">
+        <field name="name">x_odo20_partner_statement.form</field>
+        <field name="model">x_odo20_partner_statement</field>
+        <field name="arch" type="xml">
+            <form string="Statement of Account" class="o_odo20_statement_form" create="0" delete="0" duplicate="0">
+                <header>
+                    <button string="Show / Refresh" type="action" name="%(action_server_partner_statement_refresh)d" class="btn-primary" icon="refresh"/>
+                    <button string="Export PDF" type="action" name="%(action_report_partner_statement)d" class="btn-secondary" icon="picture_as_pdf"/>
+                    <button string="Export Excel" type="action" name="%(action_server_partner_statement_xlsx)d" class="btn-secondary" icon="table"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="x_partner_id" required="1" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="x_account_type" required="1"/>
+                            <field name="x_hide_reversed"/>
+                        </group>
+                        <group>
+                            <field name="x_date_from" required="1"/>
+                            <field name="x_date_to" required="1"/>
+                        </group>
+                    </group>
+                    <div class="text-muted mb-3">After changing the period or the options, press "Show / Refresh" to update the statement shown. The statement includes posted entries only; the opening balance is computed from all movements before the start date. With "Hide fully reversed invoices", a fully reversed invoice and its credit note are not shown, and the balance does not change.</div>
+                    <field name="x_preview" widget="html" readonly="1" nolabel="1"/>
+                    <field name="x_name" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_x_odo20_partner_statement" model="ir.actions.act_window">
+        <field name="name">Statement of Account</field>
+        <field name="res_model">x_odo20_partner_statement</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_x_odo20_partner_statement_form"/>
+        <field name="target">current</field>
+    </record>
+</odoo>

@@ -1,0 +1,161 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_025_main_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-21 22:34+0000\n"
+"PO-Revision-Date: 2026-11-21 22:34+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_025_main_dashboard
+#: model_terms:ir.ui.view,arch_db:20_025_main_dashboard.res_config_settings_view_form_home
+msgid "Background colour"
+msgstr "لون الخلفية"
+
+#. module: 20_025_main_dashboard
+#: model:ir.model.fields,help:20_025_main_dashboard.field_company_home_color
+#: model:ir.model.fields,help:20_025_main_dashboard.field_settings_home_color
+msgid ""
+"Background colour of the top section of the home page. Leave empty for the "
+"default blue."
+msgstr ""
+"لون خلفية الجزء العلوي من الصفحة الرئيسية. اتركه فارغاً للون الأزرق "
+"الافتراضي."
+
+#. module: 20_025_main_dashboard
+#: model_terms:ir.ui.view,arch_db:20_025_main_dashboard.res_config_settings_view_form_home
+msgid ""
+"Colour of the top section of the home page (greeting and figures). Leave "
+"empty for the default blue."
+msgstr ""
+"لون الجزء العلوي من الصفحة الرئيسية (الترحيب والأرقام). اتركه فارغاً للون "
+"الأزرق الافتراضي."
+
+#. module: 20_025_main_dashboard
+#: model_terms:ir.ui.view,arch_db:20_025_main_dashboard.res_config_settings_view_form_home
+msgid "Default colour"
+msgstr "اللون الافتراضي"
+
+#. module: 20_025_main_dashboard
+#: model:ir.actions.server,name:20_025_main_dashboard.action_i18n_apply_lang
+#: model:ir.actions.server,name:20_025_main_dashboard.action_i18n_lang_activated
+#: model:ir.actions.server,name:20_025_main_dashboard.action_i18n_module_meta
+msgid "Execute Code"
+msgstr "تنفيذ الكود"
+
+#. module: 20_025_main_dashboard
+#: model:ir.actions.client,name:20_025_main_dashboard.action_home
+#: model:ir.ui.menu,name:20_025_main_dashboard.menu_home_root
+msgid "Home"
+msgstr "الرئيسية"
+
+#. module: 20_025_main_dashboard
+#: model:ir.actions.server,name:20_025_main_dashboard.action_set_home_for_users
+msgid "Home dashboard: set the home page of the users"
+msgstr "لوحة الرئيسية: تعيين الصفحة الرئيسية للمستخدمين"
+
+#. module: 20_025_main_dashboard
+#: model_terms:ir.ui.view,arch_db:20_025_main_dashboard.res_config_settings_view_form_home
+msgid "Home page"
+msgstr "الصفحة الرئيسية"
+
+#. module: 20_025_main_dashboard
+#: model:ir.model.fields,field_description:20_025_main_dashboard.field_company_home_color
+#: model:ir.model.fields,field_description:20_025_main_dashboard.field_settings_home_color
+msgid "Home page colour"
+msgstr "لون الصفحة الرئيسية"
+
+#. module: 20_025_main_dashboard
+#: model:ir.actions.server,name:20_025_main_dashboard.action_reset_home_color
+msgid "Home page: default colour"
+msgstr "الصفحة الرئيسية: اللون الافتراضي"
+
+#. module: 20_025_main_dashboard
+#: model:ir.model.fields,help:20_025_main_dashboard.field_company_zatca_field
+msgid ""
+"Technical name of the field on invoices (account.move) that holds the ZATCA "
+"status, e.g. x_zatca_status or edi_state. Leave empty for automatic "
+"detection of the Odoo Saudi e-invoicing module."
+msgstr ""
+"الاسم التقني للحقل في الفواتير (account.move) الذي يحمل حالة الإرسال للزكاة،"
+" مثل x_zatca_status أو edi_state. اتركه فارغاً لاكتشاف وحدة الفوترة "
+"الإلكترونية السعودية في أودو تلقائياً."
+
+#. module: 20_025_main_dashboard
+#: model_terms:ir.ui.view,arch_db:20_025_main_dashboard.view_company_form_zatca
+msgid ""
+"Used by the cards \"Sent to ZATCA\" and \"Not sent to ZATCA\" of the home "
+"page. Leave both empty when the Odoo Saudi e-invoicing module is installed: "
+"it is detected automatically."
+msgstr ""
+"تستخدمها بطاقتا \"مرسلة للزكاة\" و\"لم تُرسل للزكاة\" في الصفحة الرئيسية. "
+"اتركهما فارغين إذا كانت وحدة الفوترة الإلكترونية السعودية في أودو مثبتة، فهي"
+" تُكتشف تلقائياً."
+
+#. module: 20_025_main_dashboard
+#: model:ir.model.fields,help:20_025_main_dashboard.field_company_zatca_sent_values
+msgid ""
+"Values of the status field that mean the invoice was sent to ZATCA, "
+"separated by commas, e.g. sent,reported,cleared. Not needed for a yes/no "
+"field."
+msgstr ""
+"قيم حقل الحالة التي تعني أن الفاتورة أُرسلت إلى الزكاة، مفصولة بفواصل، مثل "
+"sent,reported,cleared. لا حاجة إليها إذا كان الحقل نعم/لا."
+
+#. module: 20_025_main_dashboard
+#: model:ir.model.fields,field_description:20_025_main_dashboard.field_company_zatca_sent_values
+msgid "ZATCA \"sent\" values"
+msgstr "قيم \"تم الإرسال\" للزكاة"
+
+#. module: 20_025_main_dashboard
+#: model_terms:ir.ui.view,arch_db:20_025_main_dashboard.view_company_form_zatca
+msgid "ZATCA (Home page)"
+msgstr "الزكاة (الصفحة الرئيسية)"
+
+#. module: 20_025_main_dashboard
+#: model:ir.model.fields,field_description:20_025_main_dashboard.field_company_zatca_field
+msgid "ZATCA status field"
+msgstr "حقل حالة الزكاة"
+
+#. module: 20_025_main_dashboard
+#: model:ir.actions.server,name:20_025_main_dashboard.action_i18n_selections
+msgid "20_025_main_dashboard: Arabic selection labels"
+msgstr "20_025_main_dashboard: ترجمة خيارات الاختيار إلى العربية"
+
+#. module: 20_025_main_dashboard
+#: model:ir.actions.server,name:20_025_main_dashboard.action_i18n_apply
+msgid "20_025_main_dashboard: apply the Arabic translations"
+msgstr "20_025_main_dashboard: تطبيق الترجمة العربية"
+
+#. module: 20_025_main_dashboard
+#: model:base.automation,name:20_025_main_dashboard.rule_i18n_lang_activated
+msgid "20_025_main_dashboard: language activated"
+msgstr "20_025_main_dashboard: تفعيل لغة"
+
+#. module: 20_025_main_dashboard
+#: model:base.automation,name:20_025_main_dashboard.rule_i18n_module_meta
+msgid "20_025_main_dashboard: module name and summary"
+msgstr "20_025_main_dashboard: اسم الوحدة ووصفها"
+
+#. module: 20_025_main_dashboard
+#: model:ir.module.module,shortdesc:base.module_odo20_home_dashboard
+msgid "Home Dashboard"
+msgstr "الصفحة الرئيسية"
+
+#. module: 20_025_main_dashboard
+#: model:ir.module.module,summary:base.module_odo20_home_dashboard
+msgid ""
+"Home page with your business at a glance: quotations, sales and purchase "
+"invoices, returns and point of sale"
+msgstr ""
+"صفحة رئيسية بملخص أعمالك: عروض الأسعار، وفواتير المبيعات والمشتريات، "
+"والمرتجعات، ونقاط البيع"

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- User page: "Permissions" tab (administrators and "Access Rights" users, internal users only).
+         The notebook "odo20_perm_notebook" receives one page per section module (odo20_perm_*):
+         general permissions above, a line, custom permissions below (what is shown follows x_odo20_perm_scope). -->
+    <record id="view_users_form_odo20_permissions" model="ir.ui.view">
+        <field name="name">res.users.form.odo20.permissions</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']" position="after">
+                <page string="Permissions" name="odo20_permissions" groups="base.group_erp_manager" invisible="share">
+                    <field name="x_odo20_perm_scope" invisible="1"/>
+                    <group>
+                        <field name="x_odo20_perm_enabled" widget="odo20_perm_toggle"/>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="x_odo20_perm_enabled">Custom permissions are not enabled for this user, so he works with the usual Odoo rights without any additional restriction. Enable them to choose what he can do in each section.</div>
+                    <div class="alert alert-warning" role="alert" invisible="not x_odo20_perm_enabled">The user can perform only the ticked operations; anything else is refused with a message showing the permission number. Administrators always have every permission.</div>
+                    <notebook name="odo20_perm_notebook" class="o_odo20_perm_notebook" invisible="not x_odo20_perm_enabled">
+                        <page string="Sections" name="odo20_perm_none" invisible="1"/>
+                    </notebook>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Quotation / sales order: discount of the lines by percent or fixed amount, discount on the total, totals
+         table (as the invoice) in place of Odoo's totals widget -->
+    <record id="view_order_form_sales_discount" model="ir.ui.view">
+        <field name="name">sale.order.form.20_153_sales_discount</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority">120</field>
+        <field name="arch" type="xml">
+            <!-- anchor (before the Total of the top of 20_150_sales_dashboard): used when that module is not installed -->
+            <xpath expr="//sheet/*[1]" position="before">
+                <div class="d-none" invisible="1"><span name="odo20_sd_anchor"/></div>
+                <field name="x_odo20_ld_allowed" invisible="1"/>
+                <field name="x_odo20_td_allowed" invisible="1"/>
+            </xpath>
+            <!-- the Total of the top (20_150_sales_dashboard): the net due -->
+            <xpath expr="(//span[@name='odo20_sd_anchor'] | //div[hasclass('o_odo20_ig_total')]/field[@name='amount_total'])[last()]" position="replace">
+                <field name="x_odo20_net" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+            </xpath>
+
+            <!-- lines: discount by percent or by amount (widget odo20_line_discount), the way of the section -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='discount']" position="attributes">
+                <attribute name="widget">odo20_line_discount</attribute>
+                <attribute name="string">Discount</attribute>
+                <attribute name="column_invisible">not parent.x_odo20_ld_allowed</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='discount']" position="before">
+                <field name="x_odo20_disc_mode" column_invisible="1"/>
+                <field name="x_odo20_disc_value" column_invisible="1"/>
+                <field name="x_odo20_ld_cfg" column_invisible="1"/>
+            </xpath>
+
+            <!-- Odoo's "Discount" wizard (a discount line with tax): replaced by the discount on the total -->
+            <xpath expr="//div[@name='so_button_below_order_lines']/button[@name='action_open_discount_wizard'][1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='so_button_below_order_lines']/button[@name='action_open_discount_wizard'][2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='tax_totals']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tax_totals']" position="before">
+                <div class="o_odo20_tt" colspan="2">
+                    <table class="o_odo20_tt_table">
+                        <tr>
+                            <td class="o_odo20_tt_ar">المبلغ قبل الخصم</td>
+                            <td class="o_odo20_tt_v"><field name="x_odo20_before_ldisc" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">Amount Before Discount</td>
+                        </tr>
+                        <tr>
+                            <td class="o_odo20_tt_ar">خصم البنود</td>
+                            <td class="o_odo20_tt_v"><field name="x_odo20_ldisc" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">Line Discounts</td>
+                        </tr>
+                        <tr>
+                            <td class="o_odo20_tt_ar">المبلغ بعد الخصم</td>
+                            <td class="o_odo20_tt_v"><field name="x_odo20_untaxed_net" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">Amount After Discount</td>
+                        </tr>
+                        <tr>
+                            <td class="o_odo20_tt_ar">مبلغ الضريبة</td>
+                            <td class="o_odo20_tt_v"><field name="amount_tax" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">VAT Amount</td>
+                        </tr>
+                        <tr class="o_odo20_tt_total" invisible="x_odo20_td_allowed or x_odo20_tdisc_amount">
+                            <td class="o_odo20_tt_ar">الإجمالي مع الضريبة</td>
+                            <td class="o_odo20_tt_v"><field name="x_odo20_gross" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">Total (Incl. VAT)</td>
+                        </tr>
+                        <tr invisible="not (x_odo20_td_allowed or x_odo20_tdisc_amount)">
+                            <td class="o_odo20_tt_ar">الإجمالي مع الضريبة</td>
+                            <td class="o_odo20_tt_v"><field name="x_odo20_gross" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">Total (Incl. VAT)</td>
+                        </tr>
+                        <tr class="o_odo20_tt_tdisc" invisible="not (x_odo20_td_allowed or x_odo20_tdisc_amount)">
+                            <td class="o_odo20_tt_ar">خصم على الإجمالي</td>
+                            <td class="o_odo20_tt_v">
+                                <div class="o_odo20_tdisc_in">
+                                    <field name="x_odo20_tdisc_mode" invisible="1"/>
+                                    <field name="x_odo20_tdisc_value" readonly="state == 'cancel' or locked or not x_odo20_td_allowed"/>
+                                    <span class="o_odo20_tdisc_way" invisible="not ((x_odo20_tdisc_value and x_odo20_tdisc_mode == 'percent') or (not x_odo20_tdisc_value and x_odo20_td_allowed == 'percent'))">%</span>
+                                    <span class="o_odo20_tdisc_way fixed" invisible="(x_odo20_tdisc_value and x_odo20_tdisc_mode == 'percent') or (not x_odo20_tdisc_value and x_odo20_td_allowed == 'percent')">قيمة</span>
+                                    <span class="o_odo20_tdisc_amt">−<field name="x_odo20_tdisc_amount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></span>
+                                </div>
+                            </td>
+                            <td class="o_odo20_tt_en">Total Discount</td>
+                        </tr>
+                        <tr class="o_odo20_tt_total" invisible="not (x_odo20_td_allowed or x_odo20_tdisc_amount)">
+                            <td class="o_odo20_tt_ar">الصافي المستحق</td>
+                            <td class="o_odo20_tt_v"><field name="x_odo20_net" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">Net Due</td>
+                        </tr>
+                    </table>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,11 @@
+// Skye Update: module technical names and versions left to right (also in Arabic), technical name in a fixed font.
+// rtl:ignore keeps the RTL bundle from flipping ltr to rtl.
+html body.o_web_client .o_skye_update {
+    td[name="name"], td[name="shortdesc"], td[name="latest_version"], td[name="installed_version"] {
+        direction: ltr #{"/*rtl:ignore*/"};
+        unicode-bidi: plaintext;
+    }
+    td[name="name"] {
+        font-family: monospace;
+    }
+}

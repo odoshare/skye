@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Server-side checks (the cost is locked on the screen only: Odoo changes it by itself, e.g. average cost
+         on receipts, and the rules cannot tell that change from the user's) -->
+    <record id="rule_pt_create" model="base.automation">
+        <field name="name">Permissions: create products</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_pt_create" model="ir.actions.server">
+        <field name="name">Permissions: create products</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="base_automation_id" ref="rule_pt_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_426_products_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('prod_create'):
+    deny('prod_create')
+]]></field>
+    </record>
+    <record id="rule_pt_edit" model="base.automation">
+        <field name="name">Permissions: edit product data</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('product.field_product_template__name'), ref('product.field_product_template__type'), ref('product.field_product_template__categ_id'), ref('product.field_product_template__uom_id'), ref('product.field_product_template__description_sale'), ref('product.field_product_template__description_purchase'), ref('product.field_product_template__sale_ok'), ref('product.field_product_template__purchase_ok')])]"/>
+    </record>
+    <record id="action_pt_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit product data</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="base_automation_id" ref="rule_pt_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_426_products_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('prod_edit'):
+    for rec in records:
+        if rec.create_date != rec.write_date or not ok('prod_create'):
+            deny('prod_edit', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_pt_price" model="base.automation">
+        <field name="name">Permissions: edit the sales price</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('product.field_product_template__list_price')])]"/>
+    </record>
+    <record id="action_pt_price" model="ir.actions.server">
+        <field name="name">Permissions: edit the sales price</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="base_automation_id" ref="rule_pt_price"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_426_products_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('prod_sale_price'):
+    for rec in records:
+        if rec.create_date != rec.write_date or not ok('prod_create'):
+            deny('prod_sale_price', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_pt_tax" model="base.automation">
+        <field name="name">Permissions: edit the product taxes</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_product_template__taxes_id'), ref('account.field_product_template__supplier_taxes_id')])]"/>
+    </record>
+    <record id="action_pt_tax" model="ir.actions.server">
+        <field name="name">Permissions: edit the product taxes</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="base_automation_id" ref="rule_pt_tax"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_426_products_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('prod_tax'):
+    for rec in records:
+        if rec.create_date != rec.write_date or not ok('prod_create'):
+            deny('prod_tax', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_pt_code" model="base.automation">
+        <field name="name">Permissions: edit reference / barcode</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('product.field_product_template__default_code'), ref('product.field_product_template__barcode')])]"/>
+    </record>
+    <record id="action_pt_code" model="ir.actions.server">
+        <field name="name">Permissions: edit reference / barcode</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="base_automation_id" ref="rule_pt_code"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_426_products_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('prod_code'):
+    for rec in records:
+        if rec.create_date != rec.write_date or not ok('prod_create'):
+            deny('prod_code', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_pt_archive" model="base.automation">
+        <field name="name">Permissions: archive products</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('product.field_product_template__active')])]"/>
+    </record>
+    <record id="action_pt_archive" model="ir.actions.server">
+        <field name="name">Permissions: archive products</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="base_automation_id" ref="rule_pt_archive"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_426_products_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('prod_archive'):
+    deny('prod_archive')
+]]></field>
+    </record>
+    <record id="rule_pt_unlink" model="base.automation">
+        <field name="name">Permissions: delete products</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="trigger">on_unlink</field>
+    </record>
+    <record id="action_pt_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete products</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="base_automation_id" ref="rule_pt_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_426_products_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('prod_delete'):
+    deny('prod_delete')
+]]></field>
+    </record>
+    <record id="rule_pp_unlink" model="base.automation">
+        <field name="name">Permissions: delete product variants</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="trigger">on_unlink</field>
+    </record>
+    <record id="action_pp_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete product variants</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="base_automation_id" ref="rule_pp_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_426_products_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('prod_delete'):
+    deny('prod_delete')
+]]></field>
+    </record>
+    <record id="rule_pc_create" model="base.automation">
+        <field name="name">Permissions: create categories</field>
+        <field name="model_id" ref="product.model_product_category"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_pc_create" model="ir.actions.server">
+        <field name="name">Permissions: create categories</field>
+        <field name="model_id" ref="product.model_product_category"/>
+        <field name="base_automation_id" ref="rule_pc_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_426_products_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('prod_categ_create'):
+    deny('prod_categ_create')
+]]></field>
+    </record>
+    <record id="rule_pc_edit" model="base.automation">
+        <field name="name">Permissions: edit categories</field>
+        <field name="model_id" ref="product.model_product_category"/>
+        <field name="trigger">on_write</field>
+    </record>
+    <record id="action_pc_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit categories</field>
+        <field name="model_id" ref="product.model_product_category"/>
+        <field name="base_automation_id" ref="rule_pc_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_426_products_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('prod_categ_edit'):
+    for rec in records:
+        if rec.create_date != rec.write_date or not ok('prod_categ_create'):
+            deny('prod_categ_edit', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_pc_unlink" model="base.automation">
+        <field name="name">Permissions: delete categories</field>
+        <field name="model_id" ref="product.model_product_category"/>
+        <field name="trigger">on_unlink</field>
+    </record>
+    <record id="action_pc_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete categories</field>
+        <field name="model_id" ref="product.model_product_category"/>
+        <field name="base_automation_id" ref="rule_pc_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_426_products_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('prod_categ_delete'):
+    deny('prod_categ_delete')
+]]></field>
+    </record>
+</odoo>

@@ -1,0 +1,50 @@
+// Skye footer (20_054_footer): website + contact under the screens, tinted with the colour of the open tile
+// ---------------- Footer of the program ----------------
+.o_odo20_footer {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 7px 16px;
+    /* light tint of the open tile's colour (--odo20-new, set by shortcut_bar.js), Skye blue otherwise */
+    background: color-mix(in srgb, var(--odo20-new, #1971C2) 7%, #FFFFFF);
+    border-top: 2px solid color-mix(in srgb, var(--odo20-new, #1971C2) 30%, #FFFFFF);
+    color: #7B8794;
+    transition: background .2s ease, border-color .2s ease;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+.o_odo20_footer_icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    color: #FFFFFF;
+    --oi-font-size: 14px;
+    background: var(--odo20-new, #1971C2);
+}
+.o_odo20_footer_link {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--odo20-new, #1971C2) 90%, #000) !important;
+    text-decoration: none !important;
+    &:hover {
+        color: color-mix(in srgb, var(--odo20-new, #1971C2) 60%, #000) !important;
+        text-decoration: underline !important;
+    }
+}
+.o_odo20_footer_sep {
+    color: #C5CED8;
+}
+@media print {
+    .o_odo20_footer {
+        display: none !important;
+    }
+}
+
+.o_odo20_footer_link .oi { --oi-font-size: 14px; vertical-align: -2px; }

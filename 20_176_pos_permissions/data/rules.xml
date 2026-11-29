@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Server-side checks. The register screen disables the same buttons (static/src/pos_permissions.js); these
+         rules refuse what would arrive anyway (another device, an old screen). Cash in / out is checked on the
+         screen only: Odoo also writes cash lines by itself when closing (differences). -->
+    <record id="rule_session_open" model="base.automation">
+        <field name="name">Permissions: open a session</field>
+        <field name="model_id" ref="point_of_sale.model_pos_session"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_session_open" model="ir.actions.server">
+        <field name="name">Permissions: open a session</field>
+        <field name="model_id" ref="point_of_sale.model_pos_session"/>
+        <field name="base_automation_id" ref="rule_session_open"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_176_pos_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pos_open_session'):
+    deny('pos_open_session')
+]]></field>
+    </record>
+    <record id="rule_session_close" model="base.automation">
+        <field name="name">Permissions: close the session</field>
+        <field name="model_id" ref="point_of_sale.model_pos_session"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('point_of_sale.field_pos_session__state')])]"/>
+        <field name="filter_pre_domain">[('state', 'in', ['opening_control', 'opened'])]</field>
+        <field name="filter_domain">[('state', 'in', ['closing_control', 'closed'])]</field>
+    </record>
+    <record id="action_session_close" model="ir.actions.server">
+        <field name="name">Permissions: close the session</field>
+        <field name="model_id" ref="point_of_sale.model_pos_session"/>
+        <field name="base_automation_id" ref="rule_session_close"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_176_pos_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pos_close_session'):
+    deny('pos_close_session')
+]]></field>
+    </record>
+    <record id="rule_order_lines" model="base.automation">
+        <field name="name">Permissions: returns / discounts of the orders</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order_line"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('point_of_sale.field_pos_order_line__qty'), ref('point_of_sale.field_pos_order_line__discount'), ref('point_of_sale.field_pos_order_line__refunded_orderline_id')])]"/>
+    </record>
+    <record id="action_order_lines" model="ir.actions.server">
+        <field name="name">Permissions: returns / discounts of the orders</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order_line"/>
+        <field name="base_automation_id" ref="rule_order_lines"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_176_pos_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+check_ref, check_disc = not ok('pos_refund'), not ok('pos_discount')
+if check_ref or check_disc:
+    for line in records:
+        if check_ref and (line.refunded_orderline_id or line.qty < 0):
+            deny('pos_refund', ' (%s)' % line.product_id.display_name)
+        if check_disc and line.discount:
+            deny('pos_discount', ' (%s)' % line.product_id.display_name)
+]]></field>
+    </record>
+    <record id="rule_order_unlink" model="base.automation">
+        <field name="name">Permissions: delete orders</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="trigger">on_unlink</field>
+    </record>
+    <record id="action_order_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete orders</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="base_automation_id" ref="rule_order_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_176_pos_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pos_order_delete'):
+    deny('pos_order_delete')
+]]></field>
+    </record>
+    <record id="rule_config_create" model="base.automation">
+        <field name="name">Permissions: create points of sale</field>
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_config_create" model="ir.actions.server">
+        <field name="name">Permissions: create points of sale</field>
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="base_automation_id" ref="rule_config_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_176_pos_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pos_config_edit'):
+    deny('pos_config_edit')
+]]></field>
+    </record>
+    <record id="rule_config_edit" model="base.automation">
+        <field name="name">Permissions: edit point of sale settings</field>
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('point_of_sale.field_pos_config__name'), ref('point_of_sale.field_pos_config__payment_method_ids'), ref('point_of_sale.field_pos_config__pricelist_id'), ref('point_of_sale.field_pos_config__available_pricelist_ids'), ref('point_of_sale.field_pos_config__journal_id'), ref('point_of_sale.field_pos_config__restrict_price_control'), ref('point_of_sale.field_pos_config__manual_discount'), ref('point_of_sale.field_pos_config__iface_available_categ_ids')])]"/>
+    </record>
+    <record id="action_config_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit point of sale settings</field>
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="base_automation_id" ref="rule_config_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_176_pos_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pos_config_edit'):
+    for rec in records:
+        if rec.create_date != rec.write_date:
+            deny('pos_config_edit', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_home_action" model="base.automation">
+        <field name="name">Permissions: register at login</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('base.field_res_users__group_ids'), ref('20_002_permissions.field_res_users__x_odo20_perm_ids'), ref('20_002_permissions.field_res_users__x_odo20_perm_enabled'), ref('field_res_users__x_odo20_pos_config_ids')])]"/>
+    </record>
+    <record id="action_home_action" model="ir.actions.server">
+        <field name="name">Permissions: register at login</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="base_automation_id" ref="rule_home_action"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_176_pos_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+action = env.ref('20_176_pos_permissions.action_open_my_register')
+for u in records.sudo():
+    direct = u.x_odo20_perm_enabled and u.has_group('20_176_pos_permissions.g_pos_direct') and not u.has_group('base.group_system') and u.x_odo20_pos_config_ids
+    if direct and u.action_id != action:
+        u.write({'action_id': action.id})
+    elif not direct and u.action_id == action:
+        u.write({'action_id': False})
+]]></field>
+    </record>
+</odoo>

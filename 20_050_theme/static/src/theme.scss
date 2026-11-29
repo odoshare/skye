@@ -1,0 +1,571 @@
+// Skye theme (20_050_theme): the general look of the program — page, top header, control panel, buttons, lists,
+// totals row, badges, forms and cards, view switcher, pager, search bar, scroll bars. The fonts, the riyal symbol and
+// the colours (--odo20-*) come from 20_001_base; Odoo's purple / teal are replaced by Skye blue (odoo_colors*.scss / css).
+
+.o_web_client {
+    background-color: var(--odo20-page);
+}
+.o_action_manager { background-color: var(--odo20-page); }
+
+
+// ---------------- Top header ----------------
+.o_main_navbar {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid var(--odo20-border) !important;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 12px;
+    box-shadow: 0 1px 6px rgba(16, 24, 40, 0.04);
+    > * { align-items: center; }
+    .o_menu_brand, .o_menu_brand:hover {
+        color: var(--odo20-text) !important;
+        font-weight: 700;
+        font-size: 1.15rem;
+    }
+    .o_navbar_apps_menu .dropdown-toggle {
+        width: 32px; height: 32px; margin: 0 6px;
+        border: 1px solid var(--odo20-border); border-radius: 12px;
+        color: var(--odo20-text) !important; background: #fff;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .o_nav_entry, .o_menu_sections .dropdown-toggle, .o_menu_systray .dropdown-toggle,
+    .o_menu_systray > div > a, .o_menu_systray .o-mail-DiscussSystray-class {
+        color: #3B4652 !important;
+        background: transparent !important;
+        border-radius: 10px;
+        font-weight: 500;
+        &:hover, &:focus, &.show { background: #F1F3F5 !important; color: var(--odo20-text) !important; }
+    }
+    .o_menu_systray { gap: 2px; }
+    .o_user_menu .dropdown-toggle {
+        border: 1px solid var(--odo20-border); border-radius: 22px !important; padding: 1px 8px !important;
+    }
+}
+// ---------------- Control panel ----------------
+.o_control_panel {
+    background: transparent !important;
+    border-bottom: none !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    .breadcrumb-item, .o_last_breadcrumb_item { font-weight: 700; color: var(--odo20-text); }
+    .o_searchview {
+        background: #fff; border: 1px solid var(--odo20-border) !important; border-radius: 12px; padding: 4px 10px;
+    }
+}
+
+// ---------------- Buttons (Bootstrap 5.1: direct colors, no --bs-btn-* vars) ----------------
+@mixin odo20-btn($bg, $bg-hover, $text: #FFFFFF) {
+    background-color: $bg !important;
+    border-color: $bg !important;
+    color: $text !important;
+    &:hover, &:focus, &:active, &.active, &.show { background-color: $bg-hover !important; border-color: $bg-hover !important; color: $text !important; }
+    &:disabled, &.disabled { background-color: $bg !important; border-color: $bg !important; opacity: .55; }
+}
+/* "html body" raises the priority above older themes (e.g. wael_backend_theme1) that may still be installed */
+html body.o_web_client {
+    .btn { border-radius: 10px; font-weight: 600; }
+    .btn-primary { @include odo20-btn(#1971C2, #1864AB); }
+    .btn-secondary {
+        background-color: #FFFFFF; border-color: var(--odo20-border); color: var(--odo20-text);
+        &:hover, &:focus, &:active, &.active { background-color: #F1F3F5; border-color: #DEE2E6; color: var(--odo20-text); }
+    }
+    // "New" button: colour of the open tile (--odo20-new, set by shortcut_bar.js), Skye blue by default
+    // wide and prominent: gradient, white ring and soft shadow in the tile colour
+    // (lists and kanban only: the "New" button inside an open document keeps Odoo's normal look)
+    .o_list_button_add, .o-kanban-button-new {
+        min-width: 112px;
+        height: 34px;
+        padding: 0 22px !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-size: 0.95rem;
+        font-weight: 800 !important;
+        letter-spacing: 0.2px;
+        border-radius: 11px !important;
+        background: linear-gradient(135deg, color-mix(in srgb, var(--odo20-new, #1971C2) 78%, #FFFFFF), var(--odo20-new, #1971C2) 55%, color-mix(in srgb, var(--odo20-new, #1971C2) 82%, #000)) !important;
+        border: 1px solid color-mix(in srgb, var(--odo20-new, #1971C2) 85%, #000) !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--odo20-new, #1971C2) 16%, transparent), 0 6px 14px color-mix(in srgb, var(--odo20-new, #1971C2) 32%, transparent);
+        transition: none !important;
+        // same look in every state (hover, focus, pressed): the colour never changes
+        &:hover, &:focus, &:focus-visible, &:active, &.active, &:active:focus {
+            background: linear-gradient(135deg, color-mix(in srgb, var(--odo20-new, #1971C2) 78%, #FFFFFF), var(--odo20-new, #1971C2) 55%, color-mix(in srgb, var(--odo20-new, #1971C2) 82%, #000)) !important;
+            border-color: color-mix(in srgb, var(--odo20-new, #1971C2) 85%, #000) !important;
+            color: #FFFFFF !important;
+            transform: none !important;
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--odo20-new, #1971C2) 16%, transparent), 0 6px 14px color-mix(in srgb, var(--odo20-new, #1971C2) 32%, transparent) !important;
+            filter: none !important;
+        }
+    }
+    // "New" button inside an open document: Odoo's normal size, but the same colour as in the lists
+    // (colour of the open tile), and it does not change on hover or when pressed
+    .o_control_panel .o_form_button_create {
+        &, &:hover, &:focus, &:focus-visible, &:active, &.active, &:active:focus {
+            background: linear-gradient(135deg, color-mix(in srgb, var(--odo20-new, #1971C2) 78%, #FFFFFF), var(--odo20-new, #1971C2) 55%, color-mix(in srgb, var(--odo20-new, #1971C2) 82%, #000)) !important;
+            border: 1px solid color-mix(in srgb, var(--odo20-new, #1971C2) 85%, #000) !important;
+            color: #FFFFFF !important;
+            font-weight: 700 !important;
+            box-shadow: none !important;
+            transform: none !important;
+            filter: none !important;
+            transition: none !important;
+        }
+    }
+    .btn-outline-primary {
+        color: #1971C2 !important; border-color: #1971C2 !important;
+        &:hover, &.active { background-color: #1971C2 !important; color: #fff !important; }
+    }
+    .form-check-input:checked { background-color: #1971C2; border-color: #1971C2; }
+    .text-primary { color: #1971C2 !important; }
+    .o_field_widget a, .o_form_uri { color: #1971C2; }
+    // search facets and view switcher
+    .o_searchview_facet .o_searchview_facet_label { background-color: #1971C2 !important; color: #fff !important; }
+    .o_searchview { border-radius: 12px; }
+    // view switcher: see "View switcher" below
+    // tabs of the documents ("Invoice Lines", "Order Lines"...): in the colour of the document (--odo20-new)
+    .o_notebook .nav-tabs .nav-link { color: color-mix(in srgb, var(--odo20-new, #1971C2) 75%, #FFFFFF); }
+    .nav-tabs .nav-link.active { color: var(--odo20-new, #1971C2) !important; border-top: 2px solid var(--odo20-new, #1971C2) !important; }
+    .o_arrow_button_current { background-color: var(--odo20-new, #1971C2) !important; color: #fff !important; }
+}
+
+// ---------------- Lists ----------------
+.o_list_renderer {
+    // lines of the list in the colour of the open tile (--odo20-new, set by shortcut_bar.js), Skye blue by default
+    .o_list_table {
+        background: #FFFFFF;
+        border-top: 3px solid var(--odo20-new, #1971C2) !important;
+        border-radius: var(--odo20-radius);
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+    }
+    thead th {
+        background: #FFFFFF !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--odo20-new, #1971C2) 30%, #FFFFFF) !important;
+        color: var(--odo20-muted);
+        font-weight: 700;
+        font-size: 0.85rem;
+        // header row of the tables: low (the column titles only)
+        padding-top: 7px !important;
+        padding-bottom: 7px !important;
+    }
+    tbody .o_data_row > td {
+        padding-top: 11px !important;
+        padding-bottom: 11px !important;
+        border-color: color-mix(in srgb, var(--odo20-new, #1971C2) 16%, #FFFFFF) !important;
+    }
+    tbody .o_data_row:hover > td { background-color: color-mix(in srgb, var(--odo20-new, #1971C2) 4%, #FFFFFF); }
+    tfoot td { background: #FAFBFC; font-weight: 700; }
+}
+// Totals row of the main lists: background in the colour of the open tile (--odo20-new), white text
+// (lists inside forms keep the light row)
+html body.o_web_client .o_list_view .o_list_renderer:not(.o_field_x2many .o_list_renderer) .o_list_table > tfoot > tr > td {
+    background: var(--odo20-new, #1971C2) !important;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    border-color: transparent !important;
+    padding-top: 11px !important;
+    padding-bottom: 11px !important;
+    * { color: inherit !important; }
+}
+.o_list_view .o_list_renderer { padding: 0 16px; }
+
+// ---------------- Badges / statuses ----------------
+.o_web_client .badge {
+    border-radius: 20px;
+    padding: 0.38em 0.85em;
+    font-weight: 700;
+}
+
+// ---------------- Forms & kanban ----------------
+.o_form_view .o_form_sheet_bg .o_form_sheet {
+    border-radius: 18px;
+    border: 1px solid var(--odo20-border);
+    box-shadow: 0 2px 10px rgba(16, 24, 40, 0.05);
+}
+// current status of the document (Draft / Posted...): in the colour of the document (--odo20-new), Skye blue otherwise
+.o_form_view .o_form_statusbar .o_statusbar_status .o_arrow_button_current,
+.o_form_view .o_field_statusbar .o_statusbar_status .o_arrow_button_current {
+    background-color: var(--odo20-new, var(--odo20-primary)) !important;
+    border-color: var(--odo20-new, var(--odo20-primary)) !important;
+    color: #fff !important;
+}
+// forms on one line (form_oneline.js): the bar of the form (buttons + status) shown in the line of the
+// control panel, between the breadcrumb and the pager, when it fits there
+html body.o_web_client .o_form_view .o_form_statusbar.o_odo20_sb_up {
+    position: fixed !important; // over Bootstrap's .position-relative of the bar
+    z-index: 20;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    > .o_statusbar_buttons {
+        flex-wrap: nowrap;
+        gap: 4px !important;
+        .btn {
+            padding: 3px 9px;
+            font-size: 0.84rem;
+            white-space: nowrap;
+        }
+    }
+    .o_statusbar_status .o_arrow_button {
+        font-size: 0.84rem;
+    }
+    // the status on its own at the end of the line (form_oneline.js), next to the pager
+    > .o_field_statusbar.o_odo20_sb_status_end {
+        position: fixed;
+        z-index: 21;
+        margin: 0 !important;
+    }
+}
+.o_kanban_view .o_kanban_record {
+    border-radius: var(--odo20-radius);
+    border: 1px solid var(--odo20-border);
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+}
+
+/* Header (systray) kept minimal: only the items listed here stay visible, whatever other modules add
+   (messages, activities, company switcher, the drop icon, ...):
+   subscription badge, language switcher, debug menu (developer mode) and the user menu.
+   The company name is shown by the theme on the other side of the header. */
+.o_main_navbar .o_menu_systray > *:not(.o_odo20_sub_badge):not(.o_odo20_ls):not(.o_debug_manager):not(.o_user_menu):not(:has(.o_odo20_sub_badge, .o_odo20_ls, .o_debug_manager, .o_user_menu)) {
+    display: none !important;
+}
+
+
+// ---------------- View switcher: only List and Kanban, as one segmented control ----------------
+// Other views (pivot, graph, calendar, activity, ...) are hidden when the screen has a list or a kanban view.
+// Screens that have neither (e.g. reports with graph / pivot only) keep their buttons.
+html body.o_web_client {
+    nav.o_cp_switch_buttons:has(.o_list, .o_kanban) .o_switch_view:not(.o_list):not(.o_kanban),
+    .o_cp_switch_buttons .dropdown-menu:has(.oi-view-list, .oi-view-kanban) .dropdown-item:not(:has(.oi-view-list, .oi-view-kanban)) {
+        display: none !important;
+    }
+    nav.o_cp_switch_buttons {
+        gap: 2px;
+        padding: 2px;
+        background: #EAF1F9;
+        border: 1px solid #DCE7F3;
+        border-radius: 11px;
+        .o_switch_view {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 28px;
+            padding: 0 9px !important;
+            font-size: 0.8rem;
+            margin: 0 !important;
+            border: none !important;
+            border-radius: 9px !important;
+            background: transparent !important;
+            color: #5B6B7C !important;
+            font-weight: 600;
+            box-shadow: none !important;
+            transition: background 0.12s ease, color 0.12s ease;
+            &:hover {
+                color: #1971C2 !important;
+                background: rgba(255, 255, 255, 0.6) !important;
+            }
+            &.active {
+                background: #FFFFFF !important;
+                color: #1971C2 !important;
+                box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 3px 8px rgba(25, 113, 194, 0.15) !important;
+            }
+            // text next to the icon (follows the user's language)
+            &.o_list::after,
+            &.o_kanban::after {
+                font-size: 0.8rem;
+            }
+            &.o_list::after {
+                content: "List";
+            }
+            &.o_kanban::after {
+                content: "Cards";
+            }
+        }
+    }
+}
+html body.o_web_client.o_rtl nav.o_cp_switch_buttons {
+    .o_switch_view.o_list::after {
+        content: "قائمة";
+    }
+    .o_switch_view.o_kanban::after {
+        content: "بطاقات";
+    }
+}
+
+
+// ---------------- Pager arrows: lower ----------------
+html body.o_web_client .o_control_panel .o_pager {
+    align-items: center;
+    gap: 8px;
+    .o_pager_previous,
+    .o_pager_next {
+        height: 30px !important;
+        min-width: 40px !important;
+        min-height: 0 !important;
+        padding: 0 12px !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .btn-group { gap: 4px; }
+    .o_pager_counter {
+        font-size: 0.95rem;
+        font-weight: 600;
+        padding: 0 6px;
+        white-space: nowrap;
+    }
+}
+
+
+// ---------------- Search bar always on one line (facets shrink with "…", the typing area stays) ----------------
+html body.o_web_client .o_control_panel .o_searchview {
+    .o_searchview_input_container {
+        flex-wrap: nowrap !important;
+        overflow: hidden;
+        align-items: center;
+    }
+    .o_searchview_facet {
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 75%;
+        white-space: nowrap;
+        .o_facet_values {
+            min-width: 0;
+            overflow: hidden;
+            flex-wrap: nowrap !important;
+            > span, > small {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+    }
+    .o_searchview_input {
+        flex: 1 1 70px;
+        min-width: 70px;
+        width: 70px;
+    }
+}
+
+
+// ---------------- Scroll bar at the side of the pages ----------------
+// always visible (also on laptops whose scroll bars are hidden until the mouse moves) when a page is longer
+// than the screen: in every screen (.o_action_manager) and dialog (.modal); grey-blue, Skye blue on hover
+html body.o_web_client {
+    .o_action_manager,
+    .modal {
+        *::-webkit-scrollbar {
+            display: block;
+            width: 12px;
+            height: 10px;
+        }
+        *::-webkit-scrollbar-track {
+            background: #EEF3F8;
+            border-radius: 8px;
+        }
+        *::-webkit-scrollbar-thumb {
+            background: #A9BCD0;
+            border: 2px solid #EEF3F8;
+            border-radius: 8px;
+            min-height: 48px;
+        }
+        *::-webkit-scrollbar-thumb:hover,
+        *::-webkit-scrollbar-thumb:active {
+            background: #1971C2;
+        }
+        *::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+    }
+}
+// the pages of Skye (reports, dashboards…) scroll on the screen itself (.o_action), whose scroll bar Odoo hides
+// (client actions only: the views of Odoo, .o_view_controller, keep it hidden: they scroll inside)
+html body.o_web_client .o_action_manager > .o_action:not(.o_view_controller) {
+    scrollbar-width: auto;
+    &::-webkit-scrollbar {
+        display: block !important;
+    }
+}
+// ONE scroll bar in the lists: the list itself scrolls (.o_list_renderer, with its header row fixed), so the
+// content area around it (.o_content) never shows a second bar, even when something added by another module
+// (a panel, a pager text...) makes it a little longer; it can still be scrolled with the wheel or the keyboard
+html body.o_web_client .o_action_manager .o_list_view > .o_content {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+    }
+}
+// Firefox (no ::-webkit-scrollbar)
+@supports (-moz-appearance: none) {
+    html body.o_web_client .o_action_manager *,
+    html body.o_web_client .modal * {
+        scrollbar-width: auto;
+        scrollbar-color: #A9BCD0 #EEF3F8;
+    }
+}
+
+
+// ======================= Fields everywhere (as the documents) =======================
+// Every form of the program (screens, dialogs, settings): each field is an inset box (light grey ground, thin border,
+// inner shadow, rounded), white with a blue ring while typing; read-only values: the same box, lighter.
+// In the groups of fields, the label is above its box (bold, grey, in the middle).
+$odo20-f-ground: #F1F4F7;
+$odo20-f-line: #D9E1E8;
+$odo20-f-inset: inset 0 1.5px 3px rgba(16, 24, 40, 0.09);
+$odo20-f-c: #1971C2;
+
+html body.o_web_client .o_form_view {
+    // ---- the boxes
+    :is(input.o_input, textarea.o_input, select.o_input, .o_field_tags.o_input):not(.o_list_renderer *):not(.o_kanban_renderer *):not(.o_field_html *):not([type="checkbox"]):not([type="radio"]):not(.o_field_tags *) {
+        background-color: $odo20-f-ground !important;
+        border: 1px solid $odo20-f-line !important;
+        border-radius: 9px !important;
+        box-shadow: $odo20-f-inset !important;
+        min-height: 34px;
+        padding: 4px 10px !important;
+        transition: background-color 0.12s, border-color 0.12s, box-shadow 0.12s;
+        &:focus,
+        &:focus-within {
+            background-color: #FFFFFF !important;
+            border-color: var(--odo20-doc-c, #{$odo20-f-c}) !important;
+            box-shadow: $odo20-f-inset, 0 0 0 3px color-mix(in srgb, var(--odo20-doc-c, #{$odo20-f-c}) 16%, transparent) !important;
+        }
+    }
+    // the tags field: the box is the whole field, the typing input inside it has no box of its own
+    .o_field_tags.o_input input.o_input {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        min-height: 0;
+        padding: 0 !important;
+    }
+    // many2one / selection: the arrow inside the end of the box
+    .o_input_dropdown {
+        position: relative;
+        > .o_dropdown_button {
+            position: absolute;
+            inset-inline-end: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        input.o_input {
+            padding-inline-end: 26px !important;
+        }
+    }
+    // the name at the top of the screen: a bigger box
+    .oe_title :is(h1, h2) input.o_input {
+        min-height: 48px;
+        padding: 6px 14px !important;
+    }
+
+    // ---- the groups: label above its box
+    .o_inner_group.grid:not(.o_property_group) {
+        grid-template-columns: minmax(0, 1fr) !important;
+        row-gap: 0 !important;
+        > .o_cell {
+            grid-column: 1 / -1 !important;
+        }
+        > .o_wrap_label {
+            padding: 0 !important;
+            margin: 12px 0 5px !important;
+            text-align: center;
+            width: 100%;
+            .o_form_label {
+                font-size: 0.8rem;
+                font-weight: 700 !important;
+                color: #5B6B7C !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                white-space: normal;
+            }
+            sup {
+                padding: 0 2px !important;
+            }
+        }
+        > .o_wrap_input {
+            margin-bottom: 0 !important;
+            padding: 0 !important;
+            // check boxes, switches, choices: in the middle under their label
+            &:has(> :is(.o_field_boolean, .o_field_boolean_toggle, .o_field_radio, .o_field_priority, .o_field_state_selection, .o_field_badge_selection)) {
+                display: flex !important;
+                justify-content: center;
+                > .o_field_widget {
+                    width: auto !important;
+                    flex: 0 0 auto;
+                }
+                .o_horizontal {
+                    justify-content: center;
+                }
+            }
+            // read-only values: the same box, lighter, text in the middle
+            > .o_field_widget.o_readonly_modifier:not(.o_field_boolean):not(.o_field_boolean_toggle):not(.o_field_radio):not(.o_field_html):not(.o_field_image):not(.o_field_one2many):not(.o_field_many2many):not(.o_field_priority):not(.o_field_badge_selection):not(.o_field_statusbar) {
+                min-height: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-wrap: wrap;
+                padding: 5px 12px;
+                background-color: #F7F9FB;
+                border: 1px solid #E3E9EF;
+                border-radius: 9px;
+                box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.05);
+                color: #3D4A57;
+                text-align: center;
+            }
+        }
+        // a whole field without its own label (notes, lines): as it is
+        > .o_wrap_input:first-child:not(:has(+ .o_wrap_input)) {
+            margin-top: 12px !important;
+        }
+    }
+}
+
+// ======================= List toolbar: more room =======================
+// The search bar about 10% narrower; the other buttons keep their size, with smaller inner margins and closer
+// together.
+html body.o_web_client .o_control_panel {
+    .o_control_panel_main {
+        gap: 10px !important;
+    }
+    .o_control_panel_actions,
+    .o_control_panel_main_buttons,
+    .o_control_panel_main_buttons > div,
+    .o_control_panel_main_buttons .o_list_buttons {
+        gap: 6px !important;
+    }
+    .o_control_panel_navigation {
+        gap: 6px !important;
+    }
+    .o_odo20_filters_bar .o_cp_searchview,
+    .o_cp_searchview {
+        min-width: 234px !important;
+        max-width: 432px !important;
+    }
+    // inner margins of the buttons (not "New", which keeps its prominent size)
+    .o_control_panel_actions .btn:not(.o_list_button_add):not(.o-kanban-button-new),
+    .o_control_panel_navigation .btn,
+    .o_control_panel_main_buttons .btn:not(.o_list_button_add):not(.o-kanban-button-new) {
+        padding-inline: 10px !important;
+    }
+    .o_pager {
+        gap: 4px !important;
+    }
+    .o_pager .btn {
+        padding-inline: 8px !important;
+    }
+    nav.o_cp_switch_buttons .btn {
+        padding-inline: 8px !important;
+    }
+}
+
+// settings page of a section (gear of a list > Settings): the page scrolls (Odoo's .o_action is overflow: hidden)
+html body.o_web_client .o_action_manager > .o_action.o_odo20_secset {
+    overflow-y: auto !important;
+}

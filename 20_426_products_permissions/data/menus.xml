@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 501: the product menus of the installed apps get the hidden group g_prod_access (not enabled users and
+         administrators have it). The products stay readable in the documents; only the screens are hidden. -->
+    <record id="action_menus" model="ir.actions.server">
+        <field name="name">Permissions: product menus</field>
+        <field name="model_id" ref="base.model_ir_ui_menu"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+g = env.ref('20_426_products_permissions.g_prod_access')
+for xid in ['sale.menu_product_template_action', 'account.product_product_menu_sellable', 'account.product_product_menu_purchasable', 'stock.menu_product_variant_config_stock', 'purchase.menu_procurement_partner_contact_form', 'stock.menu_product_stock', 'account.menu_product_product_categories', 'stock.menu_product_category_config_stock', 'purchase.menu_product_category_config_purchase']:
+    m = env.ref(xid, raise_if_not_found=False)
+    if m and g not in m.group_ids:
+        m.sudo().write({'group_ids': [(4, g.id)]})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_menus')]"/>
+</odoo>

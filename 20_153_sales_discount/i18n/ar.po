@@ -1,0 +1,19 @@
+# Arabic translation of 20_153_sales_discount
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+
+#. module: 20_153_sales_discount
+#: model_terms:ir.ui.view,arch_db:20_153_sales_discount.view_order_form_sales_discount
+#: model_terms:ir.ui.view,arch_db:20_153_sales_discount.view_move_form_sales_discount
+msgid "Discount"
+msgstr "الخصم"
+
+#. module: 20_153_sales_discount
+#: model_terms:ir.ui.view,arch_db:20_153_sales_discount.view_move_form_sales_discount
+msgid "Amount Due"
+msgstr "المبلغ المستحق"

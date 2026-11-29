@@ -1,0 +1,62 @@
+# Arabic translation of 20_004_update
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+
+#. module: 20_004_update
+#: model:ir.actions.server,name:20_004_update.action_update_new
+#: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
+msgid "Update the new"
+msgstr "تحديث الجديد"
+
+#. module: 20_004_update
+#: model:ir.actions.server,name:20_004_update.action_update_all
+#: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
+msgid "Update all"
+msgstr "تحديث الكل"
+
+#. module: 20_004_update
+#: model:ir.actions.act_window,name:20_004_update.action_skye_update
+#: model:ir.ui.menu,name:20_004_update.menu_skye_update
+#: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
+msgid "Skye Update"
+msgstr "تحديث سكاي"
+
+#. module: 20_004_update
+#: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
+msgid "Upgrade the Skye modules that have a newer version on the server?"
+msgstr "تحديث موديولات سكاي اللي ليها نسخة أحدث على السيرفر؟"
+
+#. module: 20_004_update
+#: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
+msgid "Upgrade all the Skye modules of this database?"
+msgstr "تحديث كل موديولات سكاي في القاعدة دي؟"
+
+#. module: 20_004_update
+#: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
+msgid "Module"
+msgstr "الموديول"
+
+#. module: 20_004_update
+#: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
+msgid "Name"
+msgstr "الاسم"
+
+#. module: 20_004_update
+#: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
+msgid "Installed version"
+msgstr "النسخة المتثبتة"
+
+#. module: 20_004_update
+#: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
+msgid "Version on the server"
+msgstr "النسخة على السيرفر"
+
+#. module: 20_004_update
+#: model_terms:ir.actions.act_window,help:20_004_update.action_skye_update
+msgid "No Skye module (20_*) is installed in this database."
+msgstr "مفيش موديولات سكاي (20_*) متثبتة في القاعدة دي."

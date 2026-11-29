@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Amount fields are "float" (shown with the monetary widget in the views): a manual "monetary" field whose
+         currency is an Odoo field (currency_id) is skipped by Odoo while a module is installed from the server addons
+         path, so its views would not find it. -->
+    <!-- purchase order totals table (as on the bill screen): amount before discount and discount amount, computed, not
+         stored -->
+    <record id="field_purchase_order__x_odo20_amount_before_discount" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_amount_before_discount</field>
+        <field name="field_description">Amount before discount</field>
+        <field name="ttype">float</field>
+        <field name="depends">order_line.price_subtotal,order_line.discount,order_line.product_qty,order_line.price_unit,order_line.display_type</field>
+        <field name="compute"><![CDATA[for order in self:
+    total = 0.0
+    for line in order.order_line:
+        if line.display_type:
+            continue
+        if (line.discount or 0.0) < 100:
+            total += line.price_subtotal / (1 - (line.discount or 0.0) / 100.0)
+        else:
+            total += line.product_qty * line.price_unit
+    order['x_odo20_amount_before_discount'] = total]]></field>
+        <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_purchase_order__x_odo20_amount_discount" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_amount_discount</field>
+        <field name="field_description">Discount Amount</field>
+        <field name="ttype">float</field>
+        <field name="depends">order_line.price_subtotal,order_line.discount,order_line.product_qty,order_line.price_unit,order_line.display_type</field>
+        <field name="compute"><![CDATA[# computed from the lines (not from x_odo20_amount_before_discount: a manual field cannot depend on another
+# manual computed field when the module is installed from the server addons path)
+for order in self:
+    before = untaxed = 0.0
+    for line in order.order_line:
+        if line.display_type:
+            continue
+        untaxed += line.price_subtotal
+        if (line.discount or 0.0) < 100:
+            before += line.price_subtotal / (1 - (line.discount or 0.0) / 100.0)
+        else:
+            before += line.product_qty * line.price_unit
+    order['x_odo20_amount_discount'] = before - untaxed]]></field>
+        <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+</odoo>

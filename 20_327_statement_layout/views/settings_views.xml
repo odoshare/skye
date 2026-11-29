@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_x_odo20_statement_settings_form" model="ir.ui.view">
+        <field name="name">x_odo20_statement_settings.form</field>
+        <field name="model">x_odo20_statement_settings</field>
+        <field name="arch" type="xml">
+            <form string="Statement Settings">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Statement Settings</h1>
+                        <div class="text-muted">Design "Statement of Account"</div>
+                    </div>
+                    <div class="alert alert-info mt-3" role="alert">The header and the footer of the statement come from <b>Settings &gt; Design</b> (module "Design"). Without it, the company header of this design is used.</div>
+                    <group>
+                        <group string="Colour and Font">
+                            <field name="x_color" widget="color" placeholder="#0E5A6B"/>
+                            <field name="x_label_scale" placeholder="No enlargement"/>
+                            <field name="x_font_scale" placeholder="No enlargement"/>
+                            <div class="text-muted" colspan="2">Colour: the title bar, the table header and the closing balance row; also applied to the table header in the Excel file. If left empty, the company colour or the default petrol colour is used.<br/>Label scale: fixed labels such as "Name", "Company ID", "Description" and "Closing Balance".<br/>Content scale: the data itself, such as the customer name, dates, document numbers and amounts.<br/>Scales apply to the PDF file only.</div>
+                        </group>
+                        <group string="Company" groups="base.group_multi_company">
+                            <field name="x_company_id" placeholder="All companies"/>
+                        </group>
+                    </group>
+                    <field name="x_name" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_x_odo20_statement_settings_tree" model="ir.ui.view">
+        <field name="name">x_odo20_statement_settings.tree</field>
+        <field name="model">x_odo20_statement_settings</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="x_name"/>
+                <field name="x_company_id"/>
+                <field name="x_color" widget="color"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_x_odo20_statement_settings" model="ir.actions.act_window">
+        <field name="name">Statement Settings</field>
+        <field name="res_model">x_odo20_statement_settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_x_odo20_statement_settings_form"/>
+        <field name="res_id" ref="statement_settings_default"/>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_x_odo20_statement_settings"
+              name="Statement Settings"
+              parent="account.menu_finance_configuration"
+              action="action_x_odo20_statement_settings"
+              groups="account.group_account_manager"
+              sequence="2"/>
+</odoo>

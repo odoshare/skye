@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Skye modules of this database: installed version / version on the server, and the two update buttons -->
+    <record id="view_module_list_skye_update" model="ir.ui.view">
+        <field name="name">ir.module.module.list.20_004_update</field>
+        <field name="model">ir.module.module</field>
+        <field name="arch" type="xml">
+            <list string="Skye Update" create="0" edit="0" delete="0" default_order="name" class="o_skye_update"
+                  decoration-danger="installed_version != latest_version">
+                <header>
+                    <button name="%(action_update_new)d" type="action" string="Update the new" class="btn-primary" display="always"
+                            confirm="Upgrade the Skye modules that have a newer version on the server?"/>
+                    <button name="%(action_update_all)d" type="action" string="Update all" class="btn-secondary" display="always"
+                            confirm="Upgrade all the Skye modules of this database?"/>
+                </header>
+                <field name="icon" string=" " widget="image_url" options="{'size': [28, 28]}" width="44px" nolabel="1"/>
+                <field name="name" string="Module"/>
+                <field name="shortdesc" string="Name"/>
+                <field name="latest_version" string="Installed version"/>
+                <field name="installed_version" string="Version on the server"/>
+                <field name="state" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_skye_update" model="ir.actions.act_window">
+        <field name="name">Skye Update</field>
+        <field name="res_model">ir.module.module</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_module_list_skye_update"/>
+        <field name="domain">[('name', '=like', '20\_%'), ('state', '=', 'installed')]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p>No Skye module (20_*) is installed in this database.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_skye_update" name="Skye Update" parent="base.menu_administration"
+              action="action_skye_update" groups="base.group_system" sequence="1"/>
+</odoo>

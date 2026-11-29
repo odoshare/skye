@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "Invoices": the second menu of the app (after the dashboard), with the four kinds of invoices -->
+    <menuitem id="menu_invoices"
+              name="Invoices"
+              parent="account.menu_finance"
+              sequence="-1"
+              groups="account.group_account_invoice,account.group_account_readonly"/>
+    <menuitem id="menu_invoices_out_invoice" name="Sales Invoices" parent="menu_invoices"
+              action="account.action_move_out_invoice_type" sequence="1"/>
+    <menuitem id="menu_invoices_out_refund" name="Sales Return" parent="menu_invoices"
+              action="account.action_move_out_refund_type" sequence="2"/>
+    <menuitem id="menu_invoices_in_invoice" name="Purchase Invoice" parent="menu_invoices"
+              action="account.action_move_in_invoice_type" sequence="3"/>
+    <menuitem id="menu_invoices_in_refund" name="Purchase Return" parent="menu_invoices"
+              action="account.action_move_in_refund_type" sequence="4"/>
+
+    <!-- Odoo's "Customers" and "Vendors" menus of the app: hidden (customers, vendors, vouchers and products have
+         their own tiles; the invoices are under "Invoices") -->
+    <record id="account.menu_finance_receivables" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+    <record id="account.menu_finance_payables" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+</odoo>

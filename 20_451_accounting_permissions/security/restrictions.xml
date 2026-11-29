@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 909: without it the user sees only the journal entries he made (payment / bank entries are not concerned) -->
+    <record id="restrict_acc_entry_own" model="ir.access">
+        <field name="name">Permissions 909: own journal entries</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="operation">r</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_451_accounting_permissions.g_acc_entry_all')) else ['|', '|', '|', '|', ('move_type', '!=', 'entry'), ('origin_payment_id', '!=', False), ('statement_line_id', '!=', False), ('tax_cash_basis_origin_move_id', '!=', False), ('create_uid', '=', user.id)]</field>
+    </record>
+</odoo>

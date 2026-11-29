@@ -1,0 +1,21 @@
+# Arabic translation of 20_276_bill_permissions
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+
+#. module: 20_276_bill_permissions
+#: model_terms:ir.ui.view,arch_db:20_276_bill_permissions.view_users_form_odo20_perm_purchase_invoice
+msgid "Purchase Invoices"
+msgstr "فواتير المشتريات"
+
+#. module: 20_276_bill_permissions
+#: model_terms:ir.ui.view,arch_db:20_276_bill_permissions.view_users_form_odo20_perm_purchase_invoice
+msgid "General permissions"
+msgstr "صلاحيات عامة"
+
+#. module: 20_276_bill_permissions
+#: model_terms:ir.ui.view,arch_db:20_276_bill_permissions.view_users_form_odo20_perm_purchase_invoice
+msgid "Custom permissions"
+msgstr "صلاحيات مخصصة"

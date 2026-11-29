@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Customer / vendor screen in the design of the documents: own buttons (Statement of Account, Quotations,
+         Invoices, Receipt vouchers, Payment vouchers; documents of this customer / vendor only) in place of Odoo's,
+         and the fields as one row of inset boxes, label above (partner_form.scss). Applied after the other modules. -->
+    <record id="view_partner_form_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.20_135_partner_form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="attributes">
+                <attribute name="class" add="o_odo20_partform" separator=" "/>
+            </xpath>
+            <!-- Odoo's buttons (meetings, sales, purchases, on-time rate, invoiced, vendor bills...) give way to ours: Odoo's box
+                 is renamed and hidden, ours takes its name "button_box" (Odoo draws the buttons box only for that name;
+                 buttons added later by other modules go into ours) -->
+            <xpath expr="//div[@name='button_box']" position="before">
+                <div class="oe_button_box o_odo20_pbtns" name="odo20_partner_buttons_new" invisible="not id">
+                    <button name="%(20_327_statement_layout.action_server_partner_statement_open)d" type="action"
+                            class="oe_stat_button o_odo20_pbtn" icon="description"
+                            groups="account.group_account_invoice,account.group_account_readonly">
+                        <div class="o_stat_info">
+                            <div class="o_stat_text">Statement of Account</div>
+                        </div>
+                    </button>
+                    <button name="%(action_partner_quotations)d" type="action" class="oe_stat_button o_odo20_pbtn" icon="contract">
+                        <div class="o_stat_info">
+                            <div class="o_stat_value"><field name="x_odo20_quote_count"/></div>
+                            <div class="o_stat_text">Quotations</div>
+                        </div>
+                    </button>
+                    <button name="%(action_partner_invoices)d" type="action" class="oe_stat_button o_odo20_pbtn" icon="receipt_long"
+                            groups="account.group_account_invoice,account.group_account_readonly">
+                        <div class="o_stat_info">
+                            <div class="o_stat_value"><field name="x_odo20_invoice_count"/></div>
+                            <div class="o_stat_text">Invoices</div>
+                        </div>
+                    </button>
+                    <button name="%(action_partner_receipts)d" type="action" class="oe_stat_button o_odo20_pbtn" icon="arrow_downward"
+                            groups="account.group_account_invoice,account.group_account_readonly">
+                        <div class="o_stat_info">
+                            <div class="o_stat_value"><field name="x_odo20_receipt_count"/></div>
+                            <div class="o_stat_text">Receipt Vouchers</div>
+                        </div>
+                    </button>
+                    <button name="%(action_partner_payments)d" type="action" class="oe_stat_button o_odo20_pbtn" icon="arrow_upward"
+                            groups="account.group_account_invoice,account.group_account_readonly">
+                        <div class="o_stat_info">
+                            <div class="o_stat_value"><field name="x_odo20_payment_count"/></div>
+                            <div class="o_stat_text">Payment Vouchers</div>
+                        </div>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="attributes">
+                <attribute name="name">odo20_odoo_button_box</attribute>
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='odo20_partner_buttons_new']" position="attributes">
+                <attribute name="name">button_box</attribute>
+            </xpath>
+
+            <!-- Odoo 20: the form has the name / company / e-mail / phone at the top and one group (address, VAT,
+                 job, website, language, tags). The fields are moved into our own grid of cells (label beside the box):
+                 row 1-3: street, district, city | state, ZIP, country | VAT (with the additional identifiers)
+                 row 4:   phone, e-mail, website, tags. Odoo's group (job position, language, address type) is hidden. -->
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="o_odo20_pgrid" name="odo20_pgrid">
+                    <div class="o_odo20_pcell" name="odo20_c_street"><label for="street" string="Street"/></div>
+                    <div class="o_odo20_pcell" name="odo20_c_street2"><label for="street2" string="District"/></div>
+                    <div class="o_odo20_pcell" name="odo20_c_city"><label for="city" string="City"/></div>
+                    <div class="o_odo20_pcell" name="odo20_c_state"><label for="state_id" string="State"/></div>
+                    <div class="o_odo20_pcell" name="odo20_c_zip"><label for="zip" string="ZIP"/></div>
+                    <div class="o_odo20_pcell" name="odo20_c_country"><label for="country_id" string="Country"/></div>
+                    <div class="o_odo20_pcell o_odo20_pcell_vat" name="odo20_c_vat"/>
+                    <div class="o_odo20_prow">
+                        <div class="o_odo20_pcell" name="odo20_c_phone"><label for="phone"/></div>
+                        <div class="o_odo20_pcell" name="odo20_c_email"><label for="email"/></div>
+                        <div class="o_odo20_pcell" name="odo20_c_website"><label for="website"/></div>
+                        <div class="o_odo20_pcell" name="odo20_c_tags"><label for="category_id"/></div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_street']" position="inside">
+                <xpath expr="//div[hasclass('o_address_format')]/field[@name='street']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_street2']" position="inside">
+                <xpath expr="//div[hasclass('o_address_format')]/field[@name='street2']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_city']" position="inside">
+                <xpath expr="//div[hasclass('o_address_format')]/field[@name='city']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_state']" position="inside">
+                <xpath expr="//div[hasclass('o_address_format')]/field[@name='state_id']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_zip']" position="inside">
+                <xpath expr="//div[hasclass('o_address_format')]/field[@name='zip']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_country']" position="inside">
+                <xpath expr="//div[hasclass('o_address_format')]//field[@name='country_id']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_vat']" position="inside">
+                <xpath expr="//div[@name='identifiers']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_phone']" position="inside">
+                <xpath expr="//sheet//field[@name='phone']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_email']" position="inside">
+                <xpath expr="//sheet//field[@name='email']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_website']" position="inside">
+                <xpath expr="//sheet/group[1]//field[@name='website']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_tags']" position="inside">
+                <xpath expr="//sheet/group[1]//field[@name='category_id']" position="move"/>
+            </xpath>
+            <!-- short Arabic / English titles (Odoo's: the label of the VAT field of the country, "Company Employer") -->
+            <xpath expr="//div[@name='identifiers']/label[@for='vat']" position="attributes">
+                <attribute name="string">VAT No.</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='parent_id']" position="attributes">
+                <attribute name="placeholder">Parent company</attribute>
+            </xpath>
+            <!-- what is left of Odoo's group (address type, job position, language) is not on this screen;
+                 the empty e-mail / phone lines of the top are hidden by CSS (they keep their icons) -->
+            <xpath expr="//sheet/group[1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

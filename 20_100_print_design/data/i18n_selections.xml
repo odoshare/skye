@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Arabic labels of the selection values of the manual fields (no xml id, so not reachable by i18n/ar.po).
+         Applied for every active Arabic language at install / update, and when a language is activated. -->
+    <record id="action_i18n_selections" model="ir.actions.server">
+        <field name="name">20_100_print_design: Arabic selection labels</field>
+        <field name="model_id" ref="base.model_res_lang"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SELECTIONS = [
+    ('model_x_odo20_design', 'x_header_mode', {'text': 'نص', 'image': 'صورة'}),
+    ('model_x_odo20_design', 'x_footer_mode', {'text': 'نص', 'image': 'صورة'}),
+    ('model_x_odo20_design', 'x_header_img_align', {'center': 'الوسط', 'right': 'اليمين', 'left': 'اليسار', 'full': 'بعرض الصفحة'}),
+    ('model_x_odo20_design', 'x_footer_img_align', {'center': 'الوسط', 'right': 'اليمين', 'left': 'اليسار', 'full': 'بعرض الصفحة'}),
+    ('model_x_odo20_design', 'x_text_layout', {'sides': 'العربي يميناً والإنجليزي يساراً', 'center': 'في المنتصف', 'stack_right': 'الاسمان يميناً (العربي فوق الإنجليزي) والشعار يساراً', 'stack_left': 'الاسمان يساراً (العربي فوق الإنجليزي) والشعار يميناً'}),
+    ('model_x_odo20_design', 'x_footer_align', {'center': 'الوسط', 'right': 'اليمين', 'left': 'اليسار'}),
+]
+langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+if langs:
+    for model_xmlid, fname, labels in SELECTIONS:
+        model = env.ref('20_100_print_design.' + model_xmlid if '.' not in model_xmlid else model_xmlid).sudo()
+        field = env['ir.model.fields'].sudo().search([('model_id', '=', model.id), ('name', '=', fname)], limit=1)
+        for sel in field.selection_ids:
+            if sel.value in labels:
+                sel.update_field_translations('name', dict((code, labels[sel.value]) for code in langs))
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_i18n_selections')]"/>
+
+</odoo>

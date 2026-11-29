@@ -1,0 +1,31 @@
+# Arabic translation of 20_501_reports_permissions
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+
+#. module: 20_501_reports_permissions
+#: model_terms:ir.ui.view,arch_db:20_501_reports_permissions.view_users_form_odo20_perm_reports
+msgid "Reports"
+msgstr "التقارير"
+
+#. module: 20_501_reports_permissions
+#: model_terms:ir.ui.view,arch_db:20_501_reports_permissions.view_users_form_odo20_perm_reports
+msgid "General permissions"
+msgstr "صلاحيات عامة"
+
+#. module: 20_501_reports_permissions
+#: model_terms:ir.ui.view,arch_db:20_501_reports_permissions.view_users_form_odo20_perm_reports
+msgid "Custom permissions"
+msgstr "صلاحيات مخصصة"
+
+#. module: 20_501_reports_permissions
+#: model_terms:ir.ui.view,arch_db:20_501_reports_permissions.view_users_form_odo20_perm_reports
+msgid "Each report"
+msgstr "كل تقرير لوحده"
+
+#. module: 20_501_reports_permissions
+#: model_terms:ir.ui.view,arch_db:20_501_reports_permissions.view_users_form_odo20_perm_reports
+msgid "A report is shown when its section (1102-1110) and its own permission are both ticked."
+msgstr "التقرير بيظهر لما يكون القسم بتاعه (1102-1110) والصلاحية بتاعته هو الاتنين متعلّمين."

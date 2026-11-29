@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_cust_access" model="res.groups">
+        <field name="name">601 - Customers: Open the customers screens (menus)</field>
+    </record>
+    <record id="g_cust_create" model="res.groups">
+        <field name="name">602 - Customers: Add a new customer</field>
+    </record>
+    <record id="g_cust_edit" model="res.groups">
+        <field name="name">603 - Customers: Edit customer data (name, address, VAT, contact)</field>
+    </record>
+    <record id="g_cust_all" model="res.groups">
+        <field name="name">604 - Customers: See all customers (without it: only his own, where he is the salesperson or the creator)</field>
+    </record>
+    <record id="g_cust_archive" model="res.groups">
+        <field name="name">605 - Customers: Archive and unarchive customers</field>
+    </record>
+    <record id="g_cust_delete" model="res.groups">
+        <field name="name">606 - Customers: Delete customers</field>
+    </record>
+    <record id="g_cust_terms" model="res.groups">
+        <field name="name">607 - Customers: Change the payment terms of the customer</field>
+    </record>
+    <record id="g_cust_accounts" model="res.groups">
+        <field name="name">608 - Customers: Change the accounting account of the customer</field>
+    </record>
+    <record id="g_cust_balance" model="res.groups">
+        <field name="name">609 - Customers: See the balance and the transactions of the customer</field>
+    </record>
+    <record id="g_cust_pricelist" model="res.groups">
+        <field name="name">610 - Customers: Change the pricelist of the customer</field>
+    </record>
+</odoo>

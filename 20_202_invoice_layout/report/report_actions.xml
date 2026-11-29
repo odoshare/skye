@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Invoice 1 R (right to left) and Invoice 1 L (left to right), in the Print menu of invoices -->
+    <record id="action_report_invoice_zatca" model="ir.actions.report">
+        <field name="name">Invoice 1 R</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">20_202_invoice_layout.report_invoice_zatca</field>
+        <field name="print_report_name">(object.name if object.name and object.name != '/' else 'Draft').replace('/', '-')</field>
+        <field name="paperformat_id" ref="paperformat_zatca_a4"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
+    </record>
+    <record id="action_report_invoice_zatca_l" model="ir.actions.report">
+        <field name="name">Invoice 1 L</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">20_202_invoice_layout.report_invoice_zatca_l</field>
+        <field name="print_report_name">(object.name if object.name and object.name != '/' else 'Draft').replace('/', '-')</field>
+        <field name="paperformat_id" ref="paperformat_zatca_a4"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
+    </record>
+</odoo>

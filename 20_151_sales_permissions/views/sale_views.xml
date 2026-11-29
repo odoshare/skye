@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales: hide / lock what the current user may not use (the server rules refuse it in any other way) -->
+    <record id="view_order_form_odo20_perm_sales" model="ir.ui.view">
+        <field name="name">sale.order.form.20_151_sales_permissions</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="x_odo20_can_sale_edit" invisible="1"/>
+                <field name="x_odo20_can_sale_confirm" invisible="1"/>
+                <field name="x_odo20_can_sale_send" invisible="1"/>
+                <field name="x_odo20_can_sale_invoice" invisible="1"/>
+                <field name="x_odo20_can_sale_cancel" invisible="1"/>
+                <field name="x_odo20_can_sale_edit_confirmed" invisible="1"/>
+                <field name="x_odo20_can_sale_draft" invisible="1"/>
+                <field name="x_odo20_can_sale_price" invisible="1"/>
+                <field name="x_odo20_can_sale_discount" invisible="1"/>
+                <field name="x_odo20_can_sale_tax" invisible="1"/>
+                <field name="x_odo20_can_sale_pl_show" invisible="1"/>
+                <field name="x_odo20_can_sale_pl_change" invisible="1"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_confirm'][1]" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_confirm" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_confirm'][2]" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_confirm" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_cancel']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_cancel" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_draft']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_draft" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@id='quotation_send_primary']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_send" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@id='send_proforma_primary']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_send" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@id='send_proforma']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_send" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@id='quotation_send']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_send" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@id='create_invoice']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_invoice" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@id='create_invoice_percentage']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_invoice" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="readonly" add="(state in ('draft', 'sent') and id and not x_odo20_can_sale_edit) or (state == 'sale' and not x_odo20_can_sale_edit_confirmed)" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="readonly" add="(state in ('draft', 'sent') and id and not x_odo20_can_sale_edit) or (state == 'sale' and not x_odo20_can_sale_edit_confirmed)" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='validity_date']" position="attributes">
+                <attribute name="readonly" add="(state in ('draft', 'sent') and id and not x_odo20_can_sale_edit) or (state == 'sale' and not x_odo20_can_sale_edit_confirmed)" separator=" or "/>
+            </xpath>
+            <xpath expr="//group[@name='order_details']//field[@name='payment_term_id']" position="attributes">
+                <attribute name="readonly" add="(state in ('draft', 'sent') and id and not x_odo20_can_sale_edit) or (state == 'sale' and not x_odo20_can_sale_edit_confirmed)" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='note']" position="attributes">
+                <attribute name="readonly" add="(state in ('draft', 'sent') and id and not x_odo20_can_sale_edit) or (state == 'sale' and not x_odo20_can_sale_edit_confirmed)" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='price_unit']" position="attributes">
+                <attribute name="readonly" add="not parent.x_odo20_can_sale_price" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='discount']" position="attributes">
+                <attribute name="readonly" add="not parent.x_odo20_can_sale_discount" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='tax_ids']" position="attributes">
+                <attribute name="readonly" add="not parent.x_odo20_can_sale_tax" separator=" or "/>
+            </xpath>
+            <xpath expr="//button[@name='action_open_discount_wizard'][1]" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_discount" separator=" or "/>
+            </xpath>
+            <xpath expr="//label[@for='pricelist_id']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_pl_show" separator=" or "/>
+            </xpath>
+            <xpath expr="//div[field[@name='pricelist_id']]" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_sale_pl_show" separator=" or "/>
+            </xpath>
+            <xpath expr="//div/field[@name='pricelist_id']" position="attributes">
+                <attribute name="readonly" add="not x_odo20_can_sale_pl_change" separator=" or "/>
+            </xpath>
+        </field>
+    </record>
+    <!-- "Create Invoices" in the list of orders -->
+    <record id="view_order_list_odo20_perm_sales" model="ir.ui.view">
+        <field name="name">sale.order.list.20_151_sales_permissions</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='%(sale.action_view_sale_advance_payment_inv)d']" position="attributes">
+                <attribute name="groups">20_151_sales_permissions.g_sale_invoice</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

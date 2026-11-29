@@ -1,0 +1,987 @@
+/* Odoo colours (Community purple #71639E and its shades, teal #017E84 / #00A09D, Bootstrap "info" teal #17A2B8)
+   replaced by Skye blue, rule by rule: the rules of Odoo's interface that use them, with the same selectors and the
+   blue values. Generated from the compiled backend style sheet of Odoo 20 (palettes of colours to choose from are
+   kept: tags, calendar, kanban colours). Each selector is prefixed with "html" (one level stronger than Odoo's, also over the style sheets Odoo loads later, such as the text editor's); the theme's own rules are stronger still. */
+html:root, html [data-bs-theme="light"] {
+    --cyan: #1971C2;
+    --o-cc4-bg: #1971C2;
+    --o-color-1: #1971C2;
+    --primary: #1971C2;
+    --info: #1971C2;
+    --primary-rgb: 25, 113, 194;
+    --info-rgb: 25, 113, 194;
+    --primary-text-emphasis: #0C3357;
+    --primary-bg-subtle: #DCE9F7;
+    --info-bg-subtle: #E7F1FB;
+    --primary-border-subtle: #C1D7EF;
+    --link-color: #1864AB;
+    --link-hover-color: #11487D;
+    --focus-ring-color: rgba(25, 113, 194, 0.5);
+}
+html .table-primary {
+    --table-bg: #DCE9F7;
+    --table-striped-bg: #DDE8F6;
+    --table-active-bg: #D6E3F3;
+    --table-hover-bg: #D6E3F3;
+}
+html .table-info {
+    --table-bg: #E7F1FB;
+}
+html .form-control:focus {
+    border-color: #1971C2;
+    box-shadow: 0 0 0 0.125rem #1971C2, 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .form-select:focus {
+    border-color: #1971C2;
+    box-shadow: 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .form-check-input:focus {
+    border-color: #1971C2;
+    box-shadow: 0 0 0 0.25rem rgba(25, 113, 194, 0.25);
+}
+html .form-check-input:checked {
+    background-color: #1971C2;
+    border-color: #1971C2;
+}
+html .form-check-input[type="checkbox"]:indeterminate {
+    background-color: #1971C2;
+    border-color: #1971C2;
+}
+html .form-range:focus::-webkit-slider-thumb {
+    box-shadow: 0 0 0 1px #1971C2;
+}
+html .form-range:focus::-moz-range-thumb {
+    box-shadow: 0 0 0 1px #1971C2;
+}
+html .form-range::-webkit-slider-thumb {
+    background-color: #1971C2;
+}
+html .form-range::-webkit-slider-thumb:active {
+    background-color: #F2F6FC;
+}
+html .form-range::-moz-range-thumb {
+    background-color: #1971C2;
+}
+html .form-range::-moz-range-thumb:active {
+    background-color: #F2F6FC;
+}
+html .nav-link:focus-visible {
+    box-shadow: 0 0 0 0.125rem #1971C2, 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .nav-pills {
+    --nav-pills-link-active-bg: #1971C2;
+}
+html .accordion {
+    --accordion-btn-focus-box-shadow: 0 0 0 0.125rem #1971C2, 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .pagination {
+    --pagination-focus-box-shadow: 0 0 0 0.125rem #1971C2, 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+    --pagination-active-bg: #D4E4F5;
+    --pagination-active-border-color: #D4E4F5;
+}
+html .progress, html .progress-stacked {
+    --progress-bar-bg: #1971C2;
+}
+html .btn-close {
+    --btn-close-focus-shadow: 0 0 0 0.125rem #1971C2, 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .form-check:hover, html .form-check:hover .form-check-input:not(:disabled) {
+    border-color: #1971C2;
+}
+html .form-select:where(:not(:disabled)):hover {
+    border-color: #1971C2;
+}
+html .btn {
+    --btn-focus-box-shadow: 0 0 0 0.125rem #1971C2, 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .btn-primary, html .btn-group > .btn-primary ~ .btn.dropdown-toggle-split {
+    --btn-bg: #1971C2;
+    --btn-border-color: #1971C2;
+    --btn-hover-bg: #155A9C;
+    --btn-hover-border-color: #11487D;
+    --btn-active-color: #11487D;
+    --btn-active-bg: #EEF4FB;
+    --btn-active-border-color: #1971C2;
+    --btn-disabled-bg: #1971C2;
+    --btn-disabled-border-color: #1971C2;
+}
+html .btn-secondary, html .btn-group > .btn-secondary ~ .btn.dropdown-toggle-split {
+    --btn-active-bg: #D4E4F5;
+    --btn-active-border-color: #1971C2;
+}
+html .btn-light, html .btn-group > .btn-light ~ .btn.dropdown-toggle-split {
+    --btn-active-bg: #D4E4F5;
+    --btn-active-border-color: #1971C2;
+}
+html .btn-outline-secondary, html .btn-group > .btn-outline-secondary ~ .btn.dropdown-toggle-split {
+    --btn-active-bg: #D4E4F5;
+    --btn-active-border-color: #1971C2;
+}
+html .btn-fill-primary {
+    --btn-bg: #1971C2;
+    --btn-border-color: #1971C2;
+    --btn-hover-bg: #155A9C;
+    --btn-hover-border-color: #11487D;
+    --btn-active-color: #11487D;
+    --btn-active-bg: #EEF4FB;
+    --btn-active-border-color: #1971C2;
+    --btn-disabled-bg: #1971C2;
+    --btn-disabled-border-color: #1971C2;
+}
+html .btn-fill-secondary {
+    --btn-active-bg: #D4E4F5;
+    --btn-active-border-color: #1971C2;
+}
+html .btn-fill-light {
+    --btn-active-bg: #D4E4F5;
+    --btn-active-border-color: #1971C2;
+}
+html .btn-outline-primary, html .btn-group > .btn-outline-primary ~ .btn.dropdown-toggle-split {
+    --btn-color: #1971C2;
+    --btn-border-color: #1971C2;
+    --btn-hover-bg: #1971C2;
+    --btn-hover-border-color: #1971C2;
+    --btn-focus-shadow-rgb: 25, 113, 194;
+    --btn-active-bg: #1971C2;
+    --btn-active-border-color: #1971C2;
+    --btn-disabled-color: #1971C2;
+    --btn-disabled-border-color: #1971C2;
+}
+html .btn-info, html .btn-group > .btn-info ~ .btn.dropdown-toggle-split {
+    --btn-bg: #1971C2;
+    --btn-border-color: #1971C2;
+    --btn-hover-bg: #1866B0;
+    --btn-hover-border-color: #1864AB;
+    --btn-focus-shadow-rgb: 64, 140, 210;
+    --btn-active-bg: #1864AB;
+    --btn-disabled-bg: #1971C2;
+    --btn-disabled-border-color: #1971C2;
+}
+html .btn-outline-info, html .btn-group > .btn-outline-info ~ .btn.dropdown-toggle-split {
+    --btn-color: #1971C2;
+    --btn-border-color: #1971C2;
+    --btn-hover-bg: #1971C2;
+    --btn-hover-border-color: #1971C2;
+    --btn-focus-shadow-rgb: 25, 113, 194;
+    --btn-active-bg: #1971C2;
+    --btn-active-border-color: #1971C2;
+    --btn-disabled-color: #1971C2;
+    --btn-disabled-border-color: #1971C2;
+}
+html .text-primary {
+    --color: RGBA(25, 113, 194, var(--text-opacity, 1));
+}
+html .btn-link.btn-primary:hover, html .btn-link.btn-primary:focus, html .btn-link.btn-primary.focus, html .btn-link.text-primary:hover, html .btn-link.text-primary:focus, html .btn-link.text-primary.focus {
+    color: #1971C2 !important;
+}
+html .btn-link.btn-primary.text-muted:hover, html .btn-link.btn-primary.text-muted:focus, html .btn-link.btn-primary.text-muted.focus, html .btn-link.btn-primary .text-muted:hover, html .btn-link.btn-primary .text-muted:focus, html .btn-link.btn-primary .text-muted.focus, html .btn-link.text-primary.text-muted:hover, html .btn-link.text-primary.text-muted:focus, html .btn-link.text-primary.text-muted.focus, html .btn-link.text-primary .text-muted:hover, html .btn-link.text-primary .text-muted:focus, html .btn-link.text-primary .text-muted.focus {
+    color: #1971C2 !important;
+}
+html .bg-primary {
+    --background-color: RGBA(25, 113, 194, var(--bg-opacity, 1));
+}
+html .bg-info {
+    --background-color: RGBA(25, 113, 194, var(--bg-opacity, 1));
+}
+html .text-action {
+    --color: RGBA(25, 113, 194, var(--text-opacity, 1));
+}
+html .bg-action, html .text-bg-action {
+    --background-color: RGBA(25, 113, 194, var(--bg-opacity, 1));
+}
+html .btn-link.btn-action:hover, html .btn-link.btn-action:focus, html .btn-link.btn-action.focus, html .btn-link.text-action:hover, html .btn-link.text-action:focus, html .btn-link.text-action.focus {
+    color: #1971C2 !important;
+}
+html .btn-link.btn-action.text-muted:hover, html .btn-link.btn-action.text-muted:focus, html .btn-link.btn-action.text-muted.focus, html .btn-link.btn-action .text-muted:hover, html .btn-link.btn-action .text-muted:focus, html .btn-link.btn-action .text-muted.focus, html .btn-link.text-action.text-muted:hover, html .btn-link.text-action.text-muted:focus, html .btn-link.text-action.text-muted.focus, html .btn-link.text-action .text-muted:hover, html .btn-link.text-action .text-muted:focus, html .btn-link.text-action .text-muted.focus {
+    color: #1971C2 !important;
+}
+html .form-switch.o_switch_toggle .form-check-input, html .form-switch.o_switch_toggle .form-check-input:checked {
+    border-color: #1971C2;
+}
+html .form-switch.o_switch_toggle:hover .form-check-input:not(:disabled) {
+    border-color: #1971C2;
+}
+html .o-autocomplete .ui-menu-item.o_m2o_dropdown_option > a, html .o-autocomplete .ui-menu-item.o_calendar_dropdown_option > a {
+    color: #1864AB;
+}
+html .o-autocomplete .ui-menu-item.o_m2o_dropdown_option > a.ui-state-active:not(.o_m2o_start_typing), html .o-autocomplete .ui-menu-item.o_calendar_dropdown_option > a.ui-state-active:not(.o_m2o_start_typing) {
+    color: #11487D;
+}
+html .badge.o_badge_color_11 {
+    color: #134F89 !important;
+}
+html .o_bottom_sheet .o_bottom_sheet_sheet .o_bottom_sheet_body:not(.o_custom_bottom_sheet) .dropdown-item.active:not(.dropdown-item_active_noarrow)::after, html .o_bottom_sheet .o_bottom_sheet_sheet .o_bottom_sheet_body:not(.o_custom_bottom_sheet) .dropdown-item.selected:not(.dropdown-item_active_noarrow)::after {
+    color: var(--BottomSheetStatusBar__entry-caret--active, #1971C2);
+}
+html .o_datetime_picker .o_selected {
+    background: var(--DateTimePicker__day-selected-bg, #D4E4F5);
+}
+html .o_datetime_picker .o_select_start, html .o_datetime_picker .o_select_end {
+    --selected-day-color: var(--DateTimePicker__day-range-bg, #CEDFF2);
+    background: var(--DateTimePicker__day-selected-bg, #D4E4F5) radial-gradient(circle, var(--selected-day-color) 0% var(--percent), transparent var(--percent) 100%);
+}
+html .o_datetime_picker .o_date_item_picker .o_datetime_button.o_selected:not(.o_select_start, html .o_select_end) {
+    background: var(--DateTimePicker__day-selected-bg, #D4E4F5);
+}
+html .o_datetime_picker .o_date_item_cell:hover, html .o_datetime_picker .o_date_item_cell:focus {
+    --DateTimePicker__date-cell-border-color-hover: var(--DateTimePicker__date-cell-border-color-active, #1971C2);
+}
+html .o-dropdown.btn-secondary.show, html .o-dropdown.btn-outline-secondary.show {
+    --btn-active-border-color: #1971C2;
+    background-color: #D4E4F5;
+}
+html .o-EmojiPicker {
+    --EmojiPicker-active: rgba(25, 113, 194, 0.15);
+}
+html .o-EmojiPicker-search .o-EmojiPicker-searchContour:focus-within {
+    --border-color: #1971C2;
+    box-shadow: 0 0 0 0.125rem #1971C2, 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .o-file-upload-progress-bar-value {
+    border-left: 1px solid #1866B0;
+    border-right: 1px solid #1866B0;
+    background-color: #1971C2;
+}
+html .o_notebook .nav-link:focus-visible, html .o_notebook .nav-link.active:focus-visible {
+    box-shadow: inset 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .o_select_menu_menu .o_filtered_text {
+    color: var(--SelectMenu__filteredText-color, #1971C2);
+}
+html .o_signature.o_signature_editable:hover {
+    outline: 3px solid #1971C2;
+}
+html .o-tooltip:has(.o-tooltip--technical) .o-tooltip--help {
+    background-color: #1971C2;
+}
+html .o_main_navbar {
+    background: #1971C2;
+}
+html .o_main_navbar .o_menu_sections .o_nav_entry, html .o_main_navbar .o_menu_sections .dropdown-toggle:not(:disabled, html .o-dropdown-toggle-custo), html .o_main_navbar .o_menu_systray:where(:not(.o_home_menu_background .o_menu_systray)) .o_nav_entry, html .o_main_navbar .o_menu_systray:where(:not(.o_home_menu_background .o_menu_systray)) .dropdown-toggle:not(:disabled, html .o-dropdown-toggle-custo) {
+    background: var(--NavBar-entry-backgroundColor, #1971C2);
+}
+html .o_bottom_sheet .o_cp_switch_buttons .o-dropdown-item {
+    --btn-active-bg: #D4E4F5;
+    --btn-active-border-color: #1971C2;
+}
+html .o_searchview_facet .o_facet_groupby {
+    color: #1971C2;
+}
+html .o_cp_searchview:has(.o_searchview_dropdown_toggler.show) .o_searchview {
+    border-color: #1971C2;
+}
+html .o_searchview_dropdown_toggler.o-dropdown.btn-outline-secondary.show {
+    --btn-active-border-color: #1971C2;
+}
+html .o_search_panel_category_value_header:focus-visible, html .o_search_panel_filter_value:focus-visible {
+    box-shadow: var(--SearchPanelHeader-focus, 0 0 0 0.125rem #1971C2, 0 0 0 0.25rem rgba(25, 113, 194, 0.5));
+}
+html .o_searchview:focus-within {
+    border-color: #1971C2;
+}
+html .o_searchview:focus-within + .o_searchview_dropdown_toggler {
+    border-top-color: #1971C2;
+    border-left-color: #1971C2;
+    border-right-color: #1971C2;
+    border-bottom-color: #1971C2;
+}
+html .o_web_client .o_mobile_search .o_mobile_search_header {
+    background-color: var(--mobileSearch__header-bg, #1971C2);
+}
+html .o_web_client .o_mobile_search .o_mobile_search_header .o_mobile_search_button:active {
+    background-color: #155A9C;
+}
+html .o_calendar_sidepanel_container .o_calendar_unschedule_zone {
+    border: 1px solid rgba(25, 113, 194, 0.4);
+}
+html .o_calendar_renderer .fc-event.fc-event-mirror, html .o_calendar_renderer .fc-event.fc-dragging {
+    border-color: rgba(25, 113, 194, 0.5);
+}
+html .o_calendar_renderer .fc-event.fc-event-mirror .fc-bg, html .o_calendar_renderer .fc-event.fc-dragging .fc-bg {
+    background-color: rgba(25, 113, 194, var(--o-bg-opacity));
+}
+html .o_calendar_renderer .fc-event.fc-event-mirror {
+    background-color: rgba(25, 113, 194, var(--o-bg-opacity));
+}
+html .o_calendar_renderer .o_calendar_widget .fc-daygrid-day-bottom .fc-more-link {
+    color: #1864AB;
+}
+html .o_list_renderer .o_field_selection_badge .o_badge_border {
+    outline: 2px solid #1971C2;
+}
+html .o_selection_badge.active.focus {
+    outline: 2px solid #1971C2;
+}
+html .o_required_modifier {
+    --o-input-border-color: #1971C2;
+    --o-caret-color: #1971C2;
+}
+html .o_field_widget:focus-within {
+    --o-input-border-color: #1971C2;
+    --o-caret-color: #1971C2;
+}
+html .o_field_widget.o_field_image .o_form_image_controls, html .o_field_widget.o_field_image_url .o_form_image_controls {
+    background-color: #1971C2;
+}
+@media (max-width: 575.98px) {
+    html .o_field_widget.o_field_image .o_form_image_controls > .oi.o_select_file_button, html .o_field_widget.o_field_image_url .o_form_image_controls > .oi.o_select_file_button {
+        background: #1971C2;
+    }
+}
+html .o_field_widget.o_field_copy {
+    border: 1px solid #1971C2;
+    color: #1971C2;
+}
+html .o_field_many2one_avatar img:hover {
+    outline: 1px solid #1971C2;
+}
+html .o_attachment .o_attachment_delete:hover {
+    background: #1971C2;
+}
+html .o_field_percent_pie .o_pie {
+    --PercentPieField-color-active: #1971C2;
+}
+html .o_field_properties .o_input:focus, html .o_field_properties .dropdown:focus ~ .o_dropdown_button, html .o_field_properties .dropdown:focus-within ~ .o_dropdown_button, html .o_field_properties .o_input:focus ~ .o_datepicker_button, html .o_field_properties .o_dropdown_button:focus, html .o_field_properties.o_field_invalid .o_input:focus, html .o_field_properties.o_field_invalid .dropdown:focus ~ .o_dropdown_button, html .o_field_properties.o_field_invalid .dropdown:focus-within ~ .o_dropdown_button, html .o_field_properties.o_field_invalid .o_input:focus ~ .o_datepicker_button, html .o_field_properties.o_field_invalid .o_dropdown_button:focus, html .o_property_field_popover .o_input:focus, html .o_property_field_popover .dropdown:focus ~ .o_dropdown_button, html .o_property_field_popover .dropdown:focus-within ~ .o_dropdown_button, html .o_property_field_popover .o_input:focus ~ .o_datepicker_button, html .o_property_field_popover .o_dropdown_button:focus {
+    --o-input-border-color: #1971C2;
+}
+html .o_field_properties .o_input:focus *, html .o_field_properties .dropdown:focus ~ .o_dropdown_button *, html .o_field_properties .dropdown:focus-within ~ .o_dropdown_button *, html .o_field_properties .o_input:focus ~ .o_datepicker_button *, html .o_field_properties .o_dropdown_button:focus *, html .o_field_properties.o_field_invalid .o_input:focus *, html .o_field_properties.o_field_invalid .dropdown:focus ~ .o_dropdown_button *, html .o_field_properties.o_field_invalid .dropdown:focus-within ~ .o_dropdown_button *, html .o_field_properties.o_field_invalid .o_input:focus ~ .o_datepicker_button *, html .o_field_properties.o_field_invalid .o_dropdown_button:focus *, html .o_property_field_popover .o_input:focus *, html .o_property_field_popover .dropdown:focus ~ .o_dropdown_button *, html .o_property_field_popover .dropdown:focus-within ~ .o_dropdown_button *, html .o_property_field_popover .o_input:focus ~ .o_datepicker_button *, html .o_property_field_popover .o_dropdown_button:focus * {
+    --o-input-border-color: #1971C2;
+}
+html .o_property_field_highlight .o_field_property_empty_label, html .o_property_field_highlight {
+    border: 1px solid #1971C2;
+}
+html .o_field_properties div:not([columns="1"]) .o_property_drag_group {
+    background-color: #EEF4FB;
+    border: 1px solid #1971C2;
+}
+html .o_field_property_tag .o_field_property_dropdown_add * {
+    color: #1971C2 !important;
+}
+html .o_field_statusbar > .o_statusbar_status .o_arrow_button:not(.d-none), html .o_field_statusbar_duration > .o_statusbar_status .o_arrow_button:not(.d-none), html .o_field_rotting_statusbar_duration > .o_statusbar_status .o_arrow_button:not(.d-none) {
+    --btn-disabled-bg: #D4E4F5;
+}
+html .o_form_view .o_form_uri {
+    color: #1864AB;
+}
+html .o_form_view .o_form_uri:hover, html .o_form_view .o_form_uri:focus, html .o_form_view .o_form_uri.focus {
+    color: #11487D;
+}
+html .o_form_view .o_form_uri > span:first-child {
+    color: #1864AB;
+}
+html .o_form_view .o_form_uri > span:first-child:hover, html .o_form_view .o_form_uri > span:first-child:focus, html .o_form_view .o_form_uri > span:first-child.focus {
+    color: #11487D;
+}
+@media (max-width: 767.98px) {
+    html .o_form_view .o_outlined:focus-within, html .o_form_view .o_inner_group:not(.oe_subtotal_footer) .o_property_field.o_wrap_label .o_property_field_value:focus-within, html .o_form_view .o_inner_group:not(.oe_subtotal_footer) :focus-within:is(.o_cell, html .o_cell_custom):not(.o_wrap_label):not(.o_no_box):not(:has(.o_outlined)) {
+        --o-field-box-border-color: #1971C2;
+    }
+    html .o_form_view .o_form_label:has(+ .o_outlined) sup, html .o_form_view .o_inner_group:not(.oe_subtotal_footer) .o_property_field.o_wrap_label:not(.o_property_folded) label sup, html .o_form_view .o_inner_group:not(.oe_subtotal_footer) .o_wrap_label:has(+ .o_cell:not(.o_no_box)) .o_form_label sup {
+        color: #1971C2 !important;
+    }
+    html .o_form_view .o_inner_group:not(.oe_subtotal_footer) .o_wrap_label:has(+ .o_cell:not(.o_no_box)):has(+ .o_cell:focus-within) .o_form_label {
+        color: #1971C2;
+    }
+    html .o_form_view .o_inner_group:not(.oe_subtotal_footer) .o_property_field.o_wrap_label:not(.o_property_folded) label:has(+ *:focus-within) {
+        color: #1971C2;
+    }
+}
+html .o_form_label sup {
+    color: #1971C2;
+}
+html .o_kanban_renderer .o_kanban_group.o_kanban_group_show_info {
+    box-shadow: inset -2px 0 0 #1971C2, inset 2px 0 0 #1971C2;
+}
+html .o_kanban_renderer {
+    --KanbanColumn__highlight-background: #EEF4FB;
+    --KanbanColumn__highlight-border: #1971C2;
+    --KanbanColumn__highlight-selected: #E7F1FB;
+    --KanbanColumn__highlight-selected-border: #C1D7EF;
+}
+html .modal .o_kanban_cover_container .o_kanban_cover_image:hover, html .modal .o_kanban_cover_container .o_kanban_cover_image.o_selected {
+    --border-color: #1971C2;
+}
+html .modal .o_kanban_cover_container .o_kanban_cover_image.o_selected:after {
+    color: #1971C2;
+}
+html .o_kanban_examples_dialog .o_notebook.vertical {
+    --Notebook__link-border-top-color--active: #1971C2;
+}
+html .o_kanban_examples_dialog .o_notebook.vertical .nav-link.active {
+    background-color: #1971C2;
+}
+html .o_list_renderer .o_list_table .o_field_x2many_list_row_add a:focus, html .o_list_renderer .o_list_table .o_field_x2many_list_row_add a:active, html .o_list_renderer .o_list_table .o_field_x2many_list_row_add button:focus, html .o_list_renderer .o_list_table .o_field_x2many_list_row_add button:active, html .o_list_renderer .o_list_table .o_group_field_row_add a:focus, html .o_list_renderer .o_list_table .o_group_field_row_add a:active, html .o_list_renderer .o_list_table .o_group_field_row_add button:focus, html .o_list_renderer .o_list_table .o_group_field_row_add button:active {
+    color: #11487D;
+}
+html .o_list_renderer .o_data_row.o_selected_row > .o_data_cell:not(.o_readonly_modifier).o_required_modifier {
+    border-bottom: 1px solid #1971C2;
+}
+html .o_list_renderer .o_data_row.o_selected_row > .o_data_cell:not(.o_readonly_modifier).o_stacked_fields > .o_column_group_field:not(.o_readonly_modifier).o_required_modifier .o_input {
+    border-bottom: 1px solid #1971C2;
+}
+html .o_field_res_user_group_ids_privilege .o_is_implied:not(.o_is_disjoint) .o-checkbox > input {
+    border-color: #1971C2;
+}
+html .o_searchable_setting {
+    --SearchableSetting__highlight-background: #EEF4FB;
+    --SearchableSetting__highlight-border: #1971C2;
+}
+html .o_base_settings_view .o_form_renderer {
+    --settings__tab-bg--active: #D4E4F5;
+}
+html .o_base_settings_view .o_form_renderer .o_setting_container .settings_tab .selected {
+    background-color: var(--settings__tab-bg--active, #D4E4F5);
+    box-shadow: inset -2px 0 0 #1971C2;
+}
+html .bg-primary-light {
+    --background-color: rgba(25, 113, 194, 0.5);
+    background-color: rgba(25, 113, 194, 0.5) !important;
+}
+html .bg-info-light {
+    --background-color: rgba(25, 113, 194, 0.5);
+    background-color: rgba(25, 113, 194, 0.5) !important;
+}
+html a.bg-info-light:hover, html a.bg-info-light:focus, html button.bg-info-light:hover, html button.bg-info-light:focus {
+    --background-color: rgba(24, 100, 171, 0.5);
+    background-color: rgba(24, 100, 171, 0.5) !important;
+}
+html :not(.dropstart) > .dropdown-item.active:not(.dropdown-item_active_noarrow):before, html :not(.dropstart) > .dropdown-item.selected:not(.dropdown-item_active_noarrow):before {
+    color: #1864AB;
+}
+html .o-dropdown.dropstart > .dropdown-item.dropdown-toggle:not(.dropdown-item_active_noarrow).active::after, html .o-dropdown.dropstart > .dropdown-item.dropdown-toggle:not(.dropdown-item_active_noarrow).selected::after {
+    color: #1864AB;
+}
+html .badge.text-bg-default, html .badge.bg-light, html .badge.text-bg-light, html .badge.bg-default, html .badge.text-primary {
+    outline: 1px solid #1971C2;
+}
+html .o-form-buttonbox .o_pie_value, html .o-form-buttonbox .oe_stat_button .o_stat_info .o_stat_value, html .o-form-buttonbox .oe_stat_button > span .o_stat_value, html .o-form-buttonbox .oe_stat_button .o_field_statinfo .o_stat_value {
+    color: var(--color, var(--o-stat-text-color, #1971C2));
+}
+html .o-form-buttonbox .oe_stat_button .o_button_icon {
+    color: var(--o-stat-button-color, #1971C2);
+}
+html .o_dropdown_more .oe_stat_button {
+    --btn-focus-box-shadow: inset 0 0 0 0.125rem #1971C2, inset 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .o_tour_pointer {
+    --TourPointer__color: #1971C2;
+}
+html .o_tour_pointer .o_tour_dropzone {
+    border: 3px dashed #1971C2;
+    background: rgba(25, 113, 194, 0.2);
+}
+html .o_switch > input:checked + span {
+    background: #1971C2;
+}
+html .modal .o_select_media_dialog .o_we_attachment_selected {
+    box-shadow: 0 0 0 3px #1971C2;
+}
+html .modal .o_select_media_dialog .o_we_attachment_selected:not(.oi) {
+    border: 3px solid #1971C2;
+}
+html .modal .o_select_media_dialog .o_we_attachment_selected:not(.oi):before {
+    background-color: #1971C2;
+}
+html .o_font_color_selector .btn-tab:focus-visible {
+    outline: 1px solid var(--o-color-picker-active-color, #1971C2);
+}
+html .custom-gradient-configurator input[type=range]:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 1px var(--o-color-picker-bg, #FFFFFF), 0 0 0 3px var(--o-color-picker-active-color, #1971C2);
+}
+html .custom-gradient-configurator input[type=range]:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 1px var(--o-color-picker-bg, #FFFFFF), 0 0 0 3px var(--o-color-picker-active-color, #1971C2);
+}
+html .custom-gradient-configurator input[type=range]:focus-visible::-ms-thumb {
+    box-shadow: 0 0 0 1px var(--o-color-picker-bg, #FFFFFF), 0 0 0 3px var(--o-color-picker-active-color, #1971C2);
+}
+html .html-history-dialog-container .o_expand_button:focus {
+    box-shadow: 0 0 0 0.125rem #1971C2, 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .o_revision_panel .o_revision_panel_item:hover {
+    background-color: rgba(25, 113, 194, 0.08);
+    border-color: rgba(25, 113, 194, 0.15);
+}
+html .o_revision_panel .o_revision_panel_item:hover:before {
+    box-shadow: 0 0 0 4px rgba(25, 113, 194, 0.1);
+}
+html .o_revision_panel .o_revision_panel_item:focus {
+    outline: 2px solid rgba(25, 113, 194, 0.3);
+}
+html .o_revision_panel .o_revision_panel_item.selected {
+    background-color: #D4E4F5;
+    border-color: #1971C2;
+}
+html .o_revision_panel .o_revision_panel_item.selected .revision-info .revision-date {
+    color: #1971C2;
+}
+html .o_revision_panel .o_revision_panel_item.selected:before {
+    background-color: #1971C2;
+}
+html .o_revision_panel .o_revision_panel_item.selected ~ .o_revision_panel_item:before {
+    background-color: #1971C2;
+}
+@media (max-width: 767.98px) {
+    html .html-history-dialog-container .nav-tabs .nav-link.active {
+        --nav-tabs-link-active-color: var(--historyDialog__link-color--active, #1971C2);
+    }
+    html .html-history-dialog-container .nav-tabs .nav-link.active::after {
+        background-color: var(--historyDialog__link-border-top-color--active, #1971C2);
+    }
+}
+html .o-we-SuggestionList .focus {
+    background-color: #EEF4FB;
+}
+html .o-we-linkpopover .form-control:focus, html .o-we-linkpopover .form-select:focus, html .o-we-linkpopover .form-check-input:focus {
+    border-color: #1971C2 !important;
+    box-shadow: 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .o-we-table-menu {
+    border: 1px solid #1971C2;
+    background-color: rgba(25, 113, 194, 0.7);
+}
+html .o-we-tablepicker .o-we-cell.active {
+    background-color: #1971C2;
+}
+html:root {
+    --o-cc1-link: #134F89;
+    --o-cc1-btn-primary: #1971C2;
+    --o-cc1-btn-primary-border: #1971C2;
+    --o-cc2-link: #11487D;
+    --o-cc2-btn-primary: #1971C2;
+    --o-cc2-btn-primary-border: #1971C2;
+    --o-cc3-link: #0F3D6B;
+    --o-cc3-btn-primary: #1971C2;
+    --o-cc3-btn-primary-border: #1971C2;
+    --o-cc5-link: #B3CDEB;
+    --o-cc5-btn-primary: #1971C2;
+    --o-cc5-btn-primary-border: #1971C2;
+}
+html .bg-o-color-1 {
+    --background-color: #1971C2;
+    background-color: #1971C2 !important;
+}
+html .text-o-color-1 {
+    --color: RGBA(25, 113, 194, var(--text-opacity, 1));
+}
+html .o_cc .dropdown-menu .dropdown-item-text .text-muted a, html .o_colored_level .o_cc .dropdown-menu .dropdown-item-text .text-muted a {
+    color: #1864AB;
+}
+html .o_cc .dropdown-menu .dropdown-item-text .text-muted a:hover, html .o_colored_level .o_cc .dropdown-menu .dropdown-item-text .text-muted a:hover {
+    color: #11487D;
+}
+html .o_cc1 a:not(.btn):where(:not(.o_cc)), html .o_cc1 .btn-link:where(:not(.o_cc)), html .o_colored_level .o_cc1 a:not(.btn):where(:not(.o_cc)), html .o_colored_level .o_cc1 .btn-link:where(:not(.o_cc)) {
+    color: #134F89;
+}
+html .o_cc1 a:not(.btn):where(:not(.o_cc)):hover, html .o_cc1 .btn-link:where(:not(.o_cc)):hover, html .o_colored_level .o_cc1 a:not(.btn):where(:not(.o_cc)):hover, html .o_colored_level .o_cc1 .btn-link:where(:not(.o_cc)):hover {
+    color: #134F89;
+}
+html .o_cc1 .btn-fill-primary, html .o_colored_level .o_cc1 .btn-fill-primary {
+    --btn-bg: #1971C2;
+    --btn-border-color: #1971C2;
+    --btn-hover-bg: #1866B0;
+    --btn-hover-border-color: #155A9C;
+    --btn-active-bg: #155A9C;
+    --btn-active-border-color: #155A9C;
+    --btn-disabled-bg: #1971C2;
+    --btn-disabled-border-color: #1971C2;
+}
+html .o_cc1 .btn-outline-primary, html .o_colored_level .o_cc1 .btn-outline-primary {
+    --btn-color: #134F89;
+    --btn-border-color: #134F89;
+    --btn-hover-bg: #134F89;
+    --btn-hover-border-color: #134F89;
+    --btn-active-bg: #134F89;
+    --btn-active-border-color: #134F89;
+    --btn-disabled-color: #134F89;
+    --btn-disabled-border-color: #134F89;
+}
+html .o_cc1 .nav-pills .nav-link.active, html .o_cc1 .nav-pills .show > .nav-link, html .o_cc1 .nav-tabs .nav-link.active, html .o_cc1 .nav-tabs .show > .nav-link, html .o_colored_level .o_cc1 .nav-pills .nav-link.active, html .o_colored_level .o_cc1 .nav-pills .show > .nav-link, html .o_colored_level .o_cc1 .nav-tabs .nav-link.active, html .o_colored_level .o_cc1 .nav-tabs .show > .nav-link {
+    background-color: #1971C2;
+}
+html .o_cc1 a.list-group-item, html .o_colored_level .o_cc1 a.list-group-item {
+    color: #1971C2;
+}
+html .o_cc1 a.list-group-item.active, html .o_colored_level .o_cc1 a.list-group-item.active {
+    background-color: #1971C2;
+    border-color: #1971C2;
+}
+html .o_cc2 a:not(.btn):where(:not(.o_cc)), html .o_cc2 .btn-link:where(:not(.o_cc)), html .o_colored_level .o_cc2 a:not(.btn):where(:not(.o_cc)), html .o_colored_level .o_cc2 .btn-link:where(:not(.o_cc)) {
+    color: #11487D;
+}
+html .o_cc2 a:not(.btn):where(:not(.o_cc)):hover, html .o_cc2 .btn-link:where(:not(.o_cc)):hover, html .o_colored_level .o_cc2 a:not(.btn):where(:not(.o_cc)):hover, html .o_colored_level .o_cc2 .btn-link:where(:not(.o_cc)):hover {
+    color: #11487D;
+}
+html .o_cc2 .btn-fill-primary, html .o_colored_level .o_cc2 .btn-fill-primary {
+    --btn-bg: #1971C2;
+    --btn-border-color: #1971C2;
+    --btn-hover-bg: #1866B0;
+    --btn-hover-border-color: #155A9C;
+    --btn-active-bg: #155A9C;
+    --btn-active-border-color: #155A9C;
+    --btn-disabled-bg: #1971C2;
+    --btn-disabled-border-color: #1971C2;
+}
+html .o_cc2 .btn-outline-primary, html .o_colored_level .o_cc2 .btn-outline-primary {
+    --btn-color: #11487D;
+    --btn-border-color: #11487D;
+    --btn-hover-bg: #11487D;
+    --btn-hover-border-color: #11487D;
+    --btn-active-bg: #11487D;
+    --btn-active-border-color: #11487D;
+    --btn-disabled-color: #11487D;
+    --btn-disabled-border-color: #11487D;
+}
+html .o_cc2 .nav-pills .nav-link.active, html .o_cc2 .nav-pills .show > .nav-link, html .o_cc2 .nav-tabs .nav-link.active, html .o_cc2 .nav-tabs .show > .nav-link, html .o_colored_level .o_cc2 .nav-pills .nav-link.active, html .o_colored_level .o_cc2 .nav-pills .show > .nav-link, html .o_colored_level .o_cc2 .nav-tabs .nav-link.active, html .o_colored_level .o_cc2 .nav-tabs .show > .nav-link {
+    background-color: #1971C2;
+}
+html .o_cc2 a.list-group-item, html .o_colored_level .o_cc2 a.list-group-item {
+    color: #1971C2;
+}
+html .o_cc2 a.list-group-item.active, html .o_colored_level .o_cc2 a.list-group-item.active {
+    background-color: #1971C2;
+    border-color: #1971C2;
+}
+html .o_cc3 a:not(.btn):where(:not(.o_cc)), html .o_cc3 .btn-link:where(:not(.o_cc)), html .o_colored_level .o_cc3 a:not(.btn):where(:not(.o_cc)), html .o_colored_level .o_cc3 .btn-link:where(:not(.o_cc)) {
+    color: #0F3D6B;
+}
+html .o_cc3 .btn-fill-primary, html .o_colored_level .o_cc3 .btn-fill-primary {
+    --btn-bg: #1971C2;
+    --btn-border-color: #1971C2;
+    --btn-hover-bg: #1866B0;
+    --btn-hover-border-color: #155A9C;
+    --btn-active-bg: #155A9C;
+    --btn-active-border-color: #155A9C;
+    --btn-disabled-bg: #1971C2;
+    --btn-disabled-border-color: #1971C2;
+}
+html .o_cc3 .btn-outline-primary, html .o_colored_level .o_cc3 .btn-outline-primary {
+    --btn-color: #0F3D6B;
+    --btn-border-color: #0F3D6B;
+    --btn-hover-bg: #0F3D6B;
+    --btn-hover-border-color: #0F3D6B;
+    --btn-active-bg: #0F3D6B;
+    --btn-active-border-color: #0F3D6B;
+    --btn-disabled-color: #0F3D6B;
+    --btn-disabled-border-color: #0F3D6B;
+}
+html .o_cc3 .nav-pills .nav-link.active, html .o_cc3 .nav-pills .show > .nav-link, html .o_cc3 .nav-tabs .nav-link.active, html .o_cc3 .nav-tabs .show > .nav-link, html .o_colored_level .o_cc3 .nav-pills .nav-link.active, html .o_colored_level .o_cc3 .nav-pills .show > .nav-link, html .o_colored_level .o_cc3 .nav-tabs .nav-link.active, html .o_colored_level .o_cc3 .nav-tabs .show > .nav-link {
+    background-color: #1971C2;
+}
+html .o_cc3 a.list-group-item, html .o_colored_level .o_cc3 a.list-group-item {
+    color: #1971C2;
+}
+html .o_cc3 a.list-group-item.active, html .o_colored_level .o_cc3 a.list-group-item.active {
+    background-color: #1971C2;
+    border-color: #1971C2;
+}
+html .o_cc4 {
+    --background-color: #1971C2;
+    background-color: #1971C2;
+    --o-cc-bg: #1971C2;
+}
+html .o_cc5 a:not(.btn):where(:not(.o_cc)), html .o_cc5 .btn-link:where(:not(.o_cc)), html .o_colored_level .o_cc5 a:not(.btn):where(:not(.o_cc)), html .o_colored_level .o_cc5 .btn-link:where(:not(.o_cc)) {
+    color: #B3CDEB;
+}
+html .o_cc5 .btn-fill-primary, html .o_colored_level .o_cc5 .btn-fill-primary {
+    --btn-bg: #1971C2;
+    --btn-border-color: #1971C2;
+    --btn-hover-bg: #1866B0;
+    --btn-hover-border-color: #155A9C;
+    --btn-active-bg: #155A9C;
+    --btn-active-border-color: #155A9C;
+    --btn-disabled-bg: #1971C2;
+    --btn-disabled-border-color: #1971C2;
+}
+html .o_cc5 .btn-outline-primary, html .o_colored_level .o_cc5 .btn-outline-primary {
+    --btn-color: #B3CDEB;
+    --btn-border-color: #B3CDEB;
+    --btn-hover-bg: #B3CDEB;
+    --btn-hover-border-color: #B3CDEB;
+    --btn-active-bg: #B3CDEB;
+    --btn-active-border-color: #B3CDEB;
+    --btn-disabled-color: #B3CDEB;
+    --btn-disabled-border-color: #B3CDEB;
+}
+html .o_cc5 .nav-pills .nav-link.active, html .o_cc5 .nav-pills .show > .nav-link, html .o_cc5 .nav-tabs .nav-link.active, html .o_cc5 .nav-tabs .show > .nav-link, html .o_colored_level .o_cc5 .nav-pills .nav-link.active, html .o_colored_level .o_cc5 .nav-pills .show > .nav-link, html .o_colored_level .o_cc5 .nav-tabs .nav-link.active, html .o_colored_level .o_cc5 .nav-tabs .show > .nav-link {
+    background-color: #1971C2;
+}
+html .o_cc5 a.list-group-item, html .o_colored_level .o_cc5 a.list-group-item {
+    color: #1971C2;
+}
+html .o_cc5 a.list-group-item.active, html .o_colored_level .o_cc5 a.list-group-item.active {
+    background-color: #1971C2;
+    border-color: #1971C2;
+}
+html .o-discuss-ellipsisButton {
+    --btn-active-border-color: #1971C2;
+}
+html a.o_mail_redirect, html a.o_channel_redirect, html a.o_message_redirect_transformed {
+    color: #155A9C !important;
+    background-color: rgba(25, 113, 194, 0.15);
+    outline-color: rgba(25, 113, 194, 0.25);
+}
+html a.o_mail_redirect:hover, html a.o_channel_redirect:hover, html a.o_message_redirect_transformed:hover {
+    color: #134F89;
+    background-color: rgba(25, 113, 194, 0.2);
+    outline-color: rgba(25, 113, 194, 0.5);
+}
+html a.o_mail_redirect:disabled, html a.o_channel_redirect:disabled, html a.o_message_redirect_transformed:disabled {
+    background-color: rgba(25, 113, 194, 0.15);
+    outline-color: rgba(25, 113, 194, 0.25);
+}
+html a.o-discuss-mention {
+    color: #155A9C !important;
+    background-color: rgba(25, 113, 194, 0.15);
+    outline-color: rgba(25, 113, 194, 0.25);
+}
+html a.o-discuss-mention:hover {
+    color: #155A9C;
+    background-color: rgba(25, 113, 194, 0.15);
+    outline-color: rgba(25, 113, 194, 0.25);
+}
+html a.o-discuss-mention:disabled {
+    background-color: rgba(25, 113, 194, 0.15);
+    outline-color: rgba(25, 113, 194, 0.25);
+}
+html .o-discuss-inCallIcon {
+    border: 1px solid rgba(25, 113, 194, 0.35) !important;
+    color: #1971C2;
+}
+html .o-mail-ActionList button.o-dropdown-item.btn-primary:not(.o-tag-JOIN_LEAVE_CALL).focus {
+    background-color: rgba(25, 113, 194, 0.75);
+}
+html .o-mail-ActionList button.o-dropdown-item.btn-primary:not(.o-tag-JOIN_LEAVE_CALL).focus.o-tag-PRIMARY {
+    background-color: rgba(25, 113, 194, 0.9);
+}
+html .o-mail-ActionList button.o-dropdown-item.btn-primary:not(.o-tag-JOIN_LEAVE_CALL).o-tag-PRIMARY {
+    background-color: rgba(25, 113, 194, 0.9);
+}
+html .o-mail-ActionList button.o-dropdown-item.btn-primary:not(.o-tag-JOIN_LEAVE_CALL):not(.focus) {
+    color: var(--o-mail-ActionList-primaryNoBgColor, #1971C2);
+}
+html .o-mail-ActionList button.o-dropdown-item.btn-primary:not(.o-tag-JOIN_LEAVE_CALL):not(.focus).o-tag-PRIMARY {
+    background-color: rgba(25, 113, 194, 0.35);
+}
+html .o-mail-ActionList button.o-inline.btn-primary:not(.o-tag-JOIN_LEAVE_CALL):not(.o-hasBtnBg) {
+    color: var(--o-mail-ActionList-primaryNoBgColor, #1971C2);
+}
+html .o-mail-AutoresizeInput-box:focus-within {
+    --o-input-border-color: #1971C2;
+}
+html .o_popover:has(> .o-mail-ChatBubble-preview.o-blue) {
+    --o-bubble-color-base: #1971C2;
+}
+html .o-mail-ChatWindow.o-highlighted {
+    box-shadow: 0 0 1.5rem #1971C2 !important;
+}
+html .o-mail-Composer-actions button.o-sendMessageActive {
+    --btn-border-color: #1971C2;
+}
+html .o-mail-Composer-actions button.o-sendMessageActive:focus-visible {
+    outline: #134F89 solid 1px;
+}
+html .o-mail-Composer-actions button.o-mail-Composer-send.btn-link:not(:disabled) {
+    background-color: rgba(25, 113, 194, 0.75);
+}
+html .o-mail-Composer-actions button.o-mail-Composer-send.btn-link:not(:disabled):focus-visible {
+    outline: #134F89 solid 1px;
+}
+html .o-mail-Composer-inputContainer:has(textarea:focus) {
+    --border-color: rgba(25, 113, 194, 0.65);
+}
+html .o-mail-Composer-inputContainer:has(.o-mail-Composer-html:focus) {
+    --border-color: #1971C2;
+}
+html .o-mail-Message.o-actionMenuMobileOpen {
+    background-color: rgba(25, 113, 194, 0.075);
+    outline: 1px solid rgba(25, 113, 194, 0.125);
+}
+html .o_track b {
+    color: #1971C2;
+}
+html .o-mail-Message-bubble.o-blue, html .o-mail-Message-bubbleTail.o-blue {
+    --o-bubble-color-base: #1971C2;
+}
+html .o-mail-Message-translated {
+    color: #1971C2;
+}
+html .o-mail-MessageReaction:not(.o-selfReacted):hover {
+    border-color: rgba(25, 113, 194, var(--mail-MessageReaction-selfReactedBorderOpacity, 1)) !important;
+}
+html .o-mail-NavigableList-active {
+    background-color: var(--mail-NavigableList-activeBgColor, #EEF4FB);
+}
+html .o-mail-QuickReactionMenu-emoji.focus, html .o-mail-QuickReactionMenu-emojiPicker.focus {
+    background-color: rgba(25, 113, 194, 0.1);
+    outline: 1px solid rgba(25, 113, 194, 0.5);
+}
+html .o-mail-TabHeader.o-active, html .o-mail-Tabs-scroller.o-active {
+    background: #D4E4F5;
+    color: #1971C2;
+    border-color: rgba(25, 113, 194, 0.25) !important;
+}
+html .o-mail-MessagingMenu-filter.o-active {
+    --btn-color: #1971C2;
+    --btn-hover-color: #1971C2;
+    --btn-bg: rgba(25, 113, 194, var(--mail-MessagingMenu-filterActiveBgOpacity, 0.12));
+    --btn-hover-bg: rgba(25, 113, 194, var(--mail-MessagingMenu-filterActiveBgOpacity, 0.12));
+    --btn-border-color: rgba(25, 113, 194, var(--mail-MessagingMenu-filterActiveBorderOpacity, 0.35));
+    --btn-hover-border-color: rgba(25, 113, 194, var(--mail-MessagingMenu-filterActiveBorderOpacity, 0.35));
+}
+html .o-mail-MessagingMenu-tab.active {
+    --btn-active-color: #1971C2;
+}
+html .o-mail-MessagingMenu-tab.active .o-mail-MessagingMenu-tabIcon {
+    background: #D4E4F5;
+    color: #1971C2;
+    outline: 1px solid rgba(25, 113, 194, 0.15);
+}
+html .o-mail-MessagingMenu-filter.focus, html .o-mail-Discuss .o-mail-MessagingMenu-filter:focus-visible, html .o-mail-MessagingMenu-searchRow button.focus, html .o-mail-Discuss .o-mail-MessagingMenu-searchRow button:focus-visible, html .o-mail-MessagingMenu-searchRow input.focus, html .o-mail-Discuss .o-mail-MessagingMenu-searchRow input:focus-visible, html .o-mail-MessagingMenu-tab.focus, html .o-mail-Discuss .o-mail-MessagingMenu-tab:focus-visible {
+    outline: 1px solid #1971C2 !important;
+}
+html .o-mail-NotificationItem.focus, html .o-mail-Discuss .o-mail-NotificationItem:focus-visible {
+    outline-color: rgba(25, 113, 194, var(--mail-NotificationItem-activeOutlineOpacity, 0.5));
+}
+html .o-needaction-message {
+    border-color: rgba(25, 113, 194, var(--border-opacity)) !important;
+}
+html .o-mail-MessagingMenuInDropdown-headerFilter.o-active {
+    background-color: rgba(25, 113, 194, 0.075);
+    border-color: rgba(25, 113, 194, 0.1);
+}
+@media (max-width: 767.98px) {
+    html .o_web_client.o-mail-discuss-systray-menu-open .o_main_navbar {
+        background-color: #1971C2 !important;
+    }
+}
+html .o-mail-RecipientsInput:focus-within:hover {
+    border-bottom-color: #1971C2;
+}
+html .o-mail-RecipientsInput:focus-within:hover:after {
+    border-top: 4px solid #1971C2;
+}
+html .o-mail-Chatter-topbar button.btn-link.text-muted:hover {
+    color: #1971C2 !important;
+}
+html .o-mail-MentionPlugin-overlay {
+    border-color: rgba(25, 113, 194, 0.65);
+}
+html .o_property_field_value .o_field_property_many2one_value img[comodel="res.users"]:hover, html .o_property_field_value .o_m2m_avatar[comodel="res.users"]:hover {
+    outline: 1px solid #1971C2;
+}
+html .o-discuss-ChannelInvitation-selectable.o-selected {
+    background-color: #E6EEF8 !important;
+}
+html .o-discuss-ChannelInvitation-selectedList button {
+    background-color: #E6EEF8;
+    --border-color: #E6EEF8;
+}
+html .o-discuss-NotificationSettings-defaultValue {
+    color: #1971C2;
+}
+html .o-discuss-CallMenu-buttonContent {
+    border: 1px solid rgba(25, 113, 194, var(--discuss-CallMenu-borderedOpacity, 0.35)) !important;
+}
+html .o-discuss-CallMenu-buttonContent.o-isOdooCommunity {
+    color: #1971C2 !important;
+}
+html .o-discuss-ChangeLayoutDialog-option.o-selected {
+    border-color: #1971C2 !important;
+}
+html .o-discuss-ChannelMemberList-group:has(.o-discuss-ChannelMemberList-groupInCallHeader) {
+    border: 1px solid rgba(25, 113, 194, var(--discuss-ChannelMemberList-inCallBorderedOpacity, 0.35)) !important;
+}
+html .o-mail-MessagingMenuItem:has(.o-mail-MessagingMenuCallParticipants) {
+    border: 1px solid rgba(25, 113, 194, var(--mail-MessagingMenuItem-inCallBorderedOpacity, 0.35)) !important;
+}
+@media (min-width: 768px) {
+    html .o-CallDebriefMediaControls .o-CallDebrief-control.o-CallDebrief-hotkeyFeedback {
+        --btn-bg: #D4E4F5;
+    }
+}
+html .o-CallDebriefMediaControls .o-CallDebriefMediaControls-playbackRate:focus-visible {
+    box-shadow: 0 0 0 0.125rem #1971C2, 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .o-CallDebriefTimeline-container .o-CallDebriefTimeline-playhead:before {
+    background: #1971C2;
+}
+html .o_kanban_view .o_kanban_renderer .o_kanban_record.o_product_added {
+    background-color: #D4E4F5;
+    border-color: #1971C2;
+}
+html .o_account_dashboard_kpi_card:not(:disabled):hover {
+    border-color: #1971C2;
+}
+html .account_drag_drop_btn {
+    border-color: #1971C2;
+    background-color: #E6EEF8;
+}
+html .account_document_state_popover_clone:hover {
+    color: #1971C2 !important;
+}
+html .o_search_panel_sections .o_search_panel_label:focus-visible {
+    box-shadow: 0 0 0 0.125rem #1971C2, 0 0 0 0.25rem rgba(25, 113, 194, 0.5);
+}
+html .o_tax_group_edit:hover {
+    color: #1971C2;
+}
+html .o_cash_rounding_button:hover {
+    color: #1971C2;
+}
+html .o_cash_rounding_dropdown .o_cash_rounding_dropdown_selected {
+    background-color: #D4E4F5 !important;
+    box-shadow: inset -2px 0 0 #1971C2;
+}
+html .o_cash_rounding_dropdown .o_cash_rounding_dropdown_action {
+    color: #1971C2;
+}
+html .o_drop_area {
+    background-color: #E6EEF8;
+    border: 3px dashed #1971C2;
+}
+html .o_account_dashboard_kanban_view .o_drop_area.drag_to_card {
+    border-color: #1971C2;
+    background-color: #E6EEF8;
+}
+html .o_sale_product_configurator_uom_choice.active label {
+    background-color: #D4E4F5;
+    border-color: #1971C2;
+}
+html .product-card:hover {
+    border-color: #1971C2;
+}
+html .product-card.selected {
+    border-color: #1971C2;
+}
+html .o_sale_product_configurator_ptav_color:hover, html .o_sale_product_configurator_ptav_color:hover .form-check-input:not(:disabled) {
+    border-color: #1971C2;
+}
+html .o_sale_product_configurator_ptav_color.active {
+    border: 5px solid #1971C2;
+}
+html .o_sale_product_configurator_ptav_image:hover, html .o_sale_product_configurator_ptav_image.active {
+    outline-color: #1971C2;
+}
+html .o_sale_product_configurator_ptav_image.css_not_available:hover, html .o_sale_product_configurator_ptav_image.css_not_available.active {
+    outline-color: #1971C2;
+}
+html .o_sale_product_configurator_ptav_pills.active label {
+    background-color: #D4E4F5;
+    border-color: #1971C2;
+}
+html .o_dashboard_card.o_dashboard_card_cyan {
+    --btn-bg: var(--DashboardCard__cyan-bg-color, #E7F1FB);
+}
+html .o_dashboard_card.o_dashboard_card_cyan .o_dashboard_card_data {
+    color: var(--DashboardCard__cyan-color, #1864AB);
+}
+html .o_mysubscription .o_mysub_shadow_card:hover {
+    border: 1px solid #1971C2;
+}
+html:root {
+    --os-link-color: light-dark(#1971C2, #02c7b5);
+    --os-primary-button-bg: light-dark(#1971C2, #6b3e66);
+}
+html .o-spreadsheet .o-figure option::checkmark {
+    color: #1864AB;
+}

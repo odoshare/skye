@@ -1,0 +1,240 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_252_purchase_layout
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-21 04:39+0000\n"
+"PO-Revision-Date: 2026-11-21 04:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Account holder name as registered at the bank"
+msgstr "اسم صاحب الحساب كما هو مسجل في البنك"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "All companies"
+msgstr "جميع الشركات"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Arabic text, shown after the centred text, full width, right to left."
+msgstr ""
+"النص العربي، ويُعرض بعد نص المنتصف بعرض السطر كاملاً من اليمين إلى اليسار."
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Bank Details"
+msgstr "البيانات البنكية"
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_bank_name
+msgid "Bank Name"
+msgstr "اسم البنك"
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_beneficiary
+msgid "Beneficiary Name"
+msgstr "اسم المستفيد"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Colour"
+msgstr "اللون"
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_company_id
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Company"
+msgstr "الشركة"
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_font_scale
+msgid "Content Scale"
+msgstr "تكبير المحتوى"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Design \"Purchase Order R / L\""
+msgstr "تصميم \"أمر شراء R / L\""
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "English text, shown last, full width, left to right."
+msgstr "النص الإنجليزي، ويُعرض أخيراً بعرض السطر كاملاً من اليسار إلى اليمين."
+
+#. module: 20_252_purchase_layout
+#: model:ir.actions.server,name:20_252_purchase_layout.action_i18n_apply_lang
+#: model:ir.actions.server,name:20_252_purchase_layout.action_i18n_lang_activated
+#: model:ir.actions.server,name:20_252_purchase_layout.action_i18n_module_meta
+msgid "Execute Code"
+msgstr "تنفيذ الكود"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid ""
+"Fixed texts shown on all purchase orders below the seller and buyer boxes. "
+"Each box can hold several lines; leave a box empty if it is not needed."
+msgstr ""
+"نصوص ثابتة تظهر في جميع أوامر الشراء أسفل خانتي البائع والمشتري. يمكن كتابة "
+"أكثر من سطر في كل خانة، وتُترك الخانة فارغة إذا لم تكن مطلوبة."
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_footer_image
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Footer Image"
+msgstr "صورة الفوتر"
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_header_image
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Header Image"
+msgstr "صورة الهيدر"
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_iban
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.report_purchase_document
+msgid "IBAN"
+msgstr "رقم الآيبان"
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_label_scale
+msgid "Label Scale"
+msgstr "تكبير العناوين"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid ""
+"Label scale: fixed labels such as \"Address\", \"VAT Number\", "
+"\"Description\" and \"Total excluding VAT\".<br/>Content scale: the data "
+"itself, such as names, item descriptions, numbers and amounts.<br/>Colour of"
+" the title bar, the table header and the total. If left empty, the company "
+"colour or the default petrol colour is used."
+msgstr ""
+"تكبير العناوين: التسميات الثابتة مثل \"العنوان\" و\"الرقم الضريبي\" "
+"و\"الوصف\" و\"الإجمالي غير شامل الضريبة\".<br/>تكبير المحتوى: البيانات نفسها"
+" مثل الأسماء ووصف البضاعة والأرقام والمبالغ.<br/>لون شريط العنوان ورأس "
+"الجدول والإجمالي. إذا تُرك فارغاً، يُستخدم لون الشركة أو اللون البترولي "
+"الافتراضي."
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_color
+msgid "Main Colour"
+msgstr "اللون الأساسي"
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_name
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.report_purchase_document
+msgid "Name"
+msgstr "الاسم"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "No enlargement"
+msgstr "بدون تكبير"
+
+#. module: 20_252_purchase_layout
+#: model:ir.actions.report,name:20_252_purchase_layout.action_report_purchase
+msgid "Purchase Order L"
+msgstr "أمر شراء L"
+
+#. module: 20_252_purchase_layout
+#: model:ir.actions.report,name:20_252_purchase_layout.action_report_purchase_r
+msgid "Purchase Order R"
+msgstr "أمر شراء R"
+
+#. module: 20_252_purchase_layout
+#: model:ir.actions.act_window,name:20_252_purchase_layout.action_x_20_252_purchase_layout_settings
+#: model:ir.model,name:20_252_purchase_layout.model_x_20_252_purchase_layout_settings
+#: model:ir.ui.menu,name:20_252_purchase_layout.menu_x_20_252_purchase_layout_settings
+#: model:x_20_252_purchase_layout_settings,x_name:20_252_purchase_layout.purchase_settings_default
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Purchase Order Settings"
+msgstr "إعدادات أمر الشراء"
+
+#. module: 20_252_purchase_layout
+#: model:ir.actions.server,name:20_252_purchase_layout.action_ensure_settings
+msgid "Purchase order settings: create the settings record"
+msgstr "إعدادات أمر الشراء: إنشاء سجل الإعدادات"
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_show_bank
+msgid "Show Bank Details"
+msgstr "إظهار البيانات البنكية"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Terms and Conditions"
+msgstr "البنود والشروط"
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_terms
+msgid "Terms and Conditions (centred)"
+msgstr "البنود والشروط (في الوسط)"
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_terms_ar
+msgid "Terms and Conditions in Arabic"
+msgstr "البنود والشروط بالعربية"
+
+#. module: 20_252_purchase_layout
+#: model:ir.model.fields,field_description:20_252_purchase_layout.field_x_terms_en
+msgid "Terms and Conditions in English"
+msgstr "البنود والشروط بالإنجليزية"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Text shown first, centred on the page."
+msgstr "نص يُعرض أولاً في منتصف الصفحة."
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid ""
+"When a header or footer image is uploaded, it replaces the current part in "
+"the quotation. If the image is left empty, the default design is "
+"kept.<br/>Suggested size: header <b>2000 × 240</b> px, footer <b>2000 × "
+"160</b> px (PNG or JPG)."
+msgstr ""
+"عند رفع صورة للهيدر أو الفوتر، ستظهر في أمر الشراء بدلاً من الجزء الحالي. "
+"وإذا تُركت الصورة فارغة، يبقى التصميم الافتراضي كما هو.<br/>المقاس المقترح: "
+"الهيدر <b>2000 × 240</b> بكسل، والفوتر <b>2000 × 160</b> بكسل (PNG أو JPG)."
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "e.g. Al Rajhi Bank"
+msgstr "مثال: مصرف الراجحي"
+
+#. module: 20_252_purchase_layout
+#: model:ir.actions.server,name:20_252_purchase_layout.action_i18n_selections
+msgid "20_252_purchase_layout: Arabic selection labels"
+msgstr "20_252_purchase_layout: ترجمة خيارات الاختيار إلى العربية"
+
+#. module: 20_252_purchase_layout
+#: model:base.automation,name:20_252_purchase_layout.rule_i18n_lang_activated
+msgid "20_252_purchase_layout: language activated"
+msgstr "20_252_purchase_layout: تفعيل لغة"
+
+#. module: 20_252_purchase_layout
+#: model:base.automation,name:20_252_purchase_layout.rule_i18n_module_meta
+msgid "20_252_purchase_layout: module name and summary"
+msgstr "20_252_purchase_layout: اسم الوحدة ووصفها"
+
+#. module: 20_252_purchase_layout
+#: model:ir.module.module,shortdesc:base.module_20_252_purchase_layout
+msgid "Purchase Order R / L"
+msgstr "أمر شراء R / L"
+
+#. module: 20_252_purchase_layout
+#: model:ir.module.module,summary:base.module_20_252_purchase_layout
+msgid "Bilingual (Arabic / English) request for quotation / purchase order print matching Tax Invoice A"
+msgstr "طباعة أمر شراء ثنائية اللغة (عربي وإنجليزي) بتصميم الفاتورة الضريبية A"

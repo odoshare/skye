@@ -1,0 +1,199 @@
+#. module: 20_377_voucher_layout
+#: model:ir.actions.server,name:20_377_voucher_layout.action_ensure_settings
+msgid "Voucher settings: create the settings record"
+msgstr "إعدادات السندات: إنشاء سجل الإعدادات"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model,name:20_377_voucher_layout.model_x_odo20_voucher_settings
+msgid "Voucher Settings"
+msgstr "إعدادات السندات"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_x_name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_x_company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_x_color_in
+msgid "Receipt Voucher Colour"
+msgstr "لون سند القبض"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,help:20_377_voucher_layout.field_x_color_in
+msgid "Colour of the receipt vouchers (title, amount, lines). Empty: green."
+msgstr "لون سندات القبض (العنوان والمبلغ والخطوط). فارغ: أخضر."
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_x_color_out
+msgid "Payment Voucher Colour"
+msgstr "لون سند الصرف"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,help:20_377_voucher_layout.field_x_color_out
+msgid "Colour of the payment vouchers. Empty: red."
+msgstr "لون سندات الصرف. فارغ: أحمر."
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_x_color_transfer
+msgid "Internal Transfer Colour"
+msgstr "لون التحويل الداخلي"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,help:20_377_voucher_layout.field_x_color_transfer
+msgid "Colour of the internal transfers. Empty: purple."
+msgstr "لون التحويلات الداخلية. فارغ: بنفسجي."
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_x_label_scale
+msgid "Label Scale"
+msgstr "تكبير العناوين"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_x_font_scale
+msgid "Content Scale"
+msgstr "تكبير المحتوى"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_x_show_invoices
+msgid "Paid invoices"
+msgstr "الفواتير المسددة"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,help:20_377_voucher_layout.field_x_show_invoices
+msgid "Lists the invoices / bills paid by the voucher (number, date, total, amount due)."
+msgstr "يعرض الفواتير التي سددها السند (الرقم، والتاريخ، والإجمالي، والمتبقي)."
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_x_show_signatures
+msgid "Signatures"
+msgstr "التوقيعات"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,help:20_377_voucher_layout.field_x_show_signatures
+msgid "Signature boxes at the bottom: Accountant, Manager and Receiver (internal transfers: Accountant and Manager)."
+msgstr "خانات التوقيع في الأسفل: المحاسب والمدير والمستلم (التحويل الداخلي: المحاسب والمدير)."
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_x_notes
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,help:20_377_voucher_layout.field_x_notes
+msgid "Fixed text printed at the bottom of every voucher (one or more lines)."
+msgstr "نص ثابت يُطبع أسفل كل سند (سطر أو أكثر)."
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_x_show_print_button
+msgid "Print button in vouchers"
+msgstr "زر الطباعة في السندات"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,help:20_377_voucher_layout.field_x_show_print_button
+msgid "Shows a \"Print\" button (in the colour of the voucher) in receipt vouchers, payment vouchers and internal transfers, which prints this design (Voucher 1) directly."
+msgstr "يُظهر زر «طباعة» (بلون السند) في سندات القبض والصرف والتحويل الداخلي يطبع هذا التصميم (سند 1) مباشرة."
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_x_direction
+msgid "Direction of the Print button"
+msgstr "اتجاه زر الطباعة"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,help:20_377_voucher_layout.field_x_direction
+msgid "R: right to left (Voucher 1 R). L: left to right (Voucher 1 L). Both are always in the \"Prints\" menu of the vouchers."
+msgstr "R: من اليمين إلى اليسار (سند 1 R). L: من اليسار إلى اليمين (سند 1 L). والاثنان دائماً في قائمة «المطبوعات» للسندات."
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_payment_x_odo20_show_print_v1
+msgid "Show the Print button (Voucher 1)"
+msgstr "إظهار زر الطباعة (سند 1)"
+
+#. module: 20_377_voucher_layout
+#: model:ir.model.fields,field_description:20_377_voucher_layout.field_payment_x_odo20_print_v1_ltr
+msgid "Print button prints L (Voucher 1)"
+msgstr "زر الطباعة يطبع L (سند 1)"
+
+#. module: 20_377_voucher_layout
+#: model:ir.actions.act_window,name:20_377_voucher_layout.action_x_odo20_voucher_settings
+msgid "Voucher Settings"
+msgstr "إعدادات السندات"
+
+#. module: 20_377_voucher_layout
+#: model:ir.ui.menu,name:20_377_voucher_layout.menu_x_odo20_voucher_settings
+msgid "Voucher Settings"
+msgstr "إعدادات السندات"
+
+#. module: 20_377_voucher_layout
+#: model:ir.actions.report,name:20_377_voucher_layout.action_report_voucher
+msgid "Voucher 1 R"
+msgstr "سند 1 R"
+
+#. module: 20_377_voucher_layout
+#: model:ir.actions.report,name:20_377_voucher_layout.action_report_voucher_l
+msgid "Voucher 1 L"
+msgstr "سند 1 L"
+
+#. module: 20_377_voucher_layout
+#: model_terms:ir.ui.view,arch_db:20_377_voucher_layout.view_payment_form_print_v1
+msgid "Print"
+msgstr "طباعة"
+
+#. module: 20_377_voucher_layout
+#: model_terms:ir.ui.view,arch_db:20_377_voucher_layout.view_x_odo20_voucher_settings_form
+msgid "Voucher Settings"
+msgstr "إعدادات السندات"
+
+#. module: 20_377_voucher_layout
+#: model_terms:ir.ui.view,arch_db:20_377_voucher_layout.view_x_odo20_voucher_settings_form
+msgid "Design \"Voucher 1\": receipt vouchers, payment vouchers and internal transfers"
+msgstr "تصميم «سند 1»: سندات القبض والصرف والتحويل الداخلي"
+
+#. module: 20_377_voucher_layout
+#: model_terms:ir.ui.view,arch_db:20_377_voucher_layout.view_x_odo20_voucher_settings_form
+msgid "Voucher 1 R"
+msgstr "سند 1 R"
+
+#. module: 20_377_voucher_layout
+#: model_terms:ir.ui.view,arch_db:20_377_voucher_layout.view_x_odo20_voucher_settings_form
+msgid "Voucher 1 L"
+msgstr "سند 1 L"
+
+#. module: 20_377_voucher_layout
+#: model_terms:ir.ui.view,arch_db:20_377_voucher_layout.view_x_odo20_voucher_settings_form
+msgid "Colours"
+msgstr "الألوان"
+
+#. module: 20_377_voucher_layout
+#: model_terms:ir.ui.view,arch_db:20_377_voucher_layout.view_x_odo20_voucher_settings_form
+msgid "No enlargement"
+msgstr "بدون تكبير"
+
+#. module: 20_377_voucher_layout
+#: model_terms:ir.ui.view,arch_db:20_377_voucher_layout.view_x_odo20_voucher_settings_form
+msgid "Content"
+msgstr "المحتوى"
+
+#. module: 20_377_voucher_layout
+#: model_terms:ir.ui.view,arch_db:20_377_voucher_layout.view_x_odo20_voucher_settings_form
+msgid "All companies"
+msgstr "كل الشركات"
+
+#. module: 20_377_voucher_layout
+#: model_terms:ir.ui.view,arch_db:20_377_voucher_layout.view_x_odo20_voucher_settings_form
+msgid "Printing"
+msgstr "الطباعة"
+
+#. module: 20_377_voucher_layout
+#: model_terms:ir.ui.view,arch_db:20_377_voucher_layout.view_x_odo20_voucher_settings_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: 20_377_voucher_layout
+#: model_terms:ir.ui.view,arch_db:20_377_voucher_layout.view_x_odo20_voucher_settings_form
+msgid "Fixed text printed at the bottom of every voucher."
+msgstr "نص ثابت يُطبع أسفل كل سند."

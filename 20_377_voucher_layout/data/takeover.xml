@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Replaces odo20_voucher_layout (same settings model and fields): when that module is installed, its records
+         become records of this module (same names), so they are updated instead of created twice, the settings stay
+         as they are, and odo20_voucher_layout is marked as not installed -->
+    <record id="action_takeover_old" model="ir.actions.server">
+        <field name="name">Voucher Layout: take over odo20_voucher_layout</field>
+        <field name="model_id" ref="base.model_ir_module_module"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+OLD, NEW = 'odo20_voucher_layout', '20_377_voucher_layout'
+Data = env['ir.model.data'].sudo()
+old = Data.search([('module', '=', OLD)])
+if old:
+    have = set(Data.search([('module', '=', NEW)]).mapped('name'))
+    for d in old:
+        if d.name in have:
+            d.unlink()
+        else:
+            d.write({'module': NEW})
+mod = env['ir.module.module'].sudo().search([('name', '=', OLD), ('state', '!=', 'uninstalled')])
+if mod:
+    mod.write({'state': 'uninstalled'})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_takeover_old')]"/>
+</odoo>

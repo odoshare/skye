@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Footer of the program, under the screens (hidden in full screen, like the header) -->
+    <t t-inherit="web.WebClient" t-inherit-mode="extension">
+        <xpath expr="//ActionContainer" position="after">
+            <Odo20Footer t-if="!this.state.fullscreen"/>
+        </xpath>
+    </t>
+
+    <t t-name="20_054_footer.Footer">
+        <footer class="o_odo20_footer" t-if="this.visible" t-att-dir="this.isArabic ? 'rtl' : 'ltr'">
+            <span class="o_odo20_footer_icon"><i class="oi" data-icon="cloud"/></span>
+            <t t-if="this.state.site">
+                <span t-out="this.text.before"/>
+                <a t-att-href="this.siteUrl" target="_blank" rel="noopener" class="o_odo20_footer_link" t-out="this.siteLabel"/>
+            </t>
+            <span class="o_odo20_footer_sep" t-if="this.state.site and (this.state.phone or this.state.email)">|</span>
+            <t t-if="this.state.phone">
+                <span t-out="this.text.contact"/>
+                <a t-att-href="'tel:' + this.state.phone" class="o_odo20_footer_link"><i class="oi me-1" data-icon="phone"/><t t-out="this.state.phone"/></a>
+            </t>
+            <t t-if="this.state.email">
+                <span t-out="this.state.phone ? this.text.orEmail : this.text.mail"/>
+                <a t-att-href="'mailto:' + this.state.email" class="o_odo20_footer_link"><i class="oi me-1" data-icon="mail"/><t t-out="this.state.email"/></a>
+            </t>
+        </footer>
+    </t>
+
+</templates>

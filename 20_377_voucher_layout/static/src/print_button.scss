@@ -1,0 +1,26 @@
+// Vouchers: "Print" button of Voucher 1, in the colour of the voucher
+.btn.o_odo20_print_v1 {
+    color: #FFFFFF !important;
+    border: 0 !important;
+    font-weight: 600;
+    margin-inline-start: 12px;
+    &:hover, &:focus {
+        color: #FFFFFF !important;
+        filter: brightness(0.92);
+    }
+}
+.btn.o_odo20_print_v1_in { background-color: #2F9E44 !important; }
+.btn.o_odo20_print_v1_out { background-color: #E03131 !important; }
+.btn.o_odo20_print_v1_tr { background-color: #7048E8 !important; }
+// order of the voucher buttons: the others, then the "Prints" menu, then this Print button (as on the invoices)
+.o_statusbar_buttons:has(.o_odo20_print_v1) {
+    > * {
+        order: 1;
+    }
+    > .o_widget_odo20_doc_prints {
+        order: 5;
+    }
+    > .o_odo20_print_v1 {
+        order: 6;
+    }
+}

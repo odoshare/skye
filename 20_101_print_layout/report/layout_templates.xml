@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo's company layout (used by every standard printed document): the header and the footer of the "Design"
+         module when the company of the document has a design; otherwise Odoo's layout chosen in the settings.
+         Odoo 20: the last branch of web.external_layout is t-else="" (not t-else="else"). -->
+    <template id="external_layout_design" inherit_id="web.external_layout">
+        <xpath expr="//t[@t-if='company.external_report_layout_id']" position="before">
+            <t t-set="o20_design" t-value="'x_odo20_design' in env and env['x_odo20_design'].sudo().search([('x_company_id', '=', company.id)], limit=1)"/>
+        </xpath>
+        <xpath expr="//t[@t-if='company.external_report_layout_id']" position="attributes">
+            <attribute name="t-if">not o20_design and company.external_report_layout_id</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='web.external_layout_standard']" position="attributes">
+            <attribute name="t-else"/>
+            <attribute name="t-elif">not o20_design</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='web.external_layout_standard']" position="after">
+            <t t-else="" t-call="20_101_print_layout.layout_design"><t t-out="0"/></t>
+        </xpath>
+    </template>
+
+    <!-- The layout with the design: header of the design, the document (Odoo 20 body with the address block),
+         footer of the design with the page numbers -->
+    <template id="layout_design">
+        <t t-set="design" t-value="o20_design"/>
+        <t t-call="20_100_print_design.header"/>
+
+        <t t-call="web.external_layout_body">
+            <t t-out="0"/>
+        </t>
+
+        <div t-attf-class="footer o_company_#{company.id}_layout {{report_type != 'pdf' and 'mt-auto'}}">
+            <t t-call="20_100_print_design.styles"/>
+            <t t-call="20_100_print_design.footer_html" footer_src="design.x_footer_image and image_data_uri(design.x_footer_image)"/>
+            <div t-if="report_type == 'pdf'" class="text-center" style="font-family: 'Tajawal', sans-serif; font-size: 8pt; color: #868E96; margin-top: 1mm;">
+                <span class="page"/> / <span class="topage"/>
+            </div>
+        </div>
+    </template>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1010: home action of the user = open the register of his first assigned point of sale -->
+    <record id="action_open_my_register" model="ir.actions.server">
+        <field name="name">Open my register</field>
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+config = env.user.x_odo20_pos_config_ids[:1]
+if config:
+    action = config.open_ui()
+]]></field>
+    </record>
+</odoo>

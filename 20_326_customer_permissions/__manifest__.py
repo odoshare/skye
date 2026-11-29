@@ -1,0 +1,26 @@
+# -*- coding: utf-8 -*-
+{
+    'name': '326 · Permissions: Customers',
+    'summary': 'Permissions tab "Customers": screens, add, edit, own customers only, archive, delete, payment terms, account, balance',
+    'description': 'Numbered permissions 601-610 of the Customers section, enforced on the server (rules and restrictions).',
+    'author': 'OdoShare company',
+    'website': 'https://odoshare.com',
+    'support': 'info@odoshare.com',
+    'license': 'LGPL-3',
+    'category': 'Skye/Sections',
+    'version': '20.0.1.0.1',
+    'depends': ['20_001_base', '20_002_permissions', 'account', 'product'],
+    'data': [
+        'security/groups.xml',
+        'data/catalog.xml',
+        'data/flags.xml',
+        'security/restrictions.xml',
+        'data/menus.xml',
+        'views/users_page.xml',
+        'views/partner_views.xml',
+        'data/rules.xml',
+        'data/cleanup.xml',
+    ],
+    'installable': True,
+    'application': False,
+}

@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Five figures of a quarter (cards). Variables: qq (quarter), s (this.summary(qq)) -->
+    <t t-name="20_500_reports_dashboard.QuarterCards">
+        <div class="o_odo20_rep_kpis">
+            <a href="#" class="o_odo20_rep_kpi" t-on-click.prevent="() => this.openItems(qq, this.SALES, 'base', this.t.totalSales)">
+                <span class="o_odo20_rep_kpi_label"><i class="fa fa-line-chart"/> <t t-out="this.t.totalSales"/></span>
+                <span class="o_odo20_rep_kpi_value o_odo20_n" t-out="this.fmt(s.totalSales)"/>
+            </a>
+            <a href="#" class="o_odo20_rep_kpi" t-on-click.prevent="() => this.openItems(qq, this.SALES, 'vat', this.t.salesTax)">
+                <span class="o_odo20_rep_kpi_label"><i class="fa fa-percent"/> <t t-out="this.t.salesTax"/></span>
+                <span class="o_odo20_rep_kpi_value o_odo20_n" t-out="this.fmt(s.salesTax)"/>
+            </a>
+            <a href="#" class="o_odo20_rep_kpi" t-on-click.prevent="() => this.openItems(qq, this.PURCHASES, 'base', this.t.totalPurchases)">
+                <span class="o_odo20_rep_kpi_label"><i class="fa fa-shopping-bag"/> <t t-out="this.t.totalPurchases"/></span>
+                <span class="o_odo20_rep_kpi_value o_odo20_n" t-out="this.fmt(s.totalPurchases)"/>
+            </a>
+            <a href="#" class="o_odo20_rep_kpi" t-on-click.prevent="() => this.openItems(qq, this.PURCHASES, 'vat', this.t.purchTax)">
+                <span class="o_odo20_rep_kpi_label"><i class="fa fa-percent"/> <t t-out="this.t.purchTax"/></span>
+                <span class="o_odo20_rep_kpi_value o_odo20_n" t-out="this.fmt(s.purchTax)"/>
+            </a>
+            <div class="o_odo20_rep_kpi o_odo20_rep_kpi_net">
+                <span class="o_odo20_rep_kpi_label"><i class="fa fa-balance-scale"/> <t t-out="this.netLabel(s.net)"/></span>
+                <span class="o_odo20_rep_kpi_value o_odo20_n" t-out="this.fmt(s.net)"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="20_500_reports_dashboard.Page">
+        <div class="o_odo20_acc_reports o_action" t-att-dir="this.isArabic ? 'rtl' : 'ltr'">
+            <div class="o_odo20_rep_inner">
+
+                <!-- Header -->
+                <header class="o_odo20_rep_header">
+                    <div class="o_odo20_rep_heading">
+                        <span class="o_odo20_rep_icon"><i class="fa fa-bar-chart"/></span>
+                        <div>
+                            <h1><a href="#" class="o_odo20_rep_home_link" t-on-click.prevent="this.goHome" t-out="this.t.title"/></h1>
+                        </div>
+                    </div>
+                    <!-- Section buttons, on the line of the title -->
+                    <nav t-if="this.state.available" class="o_odo20_rep_nav o_odo20_no_print">
+                        <button t-att-class="'o_odo20_rep_navbtn' + (!this.state.section ? ' active' : '')" t-on-click="this.goHome" style="--btn: #1971C2">
+                            <i class="fa fa-home"/><span t-out="this.t.home"/>
+                        </button>
+                        <t t-foreach="this.sections" t-as="sec" t-key="sec.key">
+                            <button t-att-class="'o_odo20_rep_navbtn' + (this.state.section === sec.key ? ' active' : '')" t-att-style="'--btn: ' + sec.color" t-on-click="() => this.openSection(sec.key)">
+                                <i t-att-class="'fa ' + sec.icon"/><span t-out="this.label(sec.name)"/>
+                            </button>
+                        </t>
+                    </nav>
+                    <div t-if="!this.state.section" class="o_odo20_rep_actions o_odo20_no_print">
+                        <button class="btn o_odo20_rep_btn" t-on-click="() => this.load()" t-att-disabled="this.state.loading">
+                            <i t-att-class="'fa fa-refresh' + (this.state.loading ? ' fa-spin' : '')"/> <t t-out="this.t.refresh"/>
+                        </button>
+                        <Dropdown position="'bottom-end'" menuClass="'o_odo20_rep_export_menu'">
+                        <button class="btn o_odo20_rep_btn o_odo20_rep_export" t-att-disabled="!this.hasData or this.state.exporting">
+                            <i t-att-class="'fa ' + (this.state.exporting ? 'fa-circle-o-notch fa-spin' : 'fa-download')"/> <t t-out="this.t.export"/> <i class="fa fa-caret-down o_odo20_rep_caret"/>
+                        </button>
+                        <t t-set-slot="content">
+                        <DropdownItem onSelected="() => this.exportHome('xlsx')"><i class="fa fa-file-excel-o text-success"/> Excel</DropdownItem>
+                        <DropdownItem onSelected="() => this.exportHome('pdf', 'portrait')"><i class="fa fa-file-pdf-o text-danger"/> <t t-out="this.t.pdfPortrait"/></DropdownItem>
+                        <DropdownItem onSelected="() => this.exportHome('pdf', 'landscape')"><i class="fa fa-file-pdf-o fa-rotate-90 text-danger"/> <t t-out="this.t.pdfLandscape"/></DropdownItem>
+                    </t>
+                    </Dropdown>
+                    </div>
+                </header>
+
+                <!-- A report -->
+                <t t-if="this.currentReport">
+                    <ReportView t-key="this.currentReport.key" def="this.currentReport" section="this.currentSection" lang="this.isArabic ? 'ar' : 'en'" onBack="() => this.openSection(this.state.section)"/>
+                </t>
+                <!-- The reports of a section -->
+                <t t-elif="this.currentSection">
+                    <div class="o_odo20_rep_catalog" t-att-style="'--sec: ' + this.currentSection.color">
+                        <t t-foreach="this.currentSection.reports" t-as="rep" t-key="rep.key">
+                            <a href="#" class="o_odo20_rep_catcard" t-on-click.prevent="() => this.openReport(rep.key)">
+                                <span class="o_odo20_rep_caticon"><i t-att-class="'fa ' + rep.icon"/></span>
+                                <span class="o_odo20_rep_cattext">
+                                    <span class="o_odo20_rep_catname" t-out="this.label(rep.name)"/>
+                                    <span class="o_odo20_rep_catdesc" t-out="this.label(rep.desc)"/>
+                                </span>
+                                <i class="fa fa-chevron-right o_odo20_rep_catgo"/>
+                            </a>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+
+                <div t-if="this.state.loading and !this.hasData" class="o_odo20_rep_msg">
+                    <i class="fa fa-circle-o-notch fa-spin"/> <t t-out="this.t.loading"/>
+                </div>
+                <div t-elif="this.state.error" class="o_odo20_rep_msg o_odo20_rep_msg_error">
+                    <i class="fa fa-exclamation-triangle"/> <t t-out="this.t.error"/>: <t t-out="this.state.error"/>
+                </div>
+                <div t-elif="this.state.noTags" class="o_odo20_rep_msg o_odo20_rep_msg_error">
+                    <i class="fa fa-info-circle"/> <t t-out="this.t.noTags"/>
+                </div>
+                <t t-else="">
+
+                    <!-- 1. Current quarter -->
+                    <t t-set="cq" t-value="this.currentQuarter"/>
+                    <section class="o_odo20_rep_card o_odo20_rep_current">
+                        <div class="o_odo20_rep_card_head">
+                            <div>
+                                <div class="o_odo20_rep_kicker"><i class="fa fa-clock-o"/> <t t-out="this.t.currentTitle"/></div>
+                                <h2>
+                                    <t t-out="this.quarterName(cq)"/>
+                                    <span class="o_odo20_rep_months" t-out="this.quarterMonths(cq)"/>
+                                </h2>
+                                <div class="o_odo20_rep_period">
+                                    <t t-out="this.t.currentHint"/> (<t t-out="this.t.untilToday"/> <span class="o_odo20_n" t-out="this.formatDate(this.today)"/>)
+                                </div>
+                            </div>
+                        </div>
+                        <t t-set="qq" t-value="cq"/>
+                        <t t-set="s" t-value="this.summary(cq)"/>
+                        <t t-call="20_500_reports_dashboard.QuarterCards" qq="cq" s="this.summary(cq)"/>
+                    </section>
+
+                    <!-- 2. Previous quarter: the return to file (yellow) -->
+                    <t t-set="pq" t-value="this.previousQuarter"/>
+                    <section class="o_odo20_rep_card o_odo20_rep_due">
+                        <div class="o_odo20_rep_card_head">
+                            <div>
+                                <div class="o_odo20_rep_kicker"><i class="fa fa-file-text-o"/> <t t-out="this.t.dueTitle"/></div>
+                                <h2>
+                                    <t t-out="this.quarterName(pq)"/>
+                                    <span class="o_odo20_rep_months" t-out="this.quarterMonths(pq)"/>
+                                </h2>
+                                <div class="o_odo20_rep_period">
+                                    <span class="o_odo20_n" t-out="this.periodLabel(pq)"/> · <t t-out="this.t.dueHint"/>
+                                </div>
+                            </div>
+                            <div t-att-class="'o_odo20_rep_deadline' + (this.deadlineStatus.late ? ' o_odo20_rep_deadline_late' : '')">
+                                <div class="o_odo20_rep_deadline_label" t-out="this.t.deadline"/>
+                                <div class="o_odo20_rep_deadline_date o_odo20_n" t-out="this.formatDate(this.deadline)"/>
+                                <div class="o_odo20_rep_deadline_left" t-out="this.deadlineStatus.text"/>
+                            </div>
+                        </div>
+                        <t t-set="qq" t-value="pq"/>
+                        <t t-set="s" t-value="this.summary(pq)"/>
+                        <t t-call="20_500_reports_dashboard.QuarterCards" qq="pq" s="this.summary(pq)"/>
+                    </section>
+
+                    <!-- 3. The four quarters before -->
+                    <section class="o_odo20_rep_card o_odo20_rep_older">
+                        <div class="o_odo20_rep_card_head">
+                            <div>
+                                <div class="o_odo20_rep_kicker"><i class="fa fa-history"/> <t t-out="this.t.olderTitle"/></div>
+                            </div>
+                        </div>
+                        <table class="o_odo20_rep_quarters">
+                            <thead>
+                                <tr>
+                                    <th t-out="this.t.quarter"/>
+                                    <th t-out="this.t.period"/>
+                                    <th class="o_odo20_rep_num" t-out="this.t.totalSales"/>
+                                    <th class="o_odo20_rep_num" t-out="this.t.salesTax"/>
+                                    <th class="o_odo20_rep_num" t-out="this.t.totalPurchases"/>
+                                    <th class="o_odo20_rep_num" t-out="this.t.purchTax"/>
+                                    <th class="o_odo20_rep_num" t-out="this.t.vatDue"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="this.olderQuarters" t-as="oq" t-key="oq.year * 10 + oq.q">
+                                    <t t-set="os" t-value="this.summary(oq)"/>
+                                    <tr>
+                                        <td class="o_odo20_rep_qname" t-out="this.quarterName(oq)"/>
+                                        <td class="o_odo20_rep_qperiod" t-out="this.quarterMonths(oq)"/>
+                                        <td class="o_odo20_rep_num"><a href="#" t-on-click.prevent="() => this.openItems(oq, this.SALES, 'base', this.t.totalSales)"><span class="o_odo20_n" t-out="this.fmt(os.totalSales)"/></a></td>
+                                        <td class="o_odo20_rep_num"><a href="#" t-on-click.prevent="() => this.openItems(oq, this.SALES, 'vat', this.t.salesTax)"><span class="o_odo20_n" t-out="this.fmt(os.salesTax)"/></a></td>
+                                        <td class="o_odo20_rep_num"><a href="#" t-on-click.prevent="() => this.openItems(oq, this.PURCHASES, 'base', this.t.totalPurchases)"><span class="o_odo20_n" t-out="this.fmt(os.totalPurchases)"/></a></td>
+                                        <td class="o_odo20_rep_num"><a href="#" t-on-click.prevent="() => this.openItems(oq, this.PURCHASES, 'vat', this.t.purchTax)"><span class="o_odo20_n" t-out="this.fmt(os.purchTax)"/></a></td>
+                                        <td t-att-class="'o_odo20_rep_num o_odo20_rep_qnet' + (os.net &lt; 0 ? ' o_odo20_rep_qnet_claim' : '')">
+                                            <span class="o_odo20_n" t-out="this.fmt(os.net)"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <p class="o_odo20_rep_notes"><i class="fa fa-info-circle"/> <t t-out="this.t.notes"/></p>
+                </t>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <!-- One report -->
+    <t t-name="20_500_reports_dashboard.ReportView">
+        <div class="o_odo20_rv" t-att-style="'--sec: ' + this.props.section.color">
+            <div class="o_odo20_rv_head">
+                <button class="btn o_odo20_rep_btn o_odo20_no_print" t-on-click="() => this.props.onBack()">
+                    <i class="fa fa-chevron-left o_odo20_rv_backicon"/> <t t-out="this.t.back"/>
+                </button>
+                <span class="o_odo20_rv_icon"><i t-att-class="'fa ' + this.def.icon"/></span>
+                <div class="o_odo20_rv_title">
+                    <h2 t-out="this.label(this.def.name)"/>
+                    <div class="o_odo20_rv_sub o_odo20_print_only">
+                        <t t-out="this.label(this.props.section.name)"/>
+                        <t t-if="this.periodText()"> · <span class="o_odo20_n" t-out="this.periodText()"/></t>
+                    </div>
+                </div>
+                <!-- Filters, on the line of the report name -->
+                <div class="o_odo20_rv_filters o_odo20_no_print">
+                    <t t-if="this.dateMode !== 'none'">
+                        <label class="o_odo20_rv_field">
+                            <span t-out="this.t.period"/>
+                            <select class="form-select" t-on-change="this.onPreset">
+                                <t t-foreach="this.presetOptions" t-as="p" t-key="p.key">
+                                    <option t-att-value="p.key" t-att-selected="this.state.preset === p.key" t-out="p.label"/>
+                                </t>
+                            </select>
+                        </label>
+                        <label t-if="this.dateMode === 'range'" class="o_odo20_rv_field o_odo20_rv_date">
+                            <span t-out="this.t.from"/>
+                            <DateTimeInput value="this.fromDate" type="'date'" onChange="(d) => this.setDate('from', d)"/>
+                        </label>
+                        <label class="o_odo20_rv_field o_odo20_rv_date">
+                            <span t-out="this.dateMode === 'upto' ? this.t.asOf : this.t.to"/>
+                            <DateTimeInput value="this.toDate" type="'date'" onChange="(d) => this.setDate('to', d)"/>
+                        </label>
+                    </t>
+                    <div t-if="this.def.partner" class="o_odo20_rv_field o_odo20_rv_m2o">
+                        <span t-out="this.def.partnerLabel ? this.label(this.def.partnerLabel) : this.t.partner"/>
+                        <RecordSelector resModel="'res.partner'" resId="this.state.partnerId" update="this.setPartner" placeholder="this.t.all"/>
+                    </div>
+                    <div t-if="this.def.product" class="o_odo20_rv_field o_odo20_rv_m2o">
+                        <span t-out="this.t.product"/>
+                        <RecordSelector resModel="'product.product'" resId="this.state.productId" update="this.setProduct" placeholder="this.t.all"/>
+                    </div>
+                    <label t-if="this.groupbyOptions.length and this.def.kind === 'docs'" class="o_odo20_rv_field">
+                        <span t-out="this.t.groupby"/>
+                        <select class="form-select" t-on-change="this.onGroupby">
+                            <option value="" t-att-selected="!this.state.groupby" t-out="this.t.none"/>
+                            <t t-foreach="this.groupbyOptions" t-as="g" t-key="g.key">
+                                <option t-att-value="g.key" t-att-selected="this.state.groupby === g.key" t-out="g.label"/>
+                            </t>
+                        </select>
+                    </label>
+                    <t t-if="this.def.kind === 'analysis'">
+                        <label class="o_odo20_rv_field">
+                            <span t-out="this.t.groupby"/>
+                            <select class="form-select" t-on-change="this.onGroupby">
+                                <t t-foreach="this.groupbyOptions" t-as="g" t-key="g.key">
+                                    <option t-att-value="g.key" t-att-selected="this.state.groupby === g.key" t-out="g.label"/>
+                                </t>
+                            </select>
+                        </label>
+                        <label class="o_odo20_rv_field">
+                            <span t-out="this.t.sub"/>
+                            <select class="form-select" t-on-change="this.onSub">
+                                <option value="" t-att-selected="!this.state.sub" t-out="this.t.none"/>
+                                <t t-foreach="this.groupbyOptions" t-as="g" t-key="g.key">
+                                    <option t-if="g.key !== this.state.groupby" t-att-value="g.key" t-att-selected="this.state.sub === g.key" t-out="g.label"/>
+                                </t>
+                            </select>
+                        </label>
+                    </t>
+                    <label t-if="this.canCompare" class="o_odo20_rv_check">
+                        <input type="checkbox" t-att-checked="this.state.compare" t-on-change="this.onCompare"/>
+                        <span t-out="this.t.compare"/>
+                    </label>
+                    <div class="o_odo20_rv_field o_odo20_rv_search">
+                        <span>&#160;</span>
+                        <input type="text" class="form-control" t-att-placeholder="this.t.search" t-on-input="this.onSearch" t-att-value="this.state.search"/>
+                    </div>
+                    <div t-if="this.hasExpandable" class="o_odo20_rv_expand">
+                        <button class="btn btn-link" t-on-click="() => this.expandAll(true)"><i class="fa fa-plus-square-o"/> <t t-out="this.t.expandAll"/></button>
+                        <button class="btn btn-link" t-on-click="() => this.expandAll(false)"><i class="fa fa-minus-square-o"/> <t t-out="this.t.collapseAll"/></button>
+                    </div>
+                </div>
+                <div class="o_odo20_rv_actions o_odo20_no_print">
+                    <button class="btn o_odo20_rep_btn o_odo20_rv_ibtn" t-on-click="this.reload" t-att-disabled="this.state.loading" t-att-title="this.t.refresh">
+                        <i t-att-class="'fa fa-refresh' + (this.state.loading ? ' fa-spin' : '')"/>
+                    </button>
+                    <Dropdown position="'bottom-end'" menuClass="'o_odo20_rep_export_menu'">
+                        <button class="btn o_odo20_rep_btn o_odo20_rep_export o_odo20_rv_ebtn" t-att-disabled="!this.state.table or this.state.exporting">
+                            <i t-att-class="'fa ' + (this.state.exporting ? 'fa-circle-o-notch fa-spin' : 'fa-download')"/> <t t-out="this.t.export"/> <i class="fa fa-caret-down o_odo20_rep_caret"/>
+                        </button>
+                        <t t-set-slot="content">
+                        <DropdownItem onSelected="() => this.exportExcel()"><i class="fa fa-file-excel-o text-success"/> Excel</DropdownItem>
+                        <DropdownItem onSelected="() => this.exportPdf('portrait')"><i class="fa fa-file-pdf-o text-danger"/> <t t-out="this.t.pdfPortrait"/></DropdownItem>
+                        <DropdownItem onSelected="() => this.exportPdf('landscape')"><i class="fa fa-file-pdf-o fa-rotate-90 text-danger"/> <t t-out="this.t.pdfLandscape"/></DropdownItem>
+                    </t>
+                    </Dropdown>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="o_odo20_rv_card">
+                <div t-if="this.state.loading and !this.state.table" class="o_odo20_rep_msg"><i class="fa fa-circle-o-notch fa-spin"/> <t t-out="this.t.loading"/></div>
+                <div t-elif="this.state.error" class="o_odo20_rep_msg o_odo20_rep_msg_error"><i class="fa fa-exclamation-triangle"/> <t t-out="this.state.error"/></div>
+                <t t-elif="this.state.table">
+                    <t t-set="table" t-value="this.state.table"/>
+                    <div t-if="!table.rows.length" class="o_odo20_rep_msg"><i class="fa fa-info-circle"/> <t t-out="table.note or this.t.noData"/></div>
+                    <div t-else="" class="o_odo20_rv_scroll">
+                        <table t-att-class="'o_odo20_rv_table' + (this.state.loading ? ' o_odo20_rv_busy' : '')">
+                            <thead>
+                                <tr>
+                                    <t t-foreach="table.columns" t-as="col" t-key="col_index">
+                                        <th t-att-class="this.isNum(col.type) ? 'o_odo20_rv_num' : ''" t-out="col.label"/>
+                                    </t>
+                                    <th class="o_odo20_rv_fill"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="this.visibleRows" t-as="row" t-key="row.id">
+                                    <tr t-att-class="(row.cls or '') + (row.bold ? ' o_odo20_rv_bold' : '') + ' o_odo20_rv_l' + (row.level or 0) + (row.open ? ' o_odo20_rv_clickable' : '')">
+                                        <t t-foreach="table.columns" t-as="col" t-key="col_index">
+                                            <t t-set="v" t-value="this.cellValue(row, col_index)"/>
+                                            <td t-if="col_index === 0" class="o_odo20_rv_first">
+                                                <span class="o_odo20_rv_indent" t-att-style="'width:' + (row.level or 0) * 18 + 'px'"/>
+                                                <a t-if="row.loader or (row.children and row.children.length)" href="#" class="o_odo20_rv_toggle" t-on-click.prevent="() => this.toggle(row)">
+                                                    <i t-att-class="'fa ' + (row.loading ? 'fa-circle-o-notch fa-spin' : row.expanded ? 'fa-caret-down' : 'fa-caret-right o_odo20_rv_caret')"/>
+                                                </a>
+                                                <a t-if="row.open" href="#" class="o_odo20_rv_link" t-on-click.prevent="() => row.open()" t-out="this.fmtCell(col.type, v)"/>
+                                                <a t-elif="row.cellOpen and row.cellOpen[0]" href="#" class="o_odo20_rv_link" t-on-click.prevent="() => row.cellOpen[0]()" t-out="this.fmtCell(col.type, v)"/>
+                                                <span t-elif="row.loader or (row.children and row.children.length)" class="o_odo20_rv_link" t-on-click="() => this.toggle(row)" t-out="this.fmtCell(col.type, v)"/>
+                                                <span t-else="" t-out="this.fmtCell(col.type, v)"/>
+                                            </td>
+                                            <td t-else="" t-att-class="(this.isNum(col.type) ? 'o_odo20_rv_num' : '') + (this.isNum(col.type) and v &lt; 0 ? ' o_odo20_rv_neg' : '')">
+                                                <t t-set="raw" t-value="row.cells[col_index]"/>
+                                                <input t-if="raw and raw.input" type="text" inputmode="decimal" class="form-control o_odo20_rv_input o_odo20_n o_odo20_no_print_border" t-att-value="this.state.manual[raw.input] || ''" t-on-change="(ev) => this.onManual(raw.input, ev)"/>
+                                                <a t-elif="row.cellOpen and row.cellOpen[col_index]" href="#" t-on-click.prevent="() => row.cellOpen[col_index]()" t-att-class="this.isNum(col.type) ? 'o_odo20_n' : ''" t-out="this.fmtCell(col.type, v)"/>
+                                                <span t-else="" t-att-class="this.isNum(col.type) or col.type === 'date' ? 'o_odo20_n' : ''" t-out="this.fmtCell(col.type, v)"/>
+                                            </td>
+                                        </t>
+                                        <td class="o_odo20_rv_fill"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot t-if="table.totals">
+                                <tr>
+                                    <t t-foreach="table.columns" t-as="col" t-key="col_index">
+                                        <td t-att-class="(this.isNum(col.type) ? 'o_odo20_rv_num' : '') + (this.isNum(col.type) and table.totals[col_index] &lt; 0 ? ' o_odo20_rv_neg' : '')">
+                                            <span t-att-class="this.isNum(col.type) ? 'o_odo20_n' : ''" t-out="col_index === 0 ? table.totals[0] : this.fmtCell(col.type, table.totals[col_index])"/>
+                                        </td>
+                                    </t>
+                                    <td class="o_odo20_rv_fill"/>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <p t-if="table.note and table.rows.length" class="o_odo20_rep_notes o_odo20_rv_note"><i class="fa fa-info-circle"/> <t t-out="table.note"/></p>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Live preview (computed, not stored): the same templates as the PDF -->
+    <record id="field_x_preview" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_preview</field>
+        <field name="field_description">Preview</field>
+        <field name="ttype">html</field>
+        <field name="state">manual</field>
+        <field name="store" eval="False"/>
+        <field name="sanitize" eval="False"/>
+        <field name="depends">x_header_mode, x_footer_mode, x_header_image, x_header_img_height, x_header_img_align, x_header_img_shift, x_footer_image, x_footer_img_height, x_footer_img_align, x_footer_img_shift, x_name_ar, x_name_en, x_details, x_show_logo, x_text_layout, x_font_en, x_name_size, x_name_en_size, x_logo_height, x_details_size, x_text_color, x_name_ar_color, x_name_en_color, x_details_color, x_accent_color, x_show_line, x_text_shift, x_footer_text, x_footer_size, x_footer_align, x_footer_shift, x_footer_line, x_company_id</field>
+        <field name="compute"><![CDATA[
+def uri(value):
+    if not value:
+        return False
+    # Odoo 20: a binary field gives the raw content (BinaryValue), not base64 text
+    data = value if isinstance(value, str) else value.to_base64()
+    return 'data:image/png;base64,' + data
+for record in self:
+    company = record.x_company_id or self.env.company
+    # the form reads images with bin_size (their size, not their content): read the real content here
+    full = record.with_context(bin_size=False)
+    record['x_preview'] = self.env['ir.qweb']._render('20_100_print_design.preview_html', {
+        'design': record,
+        'header_src': uri(full.x_header_image),
+        'footer_src': uri(full.x_footer_image),
+        'logo_src': uri(company.sudo().with_context(bin_size=False).logo),
+    })
+]]></field>
+    </record>
+</odoo>

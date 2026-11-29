@@ -1,0 +1,1295 @@
+/**
+ * One report of the Reports page: filters (period, partner, product, grouping, comparison), a table with
+ * expandable rows and totals, printing and Excel export. The kinds of report are described in report_defs.js.
+ *
+ * Every kind builds the same table model:
+ *   { columns: [{ label, type }], rows: [row], totals: [cell] | null, note }
+ *   row: { id, level, cells, bold, cls, children, loader, expanded, open, cellOpen }
+ *   column types: text, num, qty, date, pct; a cell can be a function (computed when shown) or { input: key }
+ *   (a number typed by the user, kept in state.manual, not saved).
+ */
+import { Component, onWillStart, proxy, t, useProps } from "@odoo/owl";
+import { user } from "@web/core/user";
+import { useService } from "@web/core/utils/hooks";
+import { download } from "@web/core/network/download";
+import { RecordSelector } from "@web/core/record_selectors/record_selector";
+import { Dropdown } from "@web/core/dropdown/dropdown";
+import { DropdownItem } from "@web/core/dropdown/dropdown_item";
+import { DateTimeInput } from "@web/core/datetime/datetime_input";
+
+/*
+ * Odoo 20 has no read_group: formatted_read_group returns the aggregates as "field:sum" and the date groups as
+ * [value, label]. Rows are converted to the Odoo 17 shape used in this module: field (sum), __count, many2one
+ * [id, name], date groups as their label with __range[groupby].from.
+ */
+export async function readGroup(orm, model, domain, fields, groupby, opts = {}) {
+    const aggregates = [...fields, "__count"];
+    const kwargs = {};
+    if (opts.orderby) {
+        const [f, dir] = opts.orderby.split(" ");
+        const agg = fields.find((x) => x.split(":")[0] === f);
+        kwargs.order = `${agg || f} ${dir || "asc"}`;
+    }
+    if (opts.limit) {
+        kwargs.limit = opts.limit;
+    }
+    if (opts.context) {
+        kwargs.context = opts.context;
+    }
+    const rows = await orm.formattedReadGroup(model, domain, groupby, aggregates, kwargs);
+    return rows.map((row) => {
+        const out = { __count: row.__count || 0, __range: {}, __domain: row.__extra_domain || [] };
+        for (const f of fields) {
+            out[f.split(":")[0]] = row[f] || 0;
+        }
+        for (const g of groupby) {
+            const v = row[g];
+            if (g.includes(":")) {
+                out[g] = v ? v[1] : false;
+                out.__range[g] = { from: v ? v[0] : false };
+            } else {
+                out[g] = v;
+            }
+        }
+        return out;
+    });
+}
+
+const { DateTime } = luxon;
+const LIMIT = 5000;
+const LINES_LIMIT = 2000;
+
+export const round2 = (v) => Math.round((v + Number.EPSILON) * 100) / 100;
+const NUM_TYPES = new Set(["num", "qty", "pct"]);
+const isNumType = (type) => NUM_TYPES.has(type);
+
+/** Text of a cell: latin digits, 2 decimals for amounts, dd/MM/yyyy for dates */
+export function formatCell(type, value) {
+    if (value === "" || value === null || value === undefined || value === false) {
+        return "";
+    }
+    if (type === "num") {
+        return new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(round2(value));
+    }
+    if (type === "qty") {
+        return new Intl.NumberFormat("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 3 }).format(value);
+    }
+    if (type === "pct") {
+        return `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(value)}%`;
+    }
+    if (type === "date") {
+        const d = DateTime.fromISO(String(value).replace(" ", "T"), { zone: String(value).length > 10 ? "utc" : "local" });
+        return d.isValid ? d.toLocal().toFormat("dd/MM/yyyy") : String(value);
+    }
+    return String(value);
+}
+
+const esc = (v) => String(v === null || v === undefined ? "" : v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// PDF: the PDF engine misplaces right-to-left text with brackets, and latin digit runs inside it: brackets become
+// a dash, and digit runs get their own left-to-right span
+const escMixed = (v) => esc(String(v === null || v === undefined ? "" : v).trim().replace(/[\u2066\u2069]/g, "").replace(/\s*\(([^()]*)\)/g, " - $1"))
+    .replace(/(?<![A-Za-z])(?:[0-9][0-9.,:/\- \u2013%]*[0-9%]|[0-9])/g, (m) => '<span class="o17lx-lat">' + m + "</span>");
+
+/**
+ * Export of a table (columns, rows with evaluated values, totals).
+ *   rows: [{ level, bold, cls, values }]
+ * Excel: a real .xlsx through Odoo's table export (/web/pivot/export_xlsx).
+ */
+export function exportTableExcel({ columns, rows, totals }, title, subtitle, totalLabel) {
+    const value = (col, v) => (v === null || v === undefined || v === false || v === "" ? "" : isNumType(col.type) ? round2(Number(v) || 0) : formatCell(col.type, v));
+    const out = rows.map((row) => ({
+        indent: row.level || 0,
+        title: formatCell(columns[0].type, row.values[0]),
+        values: columns.slice(1).map((col, i) => ({ value: value(col, row.values[i + 1]), is_bold: !!row.bold })),
+    }));
+    if (totals) {
+        out.push({ indent: 0, title: totals[0] || totalLabel, values: columns.slice(1).map((col, i) => ({ value: value(col, totals[i + 1]), is_bold: true })) });
+    }
+    const payload = {
+        title: String(title).replace(/[[\]:*?/\\]/g, " ").slice(0, 31), model: subtitle || title,
+        measure_count: 1, origin_count: 1, col_group_headers: [],
+        measure_headers: columns.slice(1).map((c) => ({ title: c.label, is_bold: true })),
+        origin_headers: [], rows: out,
+    };
+    download({ url: "/web/pivot/export_xlsx", data: { data: new Blob([JSON.stringify(payload)], { type: "application/json" }) } });
+}
+
+/**
+ * PDF: the table as HTML in a temporary x_odo20_report_export document (own documents only, removed after a day),
+ * printed by the report "Report (PDF)" (A4 portrait, or landscape above 6 columns).
+ */
+/** orientation: "portrait" | "landscape" (default: landscape when more than 6 columns) */
+export async function exportTablePdf(orm, action, { columns, rows, totals }, title, subtitle, rtl, totalLabel, orientation) {
+    const head = columns.map((c) => "<th" + (isNumType(c.type) ? ' class="o17lx-num"' : "") + ">" + escMixed(c.label) + "</th>").join("");
+    const cell = (col, v, i) => {
+        const num = isNumType(col.type);
+        const cls = [num ? "o17lx-num" : "", num && Number(v) < 0 ? "o17lx-neg" : ""].filter(Boolean).join(" ");
+        const text = formatCell(col.type, v);
+        return "<td" + (cls ? ' class="' + cls + '"' : "") + ">" + (num ? esc(text) : escMixed(text)) + "</td>";
+    };
+    const body = rows.map((row) => {
+        const cls = [row.bold ? "o17lx-bold" : "", row.cls && row.cls.includes("group") ? "o17lx-group" : "", row.cls && row.cls.includes("total") ? "o17lx-grand" : ""].filter(Boolean).join(" ");
+        const cells = columns.map((col, i) => {
+            if (i === 0) {
+                const pad = (row.level || 0) * 4;
+                return "<td" + (pad ? ' style="padding-' + (rtl ? "right" : "left") + ": " + (pad + 1.6) + 'mm"' : "") + ">" + escMixed(formatCell(col.type, row.values[0])) + "</td>";
+            }
+            return cell(col, row.values[i], i);
+        }).join("");
+        return "<tr" + (cls ? ' class="' + cls + '"' : "") + ">" + cells + "</tr>";
+    }).join("");
+    let foot = "";
+    if (totals) {
+        foot = '<tr class="o17lx-total">' + columns.map((col, i) => (i === 0 ? "<td>" + escMixed(totals[0] || totalLabel) + "</td>" : cell(col, totals[i], i))).join("") + "</tr>";
+    }
+    // the PDF engine does not know the isolate marks (U+2066, U+2069); the subtitle goes in the HTML (latin runs)
+    const clean = (v) => String(v || "").replace(/[\u2066\u2069]/g, "");
+    // title and subtitle in the HTML; subtitle parts separated by blank blocks
+    const parts = (Array.isArray(subtitle) ? subtitle : [subtitle]).filter(Boolean);
+    const sub = parts.map((p) => escMixed(clean(p))).join('<span class="o17lx-gap"></span>');
+    const html = '<h2>' + escMixed(clean(title)) + '</h2><div class="o17lx-sub">' + sub + "</div><table><thead><tr>" + head + "</tr></thead><tbody>" + body + foot + "</tbody></table>";
+    const [id] = await orm.create("x_odo20_report_export", [{ x_name: clean(title), x_subtitle: false, x_html: html, x_rtl: !!rtl }]);
+    const landscape = orientation ? orientation === "landscape" : columns.length > 6;
+    const report = landscape ? "20_500_reports_dashboard.report_pdf_landscape" : "20_500_reports_dashboard.report_pdf_portrait";
+    await action.doAction(report, { additionalContext: { active_ids: [id], active_id: id, active_model: "x_odo20_report_export" } });
+}
+
+// ---------------------------------------------------------------- VAT (tags of the Saudi tax report)
+export const SALES = [1, 2, 3, 4, 5];
+export const PURCHASES = [7, 8, 9, 10, 11];
+export const REFUND_TYPES = ["out_refund", "in_refund"];
+const KNOWN_LINES = new Set([...SALES, ...PURCHASES]);
+
+/**
+ * Tags of the l10n_sa VAT report: { tagId: { line, kind: "base" | "tax", negate } }.
+ * Odoo 20: tags are named "1(B)" (base) / "1(T)" (tax) and carry their sign in balance_negate (Odoo 17: "+01. ... (Base)"
+ * with a negate flag); withholding tags ("..._W_G") are not VAT lines.
+ */
+export async function loadVatTags(orm) {
+    const tags = await orm.searchRead(
+        "account.account.tag",
+        [["applicability", "=", "taxes"], ["country_id.code", "=", "SA"]],
+        ["name", "balance_negate"],
+        { context: { lang: "en_US", active_test: false } }
+    );
+    const info = {};
+    for (const tag of tags) {
+        const m = /^(\d+)\((B|T)\)$/.exec((tag.name || "").trim());
+        if (m && KNOWN_LINES.has(Number(m[1]))) {
+            info[tag.id] = { line: Number(m[1]), kind: m[2] === "B" ? "base" : "tax", negate: tag.balance_negate };
+        }
+    }
+    return info;
+}
+
+/**
+ * Amounts of the VAT tags: calls back add(group, line, key, value) with key base | baseR | tax | taxR
+ * (R = credit notes). Value of a tag = balance × (−1 if the tag has balance_negate): invoices positive, returns negative.
+ */
+export async function readVat(orm, tagInfo, domain, extraGroupby, add) {
+    const groupby = ["tax_tag_ids", ...extraGroupby];
+    const tagIds = Object.keys(tagInfo).map(Number);
+    const dom = [...domain, ["parent_state", "=", "posted"], ["tax_tag_ids", "in", tagIds]];
+    const [normal, refunds] = await Promise.all([
+        readGroup(orm, "account.move.line", [...dom, ["move_id.move_type", "not in", REFUND_TYPES]], ["balance:sum"], groupby, { lazy: false }),
+        readGroup(orm, "account.move.line", [...dom, ["move_id.move_type", "in", REFUND_TYPES]], ["balance:sum"], groupby, { lazy: false }),
+    ]);
+    for (const [groups, suffix] of [[normal, ""], [refunds, "R"]]) {
+        for (const g of groups) {
+            const info = tagInfo[g.tax_tag_ids && g.tax_tag_ids[0]];
+            if (info) {
+                add(g, info.line, info.kind + suffix, (g.balance || 0) * (info.negate ? -1 : 1));
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- texts
+const ZATCA_LINES = {
+    1: ["المبيعات الخاضعة للنسبة الأساسية", "Standard rated sales"],
+    2: ["المبيعات للمواطنين (الخدمات الصحية الخاصة / التعليم الأهلي الخاص / المسكن الأول)", "Sales to citizens (private healthcare / private education / first house)"],
+    3: ["المبيعات المحلية الخاضعة للنسبة الصفرية", "Zero rated domestic sales"],
+    4: ["الصادرات", "Exports"],
+    5: ["المبيعات المعفاة", "Exempt sales"],
+    6: ["إجمالي المبيعات", "Total sales"],
+    7: ["المشتريات الخاضعة للنسبة الأساسية", "Standard rated domestic purchases"],
+    8: ["الاستيرادات الخاضعة للضريبة بالنسبة الأساسية والتي تدفع في الجمارك", "Imports subject to VAT paid at customs"],
+    9: ["الاستيرادات الخاضعة للضريبة التي تطبق عليها آلية الاحتساب العكسي", "Imports subject to VAT accounted for through reverse charge mechanism"],
+    10: ["المشتريات الخاضعة للنسبة الصفرية", "Zero rated purchases"],
+    11: ["المشتريات المعفاة", "Exempt purchases"],
+    12: ["إجمالي المشتريات", "Total purchases"],
+    13: ["إجمالي ضريبة القيمة المضافة المستحقة عن الفترة الحالية", "Total VAT due for current period"],
+    14: ["تصحيحات من الفترات السابقة (بين ±5,000 ريال سعودي)", "Corrections from previous period (between SAR ±5,000)"],
+    15: ["ضريبة القيمة المضافة المرحّلة من الفترة / الفترات السابقة", "VAT credit carried forward from previous period(s)"],
+    16: ["صافي الضريبة المستحقة (أو المستردة)", "Net VAT due (or claimed)"],
+};
+
+const TEXTS = {
+    ar: {
+        back: "رجوع", from: "من", to: "إلى", asOf: "حتى تاريخ", period: "الفترة",
+        presets: { today: "اليوم", this_month: "هذا الشهر", last_month: "الشهر الماضي", this_quarter: "هذا الربع", last_quarter: "الربع الماضي", this_year: "هذه السنة", last_year: "السنة الماضية", custom: "فترة مخصصة" },
+        uptoPresets: { today: "اليوم", last_month: "نهاية الشهر الماضي", last_quarter: "نهاية الربع الماضي", last_year: "نهاية السنة الماضية", custom: "تاريخ مخصص" },
+        groupby: "التجميع", none: "بدون", sub: "التفصيل", compare: "مقارنة بالفترة السابقة", previous: "الفترة السابقة", change: "التغير %",
+        search: "بحث في النتائج…", total: "الإجمالي", excel: "Excel", pdf: "PDF", pdfPortrait: "PDF طولي", pdfLandscape: "PDF عرضي", export: "تصدير", printed: "تاريخ الإصدار", refresh: "تحديث", expandAll: "فتح الكل", collapseAll: "إغلاق الكل",
+        loading: "جارٍ التحميل…", noData: "لا توجد بيانات لهذه الاختيارات", undefined: "غير محدد", all: "الكل", product: "المنتج", partner: "الشريك",
+        limit: (n) => `تُعرض أول ${n} سطر فقط؛ ضيّق الفترة أو اختر شريكاً لعرض الباقي.`,
+        unavailable: "هذا التقرير غير متاح في قاعدة البيانات الحالية.", error: "تعذر تحميل التقرير",
+        opening: "رصيد أول المدة", closing: "رصيد آخر المدة", debit: "مدين", credit: "دائن", balance: "الرصيد", date: "التاريخ", document: "المستند / البيان",
+        due: "تاريخ الاستحقاق", account: "الحساب", label: "البيان", inQty: "وارد", outQty: "صادر", fromLoc: "من", toLoc: "إلى", productRef: "المنتج / المرجع",
+        openingDebit: "أول المدة مدين", openingCredit: "أول المدة دائن", periodDebit: "حركة الفترة مدين", periodCredit: "حركة الفترة دائن", closingDebit: "آخر المدة مدين", closingCredit: "آخر المدة دائن",
+        undistributed: "أرباح (خسائر) سنوات سابقة غير موزعة",
+        aged: ["غير مستحق", "من 1 إلى 30 يوماً", "من 31 إلى 60 يوماً", "من 61 إلى 90 يوماً", "من 91 إلى 120 يوماً", "أكثر من 120 يوماً"], agedNote: "المبالغ هي المتبقي غير المسدد حالياً من المستندات المؤرخة حتى التاريخ المختار.",
+        collections: { person: "المندوب / الفاتورة", customer: "العميل", payment: "السداد", amount: "المبلغ المحصّل", count: (n) => `عدد السندات: ${n}` },
+        zatca: { line: "البند", amount: "المبلغ (ريال سعودي)", adjust: "مبلغ التعديل (ريال سعودي)", vat: "مبلغ ضريبة القيمة المضافة (ريال سعودي)", noTags: "لا توجد في قاعدة البيانات شبكات ضريبة القيمة المضافة السعودية (حزمة المحاسبة السعودية l10n_sa).", manual: "البندان 14 و15 يُكتبان يدوياً للحساب فقط ولا يُحفظان." },
+        pnl: { item: "البند", amount: "المبلغ", income: "الإيرادات", cost: "تكلفة الإيرادات", gross: "مجمل الربح", otherIncome: "إيرادات أخرى", expenses: "المصروفات", depreciation: "الإهلاك", net: "صافي الربح (الخسارة)" },
+        bs: { item: "البند", amount: "المبلغ", assets: "الأصول", currentAssets: "الأصول المتداولة", fixedAssets: "الأصول الثابتة", nonCurrentAssets: "الأصول غير المتداولة الأخرى", liabilities: "الالتزامات", currentLiabilities: "الالتزامات المتداولة", nonCurrentLiabilities: "الالتزامات غير المتداولة", equity: "حقوق الملكية", currentEarnings: "أرباح (خسائر) السنة الحالية", previousEarnings: "أرباح (خسائر) سنوات سابقة غير موزعة", totalLE: "إجمالي الالتزامات وحقوق الملكية" },
+        months: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+        quarters: ["الربع الأول", "الربع الثاني", "الربع الثالث", "الربع الرابع"],
+        countSuffix: (n) => `(${n})`,
+    },
+    en: {
+        back: "Back", from: "From", to: "To", asOf: "As of", period: "Period",
+        presets: { today: "Today", this_month: "This month", last_month: "Last month", this_quarter: "This quarter", last_quarter: "Last quarter", this_year: "This year", last_year: "Last year", custom: "Custom period" },
+        uptoPresets: { today: "Today", last_month: "End of last month", last_quarter: "End of last quarter", last_year: "End of last year", custom: "Custom date" },
+        groupby: "Group by", none: "None", sub: "Details", compare: "Compare with previous period", previous: "Previous period", change: "Change %",
+        search: "Search the results…", total: "Total", excel: "Excel", pdf: "PDF", pdfPortrait: "PDF portrait", pdfLandscape: "PDF landscape", export: "Export", printed: "Issued on", refresh: "Refresh", expandAll: "Expand all", collapseAll: "Collapse all",
+        loading: "Loading…", noData: "No data for these choices", undefined: "Undefined", all: "All", product: "Product", partner: "Partner",
+        limit: (n) => `Only the first ${n} lines are shown; narrow the period or choose a partner to see the rest.`,
+        unavailable: "This report is not available in the current database.", error: "The report could not be loaded",
+        opening: "Opening balance", closing: "Closing balance", debit: "Debit", credit: "Credit", balance: "Balance", date: "Date", document: "Document / label",
+        due: "Due date", account: "Account", label: "Label", inQty: "In", outQty: "Out", fromLoc: "From", toLoc: "To", productRef: "Product / reference",
+        openingDebit: "Opening debit", openingCredit: "Opening credit", periodDebit: "Period debit", periodCredit: "Period credit", closingDebit: "Closing debit", closingCredit: "Closing credit",
+        undistributed: "Undistributed profits (losses) of previous years",
+        aged: ["Not due", "1–30 days", "31–60 days", "61–90 days", "91–120 days", "Over 120 days"], agedNote: "Amounts are what is still unpaid today on documents dated up to the chosen date.",
+        collections: { person: "Salesperson / invoice", customer: "Customer", payment: "Payment", amount: "Collected", count: (n) => `${n} payment(s)` },
+        zatca: { line: "Line", amount: "Amount (SAR)", adjust: "Adjustment (SAR)", vat: "VAT amount (SAR)", noTags: "The Saudi VAT tax grids (Saudi accounting package l10n_sa) are not in the database.", manual: "Lines 14 and 15 are typed for the calculation only and are not saved." },
+        pnl: { item: "Item", amount: "Amount", income: "Revenue", cost: "Cost of revenue", gross: "Gross profit", otherIncome: "Other income", expenses: "Expenses", depreciation: "Depreciation", net: "Net profit (loss)" },
+        bs: { item: "Item", amount: "Amount", assets: "Assets", currentAssets: "Current assets", fixedAssets: "Fixed assets", nonCurrentAssets: "Other non-current assets", liabilities: "Liabilities", currentLiabilities: "Current liabilities", nonCurrentLiabilities: "Non-current liabilities", equity: "Equity", currentEarnings: "Current year earnings", previousEarnings: "Previous years unallocated earnings", totalLE: "Total liabilities and equity" },
+        months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        quarters: ["Q1", "Q2", "Q3", "Q4"],
+        countSuffix: (n) => `(${n})`,
+    },
+};
+
+const PNL_TYPES = ["income", "income_other", "expense", "expense_depreciation", "expense_direct_cost"];
+
+export class ReportView extends Component {
+    static template = "20_500_reports_dashboard.ReportView";
+    static components = { RecordSelector, DateTimeInput, Dropdown, DropdownItem };
+    props = useProps({ def: t.object(), section: t.object(), lang: t.string(), onBack: t.function() });
+
+    setup() {
+        this.orm = useService("orm");
+        this.action = useService("action");
+        this.isArabic = this.props.lang === "ar";
+        this.t = TEXTS[this.isArabic ? "ar" : "en"];
+        this.fieldsCache = {};
+        const d = this.def;
+        const preset = d.period || (this.dateMode === "upto" ? "today" : "this_year");
+        const range = this.presetRange(preset);
+        this.state = proxy({
+            preset,
+            from: range.from, to: range.to,
+            partnerId: false, productId: false,
+            groupby: d.groupby || (d.kind === "analysis" && d.groupbys ? d.groupbys[0].key : (d.kind === "docs" ? "" : false)),
+            sub: "", compare: false, search: "",
+            loading: true, error: false, table: null,
+            manual: { c14: 0, c15: 0 },
+            exporting: false,
+        });
+        for (const name of ["fmtCell", "cellValue", "toggle", "onPreset", "setDate", "setPartner", "setProduct", "onGroupby", "onSub", "onCompare", "onSearch", "reload", "exportExcel", "exportPdf", "onManual", "expandAll", "label", "periodText", "isNum"]) {
+            this[name] = this[name].bind(this);
+        }
+        onWillStart(() => this.reload());
+    }
+
+    get def() {
+        return this.props.def;
+    }
+    get dateMode() {
+        return this.def.dateMode || "range";
+    }
+    label(l) {
+        return l ? l[this.isArabic ? "ar" : "en"] : "";
+    }
+    get companyId() {
+        return user.activeCompany.id;
+    }
+    get today() {
+        return DateTime.local().startOf("day");
+    }
+
+    // ---------------------------------------------------------------- periods
+    presetRange(preset) {
+        const today = this.today;
+        const iso = (d) => d.toISODate();
+        const qStart = (d) => d.set({ month: 3 * Math.floor((d.month - 1) / 3) + 1 }).startOf("month");
+        if (this.dateMode === "upto") {
+            const to = {
+                today, last_month: today.minus({ months: 1 }).endOf("month"),
+                last_quarter: qStart(today).minus({ days: 1 }), last_year: today.minus({ years: 1 }).endOf("year"),
+            }[preset] || today;
+            return { from: false, to: iso(to.startOf("day")) };
+        }
+        let from, to;
+        switch (preset) {
+            case "today": from = to = today; break;
+            case "last_month": from = today.minus({ months: 1 }).startOf("month"); to = from.endOf("month"); break;
+            case "this_quarter": from = qStart(today); to = from.plus({ months: 2 }).endOf("month"); break;
+            case "last_quarter": from = qStart(today).minus({ months: 3 }); to = from.plus({ months: 2 }).endOf("month"); break;
+            case "this_year": from = today.startOf("year"); to = today.endOf("year"); break;
+            case "last_year": from = today.minus({ years: 1 }).startOf("year"); to = from.endOf("year"); break;
+            default: from = today.startOf("month"); to = today.endOf("month");
+        }
+        return { from: iso(from.startOf("day")), to: iso(to.startOf("day")) };
+    }
+    get presetOptions() {
+        const p = this.dateMode === "upto" ? this.t.uptoPresets : this.t.presets;
+        return Object.entries(p).filter(([k]) => this.dateMode === "upto" || k !== "today").map(([key, label]) => ({ key, label }));
+    }
+    get fromDate() {
+        return this.state.from ? DateTime.fromISO(this.state.from) : false;
+    }
+    get toDate() {
+        return DateTime.fromISO(this.state.to);
+    }
+    /** Previous period of the same length (comparison) */
+    get previousRange() {
+        const from = this.fromDate;
+        const to = this.toDate;
+        if (from.day === 1 && to.plus({ days: 1 }).day === 1) {
+            const months = Math.round(to.plus({ days: 1 }).diff(from, "months").months);
+            const pFrom = from.minus({ months });
+            return { from: pFrom.toISODate(), to: from.minus({ days: 1 }).toISODate() };
+        }
+        const days = Math.round(to.diff(from, "days").days) + 1;
+        return { from: from.minus({ days }).toISODate(), to: from.minus({ days: 1 }).toISODate() };
+    }
+    /** First day of the fiscal year containing a date */
+    fiscalYearStart(isoDate) {
+        const d = DateTime.fromISO(isoDate);
+        const lastMonth = Number(this.companyInfo.fiscalyear_last_month || 12);
+        const lastDay = Number(this.companyInfo.fiscalyear_last_day || 31);
+        let end = DateTime.fromObject({ year: d.year, month: lastMonth, day: 1 }).endOf("month");
+        end = end.set({ day: Math.min(lastDay, end.day) }).startOf("day");
+        if (end < d) {
+            end = end.plus({ years: 1 });
+        }
+        return end.minus({ years: 1 }).plus({ days: 1 }).toISODate();
+    }
+    periodText() {
+        const f = (iso) => (iso ? DateTime.fromISO(iso).toFormat("dd/MM/yyyy") : "");
+        if (this.dateMode === "none") {
+            return "";
+        }
+        // isolated (LRI … PDI): dates keep their order inside Arabic text
+        if (this.dateMode === "upto") {
+            return `${this.t.asOf} \u2066${f(this.state.to)}\u2069`;
+        }
+        return `\u2066${f(this.state.from)} – ${f(this.state.to)}\u2069`;
+    }
+
+    // ---------------------------------------------------------------- filters
+    onPreset(ev) {
+        this.state.preset = ev.target.value;
+        if (ev.target.value !== "custom") {
+            Object.assign(this.state, this.presetRange(ev.target.value));
+            this.reload();
+        }
+    }
+    setDate(which, value) {
+        if (!value) {
+            return;
+        }
+        this.state[which] = value.toISODate();
+        this.state.preset = "custom";
+        this.reload();
+    }
+    setPartner(id) {
+        this.state.partnerId = id || false;
+        this.reload();
+    }
+    setProduct(id) {
+        this.state.productId = id || false;
+        this.reload();
+    }
+    onGroupby(ev) {
+        this.state.groupby = ev.target.value;
+        if (this.state.sub === ev.target.value) {
+            this.state.sub = "";
+        }
+        this.reload();
+    }
+    onSub(ev) {
+        this.state.sub = ev.target.value;
+        this.reload();
+    }
+    onCompare(ev) {
+        this.state.compare = ev.target.checked;
+        this.reload();
+    }
+    onSearch(ev) {
+        this.state.search = ev.target.value;
+    }
+    onManual(key, ev) {
+        const v = parseFloat(String(ev.target.value).replace(/,/g, ""));
+        this.state.manual[key] = isNaN(v) ? 0 : v;
+    }
+    get groupbyOptions() {
+        return (this.def.groupbys || []).map((g) => ({ key: g.key, label: this.label(g.label) }));
+    }
+    get canCompare() {
+        return ["analysis", "pnl"].includes(this.def.kind) && this.dateMode === "range";
+    }
+
+    // ---------------------------------------------------------------- data helpers
+    async fieldsOf(model) {
+        if (!this.fieldsCache[model]) {
+            this.fieldsCache[model] = await this.orm.call(model, "fields_get", [], { attributes: ["type", "selection", "relation", "string", "store"] });
+        }
+        return this.fieldsCache[model];
+    }
+    dt(iso, end) {
+        const d = DateTime.fromISO(iso);
+        return (end ? d.endOf("day") : d.startOf("day")).toUTC().toFormat("yyyy-MM-dd HH:mm:ss");
+    }
+    dateDomain(field, datetime, range) {
+        const r = range || { from: this.state.from, to: this.state.to };
+        const v = (iso, end) => (datetime ? this.dt(iso, end) : iso);
+        if (this.dateMode === "none" || !field) {
+            return [];
+        }
+        if (this.dateMode === "upto") {
+            return [[field, "<=", v(r.to, true)]];
+        }
+        return [[field, ">=", v(r.from, false)], [field, "<=", v(r.to, true)]];
+    }
+    /** Fixed domain + company + period + partner / product filters */
+    async baseDomain(model, range) {
+        const d = this.def;
+        const fields = await this.fieldsOf(model);
+        const domain = [...(d.domain || [])];
+        if (fields.company_id) {
+            domain.push(["company_id", "=", this.companyId]);
+        }
+        domain.push(...this.dateDomain(d.dateField, d.datetime, range));
+        if (d.partner && this.state.partnerId && fields[d.partner]) {
+            domain.push([d.partner, "child_of", this.state.partnerId]);
+        }
+        if (d.product && this.state.productId && fields[d.product]) {
+            domain.push([d.product, "=", this.state.productId]);
+        }
+        return domain;
+    }
+    groupLabel(g, gb, fields) {
+        const [fname, interval] = gb.split(":");
+        const value = g[gb];
+        if (interval) {
+            const range = g.__range && g.__range[gb];
+            if (!range || !range.from) {
+                return { label: this.t.undefined, key: "none", sort: "" };
+            }
+            const d = DateTime.fromISO(range.from.slice(0, 10));
+            const label = interval === "month" ? `${this.t.months[d.month - 1]} ${d.year}`
+                : interval === "quarter" ? `${this.t.quarters[Math.ceil(d.month / 3) - 1]} ${d.year}`
+                : interval === "year" ? String(d.year) : d.toFormat("dd/MM/yyyy");
+            return { label, key: range.from, sort: range.from };
+        }
+        const f = fields[fname] || {};
+        if (Array.isArray(value)) {
+            return { label: value[1], key: String(value[0]), id: value[0], sort: value[1] };
+        }
+        if (value === false || value === null || value === undefined) {
+            return { label: this.t.undefined, key: "false", sort: "￿" };
+        }
+        if (f.type === "selection") {
+            const opt = (f.selection || []).find((s) => s[0] === value);
+            return { label: opt ? opt[1] : String(value), key: String(value), sort: opt ? opt[1] : String(value) };
+        }
+        return { label: String(value), key: String(value), sort: String(value) };
+    }
+    selLabel(fields, fname, value) {
+        const opt = ((fields[fname] || {}).selection || []).find((s) => s[0] === value);
+        return opt ? opt[1] : value || "";
+    }
+
+    // ---------------------------------------------------------------- navigation
+    openRecord(model, id) {
+        if (!model || !id) {
+            return;
+        }
+        this.action.doAction({ type: "ir.actions.act_window", res_model: model, res_id: id, views: [[false, "form"]], target: "current" });
+    }
+    openList(model, domain, name) {
+        this.action.doAction({
+            type: "ir.actions.act_window", name: name || this.label(this.def.name), res_model: model,
+            views: [[false, "list"], [false, "form"]], domain, target: "current", context: { create: false },
+        });
+    }
+
+    // ---------------------------------------------------------------- loading
+    async reload() {
+        this.state.loading = true;
+        this.state.error = false;
+        try {
+            if (!this.companyInfo) {
+                const [c] = await this.orm.read("res.company", [this.companyId], ["fiscalyear_last_month", "fiscalyear_last_day"]);
+                this.companyInfo = c || {};
+            }
+            if (this.def.requiresFields && this.def.model) {
+                const fields = await this.fieldsOf(this.def.model);
+                if (this.def.requiresFields.some((f) => !fields[f])) {
+                    this.state.error = this.t.unavailable;
+                    this.state.table = null;
+                    return;
+                }
+            }
+            this.state.table = await this[`build_${this.def.kind}`]();
+        } catch (e) {
+            this.state.error = (e && e.data && e.data.message) || (e && e.message) || String(e);
+            this.state.table = null;
+        } finally {
+            this.state.loading = false;
+        }
+    }
+
+    // ---------------------------------------------------------------- display
+    get visibleRows() {
+        const out = [];
+        const table = this.state.table;
+        if (!table) {
+            return out;
+        }
+        const q = this.state.search.trim().toLowerCase();
+        const match = (row) => !q || row.cells.some((c) => typeof c !== "function" && c !== null && typeof c !== "object" && String(c).toLowerCase().includes(q))
+            || (row.children || []).some(match);
+        const walk = (rows) => {
+            for (const row of rows) {
+                if (!match(row)) {
+                    continue;
+                }
+                out.push(row);
+                if (row.expanded && row.children) {
+                    walk(row.children);
+                }
+            }
+        };
+        walk(table.rows);
+        return out;
+    }
+    get hasExpandable() {
+        return this.state.table && this.state.table.rows.some((r) => r.loader || (r.children && r.children.length));
+    }
+    async toggle(row) {
+        if (row.expanded) {
+            row.expanded = false;
+            return;
+        }
+        if (!row.children && row.loader) {
+            row.loading = true;
+            try {
+                row.children = await row.loader();
+            } finally {
+                row.loading = false;
+            }
+        }
+        row.expanded = true;
+    }
+    async expandAll(open) {
+        const rows = this.state.table ? this.state.table.rows : [];
+        if (!open) {
+            const close = (list) => list.forEach((r) => {
+                r.expanded = false;
+                close(r.children || []);
+            });
+            close(rows);
+            return;
+        }
+        await Promise.all(rows.filter((r) => !r.expanded && (r.loader || (r.children && r.children.length))).map((r) => this.toggle(r)));
+    }
+    cellValue(row, i) {
+        const c = row.cells[i];
+        if (typeof c === "function") {
+            return c();
+        }
+        if (c && typeof c === "object" && c.input) {
+            return this.state.manual[c.input];
+        }
+        return c;
+    }
+    fmtCell(type, value) {
+        return formatCell(type, value);
+    }
+    isNum(type) {
+        return NUM_TYPES.has(type);
+    }
+
+    // ---------------------------------------------------------------- export
+    /** Visible rows with their values (functions computed, typed numbers) for the exports */
+    exportData() {
+        const table = this.state.table;
+        return {
+            columns: table.columns,
+            rows: this.visibleRows.map((row) => ({ level: row.level, bold: row.bold, cls: row.cls, values: table.columns.map((c, i) => this.cellValue(row, i)) })),
+            totals: table.totals,
+        };
+    }
+    async exportSubtitle() {
+        const parts = [this.label(this.props.section.name)];
+        if (this.periodText()) {
+            parts.push(this.periodText());
+        }
+        for (const [id, model, label] of [[this.state.partnerId, "res.partner", this.def.partnerLabel ? this.label(this.def.partnerLabel) : this.t.partner], [this.state.productId, "product.product", this.t.product]]) {
+            if (id) {
+                const [rec] = await this.orm.read(model, [id], ["display_name"]);
+                parts.push(`${label} ${rec ? rec.display_name : id}`);
+            }
+        }
+        parts.push(`${this.t.printed} ${DateTime.local().toFormat("dd/MM/yyyy HH:mm")}`);
+        return parts;
+    }
+    async exportExcel() {
+        if (this.state.table) {
+            exportTableExcel(this.exportData(), this.label(this.def.name), (await this.exportSubtitle()).join(" | ").replace(/[\u2066\u2069]/g, ""), this.t.total);
+        }
+    }
+    async exportPdf(orientation) {
+        if (!this.state.table || this.state.exporting) {
+            return;
+        }
+        this.state.exporting = true;
+        try {
+            await exportTablePdf(this.orm, this.action, this.exportData(), this.label(this.def.name), await this.exportSubtitle(), this.isArabic, this.t.total, orientation);
+        } finally {
+            this.state.exporting = false;
+        }
+    }
+
+    // ================================================================ kinds
+    // ---------------------------------------------------------------- documents
+    async build_docs() {
+        const d = this.def;
+        const fields = await this.fieldsOf(d.model);
+        const cols = d.columns.filter((c) => (c.related ? fields[c.related[0]] : fields[c.field]));
+        const gb = this.state.groupby || "";
+        const [gbField] = gb.split(":");
+        const names = new Set(["id"]);
+        cols.forEach((c) => names.add(c.related ? c.related[0] : c.field));
+        if (gbField && fields[gbField]) {
+            names.add(gbField);
+        }
+        if (d.openField) {
+            names.add(d.openField);
+        }
+        const domain = await this.baseDomain(d.model);
+        if (d.overdue) {
+            domain.push(["invoice_date_due", "<", this.state.to]);
+        }
+        const recs = await this.orm.searchRead(d.model, domain, [...names], { order: d.order, limit: LIMIT });
+        // related values (e.g. VAT number of the partner)
+        const related = {};
+        for (const c of cols.filter((c) => c.related)) {
+            const [f, model, rf] = c.related;
+            const ids = [...new Set(recs.map((r) => r[f] && r[f][0]).filter(Boolean))];
+            const vals = ids.length ? await this.orm.read(model, ids, [rf]) : [];
+            related[f + "." + rf] = Object.fromEntries(vals.map((v) => [v.id, v[rf]]));
+        }
+        const openModel = d.openField ? fields[d.openField].relation : d.model;
+        const value = (c, r) => {
+            if (c.related) {
+                const [f, , rf] = c.related;
+                return (r[f] && related[f + "." + rf][r[f][0]]) || "";
+            }
+            const v = r[c.field];
+            if (c.type === "m2o") {
+                return v ? v[1] : "";
+            }
+            if (c.type === "sel") {
+                return this.selLabel(fields, c.field, v);
+            }
+            if (this.isNum(c.type)) {
+                return c.abs ? Math.abs(v || 0) : v || 0;
+            }
+            return v || "";
+        };
+        const columns = cols.map((c) => ({ label: this.label(c.label), type: c.type === "m2o" || c.type === "sel" ? "text" : c.type }));
+        const recRow = (r, level) => ({
+            id: `r${r.id}`, level, cells: cols.map((c) => value(c, r)),
+            open: () => this.openRecord(openModel, d.openField ? r[d.openField] && r[d.openField][0] : r.id),
+        });
+        const sum = (rows) => columns.map((c, i) => (this.isNum(c.type) && c.type !== "pct" ? round2(rows.reduce((a, r) => a + (Number(r.cells[i]) || 0), 0)) : ""));
+        let rows;
+        if (gbField && fields[gbField]) {
+            const groups = new Map();
+            const interval = gb.split(":")[1];
+            for (const r of recs) {
+                let key;
+                let lbl;
+                let sort;
+                const v = r[gbField];
+                if (interval && v) {
+                    const dd = DateTime.fromISO(String(v).replace(" ", "T"), { zone: String(v).length > 10 ? "utc" : "local" }).toLocal();
+                    key = sort = `${dd.year}-${String(dd.month).padStart(2, "0")}`;
+                    lbl = `${this.t.months[dd.month - 1]} ${dd.year}`;
+                } else {
+                    const g = this.groupLabel({ [gbField]: v }, gbField, fields);
+                    key = g.key;
+                    lbl = g.label;
+                    sort = g.sort;
+                }
+                if (!groups.has(key)) {
+                    groups.set(key, { key, label: lbl, sort, recs: [] });
+                }
+                groups.get(key).recs.push(r);
+            }
+            const list = [...groups.values()].sort((a, b) => (interval ? b.sort.localeCompare(a.sort) : a.sort.localeCompare(b.sort, undefined, { numeric: true })));
+            rows = list.map((g) => {
+                const children = g.recs.map((r) => recRow(r, 1));
+                const cells = sum(children);
+                cells[0] = `${g.label} ${this.t.countSuffix(g.recs.length)}`;
+                return { id: `g${g.key}`, level: 0, bold: true, cls: "o_odo20_rv_group", cells, children, expanded: false };
+            });
+        } else {
+            rows = recs.map((r) => recRow(r, 0));
+        }
+        const totals = sum(rows.length && rows[0].children ? rows : rows);
+        totals[0] = `${this.t.total} ${this.t.countSuffix(recs.length)}`;
+        return { columns, rows, totals, note: recs.length >= LIMIT ? this.t.limit(LIMIT) : "" };
+    }
+
+    // ---------------------------------------------------------------- analysis (read_group)
+    async groupRows(model, domain, gb, measures, level) {
+        const fields = await this.fieldsOf(model);
+        const res = await readGroup(this.orm, model, domain, measures.map((m) => `${m.field}:sum`), [gb], { lazy: false });
+        return res.map((g) => {
+            const info = this.groupLabel(g, gb, fields);
+            return { info, values: measures.map((m) => round2((g[m.field] || 0) * (m.sign || 1))), domain: g.__domain || domain, level };
+        });
+    }
+    async build_analysis() {
+        const d = this.def;
+        const fields = await this.fieldsOf(d.model);
+        const measures = d.measures.filter((m) => fields[m.field]);
+        const gb = this.state.groupby;
+        const sub = this.state.sub && this.state.sub !== gb ? this.state.sub : "";
+        const domain = await this.baseDomain(d.model);
+        const isDate = gb.includes(":");
+        const main = measures.findIndex((m) => m.type === "num");
+        const mainIndex = main >= 0 ? main : 0;
+        let groups = await this.groupRows(d.model, domain, gb, measures, 0);
+        if (!d.noSort && !isDate) {
+            groups.sort((a, b) => Math.abs(b.values[mainIndex]) - Math.abs(a.values[mainIndex]));
+        } else {
+            groups.sort((a, b) => String(a.info.sort).localeCompare(String(b.info.sort), undefined, { numeric: true }));
+        }
+        const compare = this.state.compare && this.canCompare;
+        let prev = {};
+        if (compare) {
+            const pDomain = await this.baseDomain(d.model, this.previousRange);
+            const pGroups = await this.groupRows(d.model, pDomain, gb, measures, 0);
+            if (isDate) {
+                // dates: each period is compared with the same period of the previous range (shifted by its length)
+                const pr = this.previousRange;
+                const months = Math.round(this.fromDate.diff(DateTime.fromISO(pr.from), "months").months);
+                const days = Math.round(this.fromDate.diff(DateTime.fromISO(pr.from), "days").days);
+                const byDay = gb.endsWith(":day") || gb.endsWith(":week");
+                prev = {};
+                for (const pg of pGroups) {
+                    if (pg.info.sort) {
+                        const d = DateTime.fromISO(String(pg.info.sort).slice(0, 10)).plus(byDay ? { days } : { months });
+                        const cur = groups.find((g) => String(g.info.sort).slice(0, 10) === d.toISODate());
+                        if (cur) {
+                            prev[cur.info.key] = pg.values[mainIndex];
+                        }
+                    }
+                }
+            } else {
+                prev = Object.fromEntries(pGroups.map((g) => [g.info.key, g.values[mainIndex]]));
+            }
+        }
+        const columns = [{ label: this.groupbyOptions.find((o) => o.key === gb)?.label || "", type: "text" },
+            ...measures.map((m) => ({ label: this.label(m.label), type: m.type }))];
+        if (compare) {
+            columns.push({ label: `${this.t.previous} (${this.label(measures[mainIndex].label)})`, type: "num" }, { label: this.t.change, type: "pct" });
+        }
+        const change = (cur, old) => (old ? round2(((cur - old) / Math.abs(old)) * 100) : "");
+        const makeRow = (g, children, parentId = "") => {
+            const cells = [g.info.label, ...g.values];
+            if (compare) {
+                const old = g.level === 0 ? prev[g.info.key] || 0 : "";
+                cells.push(old, g.level === 0 ? change(g.values[mainIndex], old) : "");
+            }
+            const row = {
+                id: `${parentId}/${g.info.key}`, level: g.level, cells,
+                open: () => this.openList(d.model, g.domain, `${this.label(d.name)} — ${g.info.label}`),
+            };
+            if (children) {
+                row.loader = async () => {
+                    const subGroups = await this.groupRows(d.model, g.domain, sub, measures, 1);
+                    subGroups.sort((a, b) => (sub.includes(":") ? String(a.info.sort).localeCompare(String(b.info.sort)) : Math.abs(b.values[mainIndex]) - Math.abs(a.values[mainIndex])));
+                    return subGroups.map((sg) => makeRow(sg, false, row.id));
+                };
+            }
+            return row;
+        };
+        const rows = groups.map((g) => makeRow(g, !!sub));
+        const totals = [this.t.total, ...measures.map((m, i) => round2(groups.reduce((a, g) => a + g.values[i], 0)))];
+        if (compare) {
+            const oldTotal = round2(Object.values(prev).reduce((a, v) => a + v, 0));
+            totals.push(oldTotal, change(totals[mainIndex + 1], oldTotal));
+        }
+        return { columns, rows, totals };
+    }
+
+    // ---------------------------------------------------------------- ZATCA VAT return
+    async build_zatca() {
+        const tagInfo = await loadVatTags(this.orm);
+        this.tagInfo = tagInfo;
+        if (!Object.keys(tagInfo).length) {
+            return { columns: [], rows: [], totals: null, note: this.t.zatca.noTags };
+        }
+        const data = {};
+        const domain = [["company_id", "=", this.companyId], ...this.dateDomain("date", false)];
+        await readVat(this.orm, tagInfo, domain, [], (g, line, key, value) => {
+            const l = (data[line] = data[line] || { base: 0, baseR: 0, tax: 0, taxR: 0 });
+            l[key] += value;
+        });
+        const line = (n) => {
+            const l = data[n] || { base: 0, baseR: 0, tax: 0, taxR: 0 };
+            return { amount: round2(l.base), adjust: round2(l.baseR), vat: round2(l.tax + l.taxR) };
+        };
+        const sumLines = (ns) => ns.map(line).reduce((a, l) => ({ amount: a.amount + l.amount, adjust: a.adjust + l.adjust, vat: a.vat + l.vat }), { amount: 0, adjust: 0, vat: 0 });
+        const t = this.t.zatca;
+        const name = (n) => `${n}. ${ZATCA_LINES[n][this.isArabic ? 0 : 1]}`;
+        const drill = (ns, column, n) => () => this.openZatca(ns, column, name(n));
+        const rows = [];
+        const add = (n, l, ns, opts = {}) => rows.push({
+            id: `z${n}`, level: 0, bold: !!opts.bold, cls: opts.cls || "",
+            cells: [name(n), round2(l.amount), round2(l.adjust), round2(l.vat)],
+            cellOpen: ns ? [null, drill(ns, "amount", n), drill(ns, "adjust", n), drill(ns, "vat", n)] : null,
+        });
+        SALES.forEach((n) => add(n, line(n), [n]));
+        const sales = sumLines(SALES);
+        add(6, sales, SALES, { bold: true, cls: "o_odo20_rv_subtotal" });
+        PURCHASES.forEach((n) => add(n, line(n), [n]));
+        const purchases = sumLines(PURCHASES);
+        add(12, purchases, PURCHASES, { bold: true, cls: "o_odo20_rv_subtotal" });
+        const due = round2(sales.vat - purchases.vat);
+        rows.push({ id: "z13", level: 0, bold: true, cls: "o_odo20_rv_subtotal", cells: [name(13), "", "", due] });
+        rows.push({ id: "z14", level: 0, cells: [name(14), "", "", { input: "c14" }] });
+        rows.push({ id: "z15", level: 0, cells: [name(15), "", "", { input: "c15" }] });
+        rows.push({ id: "z16", level: 0, bold: true, cls: "o_odo20_rv_total", cells: [name(16), "", "", () => round2(due + (this.state.manual.c14 || 0) - (this.state.manual.c15 || 0))] });
+        return { columns: [{ label: t.line, type: "text" }, { label: t.amount, type: "num" }, { label: t.adjust, type: "num" }, { label: t.vat, type: "num" }], rows, totals: null, note: t.manual };
+    }
+    openZatca(lines, column, label) {
+        const kind = column === "vat" ? "tax" : "base";
+        const tagIds = Object.entries(this.tagInfo || {}).filter(([, i]) => lines.includes(i.line) && i.kind === kind).map(([id]) => Number(id));
+        const domain = [["company_id", "=", this.companyId], ["parent_state", "=", "posted"], ...this.dateDomain("date", false), ["tax_tag_ids", "in", tagIds]];
+        if (column === "amount") {
+            domain.push(["move_id.move_type", "not in", REFUND_TYPES]);
+        } else if (column === "adjust") {
+            domain.push(["move_id.move_type", "in", REFUND_TYPES]);
+        }
+        this.openList("account.move.line", domain, label);
+    }
+
+    // ---------------------------------------------------------------- journal items: balances and lines
+    amlBase(accountTypes, extraDomain) {
+        const domain = [["company_id", "=", this.companyId], ["parent_state", "=", "posted"], ...(extraDomain || [])];
+        if (accountTypes) {
+            domain.push(["account_id.account_type", "in", accountTypes]);
+        }
+        if (this.state.partnerId && this.def.partner) {
+            domain.push(["partner_id", "child_of", this.state.partnerId]);
+        }
+        return domain;
+    }
+    /** Opening domain: before the period; accounts not carried forward (P&L) from the start of the fiscal year */
+    openingDomain() {
+        const fy = this.fiscalYearStart(this.state.from);
+        return ["&", ["date", "<", this.state.from], "|", ["account_id.include_initial_balance", "=", true], ["date", ">=", fy]];
+    }
+    /** Journal items of one group with a running balance */
+    async ledgerLines(domain, opening, sign, level, groupField, withDue) {
+        const lines = await this.orm.searchRead("account.move.line", [...domain, ["date", ">=", this.state.from], ["date", "<=", this.state.to]],
+            ["date", "move_name", "name", "ref", "partner_id", "account_id", "debit", "credit", "balance", "move_id", "date_maturity"],
+            { order: "date, move_name, id", limit: LINES_LIMIT });
+        let run = opening;
+        return lines.map((l) => {
+            run = round2(run + l.balance * sign);
+            const other = groupField === "partner_id" ? l.account_id : l.partner_id;
+            const text = [l.move_name, l.name && l.name !== l.move_name ? l.name : l.ref].filter(Boolean).join(" — ");
+            return {
+                id: `l${l.id}`, level, cells: [text, l.date, other ? other[1] : "", withDue ? l.date_maturity || "" : "", l.debit, l.credit, run],
+                open: () => this.openRecord("account.move", l.move_id && l.move_id[0]),
+            };
+        });
+    }
+    async build_ledger(def) {
+        const d = def || this.def;
+        const g = d.groupField || "account_id";
+        const sign = d.invert ? -1 : 1;
+        const base = this.amlBase(d.accountTypes, d.amlDomain);
+        const fields = await this.fieldsOf("account.move.line");
+        const [opening, period] = await Promise.all([
+            readGroup(this.orm, "account.move.line", [...base, ...this.openingDomain()], ["balance:sum"], [g], { lazy: false }),
+            readGroup(this.orm, "account.move.line", [...base, ["date", ">=", this.state.from], ["date", "<=", this.state.to]], ["debit:sum", "credit:sum", "balance:sum"], [g], { lazy: false }),
+        ]);
+        const map = new Map();
+        const get = (grp) => {
+            const info = this.groupLabel(grp, g, fields);
+            if (!map.has(info.key)) {
+                map.set(info.key, { info, id: grp[g] ? grp[g][0] : false, opening: 0, debit: 0, credit: 0, balance: 0 });
+            }
+            return map.get(info.key);
+        };
+        opening.forEach((grp) => (get(grp).opening += grp.balance || 0));
+        period.forEach((grp) => {
+            const e = get(grp);
+            e.debit += grp.debit || 0;
+            e.credit += grp.credit || 0;
+            e.balance += grp.balance || 0;
+        });
+        const entries = [...map.values()].filter((e) => round2(e.opening) || round2(e.debit) || round2(e.credit))
+            .sort((a, b) => String(a.info.sort).localeCompare(String(b.info.sort), undefined, { numeric: true }));
+        const rows = entries.map((e) => {
+            const open = round2(e.opening * sign);
+            return {
+                id: `a${e.info.key}`, level: 0, bold: true, cls: "o_odo20_rv_group",
+                cells: [e.info.label, "", "", open, round2(e.debit), round2(e.credit), round2(open + e.balance * sign)],
+                loader: () => this.ledgerLines([...base, [g, "=", e.id]], open, sign, 1, g),
+            };
+        });
+        const sum = (i) => round2(rows.reduce((a, r) => a + r.cells[i], 0));
+        const t = this.t;
+        return {
+            columns: [
+                { label: g === "partner_id" ? t.partner : t.account, type: "text" }, { label: t.date, type: "date" },
+                { label: g === "partner_id" ? t.account : t.partner, type: "text" }, { label: t.opening, type: "num" },
+                { label: t.debit, type: "num" }, { label: t.credit, type: "num" }, { label: t.balance, type: "num" },
+            ],
+            rows, totals: [t.total, "", "", sum(3), sum(4), sum(5), sum(6)],
+        };
+    }
+
+    // ---------------------------------------------------------------- customer / vendor statement
+    async build_statement() {
+        const d = this.def;
+        if (!this.state.partnerId) {
+            const ledger = await this.build_ledger({ ...d, groupField: "partner_id", accountTypes: [d.accountType], invert: d.accountType === "liability_payable" });
+            ledger.columns[0].label = this.label(d.partnerLabel);
+            return ledger;
+        }
+        const sign = d.accountType === "liability_payable" ? -1 : 1;
+        const base = this.amlBase([d.accountType]);
+        const [op] = await readGroup(this.orm, "account.move.line", [...base, ["date", "<", this.state.from]], ["balance:sum"], [], { lazy: false });
+        const opening = round2(((op && op.balance) || 0) * sign);
+        const lines = await this.ledgerLines(base, opening, sign, 0, "partner_id", true);
+        const t = this.t;
+        const rows = [{ id: "opening", level: 0, bold: true, cls: "o_odo20_rv_group", cells: [t.opening, this.state.from, "", "", "", "", opening] }, ...lines];
+        const debit = round2(lines.reduce((a, r) => a + r.cells[4], 0));
+        const credit = round2(lines.reduce((a, r) => a + r.cells[5], 0));
+        const closing = lines.length ? lines[lines.length - 1].cells[6] : opening;
+        return {
+            columns: [{ label: t.document, type: "text" }, { label: t.date, type: "date" }, { label: t.account, type: "text" }, { label: t.due, type: "date" },
+                { label: t.debit, type: "num" }, { label: t.credit, type: "num" }, { label: t.balance, type: "num" }],
+            rows, totals: [t.closing, "", "", "", debit, credit, closing],
+        };
+    }
+
+    // ---------------------------------------------------------------- aged receivables / payables
+    async build_aged() {
+        const d = this.def;
+        const sign = d.accountType === "liability_payable" ? -1 : 1;
+        const asOf = this.toDate;
+        const domain = [...this.amlBase([d.accountType]), ["amount_residual", "!=", 0], ["date", "<=", this.state.to]];
+        const lines = await this.orm.searchRead("account.move.line", domain,
+            ["partner_id", "move_name", "date", "date_maturity", "amount_residual", "move_id"], { order: "date, id", limit: LIMIT });
+        const bucket = (l) => {
+            const due = DateTime.fromISO(l.date_maturity || l.date);
+            const days = Math.floor(asOf.diff(due, "days").days);
+            return days <= 0 ? 0 : days <= 30 ? 1 : days <= 60 ? 2 : days <= 90 ? 3 : days <= 120 ? 4 : 5;
+        };
+        const partners = new Map();
+        for (const l of lines) {
+            const key = l.partner_id ? l.partner_id[0] : 0;
+            if (!partners.has(key)) {
+                partners.set(key, { label: l.partner_id ? l.partner_id[1] : this.t.undefined, lines: [] });
+            }
+            const cells = [`${l.move_name}`, l.date, l.date_maturity || l.date, 0, 0, 0, 0, 0, 0, 0];
+            const amount = round2(l.amount_residual * sign);
+            cells[3 + bucket(l)] = amount;
+            cells[9] = amount;
+            partners.get(key).lines.push({ id: `l${l.id}`, level: 1, cells: cells.map((c, i) => (i >= 3 && c === 0 ? "" : c)), open: () => this.openRecord("account.move", l.move_id[0]) });
+        }
+        const rows = [...partners.values()].sort((a, b) => a.label.localeCompare(b.label)).map((p, idx) => {
+            const cells = [p.label, "", ""];
+            for (let i = 3; i < 10; i++) {
+                cells.push(round2(p.lines.reduce((a, r) => a + (Number(r.cells[i]) || 0), 0)));
+            }
+            return { id: `p${idx}`, level: 0, bold: true, cls: "o_odo20_rv_group", cells, children: p.lines, expanded: false };
+        });
+        const totals = [this.t.total, "", ""];
+        for (let i = 3; i < 10; i++) {
+            totals.push(round2(rows.reduce((a, r) => a + r.cells[i], 0)));
+        }
+        const t = this.t;
+        return {
+            columns: [{ label: this.label(d.partnerLabel), type: "text" }, { label: t.date, type: "date" }, { label: t.due, type: "date" },
+                ...t.aged.map((a) => ({ label: a, type: "num" })), { label: t.total, type: "num" }],
+            rows, totals, note: t.agedNote,
+        };
+    }
+
+    // ---------------------------------------------------------------- collections by salesperson
+    async build_collections() {
+        const domain = [["company_id", "=", this.companyId], ["max_date", ">=", this.state.from], ["max_date", "<=", this.state.to],
+            ["debit_move_id.move_id.move_type", "=", "out_invoice"], ["credit_move_id.move_id.origin_payment_id", "!=", false]];
+        if (this.state.partnerId) {
+            domain.push(["debit_move_id.partner_id", "child_of", this.state.partnerId]);
+        }
+        const partials = await this.orm.searchRead("account.partial.reconcile", domain, ["amount", "max_date", "debit_move_id", "credit_move_id"], { order: "max_date, id", limit: LIMIT });
+        const amlIds = [...new Set(partials.flatMap((p) => [p.debit_move_id[0], p.credit_move_id[0]]))];
+        const amls = amlIds.length ? await this.orm.read("account.move.line", amlIds, ["move_id", "partner_id"]) : [];
+        const amlMap = Object.fromEntries(amls.map((a) => [a.id, a]));
+        const invIds = [...new Set(partials.map((p) => amlMap[p.debit_move_id[0]].move_id[0]))];
+        const invs = invIds.length ? await this.orm.read("account.move", invIds, ["name", "invoice_user_id", "partner_id"]) : [];
+        const invMap = Object.fromEntries(invs.map((i) => [i.id, i]));
+        const people = new Map();
+        for (const p of partials) {
+            const inv = invMap[amlMap[p.debit_move_id[0]].move_id[0]];
+            const pay = amlMap[p.credit_move_id[0]].move_id;
+            const key = inv.invoice_user_id ? inv.invoice_user_id[0] : 0;
+            if (!people.has(key)) {
+                people.set(key, { label: inv.invoice_user_id ? inv.invoice_user_id[1] : this.t.undefined, lines: [] });
+            }
+            people.get(key).lines.push({
+                id: `c${p.id}`, level: 1, cells: [inv.name, p.max_date, inv.partner_id ? inv.partner_id[1] : "", pay[1], round2(p.amount)],
+                cellOpen: [() => this.openRecord("account.move", inv.id), null, null, () => this.openRecord("account.move", pay[0]), null],
+            });
+        }
+        const t = this.t.collections;
+        const rows = [...people.values()].sort((a, b) => a.label.localeCompare(b.label)).map((p, i) => ({
+            id: `s${i}`, level: 0, bold: true, cls: "o_odo20_rv_group",
+            cells: [p.label, "", t.count(p.lines.length), "", round2(p.lines.reduce((a, l) => a + l.cells[4], 0))],
+            children: p.lines, expanded: false,
+        }));
+        return {
+            columns: [{ label: t.person, type: "text" }, { label: this.t.date, type: "date" }, { label: t.customer, type: "text" }, { label: t.payment, type: "text" }, { label: t.amount, type: "num" }],
+            rows, totals: [this.t.total, "", "", "", round2(rows.reduce((a, r) => a + r.cells[4], 0))],
+        };
+    }
+
+    // ---------------------------------------------------------------- trial balance
+    async build_trial() {
+        const base = this.amlBase(null);
+        const fy = this.fiscalYearStart(this.state.from);
+        const fields = await this.fieldsOf("account.move.line");
+        const [opening, period, undistributed] = await Promise.all([
+            readGroup(this.orm, "account.move.line", [...base, ...this.openingDomain()], ["balance:sum"], ["account_id"], { lazy: false }),
+            readGroup(this.orm, "account.move.line", [...base, ["date", ">=", this.state.from], ["date", "<=", this.state.to]], ["debit:sum", "credit:sum", "balance:sum"], ["account_id"], { lazy: false }),
+            readGroup(this.orm, "account.move.line", [...base, ["date", "<", fy], ["account_id.include_initial_balance", "=", false]], ["balance:sum"], [], { lazy: false }),
+        ]);
+        const map = new Map();
+        const get = (grp) => {
+            const info = this.groupLabel(grp, "account_id", fields);
+            if (!map.has(info.key)) {
+                map.set(info.key, { info, id: grp.account_id && grp.account_id[0], opening: 0, debit: 0, credit: 0, balance: 0 });
+            }
+            return map.get(info.key);
+        };
+        opening.forEach((g) => (get(g).opening += g.balance || 0));
+        period.forEach((g) => Object.assign(get(g), { debit: g.debit || 0, credit: g.credit || 0, balance: g.balance || 0 }));
+        const split = (v) => [v > 0 ? round2(v) : 0, v < 0 ? round2(-v) : 0];
+        const rows = [...map.values()].filter((e) => round2(e.opening) || round2(e.debit) || round2(e.credit))
+            .sort((a, b) => String(a.info.sort).localeCompare(String(b.info.sort), undefined, { numeric: true }))
+            .map((e) => ({
+                id: `t${e.info.key}`, level: 0,
+                cells: [e.info.label, ...split(e.opening), round2(e.debit), round2(e.credit), ...split(e.opening + e.balance)],
+                open: () => this.openList("account.move.line", [...base, ["account_id", "=", e.id], ["date", "<=", this.state.to]], e.info.label),
+            }));
+        const und = round2((undistributed[0] && undistributed[0].balance) || 0);
+        if (und) {
+            rows.push({ id: "und", level: 0, cls: "o_odo20_rv_muted", cells: [this.t.undistributed, ...split(und), 0, 0, ...split(und)] });
+        }
+        const t = this.t;
+        const totals = [t.total];
+        for (let i = 1; i <= 6; i++) {
+            totals.push(round2(rows.reduce((a, r) => a + r.cells[i], 0)));
+        }
+        return {
+            columns: [{ label: t.account, type: "text" }, { label: t.openingDebit, type: "num" }, { label: t.openingCredit, type: "num" },
+                { label: t.periodDebit, type: "num" }, { label: t.periodCredit, type: "num" }, { label: t.closingDebit, type: "num" }, { label: t.closingCredit, type: "num" }],
+            rows, totals,
+        };
+    }
+
+    // ---------------------------------------------------------------- profit and loss
+    async accountsByType() {
+        if (!this.accountTypes) {
+            const accounts = await this.orm.searchRead("account.account", [], ["account_type"], { context: { active_test: false } });
+            this.accountTypes = Object.fromEntries(accounts.map((a) => [a.id, a.account_type]));
+        }
+        return this.accountTypes;
+    }
+    async balancesByAccount(domain) {
+        const fields = await this.fieldsOf("account.move.line");
+        const groups = await readGroup(this.orm, "account.move.line", domain, ["balance:sum"], ["account_id"], { lazy: false });
+        return groups.map((g) => ({ id: g.account_id && g.account_id[0], info: this.groupLabel(g, "account_id", fields), balance: g.balance || 0, domain: g.__domain }));
+    }
+    async build_pnl() {
+        const types = await this.accountsByType();
+        const base = [...this.amlBase(PNL_TYPES)];
+        const cur = await this.balancesByAccount([...base, ["date", ">=", this.state.from], ["date", "<=", this.state.to]]);
+        const compare = this.state.compare;
+        let prev = {};
+        if (compare) {
+            const r = this.previousRange;
+            const p = await this.balancesByAccount([...base, ["date", ">=", r.from], ["date", "<=", r.to]]);
+            prev = Object.fromEntries(p.map((a) => [a.id, a.balance]));
+            p.filter((a) => !cur.some((c) => c.id === a.id)).forEach((a) => cur.push({ ...a, balance: 0 }));
+        }
+        const t = this.t.pnl;
+        const change = (c, o) => (o ? round2(((c - o) / Math.abs(o)) * 100) : "");
+        const section = (key, label, accTypes, sign) => {
+            const accs = cur.filter((a) => accTypes.includes(types[a.id])).sort((a, b) => String(a.info.sort).localeCompare(String(b.info.sort), undefined, { numeric: true }));
+            const children = accs.map((a) => {
+                const value = round2(a.balance * sign);
+                const old = round2((prev[a.id] || 0) * sign);
+                return {
+                    id: `p${a.id}`, level: 1, cells: [a.info.label, value, ...(compare ? [old, change(value, old)] : [])],
+                    open: () => this.openList("account.move.line", a.domain, a.info.label),
+                };
+            });
+            const total = round2(children.reduce((s, r) => s + r.cells[1], 0));
+            const old = round2(children.reduce((s, r) => s + (compare ? r.cells[2] : 0), 0));
+            return { total, old, row: { id: key, level: 0, bold: true, cls: "o_odo20_rv_group", cells: [label, total, ...(compare ? [old, change(total, old)] : [])], children, expanded: true } };
+        };
+        const income = section("income", t.income, ["income"], -1);
+        const cost = section("cost", t.cost, ["expense_direct_cost"], 1);
+        const other = section("other", t.otherIncome, ["income_other"], -1);
+        const expenses = section("expenses", t.expenses, ["expense"], 1);
+        const dep = section("dep", t.depreciation, ["expense_depreciation"], 1);
+        const result = (id, label, v, o) => ({ id, level: 0, bold: true, cls: "o_odo20_rv_total", cells: [label, round2(v), ...(compare ? [round2(o), change(v, o)] : [])] });
+        const gross = income.total - cost.total;
+        const grossOld = income.old - cost.old;
+        const net = gross + other.total - expenses.total - dep.total;
+        const netOld = grossOld + other.old - expenses.old - dep.old;
+        const rows = [income.row, cost.row, result("gross", t.gross, gross, grossOld), other.row, expenses.row, dep.row, result("net", t.net, net, netOld)];
+        const columns = [{ label: t.item, type: "text" }, { label: `${t.amount} (${this.periodText()})`, type: "num" }];
+        if (compare) {
+            columns.push({ label: this.t.previous, type: "num" }, { label: this.t.change, type: "pct" });
+        }
+        return { columns, rows, totals: null };
+    }
+
+    // ---------------------------------------------------------------- balance sheet
+    async build_balance() {
+        const types = await this.accountsByType();
+        const base = this.amlBase(null);
+        const asOf = this.state.to;
+        const fy = this.fiscalYearStart(asOf);
+        const accs = await this.balancesByAccount([...base, ["date", "<=", asOf], ["account_id.account_type", "not in", [...PNL_TYPES, "off_balance"]]]);
+        const [curEarn, prevEarn] = await Promise.all([
+            readGroup(this.orm, "account.move.line", [...this.amlBase(PNL_TYPES), ["date", ">=", fy], ["date", "<=", asOf]], ["balance:sum"], [], { lazy: false }),
+            readGroup(this.orm, "account.move.line", [...this.amlBase(PNL_TYPES), ["date", "<", fy]], ["balance:sum"], [], { lazy: false }),
+        ]);
+        const t = this.t.bs;
+        const accRows = (accTypes, sign, level) => accs.filter((a) => accTypes.includes(types[a.id]) && round2(a.balance))
+            .sort((a, b) => String(a.info.sort).localeCompare(String(b.info.sort), undefined, { numeric: true }))
+            .map((a) => ({ id: `b${a.id}`, level, cells: [a.info.label, round2(a.balance * sign)], open: () => this.openList("account.move.line", a.domain, a.info.label) }));
+        const group = (id, label, children, level, cls) => ({
+            id, level, bold: true, cls: cls || "o_odo20_rv_group", children, expanded: true,
+            cells: [label, round2(children.reduce((s, r) => s + r.cells[1], 0))],
+        });
+        const assets = group("assets", t.assets, [
+            group("ca", t.currentAssets, accRows(["asset_receivable", "asset_cash", "asset_current", "asset_prepayments"], 1, 2), 1, "o_odo20_rv_subgroup"),
+            group("fa", t.fixedAssets, accRows(["asset_fixed"], 1, 2), 1, "o_odo20_rv_subgroup"),
+            group("nca", t.nonCurrentAssets, accRows(["asset_non_current"], 1, 2), 1, "o_odo20_rv_subgroup"),
+        ], 0);
+        const liabilities = group("liab", t.liabilities, [
+            group("cl", t.currentLiabilities, accRows(["liability_payable", "liability_credit_card", "liability_current"], -1, 2), 1, "o_odo20_rv_subgroup"),
+            group("ncl", t.nonCurrentLiabilities, accRows(["liability_non_current"], -1, 2), 1, "o_odo20_rv_subgroup"),
+        ], 0);
+        const unaffected = accs.filter((a) => types[a.id] === "equity_unaffected").reduce((s, a) => s + a.balance, 0);
+        const equityChildren = [
+            ...accRows(["equity"], -1, 1),
+            { id: "cur_earn", level: 1, cells: [t.currentEarnings, round2(-((curEarn[0] && curEarn[0].balance) || 0))] },
+            { id: "prev_earn", level: 1, cells: [t.previousEarnings, round2(-((prevEarn[0] && prevEarn[0].balance) || 0) - unaffected)] },
+        ];
+        const equity = group("equity", t.equity, equityChildren, 0);
+        const le = round2(liabilities.cells[1] + equity.cells[1]);
+        const rows = [assets, liabilities, equity, { id: "le", level: 0, bold: true, cls: "o_odo20_rv_total", cells: [t.totalLE, le] }];
+        return { columns: [{ label: t.item, type: "text" }, { label: `${t.amount} (${this.periodText()})`, type: "num" }], rows, totals: null };
+    }
+
+    // ---------------------------------------------------------------- product movement
+    async build_movement() {
+        const base = [["company_id", "=", this.companyId], ["state", "=", "done"]];
+        if (this.state.productId) {
+            base.push(["product_id", "=", this.state.productId]);
+        }
+        const inDom = [["location_dest_id.usage", "=", "internal"], ["location_id.usage", "!=", "internal"]];
+        const outDom = [["location_id.usage", "=", "internal"], ["location_dest_id.usage", "!=", "internal"]];
+        const from = this.dt(this.state.from, false);
+        const to = this.dt(this.state.to, true);
+        const t = this.t;
+        const columns = [{ label: t.productRef, type: "text" }, { label: t.date, type: "date" }, { label: t.fromLoc, type: "text" }, { label: t.toLoc, type: "text" },
+            { label: t.opening, type: "qty" }, { label: t.inQty, type: "qty" }, { label: t.outQty, type: "qty" }, { label: t.balance, type: "qty" }];
+        const lines = async (productId, opening, level) => {
+            const recs = await this.orm.searchRead("stock.move.line",
+                [...base, ["product_id", "=", productId], ["date", ">=", from], ["date", "<=", to], "|", ["location_id.usage", "=", "internal"], ["location_dest_id.usage", "=", "internal"]],
+                ["date", "reference", "location_id", "location_dest_id", "quantity_product_uom", "picking_id", "move_id"], { order: "date, id", limit: LINES_LIMIT });
+            const locIds = [...new Set(recs.flatMap((r) => [r.location_id[0], r.location_dest_id[0]]))];
+            const locs = locIds.length ? await this.orm.read("stock.location", locIds, ["usage"]) : [];
+            const usage = Object.fromEntries(locs.map((l) => [l.id, l.usage]));
+            let run = opening;
+            return recs.map((r) => {
+                const src = usage[r.location_id[0]] === "internal";
+                const dst = usage[r.location_dest_id[0]] === "internal";
+                const qty = r.quantity_product_uom || 0;
+                const qin = dst ? qty : 0;
+                const qout = src ? qty : 0;
+                run = round2(run + qin - qout);
+                return {
+                    id: `m${r.id}`, level, cells: [r.reference || "", r.date, r.location_id[1], r.location_dest_id[1], "", qin || "", qout || "", run],
+                    open: () => (r.picking_id ? this.openRecord("stock.picking", r.picking_id[0]) : this.openRecord("stock.move", r.move_id && r.move_id[0])),
+                };
+            });
+        };
+        const rg = (dom) => readGroup(this.orm, "stock.move.line", [...base, ...dom], ["quantity_product_uom:sum"], ["product_id"], { lazy: false });
+        const [inBefore, outBefore, inPeriod, outPeriod] = await Promise.all([
+            rg([...inDom, ["date", "<", from]]), rg([...outDom, ["date", "<", from]]),
+            rg([...inDom, ["date", ">=", from], ["date", "<=", to]]), rg([...outDom, ["date", ">=", from], ["date", "<=", to]]),
+        ]);
+        const map = new Map();
+        const add = (groups, key, sign) => groups.forEach((g) => {
+            const id = g.product_id && g.product_id[0];
+            if (!map.has(id)) {
+                map.set(id, { id, label: g.product_id ? g.product_id[1] : t.undefined, opening: 0, in: 0, out: 0 });
+            }
+            map.get(id)[key] += sign * (g.quantity_product_uom || 0);
+        });
+        add(inBefore, "opening", 1);
+        add(outBefore, "opening", -1);
+        add(inPeriod, "in", 1);
+        add(outPeriod, "out", 1);
+        if (this.state.productId) {
+            const e = map.get(this.state.productId) || { opening: 0 };
+            const opening = round2(e.opening);
+            const detail = await lines(this.state.productId, opening, 0);
+            const closing = detail.length ? detail[detail.length - 1].cells[7] : opening;
+            return {
+                columns, rows: [{ id: "opening", level: 0, bold: true, cls: "o_odo20_rv_group", cells: [t.opening, this.state.from, "", "", opening, "", "", opening] }, ...detail],
+                totals: [t.total, "", "", "", opening, round2(e.in || 0), round2(e.out || 0), closing],
+            };
+        }
+        const rows = [...map.values()].sort((a, b) => a.label.localeCompare(b.label)).map((e) => ({
+            id: `p${e.id}`, level: 0, bold: true, cls: "o_odo20_rv_group",
+            cells: [e.label, "", "", "", round2(e.opening), round2(e.in), round2(e.out), round2(e.opening + e.in - e.out)],
+            loader: () => lines(e.id, round2(e.opening), 1),
+        }));
+        const sum = (i) => round2(rows.reduce((a, r) => a + r.cells[i], 0));
+        return { columns, rows, totals: [t.total, "", "", "", sum(4), sum(5), sum(6), sum(7)] };
+    }
+}

@@ -1,0 +1,92 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_054_footer
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_054_footer
+#: model:ir.model.fields,field_description:20_054_footer.field_company_footer_site
+msgid "Footer website"
+msgstr "موقع الفوتر"
+
+#. module: 20_054_footer
+#: model:ir.model.fields,field_description:20_054_footer.field_company_footer_phone
+msgid "Footer phone (inside Saudi Arabia)"
+msgstr "هاتف الفوتر (داخل السعودية)"
+
+#. module: 20_054_footer
+#: model:ir.model.fields,field_description:20_054_footer.field_company_footer_email
+msgid "Footer e-mail"
+msgstr "بريد الفوتر"
+
+#. module: 20_054_footer
+#: model:ir.model.fields,field_description:20_054_footer.field_settings_footer_site
+msgid "Footer website"
+msgstr "موقع الفوتر"
+
+#. module: 20_054_footer
+#: model:ir.model.fields,field_description:20_054_footer.field_settings_footer_phone
+msgid "Footer phone (inside Saudi Arabia)"
+msgstr "هاتف الفوتر (داخل السعودية)"
+
+#. module: 20_054_footer
+#: model:ir.model.fields,field_description:20_054_footer.field_settings_footer_email
+msgid "Footer e-mail"
+msgstr "بريد الفوتر"
+
+#. module: 20_054_footer
+#: model:ir.actions.server,name:20_054_footer.action_footer_defaults
+msgid "Skye footer: default values"
+msgstr "فوتر سكاي: القيم الافتراضية"
+
+#. module: 20_054_footer
+#: model_terms:ir.ui.view,arch_db:20_054_footer.res_config_settings_view_form_footer
+msgid "Website"
+msgstr "الموقع"
+
+#. module: 20_054_footer
+#: model_terms:ir.ui.view,arch_db:20_054_footer.res_config_settings_view_form_footer
+msgid "Shown as: Managed by … (opens in a new tab). Leave empty to hide it."
+msgstr "يظهر هكذا: يُدار بواسطة … (يُفتح في تبويب جديد). اتركه فارغاً لإخفائه."
+
+#. module: 20_054_footer
+#: model_terms:ir.ui.view,arch_db:20_054_footer.res_config_settings_view_form_footer
+msgid "skyesystem.com"
+msgstr "skyesystem.com"
+
+#. module: 20_054_footer
+#: model_terms:ir.ui.view,arch_db:20_054_footer.res_config_settings_view_form_footer
+msgid "Contact"
+msgstr "التواصل"
+
+#. module: 20_054_footer
+#: model_terms:ir.ui.view,arch_db:20_054_footer.res_config_settings_view_form_footer
+msgid "Phone (inside Saudi Arabia) and e-mail shown in the footer. Leave a field empty to hide it."
+msgstr "الهاتف (داخل السعودية) والبريد الظاهران في الفوتر. اترك الخانة فارغة لإخفائها."
+
+#. module: 20_054_footer
+#: model_terms:ir.ui.view,arch_db:20_054_footer.res_config_settings_view_form_footer
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: 20_054_footer
+#: model_terms:ir.ui.view,arch_db:20_054_footer.res_config_settings_view_form_footer
+msgid "0554545300"
+msgstr "0554545300"
+
+#. module: 20_054_footer
+#: model_terms:ir.ui.view,arch_db:20_054_footer.res_config_settings_view_form_footer
+msgid "E-mail"
+msgstr "البريد الإلكتروني"
+
+#. module: 20_054_footer
+#: model_terms:ir.ui.view,arch_db:20_054_footer.res_config_settings_view_form_footer
+msgid "info@skyesystem.com"
+msgstr "info@skyesystem.com"

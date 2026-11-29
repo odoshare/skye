@@ -1,0 +1,317 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_134_invoice_form
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_134_invoice_form
+#: model:ir.actions.server,name:20_134_invoice_form.action_default_invoice_date
+msgid "Invoice Form: today as Invoice Date and Supply Date"
+msgstr "Invoice Form: today as Invoice Date and Supply Date"
+
+#. module: 20_134_invoice_form
+#: model:ir.model.fields,field_description:20_134_invoice_form.field_account_move__x_odo20_amount_before_discount
+msgid "Amount before discount"
+msgstr "المبلغ قبل الخصم"
+
+#. module: 20_134_invoice_form
+#: model:ir.model.fields,field_description:20_134_invoice_form.field_account_move__x_odo20_amount_discount
+msgid "Discount Amount"
+msgstr "مبلغ الخصم"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "badge"
+msgstr "badge"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "o_odo20_ig_chip"
+msgstr "o_odo20_ig_chip"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "move_type in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')"
+msgstr "move_type in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "False"
+msgstr "False"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "invoice_payment_term_id or state != 'draft'"
+msgstr "invoice_payment_term_id or state != 'draft'"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "move_type not in ('out_invoice', 'out_refund')"
+msgstr "move_type not in ('out_invoice', 'out_refund')"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "e.g. PO-1045"
+msgstr "مثال: PO-1045"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "move_type not in ('in_invoice', 'in_refund')"
+msgstr "move_type not in ('in_invoice', 'in_refund')"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Customer Name"
+msgstr "اسم العميل"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Vendor Name"
+msgstr "اسم المورد"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Invoice Date"
+msgstr "تاريخ الفاتورة"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Bill Date"
+msgstr "تاريخ فاتورة المورد"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Return Date"
+msgstr "تاريخ المرتجع"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Original Invoice"
+msgstr "الفاتورة الأصلية"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Original Bill"
+msgstr "فاتورة المورد الأصلية"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Supply Date"
+msgstr "تاريخ التوريد"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Receipt Date"
+msgstr "تاريخ الاستلام"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Accounting Date"
+msgstr "تاريخ المحاسبة"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Payment Terms"
+msgstr "شروط الدفع"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Salesperson"
+msgstr "مندوب المبيعات"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Reference / PO number"
+msgstr "المرجع / رقم أمر الشراء"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Return Reason / Reference"
+msgstr "سبب المرتجع / المرجع"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Vendor Bill No."
+msgstr "رقم فاتورة المورد"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Vendor Credit Note No."
+msgstr "رقم إشعار المورد الدائن"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Description"
+msgstr "البيان"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "show"
+msgstr "show"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Add a product"
+msgstr "إضافة منتج"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "المبلغ قبل الخصم"
+msgstr "المبلغ قبل الخصم"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Amount Before Discount"
+msgstr "Amount Before Discount"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "مبلغ الخصم"
+msgstr "مبلغ الخصم"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Discount"
+msgstr "Discount"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "المبلغ بعد الخصم"
+msgstr "المبلغ بعد الخصم"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Amount After Discount"
+msgstr "Amount After Discount"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "مبلغ الضريبة"
+msgstr "مبلغ الضريبة"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "VAT Amount"
+msgstr "VAT Amount"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "الإجمالي مع الضريبة"
+msgstr "الإجمالي مع الضريبة"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Total (Incl. VAT)"
+msgstr "Total (Incl. VAT)"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "7"
+msgstr "7"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "5"
+msgstr "5"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "1"
+msgstr "1"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "is_internal_transfer or payment_type != 'inbound'"
+msgstr "is_internal_transfer or payment_type != 'inbound'"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "Receive In"
+msgstr "جهة القبض"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "Pay From"
+msgstr "جهة الصرف"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "Transfer From"
+msgstr "تحويل من"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "Transfer To"
+msgstr "تحويل إلى"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "Memo"
+msgstr "البـيــــــــــــــــــــان"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "text"
+msgstr "text"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "{'line_breaks': False}"
+msgstr "{'line_breaks': False}"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_move_form_invoice_form
+msgid "Product"
+msgstr "المنتج"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "Customer"
+msgstr "العميل"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "Vendor"
+msgstr "المورد"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "Payment Method"
+msgstr "طريقة الدفع"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "Bank Account"
+msgstr "الحساب البنكي"
+
+#. module: 20_134_invoice_form
+#: model_terms:ir.ui.view,arch_db:20_134_invoice_form.view_payment_form_voucher_form
+msgid "Payment Type"
+msgstr "نوع السداد"

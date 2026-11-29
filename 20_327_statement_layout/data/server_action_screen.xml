@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        On-screen statement page.
+        * action_server_partner_statement_open (on res.partner): called by the "Statement of Account" button.
+          Creates the statement record with default filters, renders the preview and opens it as a full page.
+        * action_server_partner_statement_refresh (on the statement record): re-renders the preview
+          after the user changes the filters.
+        The preview is the QWeb template 20_327_statement_layout.statement_screen rendered into the
+        html field x_preview (sanitize off).
+    -->
+    <record id="action_server_partner_statement_refresh" model="ir.actions.server">
+        <field name="name">Statement of Account: show</field>
+        <field name="model_id" ref="model_x_odo20_partner_statement"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+L = lambda ar, en: ar if ((env.user.lang or '').startswith('ar')) else en
+tz = timezone(env.user.tz or 'Asia/Riyadh')
+issue_date = datetime.datetime.now(tz).strftime('%Y-%m-%d')
+for w in records:
+    html = env['ir.qweb']._render('20_327_statement_layout.statement_screen', {'o': w, 'issue_date': issue_date})
+    w.write({'x_preview': str(html), 'x_name': (L('كشف حساب - %s', 'Statement of Account - %s')) % (w.x_partner_id.commercial_partner_id.name or '')})
+]]></field>
+    </record>
+
+    <record id="action_server_partner_statement_open" model="ir.actions.server">
+        <field name="name">Statement of Account</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+L = lambda ar, en: ar if ((env.user.lang or '').startswith('ar')) else en
+today = datetime.date.today()
+w = env['x_odo20_partner_statement'].create({
+    'x_partner_id': record.id,
+    'x_name': (L('كشف حساب - %s', 'Statement of Account - %s')) % (record.commercial_partner_id.name or ''),
+    'x_account_type': 'both',
+    'x_hide_reversed': True,
+    'x_date_from': today.replace(month=1, day=1),
+    'x_date_to': today,
+})
+tz = timezone(env.user.tz or 'Asia/Riyadh')
+html = env['ir.qweb']._render('20_327_statement_layout.statement_screen', {'o': w, 'issue_date': datetime.datetime.now(tz).strftime('%Y-%m-%d')})
+w.write({'x_preview': str(html)})
+action = {
+    'type': 'ir.actions.act_window',
+    'name': (L('كشف حساب - %s', 'Statement of Account - %s')) % (record.commercial_partner_id.name or ''),
+    'res_model': 'x_odo20_partner_statement',
+    'res_id': w.id,
+    'view_mode': 'form',
+    'views': [(env.ref('20_327_statement_layout.view_x_odo20_partner_statement_form').id, 'form')],
+    'target': 'current',
+}
+]]></field>
+    </record>
+</odoo>

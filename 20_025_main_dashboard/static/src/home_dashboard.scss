@@ -1,0 +1,871 @@
+/* Home dashboard */
+$odo20-brand: #1864ab;
+$odo20-ink: #1f2933;
+$odo20-muted: #7b8794;
+
+html .o_web_client > .o_action_manager > .o_action.o_odo20_home {
+    /* .o_action sets overflow: hidden; the page itself scrolls */
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #f1f6fb;
+}
+.o_odo20_home_inner {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: opacity 0.15s;
+    &.o_odo20_home_loading {
+        opacity: 0.6;
+    }
+}
+.o_odo20_num {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+/* ---------- 1. Hero ---------- */
+.o_odo20_hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 26px 28px 24px;
+    color: #fff;
+    /* calm, muted steel blue (no bright cyan; white text stays readable) */
+    background: linear-gradient(120deg, #3a5875 0%, #46698b 50%, #57799b 100%);
+    box-shadow: 0 10px 26px rgba(58, 88, 117, 0.18);
+    h1 {
+        margin: 6px 0 4px;
+        font-size: 1.85rem;
+        font-weight: 800;
+        color: #fff;
+    }
+    p {
+        margin: 0;
+        opacity: 0.8;
+    }
+}
+/* colour chosen in the settings: gradient derived from it (dark -> colour -> light) */
+.o_odo20_hero.o_odo20_hero_custom {
+    background: linear-gradient(
+        120deg,
+        color-mix(in srgb, var(--odo20-hero) 55%, #000) 0%,
+        color-mix(in srgb, var(--odo20-hero) 85%, #000) 38%,
+        var(--odo20-hero) 70%,
+        color-mix(in srgb, var(--odo20-hero) 70%, #fff) 100%
+    );
+    box-shadow: 0 14px 34px color-mix(in srgb, var(--odo20-hero) 30%, transparent);
+    .o_odo20_period.active {
+        color: color-mix(in srgb, var(--odo20-hero) 85%, #000);
+    }
+    .o_odo20_kpi_featured {
+        color: color-mix(in srgb, var(--odo20-hero) 55%, #000);
+        .o_odo20_kpi_icon {
+            background: linear-gradient(135deg, color-mix(in srgb, var(--odo20-hero) 60%, #fff), color-mix(in srgb, var(--odo20-hero) 85%, #000));
+        }
+        .o_odo20_kpi_big {
+            color: color-mix(in srgb, var(--odo20-hero) 85%, #000);
+        }
+        .o_odo20_kpi_row b {
+            color: color-mix(in srgb, var(--odo20-hero) 55%, #000);
+        }
+    }
+    .o_odo20_custom_apply {
+        background: color-mix(in srgb, var(--odo20-hero) 85%, #000);
+    }
+}
+.o_odo20_hero_deco span {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+    &:nth-child(1) {
+        width: 320px;
+        height: 320px;
+        inset-inline-end: -90px;
+        top: -140px;
+    }
+    &:nth-child(2) {
+        width: 180px;
+        height: 180px;
+        inset-inline-end: 220px;
+        top: -110px;
+        background: rgba(255, 255, 255, 0.05);
+    }
+    &:nth-child(3) {
+        width: 240px;
+        height: 240px;
+        inset-inline-start: -80px;
+        bottom: -160px;
+        background: rgba(255, 255, 255, 0.05);
+    }
+}
+.o_odo20_hero_top {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.o_odo20_hero_date {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+.o_odo20_periods {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(6px);
+}
+.o_odo20_period {
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    &:hover {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+    }
+    &.active {
+        background: #fff;
+        color: $odo20-brand;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+}
+.o_odo20_custom {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    width: 300px;
+    padding: 14px;
+    border-radius: 14px;
+    background: #fff;
+    color: #1f2933;
+    box-shadow: 0 14px 34px rgba(11, 58, 110, 0.25);
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1 1 0;
+        min-width: 0;
+        margin: 0;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #52606d;
+    }
+    input {
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid #d0dbe7 !important;
+        border-radius: 8px;
+        background: #f6f9fc;
+        direction: ltr;
+    }
+}
+.o_odo20_custom_fields {
+    display: flex;
+    gap: 10px;
+}
+.o_odo20_custom_error {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #e03131;
+}
+.o_odo20_custom_buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    .o_odo20_custom_apply {
+        background: #1864ab;
+        border: 0;
+        color: #fff;
+        padding: 5px 16px;
+        border-radius: 8px;
+        font-weight: 700;
+        &:hover {
+            background: #0b3a6e;
+            color: #fff;
+        }
+    }
+    .o_odo20_custom_cancel {
+        background: #eef4fb;
+        border: 0;
+        color: #1864ab;
+        padding: 5px 14px;
+        border-radius: 8px;
+        &:hover {
+            background: #dbe9f8;
+        }
+    }
+}
+.o_odo20_refresh {
+    padding: 7px 11px;
+}
+.o_odo20_kpis {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1.1fr 1.15fr 0.9fr 1.1fr;
+    gap: 12px;
+    margin-top: 20px;
+    align-items: stretch;
+}
+.o_odo20_kpi {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: background 0.15s, transform 0.15s;
+    &:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+    }
+    &.o_odo20_kpi_sm {
+        padding: 10px 12px;
+        font-size: 0.92em;
+    }
+    &.o_odo20_kpi_featured {
+        background: rgba(255, 255, 255, 0.95);
+        color: #0b3a6e;
+        border-color: #fff;
+        box-shadow: 0 8px 22px rgba(11, 58, 110, 0.25);
+        .o_odo20_kpi_icon {
+            background: linear-gradient(135deg, #4dabf7, #1864ab);
+            color: #fff;
+        }
+        .o_odo20_kpi_big {
+            color: #1864ab;
+        }
+        .o_odo20_kpi_row {
+            border-color: #e7f0fa;
+            color: #52606d;
+            b {
+                color: #0b3a6e;
+            }
+        }
+        .o_odo20_kpi_hint {
+            color: #7b8794;
+            opacity: 1;
+        }
+        &:hover {
+            background: #fff;
+        }
+    }
+}
+.o_odo20_kpi_head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.o_odo20_kpi_title {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.o_odo20_kpi_icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 12px;
+}
+.o_odo20_kpi_badge {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: #ffe8cc;
+    color: #d9480f;
+    &.o_odo20_credit {
+        background: #d3f9d8;
+        color: #2b8a3e;
+    }
+}
+.o_odo20_kpi_big {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    margin: 2px 0 4px;
+    line-height: 1.2;
+}
+.o_odo20_kpi_rows {
+    margin-top: auto;
+}
+.o_odo20_kpi_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 3px 0;
+    font-size: 0.8rem;
+    opacity: 0.95;
+    border-top: 1px dashed rgba(255, 255, 255, 0.16);
+    &:first-child {
+        border-top: 0;
+    }
+    span {
+        opacity: 0.85;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    b {
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    &.o_odo20_strong {
+        font-size: 0.84rem;
+        b {
+            font-size: 1.02rem;
+            font-weight: 800;
+        }
+        span {
+            opacity: 1;
+            font-weight: 700;
+        }
+    }
+}
+.o_odo20_kpi_hint {
+    margin-top: 4px;
+    font-size: 0.72rem;
+    opacity: 0.75;
+}
+
+/* ---------- panels ---------- */
+.o_odo20_row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    gap: 20px;
+}
+.o_odo20_panel {
+    background: #fff;
+    border-radius: 20px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+.o_odo20_panel_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+    h3 {
+        margin: 0;
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: $odo20-ink;
+    }
+    small {
+        color: $odo20-muted;
+    }
+}
+.o_odo20_legend {
+    display: flex;
+    gap: 14px;
+    font-size: 0.83rem;
+    color: #52606d;
+    span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    i {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+    }
+}
+
+/* chart */
+.o_odo20_chart_wrap {
+    position: relative;
+}
+.o_odo20_chart {
+    direction: ltr;
+    width: 100%;
+    height: 270px;
+    display: block;
+}
+.o_odo20_grid {
+    stroke: #edf0f4;
+    stroke-width: 1;
+}
+.o_odo20_axis {
+    fill: #9aa5b1;
+    font-size: 11px;
+}
+.o_odo20_chart_bar {
+    transition: opacity 0.15s;
+    &:hover {
+        opacity: 0.75;
+    }
+}
+.o_odo20_chart_empty {
+    position: absolute;
+    inset: 0 0 34px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #9aa5b1;
+    font-weight: 600;
+}
+
+/* rings */
+.o_odo20_rings_panel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.o_odo20_ring_block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 0;
+    & + & {
+        border-top: 1px dashed #e4e7eb;
+    }
+}
+.o_odo20_ring {
+    position: relative;
+    flex: 0 0 auto;
+    width: 116px;
+    height: 116px;
+    svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+    }
+}
+.o_odo20_ring_track {
+    fill: none;
+    stroke: #eef1f5;
+    stroke-width: 13;
+}
+.o_odo20_ring_arc {
+    fill: none;
+    stroke-width: 13;
+}
+.o_odo20_ring_center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    b {
+        font-size: 1.3rem;
+        font-weight: 800;
+        line-height: 1;
+    }
+    span {
+        font-size: 0.75rem;
+        color: $odo20-muted;
+        margin-top: 3px;
+    }
+}
+.o_odo20_ring_legend {
+    flex: 1 1 auto;
+    min-width: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        color: #52606d;
+        &:hover {
+            background: #f3f6f9;
+        }
+    }
+    i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex: 0 0 auto;
+    }
+    span {
+        flex: 1 1 auto;
+    }
+    b {
+        color: $odo20-ink;
+    }
+}
+
+/* ---------- 3. pipeline ---------- */
+.o_odo20_pipeline {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 6px;
+}
+.o_odo20_step {
+    --step: #339af0;
+    position: relative;
+    cursor: pointer;
+    padding: 16px 18px 14px;
+    padding-inline-start: 34px;
+    padding-inline-end: 34px;
+    background: color-mix(in srgb, var(--step) 8%, #fff);
+    border-top: 1px solid color-mix(in srgb, var(--step) 18%, #fff);
+    border-bottom: 1px solid color-mix(in srgb, var(--step) 18%, #fff);
+    transition: background 0.15s;
+    /* arrow between the steps */
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%);
+    margin-inline-end: -12px;
+    &:hover {
+        background: color-mix(in srgb, var(--step) 15%, #fff);
+    }
+    /* colours: quotations -> draft -> posted -> paid */
+    &.o_odo20_step_q {
+        --step: #74c0fc;
+    }
+    &.o_odo20_step_d {
+        --step: #339af0;
+    }
+    &.o_odo20_step_p {
+        --step: #1864ab;
+    }
+    &.o_odo20_step_c {
+        --step: #0c8599;
+    }
+    &.o_odo20_step_first {
+        padding-inline-start: 18px;
+        clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+        border-start-start-radius: 14px;
+        border-end-start-radius: 14px;
+    }
+    &.o_odo20_step_last {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 18px 50%);
+        margin-inline-end: 0;
+        border-start-end-radius: 14px;
+        border-end-end-radius: 14px;
+    }
+}
+[dir="rtl"] .o_odo20_step {
+    clip-path: polygon(100% 0, 18px 0, 0 50%, 18px 100%, 100% 100%, calc(100% - 18px) 50%);
+    &.o_odo20_step_first {
+        clip-path: polygon(100% 0, 18px 0, 0 50%, 18px 100%, 100% 100%);
+    }
+    &.o_odo20_step_last {
+        clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%, calc(100% - 18px) 50%);
+    }
+}
+.o_odo20_step_icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    color: #fff;
+    background: var(--step);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--step) 35%, transparent);
+}
+.o_odo20_step_label {
+    margin-top: 10px;
+    font-size: 0.84rem;
+    color: #52606d;
+    font-weight: 600;
+}
+.o_odo20_step_count {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--step);
+    line-height: 1.15;
+}
+.o_odo20_step_amount {
+    display: inline-block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: $odo20-ink;
+}
+.o_odo20_step_bar {
+    display: flex;
+    margin-top: 10px;
+    height: 5px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--step) 15%, #fff);
+    overflow: hidden;
+    > div {
+        height: 100%;
+        border-radius: 3px;
+        background: var(--step);
+    }
+}
+
+/* ---------- 4. mini cards ---------- */
+.o_odo20_minis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+.o_odo20_mini {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.06);
+    border-inline-start: 5px solid var(--odo20-c);
+    transition: transform 0.15s, box-shadow 0.15s;
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06), 0 14px 30px rgba(15, 23, 42, 0.1);
+    }
+}
+.o_odo20_mini_watermark {
+    position: absolute;
+    inset-inline-end: -12px;
+    top: -14px;
+    font-size: 110px;
+    color: var(--odo20-c);
+    opacity: 0.06;
+    pointer-events: none;
+}
+.o_odo20_mini_main {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 18px 20px 12px;
+    cursor: pointer;
+}
+.o_odo20_mini_icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 19px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--odo20-c) 75%, #fff), var(--odo20-c));
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--odo20-c) 35%, transparent);
+}
+.o_odo20_mini_title {
+    font-weight: 700;
+    color: $odo20-ink;
+}
+.o_odo20_mini_value {
+    display: inline-block;
+    font-size: 1.9rem;
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--odo20-c);
+    margin-top: 2px;
+}
+.o_odo20_mini_sub {
+    font-size: 0.8rem;
+    color: $odo20-muted;
+}
+.o_odo20_mini_text {
+    min-width: 0;
+}
+.o_odo20_mini_message {
+    margin-top: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #52606d;
+}
+.o_odo20_mini_progress {
+    position: relative;
+    padding: 0 20px 12px;
+}
+.o_odo20_mini_progress_head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: #7b8794;
+    margin-bottom: 5px;
+    b {
+        color: var(--odo20-c);
+    }
+}
+.o_odo20_mini_bar {
+    display: flex;
+    height: 7px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--odo20-c) 15%, #fff);
+    overflow: hidden;
+    > div {
+        border-radius: 4px;
+        background: var(--odo20-c);
+    }
+}
+.o_odo20_mini_alert {
+    background: linear-gradient(180deg, #fff9f0, #fff 60%);
+    .o_odo20_mini_icon {
+        animation: o_odo20_pulse 2s ease-in-out infinite;
+    }
+}
+@keyframes o_odo20_pulse {
+    0%,
+    100% {
+        box-shadow: 0 6px 14px color-mix(in srgb, var(--odo20-c) 35%, transparent);
+    }
+    50% {
+        box-shadow: 0 0 0 6px color-mix(in srgb, var(--odo20-c) 18%, transparent);
+    }
+}
+.o_odo20_mini_rows {
+    position: relative;
+    padding: 4px 10px 10px;
+    border-top: 1px solid #f0f2f5;
+}
+.o_odo20_mini_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    color: #52606d;
+    b {
+        color: $odo20-ink;
+    }
+    &.o_odo20_clickable {
+        cursor: pointer;
+        &:hover {
+            background: color-mix(in srgb, var(--odo20-c) 8%, #fff);
+        }
+    }
+}
+.o_odo20_live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    &::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #2f9e44;
+        box-shadow: 0 0 0 3px rgba(47, 158, 68, 0.2);
+    }
+}
+.o_odo20_empty {
+    padding: 40px 0;
+    text-align: center;
+    color: $odo20-muted;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1399.98px) {
+    .o_odo20_kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 1199.98px) {
+    .o_odo20_kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .o_odo20_row {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 767.98px) {
+    .o_odo20_kpis {
+        grid-template-columns: 1fr;
+    }
+    .o_odo20_home_inner {
+        padding: 12px 10px 30px;
+    }
+    .o_odo20_hero {
+        padding: 20px 16px;
+    }
+    .o_odo20_pipeline {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 8px;
+    }
+    .o_odo20_step,
+    [dir="rtl"] .o_odo20_step {
+        clip-path: none !important;
+        margin: 0 4px !important;
+        border-radius: 12px;
+        padding: 14px !important;
+    }
+}
+
+
+// ---------------- Odoo 20 has no Font Awesome: the "fa fa-..." icons of this page are drawn with Odoo's Material
+// Symbols font (ligatures), same class names as in Odoo 17
+.o_odo20_home .fa {
+    display: inline-block;
+    font-family: var(--icon-font-family, 'Material Symbols Outlined') !important;
+    font-style: normal;
+    font-weight: 400 !important;
+    font-size: 1.15em;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    vertical-align: -0.15em;
+    &::before {
+        display: inline-block;
+        text-rendering: geometricPrecision;
+        word-break: keep-all;
+    }
+}
+.o_odo20_home .fa-calendar-o::before { content: "calendar_today"; }
+.o_odo20_home .fa-calendar::before { content: "calendar_month"; }
+.o_odo20_home .fa-refresh::before { content: "refresh"; }
+.o_odo20_home .fa-bar-chart::before { content: "bar_chart"; }
+.o_odo20_home .fa-file-text-o::before { content: "description"; }
+.o_odo20_home .fa-pencil-square-o::before { content: "edit_note"; }
+.o_odo20_home .fa-check-square-o::before { content: "task_alt"; }
+.o_odo20_home .fa-money::before { content: "payments"; }
+.o_odo20_home .fa-line-chart::before { content: "show_chart"; }
+.o_odo20_home .fa-undo::before { content: "undo"; }
+.o_odo20_home .fa-star::before { content: "star"; }
+.o_odo20_home .fa-shopping-cart::before { content: "shopping_cart"; }
+.o_odo20_home .fa-percent::before { content: "percent"; }
+.o_odo20_home .fa-check-circle::before { content: "check_circle"; }
+.o_odo20_home .fa-cloud-upload::before { content: "cloud_upload"; }
+.o_odo20_home .fa-clock-o::before { content: "schedule"; }
+.o_odo20_home .fa-exclamation-triangle::before { content: "warning"; }
+.o_odo20_home .fa-check::before { content: "check"; }
+.o_odo20_home .fa-spin { animation: o_odo20_home_spin 1s linear infinite; }
+@keyframes o_odo20_home_spin { to { transform: rotate(360deg); } }

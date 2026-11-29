@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo opens on the home page after login:
+         - existing internal users without their own home action (once, at the first install);
+         - new users: default value of "Home Action" (res.users.action_id). -->
+    <record id="action_set_home_for_users" model="ir.actions.server">
+        <field name="name">Home dashboard: set the home page of the users</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+ICP = env['ir.config_parameter'].sudo()
+home = env.ref('20_025_main_dashboard.action_home')
+if not ICP.get_bool('20_025_main_dashboard.home_set'):
+    users = env['res.users'].sudo().with_context(active_test=False).search([('share', '=', False), ('action_id', '=', False)])
+    users.write({'action_id': home.id})
+    ICP.set_bool('20_025_main_dashboard.home_set', True)
+env['ir.default'].sudo().set('res.users', 'action_id', home.id)
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_set_home_for_users')]"/>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Amount fields are "float" (shown with the monetary widget in the views): a manual "monetary" field whose
+         currency is an Odoo field (currency_id) is skipped by Odoo while a module is installed from the server addons
+         path, so its views would not find it. -->
+    <!-- Amounts of the totals table of sales invoices (not stored): the amount before discount (each line's price
+         before its discount) and the discount (that amount minus the untaxed amount). Same formula as the printed
+         Tax Invoice 1. -->
+    <record id="field_account_move__x_odo20_amount_before_discount" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_amount_before_discount</field>
+        <field name="field_description">Amount before discount</field>
+        <field name="ttype">float</field>
+        <field name="depends">invoice_line_ids.price_subtotal,invoice_line_ids.discount,invoice_line_ids.quantity,invoice_line_ids.price_unit,invoice_line_ids.display_type</field>
+        <field name="compute"><![CDATA[for move in self:
+    total = 0.0
+    for line in move.invoice_line_ids:
+        if line.display_type != 'product':
+            continue
+        if (line.discount or 0.0) < 100:
+            total += line.price_subtotal / (1 - (line.discount or 0.0) / 100.0)
+        else:
+            total += line.quantity * line.price_unit
+    move['x_odo20_amount_before_discount'] = total]]></field>
+        <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_amount_discount" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_amount_discount</field>
+        <field name="field_description">Discount Amount</field>
+        <field name="ttype">float</field>
+        <field name="depends">invoice_line_ids.price_subtotal,invoice_line_ids.discount,invoice_line_ids.quantity,invoice_line_ids.price_unit,invoice_line_ids.display_type</field>
+        <field name="compute"><![CDATA[# computed from the lines (not from x_odo20_amount_before_discount: a manual field cannot depend on another
+# manual computed field when the module is installed from the server addons path)
+for move in self:
+    before = untaxed = 0.0
+    for line in move.invoice_line_ids:
+        if line.display_type != 'product':
+            continue
+        untaxed += line.price_subtotal
+        if (line.discount or 0.0) < 100:
+            before += line.price_subtotal / (1 - (line.discount or 0.0) / 100.0)
+        else:
+            before += line.quantity * line.price_unit
+    move['x_odo20_amount_discount'] = before - untaxed]]></field>
+        <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+</odoo>

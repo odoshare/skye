@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- 20_501_reports_permissions: home button / home page (1102 + 1114), export items (1111 / 1112), notice (1101) -->
+    <t t-inherit="20_500_reports_dashboard.Page" t-inherit-mode="extension">
+        <xpath expr="//nav[hasclass('o_odo20_rep_nav')]/button[1]" position="attributes">
+            <attribute name="t-if">this.odo20HasHome !== false</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_odo20_rep_actions')]" position="attributes">
+            <attribute name="t-if">!this.state.section and this.odo20HasHome !== false</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_odo20_rep_actions')]/Dropdown" position="attributes">
+            <attribute name="t-if">this.odo20Can('rep_export_xlsx') or this.odo20Can('rep_export_pdf')</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_odo20_rep_actions')]//DropdownItem[1]" position="attributes">
+            <attribute name="t-if">this.odo20Can('rep_export_xlsx')</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_odo20_rep_actions')]//DropdownItem[2]" position="attributes">
+            <attribute name="t-if">this.odo20Can('rep_export_pdf')</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_odo20_rep_actions')]//DropdownItem[3]" position="attributes">
+            <attribute name="t-if">this.odo20Can('rep_export_pdf')</attribute>
+        </xpath>
+        <xpath expr="//t[@t-elif='this.currentSection']" position="after">
+            <t t-elif="this.odo20Notice">
+                <div class="o_odo20_rep_msg o_odo20_rep_msg_error"><i class="fa fa-lock"/> <t t-out="this.odo20Notice"/></div>
+            </t>
+        </xpath>
+    </t>
+    <t t-inherit="20_500_reports_dashboard.ReportView" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_odo20_rv_actions')]/Dropdown" position="attributes">
+            <attribute name="t-if">this.odo20Can('rep_export_xlsx') or this.odo20Can('rep_export_pdf')</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_odo20_rv_actions')]//DropdownItem[1]" position="attributes">
+            <attribute name="t-if">this.odo20Can('rep_export_xlsx')</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_odo20_rv_actions')]//DropdownItem[2]" position="attributes">
+            <attribute name="t-if">this.odo20Can('rep_export_pdf')</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_odo20_rv_actions')]//DropdownItem[3]" position="attributes">
+            <attribute name="t-if">this.odo20Can('rep_export_pdf')</attribute>
+        </xpath>
+    </t>
+</templates>

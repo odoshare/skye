@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_purchase_r" model="ir.actions.report">
+        <field name="name">Purchase Order R</field>
+        <field name="model">purchase.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">20_252_purchase_layout.report_purchase_r</field>
+        <field name="print_report_name">(object.name or 'Draft').replace('/', '-')</field>
+        <field name="paperformat_id" ref="paperformat_purchase_a4"/>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_purchase" model="ir.actions.report">
+        <field name="name">Purchase Order L</field>
+        <field name="model">purchase.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">20_252_purchase_layout.report_purchase</field>
+        <field name="print_report_name">(object.name or 'Draft').replace('/', '-')</field>
+        <field name="paperformat_id" ref="paperformat_purchase_a4"/>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

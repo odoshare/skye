@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_pb_access" model="res.groups">
+        <field name="name">401 - Purchase invoices: Access the purchase invoices</field>
+    </record>
+    <record id="g_pb_create" model="res.groups">
+        <field name="name">402 - Purchase invoices: Create purchase invoices</field>
+    </record>
+    <record id="g_pb_edit" model="res.groups">
+        <field name="name">403 - Purchase invoices: Edit purchase invoices (draft)</field>
+    </record>
+    <record id="g_pb_post" model="res.groups">
+        <field name="name">404 - Purchase invoices: Post (confirm) purchase invoices</field>
+    </record>
+    <record id="g_pb_send" model="res.groups">
+        <field name="name">405 - Purchase invoices: Send &amp; print</field>
+    </record>
+    <record id="g_pb_pay" model="res.groups">
+        <field name="name">406 - Purchase invoices: Register a payment made on the bill</field>
+    </record>
+    <record id="g_pb_refund_create" model="res.groups">
+        <field name="name">407 - Purchase invoices: Create purchase returns (refunds)</field>
+    </record>
+    <record id="g_pb_refund_edit" model="res.groups">
+        <field name="name">408 - Purchase invoices: Edit purchase returns (refunds) (draft)</field>
+    </record>
+    <record id="g_pb_refund_post" model="res.groups">
+        <field name="name">409 - Purchase invoices: Post purchase returns (refunds)</field>
+    </record>
+    <record id="g_pb_draft" model="res.groups">
+        <field name="name">410 - Purchase invoices: Reset a posted invoice to draft</field>
+    </record>
+    <record id="g_pb_cancel" model="res.groups">
+        <field name="name">411 - Purchase invoices: Cancel invoices</field>
+    </record>
+    <record id="g_pb_delete" model="res.groups">
+        <field name="name">412 - Purchase invoices: Delete drafts</field>
+    </record>
+    <record id="g_pb_all_docs" model="res.groups">
+        <field name="name">413 - Purchase invoices: See the documents of other users (without it: only his own)</field>
+    </record>
+    <record id="g_pb_price" model="res.groups">
+        <field name="name">414 - Purchase invoices: Change the purchase price on the lines (without it: the cost is fixed)</field>
+    </record>
+    <record id="g_pb_discount" model="res.groups">
+        <field name="name">415 - Purchase invoices: Give a discount on the lines</field>
+    </record>
+    <record id="g_pb_tax" model="res.groups">
+        <field name="name">416 - Purchase invoices: Change the taxes on the lines (add, remove or replace)</field>
+    </record>
+    <record id="g_pb_note_first" model="res.groups">
+        <field name="name">417 - Purchase invoices: Add a note before the first product line (without it: &quot;Add a note&quot; shows once a product line is added)</field>
+    </record>
+    <record id="g_pb_list_gear" model="res.groups">
+        <field name="name">418 - Purchase invoices: Settings gear in the bills and purchase returns lists (print and more)</field>
+    </record>
+    <record id="g_pb_list_export" model="res.groups">
+        <field name="name">419 - Purchase invoices: Export from the bills and purchase returns lists (PDF / Excel / CSV)</field>
+    </record>
+    <record id="g_pb_list_import" model="res.groups">
+        <field name="name">420 - Purchase invoices: Import in the bills and purchase returns lists (upload files / import records)</field>
+    </record>
+</odoo>

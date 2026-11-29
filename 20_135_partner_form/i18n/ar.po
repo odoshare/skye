@@ -1,0 +1,114 @@
+#. module: 20_135_partner_form
+#: model:ir.actions.server,name:20_135_partner_form.action_partner_quotations
+msgid "Customer / vendor: quotations"
+msgstr "العميل / المورد: عروض الأسعار"
+
+#. module: 20_135_partner_form
+#: model:ir.actions.server,name:20_135_partner_form.action_partner_invoices
+msgid "Customer / vendor: invoices"
+msgstr "العميل / المورد: الفواتير"
+
+#. module: 20_135_partner_form
+#: model:ir.actions.server,name:20_135_partner_form.action_partner_receipts
+msgid "Customer / vendor: receipt vouchers"
+msgstr "العميل / المورد: سندات القبض"
+
+#. module: 20_135_partner_form
+#: model:ir.actions.server,name:20_135_partner_form.action_partner_payments
+msgid "Customer / vendor: payment vouchers"
+msgstr "العميل / المورد: سندات الصرف"
+
+#. module: 20_135_partner_form
+#: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner__x_odo20_quote_count
+msgid "Quotations"
+msgstr "عروض الأسعار"
+
+#. module: 20_135_partner_form
+#: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner__x_odo20_invoice_count
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: 20_135_partner_form
+#: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner__x_odo20_receipt_count
+msgid "Receipts"
+msgstr "سندات القبض"
+
+#. module: 20_135_partner_form
+#: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner__x_odo20_payment_count
+msgid "Payments"
+msgstr "سندات الصرف"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Statement of Account"
+msgstr "كشف الحساب"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Quotations"
+msgstr "عروض الأسعار"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Receipt Vouchers"
+msgstr "سندات القبض"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Payment Vouchers"
+msgstr "سندات الصرف"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Street"
+msgstr "الشارع"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "District"
+msgstr "الحي"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "City"
+msgstr "المدينة"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "State"
+msgstr "المنطقة"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "ZIP"
+msgstr "الرمز البريدي"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Country"
+msgstr "الدولة"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "District..."
+msgstr "الحي..."
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Identification Number"
+msgstr "رقم التعريف"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "VAT No."
+msgstr "الرقم الضريبي"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Parent company"
+msgstr "الشركة الأم"

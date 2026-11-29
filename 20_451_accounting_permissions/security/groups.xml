@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_acc_access" model="res.groups">
+        <field name="name">901 - Accounts: Open journal entries, journal items and the chart of accounts (menus)</field>
+    </record>
+    <record id="g_acc_entry_create" model="res.groups">
+        <field name="name">902 - Accounts: Create a manual journal entry</field>
+    </record>
+    <record id="g_acc_entry_edit" model="res.groups">
+        <field name="name">903 - Accounts: Edit a manual journal entry (draft)</field>
+    </record>
+    <record id="g_acc_entry_post" model="res.groups">
+        <field name="name">904 - Accounts: Post a manual journal entry</field>
+    </record>
+    <record id="g_acc_reports" model="res.groups">
+        <field name="name">905 - Accounts: See the financial reports (Reporting menu)</field>
+    </record>
+    <record id="g_acc_entry_reverse" model="res.groups">
+        <field name="name">906 - Accounts: Reverse an entry (create the reversal entry)</field>
+    </record>
+    <record id="g_acc_entry_draft" model="res.groups">
+        <field name="name">907 - Accounts: Reset a posted entry to draft</field>
+    </record>
+    <record id="g_acc_entry_delete" model="res.groups">
+        <field name="name">908 - Accounts: Delete draft entries</field>
+    </record>
+    <record id="g_acc_entry_all" model="res.groups">
+        <field name="name">909 - Accounts: See the entries of other users (without it: only his own)</field>
+    </record>
+    <record id="g_acc_account_create" model="res.groups">
+        <field name="name">910 - Accounts: Create a new account in the chart of accounts</field>
+    </record>
+    <record id="g_acc_account_edit" model="res.groups">
+        <field name="name">911 - Accounts: Edit existing accounts</field>
+    </record>
+    <record id="g_acc_account_delete" model="res.groups">
+        <field name="name">912 - Accounts: Delete accounts</field>
+    </record>
+    <record id="g_acc_tax_create" model="res.groups">
+        <field name="name">913 - Accounts: Create a new tax</field>
+    </record>
+    <record id="g_acc_tax_edit" model="res.groups">
+        <field name="name">914 - Accounts: Edit existing taxes</field>
+    </record>
+    <record id="g_acc_tax_delete" model="res.groups">
+        <field name="name">915 - Accounts: Delete taxes</field>
+    </record>
+    <record id="g_acc_term_create" model="res.groups">
+        <field name="name">916 - Accounts: Create a new payment term</field>
+    </record>
+    <record id="g_acc_term_edit" model="res.groups">
+        <field name="name">917 - Accounts: Edit existing payment terms</field>
+    </record>
+    <record id="g_acc_term_delete" model="res.groups">
+        <field name="name">918 - Accounts: Delete payment terms</field>
+    </record>
+    <record id="g_acc_journal_create" model="res.groups">
+        <field name="name">919 - Accounts: Create a new journal (bank, cash or other)</field>
+    </record>
+    <record id="g_acc_journal_edit" model="res.groups">
+        <field name="name">920 - Accounts: Edit existing journals</field>
+    </record>
+    <record id="g_acc_journal_delete" model="res.groups">
+        <field name="name">921 - Accounts: Delete journals</field>
+    </record>
+    <record id="g_acc_lock_date" model="res.groups">
+        <field name="name">922 - Accounts: Change the lock dates</field>
+    </record>
+</odoo>

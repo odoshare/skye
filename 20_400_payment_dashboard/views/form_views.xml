@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "More Actions" menu (Duplicate, the prints) in the buttons of the document -->
+    <record id="view_form_s400" model="ir.ui.view">
+        <field name="name">account.payment.form.20_400_payment_dashboard</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <widget name="odo20_s400_more_actions" invisible="payment_type != 'outbound'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

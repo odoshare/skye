@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The screen lists this kind of document only, without a filter in the search (Odoo's action lists several
+         kinds, or opens with a filter on) -->
+    <record id="action_screen_domain" model="ir.actions.server">
+        <field name="name">200 · Invoice Dashboard: this kind only, no default filter</field>
+        <field name="model_id" ref="base.model_ir_actions_act_window"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+a = env.ref('account.action_move_out_invoice_type', raise_if_not_found=False)
+if a:
+    a.sudo().write({'domain': "[('move_type', '=', 'out_invoice')]", 'context': "{'default_move_type': 'out_invoice'}"})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_screen_domain')]"/>
+</odoo>

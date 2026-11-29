@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- The tiles bar right under the top header (hidden in full screen, like the header) -->
+    <t t-inherit="web.WebClient" t-inherit-mode="extension">
+        <xpath expr="//NavBar" position="after">
+            <Odo20TilesBar/>
+        </xpath>
+    </t>
+
+    <t t-name="20_051_tiles.TilesBar">
+        <div class="o_odo20_bar d-print-none" t-if="this.state.tiles.length">
+            <div class="o_odo20_tiles">
+                <t t-foreach="this.state.tiles" t-as="tile" t-key="tile.id">
+                    <a href="#" role="button"
+                       t-att-class="this.tileClass(tile)"
+                       t-att-style="this.tileStyle(tile)"
+                       t-att-title="tile.x_subtitle or tile.x_name"
+                       t-on-click.prevent="() => this.onTileClick(tile)">
+                        <span class="o_odo20_tile_icon"><i t-att-class="this.iconClass(tile)" t-att-data-icon="this.iconName(tile)"/></span>
+                        <span class="o_odo20_tile_name" t-out="tile.x_name"/>
+                    </a>
+                </t>
+            </div>
+            <div class="o_odo20_line" t-att-style="this.activeTile ? this.tileStyle(this.activeTile) : ''"/>
+        </div>
+    </t>
+
+</templates>

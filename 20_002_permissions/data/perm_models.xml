@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Permission catalog: one record per permission. The section modules (odo20_perm_*) create their permissions
+         and hidden groups with the server action action_apply_catalog (data/catalog.xml). -->
+    <record id="model_x_odo20_perm" model="ir.model">
+        <field name="name">Permissions: permission definitions</field>
+        <field name="model">x_odo20_perm</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="perm_field_x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_perm"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Permission</field>
+        <field name="ttype">char</field>
+        <field name="translate" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="perm_field_x_number" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_perm"/>
+        <field name="name">x_number</field>
+        <field name="field_description">Number</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="perm_field_x_label" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_perm"/>
+        <field name="name">x_label</field>
+        <field name="field_description">Description</field>
+        <field name="ttype">char</field>
+        <field name="translate" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="perm_field_x_code" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_perm"/>
+        <field name="name">x_code</field>
+        <field name="field_description">Technical Code</field>
+        <field name="ttype">char</field>
+        <field name="index" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="perm_field_x_section" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_perm"/>
+        <field name="name">x_section</field>
+        <field name="field_description">Section</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('sale', 'Sales'), ('purchase', 'Purchases'), ('si', 'Sales Invoices'), ('pb', 'Purchase Invoices'), ('product', 'Products'), ('customer', 'Customers'), ('vendor', 'Vendors'), ('pay', 'Payments'), ('account', 'Accounts'), ('pos', 'Point of Sale'), ('report', 'Reports')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="perm_field_x_level" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_perm"/>
+        <field name="name">x_level</field>
+        <field name="field_description">Type</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('general', 'General'), ('custom', 'Custom')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="perm_field_x_hidden" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_perm"/>
+        <field name="name">x_hidden</field>
+        <field name="field_description">Hide</field>
+        <field name="help">Hide this permission from "Access Rights" users: they do not see it on the user page and cannot change it. Only administrators control it.</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="perm_field_x_group_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_perm"/>
+        <field name="name">x_group_id</field>
+        <field name="field_description">Hidden Group</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.groups</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="perm_field_x_probe" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_perm"/>
+        <field name="name">x_probe</field>
+        <field name="field_description">Usual Odoo Right</field>
+        <field name="help">model:operation (read / create / write / unlink), or group:module.xml_id. When custom permissions are enabled for a user, the permission is ticked if the user has this right with his usual Odoo groups, so nothing changes for him until it is unticked.</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <!-- Order by number (set after the fields exist) -->
+    <record id="model_x_odo20_perm" model="ir.model">
+        <field name="order">x_number, id</field>
+    </record>
+
+    <!-- Single settings record (created by code) -->
+    <record id="model_x_odo20_perm_settings" model="ir.model">
+        <field name="name">Permissions: settings</field>
+        <field name="model">x_odo20_perm_settings</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="perm_settings_field_x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_perm_settings"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Name</field>
+        <field name="ttype">char</field>
+        <field name="translate" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="perm_settings_field_x_ar_scope" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_perm_settings"/>
+        <field name="name">x_ar_scope</field>
+        <field name="field_description">Shown to "Access Rights" users</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('general', 'General permissions only'), ('custom', 'Custom permissions only'), ('both', 'General and custom')]</field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- On the user -->
+    <record id="field_res_users__x_odo20_perm_enabled" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="name">x_odo20_perm_enabled</field>
+        <field name="field_description">Enable Custom Permissions</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_res_users__x_odo20_perm_ids" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="name">x_odo20_perm_ids</field>
+        <field name="field_description">Permissions</field>
+        <field name="ttype">many2many</field>
+        <field name="relation">x_odo20_perm</field>
+        <field name="relation_table">x_odo20_perm_res_users_rel</field>
+        <field name="column1">user_id</field>
+        <field name="column2">perm_id</field>
+        <field name="state">manual</field>
+    </record>
+    <!-- Sections whose default ticks were already given to the user (comma separated): a section is filled
+         once (on enabling, or when its module is installed / updated), never again, so what the administrator
+         unticks stays unticked -->
+    <record id="field_res_users__x_odo20_perm_sections" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="name">x_odo20_perm_sections</field>
+        <field name="field_description">Permission Sections Prepared</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <!-- What the CURRENT user may see in the tab: "both" for administrators, otherwise the setting -->
+    <record id="field_res_users__x_odo20_perm_scope" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="name">x_odo20_perm_scope</field>
+        <field name="field_description">Permission Display Scope</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('general', 'General'), ('custom', 'Custom'), ('both', 'All')]</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+if self.env.user.has_group('base.group_system'):
+    scope = 'both'
+else:
+    s = self.env.ref('20_002_permissions.perm_settings', raise_if_not_found=False)
+    scope = (s and s.sudo().x_ar_scope) or 'general'
+for rec in self:
+    rec['x_odo20_perm_scope'] = scope
+]]></field>
+        <field name="state">manual</field>
+    </record>
+</odoo>

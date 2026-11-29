@@ -1,0 +1,782 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_002_permissions
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-21 04:39+0000\n"
+"PO-Revision-Date: 2026-11-21 04:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_perm_settings_form
+msgid ""
+"\"Access Rights\" users see only the part chosen here on the user page, and "
+"can tick and untick its permissions for other users. They do not see the "
+"permissions marked \"Hide\" in \"Permission Definitions\", and cannot change"
+" their own permissions."
+msgstr ""
+"مستخدمو «حقوق الوصول» يرون في صفحة المستخدم الجزء المحدد هنا فقط، ويستطيعون "
+"تحديد صلاحياته وإلغاءها للمستخدمين الآخرين. ولا يرون الصلاحيات المعلَّمة بـ "
+"«إخفاء» في «تعريف الصلاحيات»، ولا يستطيعون تعديل صلاحياتهم بأنفسهم."
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_create
+msgid "101 - Sales: Create and edit quotations"
+msgstr "101 - المبيعات: إنشاء وتعديل عروض الأسعار"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_confirm
+msgid "102 - Sales: Confirm a quotation (turn it into a sales order)"
+msgstr "102 - المبيعات: تأكيد عرض السعر (تحويله إلى أمر بيع)"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_cancel
+msgid "103 - Sales: Cancel quotations and sales orders"
+msgstr "103 - المبيعات: إلغاء عروض الأسعار وأوامر البيع"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_delete
+msgid "104 - Sales: Delete quotations"
+msgstr "104 - المبيعات: حذف عروض الأسعار"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_send
+msgid "105 - Sales: Send the quotation by e-mail"
+msgstr "105 - المبيعات: إرسال عرض السعر بالبريد الإلكتروني"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_invoice
+msgid "106 - Sales: Create the invoice from the sales order"
+msgstr "106 - المبيعات: إنشاء الفاتورة من أمر البيع"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_edit_confirmed
+msgid "107 - Sales: Edit a sales order after confirmation"
+msgstr "107 - المبيعات: تعديل أمر البيع بعد تأكيده"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_draft
+msgid "108 - Sales: Set a cancelled order back to quotation"
+msgstr "108 - المبيعات: إعادة الأمر الملغى إلى عرض سعر"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_price
+msgid "109 - Sales: Edit the unit price on the lines"
+msgstr "109 - المبيعات: تعديل سعر الوحدة في البنود"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_discount
+msgid "110 - Sales: Edit the discount on the lines"
+msgstr "110 - المبيعات: تعديل الخصم في البنود"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_tax
+msgid "111 - Sales: Edit the taxes on the lines"
+msgstr "111 - المبيعات: تعديل الضرائب في البنود"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_pl_show
+msgid "112 - Sales: Show the pricelist on the quotation"
+msgstr "112 - المبيعات: إظهار قائمة الأسعار في عرض السعر"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_pl_change
+msgid "113 - Sales: Change the pricelist on the quotation and update prices"
+msgstr "113 - المبيعات: تغيير قائمة الأسعار في عرض السعر وتحديث الأسعار"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_pl_manage
+msgid "114 - Sales: Create and edit pricelists and their rules"
+msgstr "114 - المبيعات: إنشاء وتعديل قوائم الأسعار وقواعدها"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_pl_delete
+msgid "115 - Sales: Delete pricelists"
+msgstr "115 - المبيعات: حذف قوائم الأسعار"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_pl_partner_new
+msgid "116 - Sales: Set the pricelist of a new customer when creating it"
+msgstr "116 - المبيعات: تحديد قائمة الأسعار للعميل الجديد عند إنشائه"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_sale_pl_partner_change
+msgid "117 - Sales: Change the pricelist of an existing customer"
+msgstr "117 - المبيعات: تغيير قائمة الأسعار لعميل موجود"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_si_create
+msgid "201 - Sales Invoices: Create and edit invoices (draft)"
+msgstr "201 - فواتير المبيعات: إنشاء وتعديل الفواتير (مسودة)"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_si_post
+msgid "202 - Sales Invoices: Post (confirm) invoices"
+msgstr "202 - فواتير المبيعات: اعتماد (ترحيل) الفواتير"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_si_pay
+msgid "203 - Sales Invoices: Register a payment on the invoice"
+msgstr "203 - فواتير المبيعات: تسجيل دفعة على الفاتورة"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_si_refund
+msgid "204 - Sales Invoices: Create a credit note"
+msgstr "204 - فواتير المبيعات: إنشاء مرتجع (إشعار دائن)"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_si_send
+msgid "205 - Sales Invoices: Send & print"
+msgstr "205 - فواتير المبيعات: إرسال وطباعة"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_si_draft
+msgid "206 - Sales Invoices: Reset the invoice to draft"
+msgstr "206 - فواتير المبيعات: إعادة الفاتورة إلى مسودة"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_si_cancel
+msgid "207 - Sales Invoices: Cancel the invoice (a posted one also needs 206)"
+msgstr "207 - فواتير المبيعات: إلغاء الفاتورة (المرحّلة تتطلب أيضاً 206)"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_si_delete
+msgid "208 - Sales Invoices: Delete drafts"
+msgstr "208 - فواتير المبيعات: حذف المسودات"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_pb_create
+msgid "301 - Vendor Bills: Create and edit bills (draft)"
+msgstr "301 - فواتير المشتريات: إنشاء وتعديل الفواتير (مسودة)"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_pb_post
+msgid "302 - Vendor Bills: Post (confirm) bills"
+msgstr "302 - فواتير المشتريات: اعتماد (ترحيل) الفواتير"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_pb_pay
+msgid "303 - Vendor Bills: Register a payment on the bill"
+msgstr "303 - فواتير المشتريات: تسجيل دفعة على الفاتورة"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_pb_refund
+msgid "304 - Vendor Bills: Create a refund (debit note)"
+msgstr "304 - فواتير المشتريات: إنشاء مرتجع (إشعار مدين)"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_pb_send
+msgid "305 - Vendor Bills: Send & print"
+msgstr "305 - فواتير المشتريات: إرسال وطباعة"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_pb_draft
+msgid "306 - Vendor Bills: Reset the bill to draft"
+msgstr "306 - فواتير المشتريات: إعادة الفاتورة إلى مسودة"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_pb_cancel
+msgid "307 - Vendor Bills: Cancel the bill (a posted one also needs 306)"
+msgstr "307 - فواتير المشتريات: إلغاء الفاتورة (المرحّلة تتطلب أيضاً 306)"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_pb_delete
+msgid "308 - Vendor Bills: Delete drafts"
+msgstr "308 - فواتير المشتريات: حذف المسودات"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_pay_in_create
+msgid "401 - Payments: Create a receipt"
+msgstr "401 - السندات: إنشاء سند قبض"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_pay_out_create
+msgid "402 - Payments: Create a payment"
+msgstr "402 - السندات: إنشاء سند صرف"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_pay_post
+msgid "403 - Payments: Confirm payments"
+msgstr "403 - السندات: اعتماد السندات"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_pay_cancel
+msgid "404 - Payments: Cancel payments and reset them to draft"
+msgstr "404 - السندات: إلغاء السندات وإعادتها إلى مسودة"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_partner_edit
+msgid "501 - Customers & Vendors: Add and edit"
+msgstr "501 - العملاء والموردين: إضافة وتعديل"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_partner_delete
+msgid "502 - Customers & Vendors: Delete"
+msgstr "502 - العملاء والموردين: حذف"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_product_edit
+msgid "601 - Products: Add and edit"
+msgstr "601 - المنتجات: إضافة وتعديل"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_product_price
+msgid "602 - Products: Edit the sales price and the cost"
+msgstr "602 - المنتجات: تعديل سعر البيع والتكلفة"
+
+#. module: 20_002_permissions
+#: model:res.groups,name:20_002_permissions.g_product_delete
+msgid "603 - Products: Delete"
+msgstr "603 - المنتجات: حذف"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_perm_settings_form
+msgid "Administrators always see all permissions."
+msgstr "مدير النظام يرى جميع الصلاحيات دائماً."
+
+#. module: 20_002_permissions
+#: model_terms:ir.actions.act_window,help:20_002_permissions.action_perm_catalog
+msgid ""
+"All permissions with their numbers. Set the \"Type\" (general or custom) and"
+" \"Hide\" (to hide the permission from \"Access Rights\" users)."
+msgstr ""
+"قائمة كل الصلاحيات بأرقامها. حدّد «النوع» (عامة أو مخصصة) و«إخفاء» (لإخفاء "
+"الصلاحية عن مستخدمي «حقوق الوصول»)."
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_account_move__x_odo20_perm_can_draft
+msgid "Can reset the document to draft (permissions)"
+msgstr "يمكن إعادة المستند إلى مسودة (الصلاحيات)"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_perm_search
+msgid "Custom"
+msgstr "مخصصة"
+
+#. module: 20_002_permissions
+#: model:ir.ui.menu,name:20_002_permissions.menu_perm_root
+msgid "Custom Permissions"
+msgstr "الصلاحيات المخصصة"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_users_form_odo20_permissions
+msgid "Custom permissions"
+msgstr "صلاحيات مخصصة"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_users_form_odo20_permissions
+msgid ""
+"Custom permissions are not enabled for this user, so he works with the usual"
+" Odoo rights without any additional restriction. Enable them to choose what "
+"he can do in each section."
+msgstr ""
+"الصلاحيات المخصصة غير مفعّلة لهذا المستخدم، فهو يعمل حسب صلاحيات أودو "
+"المعتادة دون أي قيود إضافية. فعّلها لتحديد ما يستطيع تنفيذه في كل قسم."
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_users_form_odo20_permissions
+msgid "Customers & Vendors"
+msgstr "العملاء والموردين"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.perm_field_x_label
+msgid "Description"
+msgstr "الوصف"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_res_users__x_odo20_perm_enabled
+msgid "Enable Custom Permissions"
+msgstr "تفعيل الصلاحيات المخصصة"
+
+#. module: 20_002_permissions
+#: model:ir.actions.server,name:20_002_permissions.action_i18n_apply_lang
+#: model:ir.actions.server,name:20_002_permissions.action_i18n_lang_activated
+#: model:ir.actions.server,name:20_002_permissions.action_i18n_module_meta
+#: model:ir.actions.server,name:20_002_permissions.action_lang_activated
+#: model:ir.actions.server,name:20_002_permissions.action_sync_groups
+msgid "Execute Code"
+msgstr "تنفيذ الكود"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_perm_search
+msgid "General"
+msgstr "عامة"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_users_form_odo20_permissions
+msgid "General permissions"
+msgstr "صلاحيات عامة"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_perm_search
+msgid "Group By"
+msgstr "تجميع"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.perm_field_x_group_id
+msgid "Hidden Group"
+msgstr "المجموعة المخفية"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_perm_search
+msgid "Hidden from Access Rights"
+msgstr "مخفية عن حقوق الوصول"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.perm_field_x_hidden
+msgid "Hide"
+msgstr "إخفاء"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,help:20_002_permissions.perm_field_x_hidden
+msgid ""
+"Hide this permission from \"Access Rights\" users: they do not see it on the"
+" user page and cannot change it. Only administrators control it."
+msgstr ""
+"إخفاء هذه الصلاحية عن مستخدمي «حقوق الوصول»: لا يرونها في صفحة المستخدم ولا "
+"يستطيعون تغييرها. ويتحكم فيها مدير النظام فقط."
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.perm_settings_field_x_name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.perm_field_x_number
+msgid "Number"
+msgstr "الرقم"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_users_form_odo20_permissions
+msgid "Payments"
+msgstr "السندات"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.perm_field_x_name
+msgid "Permission"
+msgstr "الصلاحية"
+
+#. module: 20_002_permissions
+#: model:ir.actions.act_window,name:20_002_permissions.action_perm_catalog
+#: model:ir.ui.menu,name:20_002_permissions.menu_perm_catalog
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_perm_tree
+msgid "Permission Definitions"
+msgstr "تعريف الصلاحيات"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_res_users__x_odo20_perm_scope
+msgid "Permission Display Scope"
+msgstr "نطاق عرض الصلاحيات"
+
+#. module: 20_002_permissions
+#: model:ir.actions.server,name:20_002_permissions.action_perm_settings
+#: model:x_odo20_perm_settings,x_name:20_002_permissions.perm_settings
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_perm_settings_form
+msgid "Permission Settings"
+msgstr "إعدادات الصلاحيات"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_res_users__x_odo20_perm_ids
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_users_form_odo20_permissions
+msgid "Permissions"
+msgstr "الصلاحيات"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_sale_order__x_odo20_can_confirm
+msgid "Permissions: 102 - Confirm a quotation (turn it into a sales order)"
+msgstr "الصلاحيات: 102 - تأكيد عرض السعر (تحويله إلى أمر بيع)"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_sale_order__x_odo20_can_cancel
+msgid "Permissions: 103 - Cancel quotations and sales orders"
+msgstr "الصلاحيات: 103 - إلغاء عروض الأسعار وأوامر البيع"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_sale_order__x_odo20_can_send
+msgid "Permissions: 105 - Send the quotation by e-mail"
+msgstr "الصلاحيات: 105 - إرسال عرض السعر بالبريد الإلكتروني"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_sale_order__x_odo20_can_invoice
+msgid "Permissions: 106 - Create the invoice from the sales order"
+msgstr "الصلاحيات: 106 - إنشاء الفاتورة من أمر البيع"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_sale_order__x_odo20_can_edit_confirmed
+msgid "Permissions: 107 - Edit a sales order after confirmation"
+msgstr "الصلاحيات: 107 - تعديل أمر البيع بعد تأكيده"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_sale_order__x_odo20_can_draft
+msgid "Permissions: 108 - Set a cancelled order back to quotation"
+msgstr "الصلاحيات: 108 - إعادة الأمر الملغى إلى عرض سعر"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_sale_order__x_odo20_can_price
+msgid "Permissions: 109 - Edit the unit price on the lines"
+msgstr "الصلاحيات: 109 - تعديل سعر الوحدة في البنود"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_sale_order__x_odo20_can_discount
+msgid "Permissions: 110 - Edit the discount on the lines"
+msgstr "الصلاحيات: 110 - تعديل الخصم في البنود"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_sale_order__x_odo20_can_tax
+msgid "Permissions: 111 - Edit the taxes on the lines"
+msgstr "الصلاحيات: 111 - تعديل الضرائب في البنود"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_sale_order__x_odo20_can_pl_show
+msgid "Permissions: 112 - Show the pricelist on the quotation"
+msgstr "الصلاحيات: 112 - إظهار قائمة الأسعار في عرض السعر"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_sale_order__x_odo20_can_pl_change
+msgid ""
+"Permissions: 113 - Change the pricelist on the quotation and update prices"
+msgstr "الصلاحيات: 113 - تغيير قائمة الأسعار في عرض السعر وتحديث الأسعار"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_res_partner__x_odo20_can_pl_new
+msgid ""
+"Permissions: 116 - Set the pricelist of a new customer when creating it"
+msgstr "الصلاحيات: 116 - تحديد قائمة الأسعار للعميل الجديد عند إنشائه"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.field_res_partner__x_odo20_can_pl_change
+msgid "Permissions: 117 - Change the pricelist of an existing customer"
+msgstr "الصلاحيات: 117 - تغيير قائمة الأسعار لعميل موجود"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_partner_create
+#: model:ir.actions.server,name:20_002_permissions.action_partner_create
+msgid "Permissions: add customers and vendors"
+msgstr "الصلاحيات: إضافة العملاء والموردين"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_product_create
+#: model:ir.actions.server,name:20_002_permissions.action_product_create
+msgid "Permissions: add products"
+msgstr "الصلاحيات: إضافة المنتجات"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_move_cancel
+#: model:ir.actions.server,name:20_002_permissions.action_move_cancel
+msgid "Permissions: cancel"
+msgstr "الصلاحيات: الإلغاء"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_sale_cancel
+#: model:ir.actions.server,name:20_002_permissions.action_sale_cancel
+msgid "Permissions: cancel quotations and sales orders"
+msgstr "الصلاحيات: إلغاء عروض الأسعار وأوامر البيع"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_partner_pricelist
+#: model:ir.actions.server,name:20_002_permissions.action_partner_pricelist
+msgid "Permissions: change the customer pricelist"
+msgstr "الصلاحيات: تغيير قائمة أسعار العميل"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_sale_pl_change
+#: model:ir.actions.server,name:20_002_permissions.action_sale_pl_change
+msgid "Permissions: change the pricelist on the quotation"
+msgstr "الصلاحيات: تغيير قائمة الأسعار في عرض السعر"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_sale_confirm
+#: model:ir.actions.server,name:20_002_permissions.action_sale_confirm
+msgid "Permissions: confirm a quotation"
+msgstr "الصلاحيات: تأكيد عرض السعر"
+
+#. module: 20_002_permissions
+#: model:ir.actions.server,name:20_002_permissions.action_migrate_v1
+msgid "Permissions: convert the permissions of the first version"
+msgstr "الصلاحيات: تحويل صلاحيات الإصدار الأول"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_move_create
+#: model:ir.actions.server,name:20_002_permissions.action_move_create
+msgid "Permissions: create invoices"
+msgstr "الصلاحيات: إنشاء الفواتير"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_payment_create
+#: model:ir.actions.server,name:20_002_permissions.action_payment_create
+msgid "Permissions: create payments"
+msgstr "الصلاحيات: إنشاء السندات"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_pl_item_create
+#: model:ir.actions.server,name:20_002_permissions.action_pl_item_create
+msgid "Permissions: create pricelist rules"
+msgstr "الصلاحيات: إنشاء قواعد قوائم الأسعار"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_pl_create
+#: model:ir.actions.server,name:20_002_permissions.action_pl_create
+msgid "Permissions: create pricelists"
+msgstr "الصلاحيات: إنشاء قوائم الأسعار"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_sale_create
+#: model:ir.actions.server,name:20_002_permissions.action_sale_create
+msgid "Permissions: create quotations"
+msgstr "الصلاحيات: إنشاء عروض الأسعار"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_sale_invoice
+#: model:ir.actions.server,name:20_002_permissions.action_sale_invoice
+msgid "Permissions: create the invoice from the sales order"
+msgstr "الصلاحيات: إنشاء الفاتورة من أمر البيع"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_partner_unlink
+#: model:ir.actions.server,name:20_002_permissions.action_partner_unlink
+msgid "Permissions: delete customers and vendors"
+msgstr "الصلاحيات: حذف العملاء والموردين"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_move_unlink
+#: model:ir.actions.server,name:20_002_permissions.action_move_unlink
+msgid "Permissions: delete invoices"
+msgstr "الصلاحيات: حذف الفواتير"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_pl_item_unlink
+#: model:ir.actions.server,name:20_002_permissions.action_pl_item_unlink
+msgid "Permissions: delete pricelist rules"
+msgstr "الصلاحيات: حذف قواعد قوائم الأسعار"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_pl_unlink
+#: model:ir.actions.server,name:20_002_permissions.action_pl_unlink
+msgid "Permissions: delete pricelists"
+msgstr "الصلاحيات: حذف قوائم الأسعار"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_product_unlink
+#: model:ir.actions.server,name:20_002_permissions.action_product_unlink
+msgid "Permissions: delete products"
+msgstr "الصلاحيات: حذف المنتجات"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_product_variant_unlink
+#: model:ir.actions.server,name:20_002_permissions.action_product_variant_unlink
+msgid "Permissions: delete products (variants)"
+msgstr "الصلاحيات: حذف المنتجات (المتغيرات)"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_sale_unlink
+#: model:ir.actions.server,name:20_002_permissions.action_sale_unlink
+msgid "Permissions: delete quotations"
+msgstr "الصلاحيات: حذف عروض الأسعار"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_sale_edit_confirmed
+#: model:ir.actions.server,name:20_002_permissions.action_sale_edit_confirmed
+msgid "Permissions: edit a sales order after confirmation"
+msgstr "الصلاحيات: تعديل أمر البيع بعد تأكيده"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_partner_write
+#: model:ir.actions.server,name:20_002_permissions.action_partner_write
+msgid "Permissions: edit customers and vendors"
+msgstr "الصلاحيات: تعديل العملاء والموردين"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_move_edit
+#: model:ir.actions.server,name:20_002_permissions.action_move_edit
+msgid "Permissions: edit draft invoices"
+msgstr "الصلاحيات: تعديل الفواتير المسودة"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_pl_item_write
+#: model:ir.actions.server,name:20_002_permissions.action_pl_item_write
+msgid "Permissions: edit pricelist rules"
+msgstr "الصلاحيات: تعديل قواعد قوائم الأسعار"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_pl_write
+#: model:ir.actions.server,name:20_002_permissions.action_pl_write
+msgid "Permissions: edit pricelists"
+msgstr "الصلاحيات: تعديل قوائم الأسعار"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_product_price
+#: model:ir.actions.server,name:20_002_permissions.action_product_price
+msgid "Permissions: edit product prices"
+msgstr "الصلاحيات: تعديل أسعار المنتجات"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_product_write
+#: model:ir.actions.server,name:20_002_permissions.action_product_write
+msgid "Permissions: edit products"
+msgstr "الصلاحيات: تعديل المنتجات"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_sale_edit
+#: model:ir.actions.server,name:20_002_permissions.action_sale_edit
+msgid "Permissions: edit quotations"
+msgstr "الصلاحيات: تعديل عروض الأسعار"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_lang_activated
+msgid "Permissions: language activated"
+msgstr "الصلاحيات: تفعيل لغة"
+
+#. module: 20_002_permissions
+#: model:ir.model,name:20_002_permissions.model_x_odo20_perm
+msgid "Permissions: permission definitions"
+msgstr "الصلاحيات: تعريف الصلاحيات"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_move_post
+#: model:ir.actions.server,name:20_002_permissions.action_move_post
+msgid "Permissions: post"
+msgstr "الصلاحيات: الاعتماد (الترحيل)"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_sale_line_prices
+#: model:ir.actions.server,name:20_002_permissions.action_sale_line_prices
+msgid "Permissions: price, discount and taxes on sales lines"
+msgstr "الصلاحيات: السعر والخصم والضرائب في بنود البيع"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_guard_perm_edit
+#: model:ir.actions.server,name:20_002_permissions.action_guard_perm_edit
+msgid "Permissions: protect permission changes"
+msgstr "الصلاحيات: حماية تعديل الصلاحيات"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_move_draft
+#: model:ir.actions.server,name:20_002_permissions.action_move_draft
+msgid "Permissions: reset to draft"
+msgstr "الصلاحيات: الإعادة إلى مسودة"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_sale_draft
+#: model:ir.actions.server,name:20_002_permissions.action_sale_draft
+msgid "Permissions: set a cancelled order back to quotation"
+msgstr "الصلاحيات: إعادة الأمر الملغى إلى عرض سعر"
+
+#. module: 20_002_permissions
+#: model:ir.model,name:20_002_permissions.model_x_odo20_perm_settings
+msgid "Permissions: settings"
+msgstr "الصلاحيات: الإعدادات"
+
+#. module: 20_002_permissions
+#: model:ir.actions.server,name:20_002_permissions.action_sync_all_users
+msgid "Permissions: synchronise all users"
+msgstr "الصلاحيات: مزامنة جميع المستخدمين"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_sync_groups
+msgid "Permissions: synchronise the user groups"
+msgstr "الصلاحيات: مزامنة مجموعات المستخدم"
+
+#. module: 20_002_permissions
+#: model:ir.actions.server,name:20_002_permissions.action_ensure_catalog
+msgid "Permissions: update the permission definitions"
+msgstr "الصلاحيات: تحديث تعريف الصلاحيات"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_users_form_odo20_permissions
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_users_form_odo20_permissions
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_users_form_odo20_permissions
+msgid "Sales Invoices"
+msgstr "فواتير المبيعات"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.perm_field_x_section
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_perm_search
+msgid "Section"
+msgstr "القسم"
+
+#. module: 20_002_permissions
+#: model:ir.ui.menu,name:20_002_permissions.menu_perm_settings
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.perm_settings_field_x_ar_scope
+msgid "Shown to \"Access Rights\" users"
+msgstr "ما يظهر لمستخدمي «حقوق الوصول»"
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.perm_field_x_code
+msgid "Technical Code"
+msgstr "الرمز التقني"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_users_form_odo20_permissions
+msgid ""
+"The user can perform only the ticked operations; anything else is refused "
+"with a message showing the permission number. Administrators always have "
+"every permission."
+msgstr ""
+"يستطيع المستخدم تنفيذ العمليات المحددة فقط، ويُرفض غيرها برسالة فيها رقم "
+"الصلاحية. مدير النظام يملك جميع الصلاحيات دائماً."
+
+#. module: 20_002_permissions
+#: model:ir.model.fields,field_description:20_002_permissions.perm_field_x_level
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_perm_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_users_form_odo20_permissions
+msgid "Vendor Bills"
+msgstr "فواتير المشتريات"
+
+#. module: 20_002_permissions
+#: model:ir.actions.server,name:20_002_permissions.action_i18n_selections
+msgid "20_002_permissions: Arabic selection labels"
+msgstr "20_002_permissions: ترجمة خيارات الاختيار إلى العربية"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_i18n_lang_activated
+msgid "20_002_permissions: language activated"
+msgstr "20_002_permissions: تفعيل لغة"
+
+#. module: 20_002_permissions
+#: model:base.automation,name:20_002_permissions.rule_i18n_module_meta
+msgid "20_002_permissions: module name and summary"
+msgstr "20_002_permissions: اسم الوحدة ووصفها"
+
+#. module: 20_002_permissions
+#: model:ir.module.module,shortdesc:base.module_odo20_sec_permissions
+msgid "Custom Permissions"
+msgstr "الصلاحيات المخصصة"
+
+#. module: 20_002_permissions
+#: model:ir.module.module,summary:base.module_odo20_sec_permissions
+msgid ""
+"Numbered per-user permissions (general / custom) for sales, invoices, bills,"
+" payments, contacts and products"
+msgstr ""
+"صلاحيات مرقّمة لكل مستخدم (عامة ومخصصة) للمبيعات والفواتير والسندات والعملاء"
+" والمنتجات"
+
+#. module: 20_002_permissions
+#: model:ir.actions.server,name:20_002_permissions.action_fill_from_rights
+msgid "Tick all the permissions"
+msgstr "تعليم كل الصلاحيات"

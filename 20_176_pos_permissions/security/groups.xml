@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_pos_access" model="res.groups">
+        <field name="name">1001 - Point of Sale: Access the points of sale</field>
+    </record>
+    <record id="g_pos_open_session" model="res.groups">
+        <field name="name">1002 - Point of Sale: Open a session (open the register)</field>
+    </record>
+    <record id="g_pos_close_session" model="res.groups">
+        <field name="name">1003 - Point of Sale: Close the session</field>
+    </record>
+    <record id="g_pos_discount" model="res.groups">
+        <field name="name">1004 - Point of Sale: Give a discount on the lines</field>
+    </record>
+    <record id="g_pos_refund" model="res.groups">
+        <field name="name">1005 - Point of Sale: Returns (refund products or negative quantities)</field>
+    </record>
+    <record id="g_pos_price" model="res.groups">
+        <field name="name">1006 - Point of Sale: Change the price at the register (without it: the product price is fixed)</field>
+    </record>
+    <record id="g_pos_cash_move" model="res.groups">
+        <field name="name">1007 - Point of Sale: Put money in / take money out of the cash drawer</field>
+    </record>
+    <record id="g_pos_order_delete" model="res.groups">
+        <field name="name">1008 - Point of Sale: Delete or cancel an order at the register</field>
+    </record>
+    <record id="g_pos_all_configs" model="res.groups">
+        <field name="name">1009 - Point of Sale: All points of sale (without it: only those assigned to him)</field>
+    </record>
+    <record id="g_pos_direct" model="res.groups">
+        <field name="name">1010 - Point of Sale: Go straight to the register screen at login</field>
+    </record>
+    <record id="g_pos_all_orders" model="res.groups">
+        <field name="name">1011 - Point of Sale: See the orders and sessions of other users (without it: only his own)</field>
+    </record>
+    <record id="g_pos_config_edit" model="res.groups">
+        <field name="name">1012 - Point of Sale: Create and edit point of sale settings</field>
+    </record>
+</odoo>

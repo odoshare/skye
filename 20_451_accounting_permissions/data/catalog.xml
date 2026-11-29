@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The permissions of this section: created / refreshed on every install or update -->
+    <record id="action_catalog" model="ir.actions.server">
+        <field name="name">Permissions: 20_451_accounting_permissions definitions</field>
+        <field name="model_id" ref="20_002_permissions.model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (901, 'acc_access', 'account', 'general', 'الدخول للقيود اليومية وعناصر اليومية وشجرة الحسابات (القوائم)', 'Open journal entries, journal items and the chart of accounts (menus)', 'group:account.group_account_readonly'),
+    (902, 'acc_entry_create', 'account', 'general', 'إنشاء قيد يومية يدوي', 'Create a manual journal entry', 'group:account.group_account_user'),
+    (903, 'acc_entry_edit', 'account', 'general', 'تعديل القيد اليدوي (المسودة)', 'Edit a manual journal entry (draft)', 'group:account.group_account_user'),
+    (904, 'acc_entry_post', 'account', 'general', 'ترحيل (اعتماد) القيد اليدوي', 'Post a manual journal entry', 'group:account.group_account_user'),
+    (905, 'acc_reports', 'account', 'general', 'مشاهدة التقارير المالية (قائمة إعداد التقارير)', 'See the financial reports (Reporting menu)', 'group:account.group_account_readonly'),
+    (906, 'acc_entry_reverse', 'account', 'custom', 'عكس القيد (إنشاء قيد عكسي)', 'Reverse an entry (create the reversal entry)', 'group:account.group_account_user'),
+    (907, 'acc_entry_draft', 'account', 'custom', 'إعادة القيد المرحّل إلى مسودة', 'Reset a posted entry to draft', 'group:account.group_account_user'),
+    (908, 'acc_entry_delete', 'account', 'custom', 'حذف مسودات القيود', 'Delete draft entries', 'group:account.group_account_user'),
+    (909, 'acc_entry_all', 'account', 'custom', 'مشاهدة قيود المستخدمين الآخرين (بدونها: قيوده فقط)', 'See the entries of other users (without it: only his own)', 'group:account.group_account_readonly'),
+    (910, 'acc_account_create', 'account', 'custom', 'إنشاء حساب جديد في شجرة الحسابات', 'Create a new account in the chart of accounts', 'account.account:create'),
+    (911, 'acc_account_edit', 'account', 'custom', 'تعديل الحسابات الموجودة', 'Edit existing accounts', 'account.account:write'),
+    (912, 'acc_account_delete', 'account', 'custom', 'حذف الحسابات', 'Delete accounts', 'account.account:unlink'),
+    (913, 'acc_tax_create', 'account', 'custom', 'إنشاء ضريبة جديدة', 'Create a new tax', 'account.tax:create'),
+    (914, 'acc_tax_edit', 'account', 'custom', 'تعديل الضرائب الموجودة', 'Edit existing taxes', 'account.tax:write'),
+    (915, 'acc_tax_delete', 'account', 'custom', 'حذف الضرائب', 'Delete taxes', 'account.tax:unlink'),
+    (916, 'acc_term_create', 'account', 'custom', 'إنشاء شرط دفع جديد', 'Create a new payment term', 'account.payment.term:create'),
+    (917, 'acc_term_edit', 'account', 'custom', 'تعديل شروط الدفع الموجودة', 'Edit existing payment terms', 'account.payment.term:write'),
+    (918, 'acc_term_delete', 'account', 'custom', 'حذف شروط الدفع', 'Delete payment terms', 'account.payment.term:unlink'),
+    (919, 'acc_journal_create', 'account', 'custom', 'إنشاء دفتر يومية جديد (بنك أو صندوق أو غيره)', 'Create a new journal (bank, cash or other)', 'account.journal:create'),
+    (920, 'acc_journal_edit', 'account', 'custom', 'تعديل دفاتر اليومية الموجودة', 'Edit existing journals', 'account.journal:write'),
+    (921, 'acc_journal_delete', 'account', 'custom', 'حذف دفاتر اليومية', 'Delete journals', 'account.journal:unlink'),
+    (922, 'acc_lock_date', 'account', 'custom', 'تغيير تواريخ الإقفال', 'Change the lock dates', 'group:account.group_account_manager')
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_451_accounting_permissions', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog')]"/>
+</odoo>

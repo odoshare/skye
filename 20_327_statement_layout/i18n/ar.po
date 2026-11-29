@@ -1,0 +1,242 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_327_statement_layout
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-21 04:39+0000\n"
+"PO-Revision-Date: 2026-11-21 04:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_partner_form_statement_button
+msgid "<span class=\"o_stat_text\">Statement of Account</span>"
+msgstr "<span class=\"o_stat_text\">كشف حساب</span>"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.field_x_account_type
+msgid "Accounts"
+msgstr "الحسابات"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_partner_statement_form
+msgid ""
+"After changing the period or the options, press \"Show / Refresh\" to update"
+" the statement shown. The statement includes posted entries only; the "
+"opening balance is computed from all movements before the start date. With "
+"\"Hide fully reversed invoices\", a fully reversed invoice and its credit "
+"note are not shown, and the balance does not change."
+msgstr ""
+"بعد تغيير الفترة أو الخيارات اضغط \"عرض / تحديث\" لتحديث الكشف المعروض. "
+"يتضمن الكشف القيود المرحّلة فقط، ويُحسب الرصيد الافتتاحي من جميع الحركات "
+"السابقة لتاريخ البداية. وعند تفعيل \"إخفاء الفواتير المرتجعة بالكامل\" لا "
+"تظهر الفاتورة المرتجعة بالكامل ولا إشعار إرجاعها، ولا يتغير الرصيد."
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_statement_settings_form
+msgid "All companies"
+msgstr "جميع الشركات"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_statement_settings_form
+msgid "Colour and Font"
+msgstr "اللون والخط"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_statement_settings_form
+msgid ""
+"Colour: the title bar, the table header and the closing balance row; also "
+"applied to the table header in the Excel file. If left empty, the company "
+"colour or the default petrol colour is used.<br/>Label scale: fixed labels "
+"such as \"Name\", \"Company ID\", \"Description\" and \"Closing "
+"Balance\".<br/>Content scale: the data itself, such as the customer name, "
+"dates, document numbers and amounts.<br/>Scales and images apply to the PDF "
+"file only."
+msgstr ""
+"اللون: لون شريط العنوان ورأس الجدول وصف الرصيد الختامي، ويُطبَّق أيضاً على "
+"رأس الجدول في ملف Excel. إذا تُرك فارغاً، يُستخدم لون الشركة أو اللون "
+"البترولي الافتراضي.<br/>تكبير العناوين: التسميات الثابتة مثل \"الاسم\" "
+"و\"معرف الشركة\" و\"البيان\" و\"الرصيد الختامي\".<br/>تكبير المحتوى: "
+"البيانات نفسها مثل اسم العميل والتواريخ وأرقام المستندات "
+"والمبالغ.<br/>التكبير خاص بملف PDF."
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.settings_field_x_company_id
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_statement_settings_form
+msgid "Company"
+msgstr "الشركة"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.settings_field_x_font_scale
+msgid "Content Scale"
+msgstr "تكبير المحتوى"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.field_x_partner_id
+msgid "Customer / Vendor"
+msgstr "العميل / المورد"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_statement_settings_form
+msgid "Design \"Statement of Account\""
+msgstr "تصميم \"كشف حساب\""
+
+#. module: 20_327_statement_layout
+#: model:ir.actions.server,name:20_327_statement_layout.action_i18n_apply_lang
+#: model:ir.actions.server,name:20_327_statement_layout.action_i18n_lang_activated
+#: model:ir.actions.server,name:20_327_statement_layout.action_i18n_module_meta
+msgid "Execute Code"
+msgstr "تنفيذ الكود"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_partner_statement_form
+msgid "Export Excel"
+msgstr "تصدير Excel"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_partner_statement_form
+msgid "Export PDF"
+msgstr "تصدير PDF"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.settings_field_x_footer_image
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_statement_settings_form
+msgid "Footer Image"
+msgstr "صورة الفوتر"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.field_x_date_from
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.statement_body
+msgid "From Date"
+msgstr "من تاريخ"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.settings_field_x_header_image
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_statement_settings_form
+msgid "Header Image"
+msgstr "صورة الهيدر"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.field_x_hide_reversed
+msgid "Hide fully reversed invoices"
+msgstr "إخفاء الفواتير المرتجعة بالكامل"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.settings_field_x_label_scale
+msgid "Label Scale"
+msgstr "تكبير العناوين"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.settings_field_x_color
+msgid "Main Colour"
+msgstr "اللون الأساسي"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.field_x_name
+#: model:ir.model.fields,field_description:20_327_statement_layout.settings_field_x_name
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.statement_body
+msgid "Name"
+msgstr "الاسم"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_statement_settings_form
+msgid "No enlargement"
+msgstr "بدون تكبير"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_partner_statement_form
+msgid "Show / Refresh"
+msgstr "عرض / تحديث"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.field_x_preview
+msgid "Statement Preview"
+msgstr "عرض كشف الحساب"
+
+#. module: 20_327_statement_layout
+#: model:ir.actions.act_window,name:20_327_statement_layout.action_x_odo20_statement_settings
+#: model:ir.model,name:20_327_statement_layout.model_x_odo20_statement_settings
+#: model:ir.ui.menu,name:20_327_statement_layout.menu_x_odo20_statement_settings
+#: model:x_odo20_statement_settings,x_name:20_327_statement_layout.statement_settings_default
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_statement_settings_form
+msgid "Statement Settings"
+msgstr "إعدادات كشف الحساب"
+
+#. module: 20_327_statement_layout
+#: model:ir.actions.act_window,name:20_327_statement_layout.action_x_odo20_partner_statement
+#: model:ir.actions.report,name:20_327_statement_layout.action_report_partner_statement
+#: model:ir.actions.server,name:20_327_statement_layout.action_server_partner_statement_open
+#: model:ir.model,name:20_327_statement_layout.model_x_odo20_partner_statement
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.statement_body
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_partner_statement_form
+msgid "Statement of Account"
+msgstr "كشف حساب"
+
+#. module: 20_327_statement_layout
+#: model:ir.actions.server,name:20_327_statement_layout.action_server_partner_statement_xlsx
+msgid "Statement of Account: export Excel"
+msgstr "كشف حساب - تصدير Excel"
+
+#. module: 20_327_statement_layout
+#: model:ir.actions.server,name:20_327_statement_layout.action_server_partner_statement_refresh
+msgid "Statement of Account: show"
+msgstr "كشف حساب - عرض"
+
+#. module: 20_327_statement_layout
+#: model:ir.actions.server,name:20_327_statement_layout.action_ensure_settings
+msgid "Statement settings: create the settings record"
+msgstr "إعدادات كشف الحساب: إنشاء سجل الإعدادات"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.field_x_date_to
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.statement_body
+msgid "To Date"
+msgstr "إلى تاريخ"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_statement_settings_form
+msgid ""
+"When a header or footer image is uploaded, it replaces the current part in "
+"the statement (PDF). If the image is left empty, the default design is "
+"kept.<br/>Suggested size: header <b>2000 × 240</b> px, footer <b>2000 × "
+"160</b> px (PNG or JPG)."
+msgstr ""
+"عند رفع صورة للهيدر أو الفوتر، ستظهر في كشف الحساب (PDF) بدلاً من الجزء "
+"الحالي. وإذا تُركت الصورة فارغة، يبقى التصميم الافتراضي كما هو.<br/>المقاس "
+"المقترح: الهيدر <b>2000 × 240</b> بكسل، والفوتر <b>2000 × 160</b> بكسل (PNG "
+"أو JPG)."
+
+#. module: 20_327_statement_layout
+#: model:ir.actions.server,name:20_327_statement_layout.action_i18n_selections
+msgid "20_327_statement_layout: Arabic selection labels"
+msgstr "20_327_statement_layout: ترجمة خيارات الاختيار إلى العربية"
+
+#. module: 20_327_statement_layout
+#: model:base.automation,name:20_327_statement_layout.rule_i18n_lang_activated
+msgid "20_327_statement_layout: language activated"
+msgstr "20_327_statement_layout: تفعيل لغة"
+
+#. module: 20_327_statement_layout
+#: model:base.automation,name:20_327_statement_layout.rule_i18n_module_meta
+msgid "20_327_statement_layout: module name and summary"
+msgstr "20_327_statement_layout: اسم الوحدة ووصفها"
+
+#. module: 20_327_statement_layout
+#: model:ir.module.module,shortdesc:base.module_odo20_statement_layout
+msgid "Statement of Account"
+msgstr "كشف حساب"
+
+#. module: 20_327_statement_layout
+#: model:ir.module.module,summary:base.module_odo20_statement_layout
+msgid ""
+"Customer / vendor statement of account with date range, exported to PDF or "
+"Excel"
+msgstr "كشف حساب العميل والمورد لفترة محددة، مع التصدير إلى PDF وExcel"

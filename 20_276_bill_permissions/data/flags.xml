@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Flags for the views: may the CURRENT user ...? (computed, not stored) -->
+    <record id="field_account_move__x_odo20_can_pb_edit" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_pb_edit</field>
+        <field name="field_description">Can pb_edit</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_276_bill_permissions.g_pb_edit')
+for rec in self:
+    rec['x_odo20_can_pb_edit'] = v or rec.move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_can_pb_post" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_pb_post</field>
+        <field name="field_description">Can pb_post</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_276_bill_permissions.g_pb_post')
+for rec in self:
+    rec['x_odo20_can_pb_post'] = v or rec.move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_can_pb_send" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_pb_send</field>
+        <field name="field_description">Can pb_send</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_276_bill_permissions.g_pb_send')
+for rec in self:
+    rec['x_odo20_can_pb_send'] = v or rec.move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_can_pb_pay" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_pb_pay</field>
+        <field name="field_description">Can pb_pay</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_276_bill_permissions.g_pb_pay')
+for rec in self:
+    rec['x_odo20_can_pb_pay'] = v or rec.move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_can_pb_refund_create" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_pb_refund_create</field>
+        <field name="field_description">Can pb_refund_create</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_276_bill_permissions.g_pb_refund_create')
+for rec in self:
+    rec['x_odo20_can_pb_refund_create'] = v or rec.move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_can_pb_refund_edit" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_pb_refund_edit</field>
+        <field name="field_description">Can pb_refund_edit</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_276_bill_permissions.g_pb_refund_edit')
+for rec in self:
+    rec['x_odo20_can_pb_refund_edit'] = v or rec.move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_can_pb_refund_post" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_pb_refund_post</field>
+        <field name="field_description">Can pb_refund_post</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_276_bill_permissions.g_pb_refund_post')
+for rec in self:
+    rec['x_odo20_can_pb_refund_post'] = v or rec.move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_can_pb_draft" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_pb_draft</field>
+        <field name="field_description">Can pb_draft</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_276_bill_permissions.g_pb_draft')
+for rec in self:
+    rec['x_odo20_can_pb_draft'] = v or rec.move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_can_pb_cancel" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_pb_cancel</field>
+        <field name="field_description">Can pb_cancel</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_276_bill_permissions.g_pb_cancel')
+for rec in self:
+    rec['x_odo20_can_pb_cancel'] = v or rec.move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_can_pb_price" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_pb_price</field>
+        <field name="field_description">Can pb_price</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_276_bill_permissions.g_pb_price')
+for rec in self:
+    rec['x_odo20_can_pb_price'] = v or rec.move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_can_pb_discount" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_pb_discount</field>
+        <field name="field_description">Can pb_discount</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_276_bill_permissions.g_pb_discount')
+for rec in self:
+    rec['x_odo20_can_pb_discount'] = v or rec.move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_can_pb_tax" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_pb_tax</field>
+        <field name="field_description">Can pb_tax</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_276_bill_permissions.g_pb_tax')
+for rec in self:
+    rec['x_odo20_can_pb_tax'] = v or rec.move_type not in ('in_invoice', 'in_refund', 'in_receipt')
+]]></field>
+        <field name="state">manual</field>
+    </record>
+</odoo>

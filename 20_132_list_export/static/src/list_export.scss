@@ -1,0 +1,71 @@
+// Skye list export (20_132_list_export): "Export" menu of the lists. Replaces the export buttons of other modules and the theme's
+// export menu on the same screen.
+html body.o_web_client .o_control_panel:has(.o_odo20_lx) {
+    .o_odo20_export,
+    .o_odo20_fmt {
+        display: none !important;
+    }
+}
+html body.o_web_client .o_control_panel .o_odo20_lx {
+    display: flex;
+    align-items: center;
+    .o_odo20_lx_btn {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 7px;
+        height: 34px;
+        padding: 0 13px !important;
+        border-radius: 10px !important;
+        border: 1px solid color-mix(in srgb, var(--odo20-new, #1971C2) 25%, #FFFFFF) !important;
+        background: color-mix(in srgb, var(--odo20-new, #1971C2) 9%, #FFFFFF) !important;
+        color: color-mix(in srgb, var(--odo20-new, #1971C2) 85%, #000) !important;
+        font-weight: 700;
+        white-space: nowrap;
+        &:hover, &.show { background: color-mix(in srgb, var(--odo20-new, #1971C2) 16%, #FFFFFF) !important; }
+        &::after { display: none !important; }
+        .oi { --oi-font-size: 17px; }
+        .o_odo20_lx_caret { --oi-font-size: 16px; opacity: 0.7; }
+    }
+}
+.dropdown-menu.o_odo20_lx_menu {
+    // narrow: as wide as its longest line
+    min-width: 0 !important;
+    width: max-content;
+    max-width: 210px;
+    border-radius: 12px !important;
+    padding: 6px !important;
+    .o_odo20_lx_scope {
+        .oi { --oi-font-size: 16px; }
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 8px 6px;
+        margin-bottom: 4px;
+        border-bottom: 1px dashed #E3E8EE;
+        font-size: 0.78rem;
+        color: #6B7785;
+        white-space: nowrap;
+    }
+    .o_odo20_lx_item {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 6px 10px !important;
+        i { --oi-font-size: 19px; width: 20px; text-align: center; }
+    }
+    .o_odo20_lx_pdf i { color: #E03131; }
+    .o_odo20_lx_excel i { color: #2B8A3E; }
+    .o_odo20_lx_csv i { color: #0C8599; }
+}
+
+// Documents lists without the import permission of the section: no upload button (Odoo's "Upload", Skye's "Import")
+html body.o_web_client .o_control_panel.o_odo20_no_import {
+    .o_button_upload_bill,
+    .document_file_uploader,
+    .o_file_upload:has([data-hotkey="shift+i"]),
+    button[data-hotkey="shift+i"] {
+        display: none !important;
+    }
+}

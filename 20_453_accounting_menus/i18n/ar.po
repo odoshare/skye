@@ -1,0 +1,37 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_453_accounting_menus
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_453_accounting_menus
+#: model:ir.ui.menu,name:20_453_accounting_menus.menu_invoices
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: 20_453_accounting_menus
+#: model:ir.ui.menu,name:20_453_accounting_menus.menu_invoices_out_invoice
+msgid "Sales Invoices"
+msgstr "فواتير المبيعات"
+
+#. module: 20_453_accounting_menus
+#: model:ir.ui.menu,name:20_453_accounting_menus.menu_invoices_out_refund
+msgid "Sales Return"
+msgstr "مرتجع المبيعات"
+
+#. module: 20_453_accounting_menus
+#: model:ir.ui.menu,name:20_453_accounting_menus.menu_invoices_in_invoice
+msgid "Purchase Invoice"
+msgstr "فاتورة المشتريات"
+
+#. module: 20_453_accounting_menus
+#: model:ir.ui.menu,name:20_453_accounting_menus.menu_invoices_in_refund
+msgid "Purchase Return"
+msgstr "مرتجع المشتريات"

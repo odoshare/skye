@@ -1,0 +1,247 @@
+// Skye list dates (20_130_list_dates): from date → to date with a calendar, in the documents lists
+// Control panel of the documents lists: dates, search bar and the buttons of the Skye modules centred on one line
+html body.o_web_client .o_control_panel:has(.o_odo20_dates_bar) {
+    .o_control_panel_actions {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex-grow: 1;
+    }
+    // "New", "Upload" and the export buttons stay on one line, with the room they need
+    .o_control_panel_breadcrumbs {
+        flex: 0 0 auto;
+    }
+    .o_control_panel_main_buttons,
+    .o_control_panel_main_buttons > div,
+    .o_control_panel_main_buttons .o_list_buttons,
+    .o_control_panel_main_buttons .o_list_buttons > div {
+        flex-wrap: nowrap !important;
+        align-items: center;
+    }
+    .o_searchview {
+        border-radius: 12px !important;
+    }
+    // search bar narrower (about half of Odoo's width); it grows with its filters (up to 480px)
+    .o_cp_searchview {
+        order: 1;
+        flex: 0 1 auto;
+        min-width: 260px;
+        max-width: 480px;
+        width: auto !important;
+    }
+}
+.o_odo20_dates_bar {
+    display: contents;
+    --odo20-inv: var(--odo20-new, #1971C2);
+}
+.o_odo20_inv_dates_clear .oi { --oi-font-size: 14px; }
+.o_odo20_cal_title .oi, .o_odo20_cal_foot .oi { --oi-font-size: 15px; vertical-align: -3px; }
+.o_odo20_cal_nav .oi { --oi-font-size: 18px; }
+.o_odo20_inv_dates {
+    order: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 34px;
+    padding: 0 4px;
+    background: #FFFFFF;
+    border: 1px solid #DCE7F3;
+    border-radius: 11px;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    &.o_odo20_on {
+        border-color: color-mix(in srgb, var(--odo20-inv) 45%, #FFFFFF);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--odo20-inv) 10%, transparent);
+    }
+}
+// one date: its numbers only, a click opens the calendar (the input is invisible, no typing)
+.o_odo20_inv_day {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #8A97A6; // real dates of the results (nothing chosen)
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.12s ease, color 0.12s ease;
+    &:hover {
+        background: color-mix(in srgb, var(--odo20-inv) 9%, #FFFFFF);
+        color: color-mix(in srgb, var(--odo20-inv) 80%, #000);
+    }
+    &.o_odo20_set {
+        color: color-mix(in srgb, var(--odo20-inv) 85%, #000);
+        background: color-mix(in srgb, var(--odo20-inv) 10%, #FFFFFF);
+    }
+}
+.o_odo20_inv_picker {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    border: 0;
+    padding: 0;
+}
+// arrow between the dates: orange, pointing to "To" (left in Arabic, right in English)
+.o_odo20_inv_arrow {
+    flex: 0 0 auto;
+    color: #F76707;
+    &.o_odo20_to_left {
+        transform: scaleX(-1);
+    }
+}
+.o_odo20_inv_dates_clear {
+    border: none;
+    background: #F1F5F9;
+    color: #64748B;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 11px;
+    padding: 0;
+    &:hover {
+        background: #FDE8E8;
+        color: #C92A2A;
+    }
+}
+// ---------------- Calendar of the sales invoices dates (invoice_toolbar.js) ----------------
+.o_odo20_inv_dates {
+    position: relative;
+}
+.o_odo20_inv_day.o_odo20_open {
+    background: var(--odo20-inv) !important;
+    color: #FFFFFF !important;
+}
+.o_odo20_cal {
+    position: absolute;
+    top: calc(100% + 8px);
+    z-index: 1050;
+    width: 272px;
+    padding: 0 0 10px;
+    background: #FFFFFF;
+    border: 1px solid #E3EAF2;
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(16, 24, 40, 0.18);
+    overflow: hidden;
+    direction: inherit;
+    &.o_odo20_cal_from {
+        inset-inline-start: 0;
+    }
+    &.o_odo20_cal_to {
+        inset-inline-end: 0;
+    }
+}
+.o_odo20_cal_title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.92rem;
+    background: linear-gradient(120deg, color-mix(in srgb, var(--odo20-inv) 85%, #000), var(--odo20-inv) 60%, color-mix(in srgb, var(--odo20-inv) 70%, #FFFFFF));
+}
+.o_odo20_cal_nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 10px 4px;
+    button {
+        border: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: #F1F5F9;
+        color: #52606D;
+        font-size: 11px;
+        &:hover {
+            background: color-mix(in srgb, var(--odo20-inv) 12%, #FFFFFF);
+            color: var(--odo20-inv);
+        }
+    }
+}
+.o_odo20_cal_month {
+    font-weight: 700;
+    color: #1F2933;
+}
+.o_odo20_cal_grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    padding: 4px 10px 6px;
+}
+.o_odo20_cal_wd {
+    text-align: center;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #9AA5B1;
+    padding: 4px 0;
+}
+.o_odo20_cal_day {
+    height: 32px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #1F2933;
+    font-size: 0.84rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    &:hover {
+        background: color-mix(in srgb, var(--odo20-inv) 12%, #FFFFFF);
+    }
+    &.o_out {
+        color: #CBD2D9;
+    }
+    &.o_today {
+        box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--odo20-inv) 55%, #FFFFFF);
+    }
+    &.o_range {
+        background: color-mix(in srgb, var(--odo20-inv) 9%, #FFFFFF);
+        border-radius: 4px;
+    }
+    &.o_edge {
+        background: color-mix(in srgb, var(--odo20-inv) 25%, #FFFFFF);
+    }
+    &.o_sel {
+        background: var(--odo20-inv) !important;
+        color: #FFFFFF;
+        box-shadow: 0 4px 10px color-mix(in srgb, var(--odo20-inv) 35%, transparent);
+    }
+}
+.o_odo20_cal_foot {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 12px 0;
+    border-top: 1px solid #F0F3F7;
+    margin: 4px 0 0;
+    button {
+        border: 0;
+        background: transparent;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 4px 6px;
+        border-radius: 7px;
+    }
+}
+.o_odo20_cal_today {
+    color: var(--odo20-inv);
+    &:hover {
+        background: color-mix(in srgb, var(--odo20-inv) 10%, #FFFFFF);
+    }
+}
+.o_odo20_cal_clear {
+    color: #C92A2A;
+    &:hover {
+        background: #FDECEC;
+    }
+}
+
+
+

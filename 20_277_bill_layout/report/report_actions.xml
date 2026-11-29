@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Purchase Invoice 1 R (right to left) and L (left to right): in the "Invoices" menu of purchase invoices -->
+    <record id="action_report_purchase_invoice" model="ir.actions.report">
+        <field name="name">Purchase Invoice 1 R</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">20_277_bill_layout.report_purchase_invoice</field>
+        <field name="print_report_name">(object.name if object.name and object.name != '/' else 'Draft').replace('/', '-')</field>
+        <field name="paperformat_id" ref="paperformat_purchase_a4"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
+    </record>
+    <record id="action_report_purchase_invoice_l" model="ir.actions.report">
+        <field name="name">Purchase Invoice 1 L</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">20_277_bill_layout.report_purchase_invoice_l</field>
+        <field name="print_report_name">(object.name if object.name and object.name != '/' else 'Draft').replace('/', '-')</field>
+        <field name="paperformat_id" ref="paperformat_purchase_a4"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
+    </record>
+</odoo>

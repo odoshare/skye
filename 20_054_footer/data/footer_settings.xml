@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Footer of the program: website, phone and e-mail, per company, edited in
+         Settings > General Settings > Program footer. An empty value hides its part of the footer. -->
+    <record id="field_company_footer_site" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="name">x_odo20_footer_site</field>
+        <field name="field_description">Footer website</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_company_footer_phone" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="name">x_odo20_footer_phone</field>
+        <field name="field_description">Footer phone (inside Saudi Arabia)</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_company_footer_email" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="name">x_odo20_footer_email</field>
+        <field name="field_description">Footer e-mail</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_settings_footer_site" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings"/>
+        <field name="name">x_odo20_footer_site</field>
+        <field name="field_description">Footer website</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+        <field name="related">company_id.x_odo20_footer_site</field>
+        <field name="readonly" eval="False"/>
+        <field name="store" eval="False"/>
+    </record>
+    <record id="field_settings_footer_phone" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings"/>
+        <field name="name">x_odo20_footer_phone</field>
+        <field name="field_description">Footer phone (inside Saudi Arabia)</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+        <field name="related">company_id.x_odo20_footer_phone</field>
+        <field name="readonly" eval="False"/>
+        <field name="store" eval="False"/>
+    </record>
+    <record id="field_settings_footer_email" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings"/>
+        <field name="name">x_odo20_footer_email</field>
+        <field name="field_description">Footer e-mail</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+        <field name="related">company_id.x_odo20_footer_email</field>
+        <field name="readonly" eval="False"/>
+        <field name="store" eval="False"/>
+    </record>
+
+    <!-- Default values, once per company (only where empty), so they survive a Force init -->
+    <record id="action_footer_defaults" model="ir.actions.server">
+        <field name="name">Skye footer: default values</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+ICP = env['ir.config_parameter'].sudo()
+if not ICP.get_bool('20_054_footer.defaults_set'):
+    for company in env['res.company'].sudo().search([]):
+        vals = {}
+        if not company.x_odo20_footer_site:
+            vals['x_odo20_footer_site'] = 'skyesystem.com'
+        if not company.x_odo20_footer_phone:
+            vals['x_odo20_footer_phone'] = '0554545300'
+        if not company.x_odo20_footer_email:
+            vals['x_odo20_footer_email'] = 'info@skyesystem.com'
+        if vals:
+            company.write(vals)
+    ICP.set_bool('20_054_footer.defaults_set', True)
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_footer_defaults')]"/>
+
+    <record id="res_config_settings_view_form_footer" model="ir.ui.view">
+        <field name="name">res.config.settings.form.20_054_footer</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='companies_setting_container']" position="after">
+                <block title="Program footer" name="odo20_footer_setting_container">
+                    <setting id="odo20_footer_site_setting" string="Website" help="Shown as: Managed by … (opens in a new tab). Leave empty to hide it.">
+                        <field name="x_odo20_footer_site" placeholder="skyesystem.com"/>
+                    </setting>
+                    <setting id="odo20_footer_contact_setting" string="Contact" help="Phone (inside Saudi Arabia) and e-mail shown in the footer. Leave a field empty to hide it.">
+                        <div class="row mt-2">
+                            <label for="x_odo20_footer_phone" class="col-4 o_light_label" string="Phone"/>
+                            <field name="x_odo20_footer_phone" class="col-8" placeholder="0554545300"/>
+                        </div>
+                        <div class="row">
+                            <label for="x_odo20_footer_email" class="col-4 o_light_label" string="E-mail"/>
+                            <field name="x_odo20_footer_email" class="col-8" placeholder="info@skyesystem.com"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

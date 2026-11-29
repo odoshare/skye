@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_pay_access" model="res.groups">
+        <field name="name">801 - Payments: Access the payments (receipts and payment vouchers)</field>
+    </record>
+    <record id="g_pay_in_create" model="res.groups">
+        <field name="name">802 - Payments: Create a receipt</field>
+    </record>
+    <record id="g_pay_out_create" model="res.groups">
+        <field name="name">803 - Payments: Create a payment voucher</field>
+    </record>
+    <record id="g_pay_edit" model="res.groups">
+        <field name="name">804 - Payments: Edit a payment (draft)</field>
+    </record>
+    <record id="g_pay_post" model="res.groups">
+        <field name="name">805 - Payments: Confirm a payment</field>
+    </record>
+    <record id="g_pay_send" model="res.groups">
+        <field name="name">806 - Payments: Send and print the payment</field>
+    </record>
+    <record id="g_pay_cancel" model="res.groups">
+        <field name="name">807 - Payments: Cancel or reject a payment</field>
+    </record>
+    <record id="g_pay_draft" model="res.groups">
+        <field name="name">808 - Payments: Reset a confirmed payment to draft</field>
+    </record>
+    <record id="g_pay_delete" model="res.groups">
+        <field name="name">809 - Payments: Delete draft payments</field>
+    </record>
+    <record id="g_pay_all_docs" model="res.groups">
+        <field name="name">810 - Payments: See the payments of other users (without it: only his own)</field>
+    </record>
+    <record id="g_pay_date" model="res.groups">
+        <field name="name">811 - Payments: Record a payment on another date than today (earlier or later)</field>
+    </record>
+    <record id="g_pay_list_gear" model="res.groups">
+        <field name="name">812 - Payments: Settings gear in the vouchers lists (print and more)</field>
+    </record>
+    <record id="g_pay_list_export" model="res.groups">
+        <field name="name">813 - Payments: Export from the vouchers lists (PDF / Excel / CSV)</field>
+    </record>
+    <record id="g_pay_list_import" model="res.groups">
+        <field name="name">814 - Payments: Import in the vouchers lists (upload files / import records)</field>
+    </record>
+</odoo>

@@ -1,0 +1,21 @@
+# Arabic translation of 20_326_customer_permissions
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+
+#. module: 20_326_customer_permissions
+#: model_terms:ir.ui.view,arch_db:20_326_customer_permissions.view_users_form_odo20_perm_customers
+msgid "Customers"
+msgstr "العملاء"
+
+#. module: 20_326_customer_permissions
+#: model_terms:ir.ui.view,arch_db:20_326_customer_permissions.view_users_form_odo20_perm_customers
+msgid "General permissions"
+msgstr "صلاحيات عامة"
+
+#. module: 20_326_customer_permissions
+#: model_terms:ir.ui.view,arch_db:20_326_customer_permissions.view_users_form_odo20_perm_customers
+msgid "Custom permissions"
+msgstr "صلاحيات مخصصة"

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The permissions of this section: created / refreshed on every install or update -->
+    <record id="action_catalog" model="ir.actions.server">
+        <field name="name">Permissions: 20_351_vendor_permissions definitions</field>
+        <field name="model_id" ref="20_002_permissions.model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (701, 'vend_access', 'vendor', 'general', 'الدخول لشاشة الموردين (القوائم)', 'Open the vendors screens (menus)', 'res.partner:read'),
+    (702, 'vend_create', 'vendor', 'general', 'إضافة المورد جديد', 'Add a new vendor', 'res.partner:create'),
+    (703, 'vend_edit', 'vendor', 'general', 'تعديل بيانات الموردين (الاسم والعنوان والرقم الضريبي والتواصل)', 'Edit vendor data (name, address, VAT, contact)', 'res.partner:write'),
+    (704, 'vend_all', 'vendor', 'custom', 'مشاهدة كل الموردين (بدونها: الموردين اللي أنشأهم فقط)', 'See all vendors (without it: only those he created)', 'res.partner:read'),
+    (705, 'vend_archive', 'vendor', 'custom', 'أرشفة الموردين وإلغاء أرشفتهم', 'Archive and unarchive vendors', 'res.partner:write'),
+    (706, 'vend_delete', 'vendor', 'custom', 'حذف الموردين', 'Delete vendors', 'res.partner:unlink'),
+    (707, 'vend_terms', 'vendor', 'custom', 'تغيير شروط الدفع للمورد', 'Change the payment terms of the vendor', 'res.partner:write'),
+    (708, 'vend_accounts', 'vendor', 'custom', 'تغيير الحساب المحاسبي للمورد', 'Change the accounting account of the vendor', 'group:account.group_account_manager'),
+    (709, 'vend_balance', 'vendor', 'custom', 'مشاهدة رصيد المورد ومعاملاته', 'See the balance and the transactions of the vendor', 'account.move:read')
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_351_vendor_permissions', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog')]"/>
+</odoo>

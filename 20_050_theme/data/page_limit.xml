@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 100 records per page (instead of Odoo's 80) in the lists and cards of every screen:
+         invoices, products, customers, vendors, ... -->
+    <record id="action_page_limit_100" model="ir.actions.server">
+        <field name="name">Theme: 100 records per page</field>
+        <field name="model_id" ref="base.model_ir_actions_act_window"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+env['ir.actions.act_window'].sudo().with_context(active_test=False).search([('limit', '=', 80)]).write({'limit': 100})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_page_limit_100')]"/>
+
+    <!-- Screens added later (apps installed after the theme) also get 100 -->
+    <record id="rule_page_limit_100" model="base.automation">
+        <field name="name">Theme: 100 records per page for new screens</field>
+        <field name="model_id" ref="base.model_ir_actions_act_window"/>
+        <field name="trigger">on_create</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="action_rule_page_limit_100" model="ir.actions.server">
+        <field name="name">Theme: 100 records per page for new screens</field>
+        <field name="model_id" ref="base.model_ir_actions_act_window"/>
+        <field name="base_automation_id" ref="rule_page_limit_100"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+records.filtered(lambda a: a.limit == 80).write({'limit': 100})
+]]></field>
+    </record>
+
+    <!-- Odoo does not run automation rules while installing an app: an hourly job moves the screens of apps
+         installed later to 100 as well -->
+    <record id="cron_page_limit_100" model="ir.cron">
+        <field name="name">Theme: 100 records per page (new apps)</field>
+        <field name="model_id" ref="base.model_ir_actions_act_window"/>
+        <field name="state">code</field>
+        <field name="code">env['ir.actions.act_window'].sudo().with_context(active_test=False).search([('limit', '=', 80)]).write({'limit': 100})</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

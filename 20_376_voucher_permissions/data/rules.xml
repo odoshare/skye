@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Server-side checks on the payments (also those made by "Register Payment" on an invoice) -->
+    <record id="rule_pay_create" model="base.automation">
+        <field name="name">Permissions: create payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_pay_create" model="ir.actions.server">
+        <field name="name">Permissions: create payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="base_automation_id" ref="rule_pay_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_376_voucher_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+today = datetime.datetime.now(timezone(user.tz or 'UTC')).date()
+for rec in records:
+    code = 'pay_in_create' if rec.payment_type == 'inbound' else 'pay_out_create'
+    if not ok(code):
+        deny(code)
+    if rec.date and rec.date != today and not ok('pay_date'):
+        deny('pay_date', ' (%s)' % rec.date)
+]]></field>
+    </record>
+    <record id="rule_pay_edit" model="base.automation">
+        <field name="name">Permissions: edit payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_payment__partner_id'), ref('account.field_account_payment__amount'), ref('account.field_account_payment__journal_id'), ref('account.field_account_payment__memo'), ref('account.field_account_payment__payment_method_line_id'), ref('account.field_account_payment__currency_id'), ref('account.field_account_payment__partner_bank_id'), ref('account.field_account_payment__payment_type')])]"/>
+        <field name="filter_pre_domain">[('state', '=', 'draft')]</field>
+        <field name="filter_domain">[('state', '=', 'draft')]</field>
+    </record>
+    <record id="action_pay_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="base_automation_id" ref="rule_pay_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_376_voucher_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pay_edit'):
+    for rec in records:
+        if rec.create_date != rec.write_date:
+            deny('pay_edit', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_pay_date" model="base.automation">
+        <field name="name">Permissions: change the date</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_payment__date')])]"/>
+    </record>
+    <record id="action_pay_date" model="ir.actions.server">
+        <field name="name">Permissions: change the date</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="base_automation_id" ref="rule_pay_date"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_376_voucher_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+today = datetime.datetime.now(timezone(user.tz or 'UTC')).date()
+if not ok('pay_date'):
+    for rec in records:
+        if rec.date and rec.date != today:
+            deny('pay_date', ' (%s)' % rec.date)
+]]></field>
+    </record>
+    <record id="rule_pay_post" model="base.automation">
+        <field name="name">Permissions: confirm payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_payment__state')])]"/>
+        <field name="filter_pre_domain">[('state', '=', 'draft')]</field>
+        <field name="filter_domain">[('state', 'in', ['in_process', 'paid'])]</field>
+    </record>
+    <record id="action_pay_post" model="ir.actions.server">
+        <field name="name">Permissions: confirm payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="base_automation_id" ref="rule_pay_post"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_376_voucher_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pay_post'):
+    deny('pay_post')
+]]></field>
+    </record>
+    <record id="rule_pay_cancel" model="base.automation">
+        <field name="name">Permissions: cancel / reject payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_payment__state')])]"/>
+        <field name="filter_pre_domain">[('state', 'not in', ['canceled', 'rejected'])]</field>
+        <field name="filter_domain">[('state', 'in', ['canceled', 'rejected'])]</field>
+    </record>
+    <record id="action_pay_cancel" model="ir.actions.server">
+        <field name="name">Permissions: cancel / reject payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="base_automation_id" ref="rule_pay_cancel"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_376_voucher_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pay_cancel'):
+    deny('pay_cancel')
+]]></field>
+    </record>
+    <record id="rule_pay_draft" model="base.automation">
+        <field name="name">Permissions: reset to draft</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_payment__state')])]"/>
+        <field name="filter_pre_domain">[('state', '!=', 'draft')]</field>
+        <field name="filter_domain">[('state', '=', 'draft')]</field>
+    </record>
+    <record id="action_pay_draft" model="ir.actions.server">
+        <field name="name">Permissions: reset to draft</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="base_automation_id" ref="rule_pay_draft"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_376_voucher_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pay_draft'):
+    deny('pay_draft')
+]]></field>
+    </record>
+    <record id="rule_pay_unlink" model="base.automation">
+        <field name="name">Permissions: delete payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="trigger">on_unlink</field>
+    </record>
+    <record id="action_pay_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete payments</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="base_automation_id" ref="rule_pay_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_376_voucher_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('pay_delete'):
+    deny('pay_delete')
+]]></field>
+    </record>
+</odoo>

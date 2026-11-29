@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="20_025_main_dashboard.Dashboard">
+        <div class="o_odo20_home o_action" t-att-dir="this.isArabic ? 'rtl' : 'ltr'">
+            <div class="o_odo20_home_inner" t-att-class="{'o_odo20_home_loading': this.state.loading}">
+
+                <!-- 1. Hero -->
+                <section t-att-class="'o_odo20_hero' + (this.state.heroColor ? ' o_odo20_hero_custom' : '')" t-att-style="this.heroStyle">
+                    <div class="o_odo20_hero_deco"><span/><span/><span/></div>
+                    <div class="o_odo20_hero_top">
+                        <div>
+                            <div class="o_odo20_hero_date"><i class="fa fa-calendar-o"/> <t t-out="this.todayLabel"/></div>
+                            <h1><t t-out="this.tx.hello"/> <t t-out="this.userName"/></h1>
+                            <p t-out="this.tx.subtitle"/>
+                        </div>
+                        <div class="o_odo20_periods" role="tablist">
+                            <t t-foreach="this.periods" t-as="p" t-key="p.key">
+                                <button type="button" role="tab" t-att-class="'o_odo20_period' + (this.state.period === p.key ? ' active' : '') + (p.key === 'custom' and this.state.showCustom ? ' open' : '')"
+                                        t-on-click="() => this.setPeriod(p.key)">
+                                    <i t-if="p.icon" t-att-class="'fa ' + p.icon"/> <span class="o_odo20_num_soft" t-out="p.label"/>
+                                </button>
+                            </t>
+                            <button type="button" class="o_odo20_period o_odo20_refresh" t-att-title="this.tx.refresh" t-on-click="() => this.load()">
+                                <i t-att-class="'fa fa-refresh' + (this.state.loading ? ' fa-spin' : '')"/>
+                            </button>
+                            <!-- custom range picker -->
+                            <div class="o_odo20_custom" t-if="this.state.showCustom">
+                                <div class="o_odo20_custom_fields">
+                                    <label>
+                                        <span t-out="this.tx.from"/>
+                                        <input type="date" class="o_input" t-att-value="this.state.draftFrom" t-on-change="(ev) => this.setDraft('draftFrom', ev)"/>
+                                    </label>
+                                    <label>
+                                        <span t-out="this.tx.to"/>
+                                        <input type="date" class="o_input" t-att-value="this.state.draftTo" t-on-change="(ev) => this.setDraft('draftTo', ev)"/>
+                                    </label>
+                                </div>
+                                <div class="o_odo20_custom_error" t-if="this.state.customError" t-out="this.tx.badRange"/>
+                                <div class="o_odo20_custom_buttons">
+                                    <button type="button" class="btn btn-sm o_odo20_custom_apply" t-on-click="() => this.applyCustom()" t-out="this.tx.apply"/>
+                                    <button type="button" class="btn btn-sm o_odo20_custom_cancel" t-on-click="() => this.cancelCustom()" t-out="this.tx.cancel"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="o_odo20_kpis" t-if="this.heroTiles.length">
+                        <t t-foreach="this.heroTiles" t-as="k" t-key="k.key">
+                            <div t-att-class="'o_odo20_kpi o_odo20_kpi_' + k.size + (k.featured ? ' o_odo20_kpi_featured' : '')" t-on-click="() => this.open(k.open)">
+                                <div class="o_odo20_kpi_head">
+                                    <span class="o_odo20_kpi_icon"><i t-att-class="'fa ' + k.icon"/></span>
+                                    <span class="o_odo20_kpi_title" t-out="k.title"/>
+                                </div>
+                                <div t-if="k.big" class="o_odo20_kpi_big">
+                                    <span class="o_odo20_num" t-out="k.big"/>
+                                    <span t-if="k.badge" t-att-class="'o_odo20_kpi_badge' + (k.credit ? ' o_odo20_credit' : '')" t-out="k.badge"/>
+                                </div>
+                                <div class="o_odo20_kpi_rows">
+                                    <t t-foreach="k.rows" t-as="r" t-key="r_index">
+                                        <div t-att-class="'o_odo20_kpi_row' + (r.strong ? ' o_odo20_strong' : '')">
+                                            <span t-out="r.label"/>
+                                            <b class="o_odo20_num" t-out="r.value"/>
+                                        </div>
+                                    </t>
+                                </div>
+                                <div t-if="k.hint" class="o_odo20_kpi_hint" t-out="k.hint"/>
+                            </div>
+                        </t>
+                    </div>
+                </section>
+
+                <!-- 2. Chart + rings -->
+                <div class="o_odo20_row" t-if="this.chart or this.rings.length">
+                    <section class="o_odo20_panel o_odo20_chart_panel" t-if="this.chart">
+                        <header class="o_odo20_panel_head">
+                            <div>
+                                <h3 t-out="this.tx.chartTitle"/>
+                                <small t-out="this.tx.chartSub[this.state.period]"/>
+                            </div>
+                            <div class="o_odo20_legend">
+                                <span t-if="this.chart.hasSales"><i t-att-style="'background:' + this.C.sales"/><t t-out="this.tx.sales"/></span>
+                                <span t-if="this.chart.hasPurchases"><i t-att-style="'background:' + this.C.purchases"/><t t-out="this.tx.purchases"/></span>
+                            </div>
+                        </header>
+                        <div class="o_odo20_chart_wrap">
+                            <svg class="o_odo20_chart" t-att-viewBox="'0 0 ' + this.chart.w + ' ' + this.chart.h" preserveAspectRatio="none">
+                                <t t-foreach="this.chart.grid" t-as="g" t-key="g_index">
+                                    <line t-att-x1="this.chart.gridX1" t-att-x2="this.chart.gridX2" t-att-y1="g.y" t-att-y2="g.y" class="o_odo20_grid"/>
+                                    <text t-att-x="this.chart.axisX" t-att-y="g.y + 4" t-att-text-anchor="this.chart.axisAnchor" class="o_odo20_axis" t-out="g.label"/>
+                                </t>
+                                <t t-foreach="this.chart.bars" t-as="b" t-key="b.key">
+                                    <rect t-att-x="b.x" t-att-y="b.y" t-att-width="b.w" t-att-height="b.h" rx="3" t-att-fill="b.color" class="o_odo20_chart_bar">
+                                        <title t-out="b.title"/>
+                                    </rect>
+                                </t>
+                                <t t-foreach="this.chart.labels" t-as="l" t-key="l.key">
+                                    <text t-att-x="l.x" t-att-y="this.chart.baseY + 20" text-anchor="middle" class="o_odo20_axis" t-out="l.label"/>
+                                </t>
+                            </svg>
+                            <div class="o_odo20_chart_empty" t-if="this.chart.empty"><i class="fa fa-bar-chart"/> <t t-out="this.tx.noChart"/></div>
+                        </div>
+                    </section>
+
+                    <section class="o_odo20_panel o_odo20_rings_panel" t-if="this.rings.length">
+                        <header class="o_odo20_panel_head"><h3 t-out="this.tx.ringsTitle"/></header>
+                        <t t-foreach="this.rings" t-as="r" t-key="r.title">
+                            <div class="o_odo20_ring_block">
+                                <div class="o_odo20_ring">
+                                    <svg viewBox="0 0 128 128">
+                                        <circle cx="64" cy="64" t-att-r="r.R" class="o_odo20_ring_track"/>
+                                        <t t-foreach="r.arcs" t-as="a" t-key="a.key">
+                                            <circle cx="64" cy="64" t-att-r="r.R" class="o_odo20_ring_arc" t-att-stroke="a.color"
+                                                    t-att-stroke-dasharray="a.dash" t-att-stroke-dashoffset="a.offset"/>
+                                        </t>
+                                    </svg>
+                                    <div class="o_odo20_ring_center">
+                                        <b t-att-style="'color:' + r.color" t-out="r.percent + '%'"/>
+                                        <span t-out="r.title"/>
+                                    </div>
+                                </div>
+                                <ul class="o_odo20_ring_legend">
+                                    <t t-foreach="r.parts" t-as="p" t-key="p.key">
+                                        <li t-on-click="() => this.open(p.open)">
+                                            <i t-att-style="'background:' + p.color"/>
+                                            <span t-out="p.label"/>
+                                            <b class="o_odo20_num" t-out="p.money"/>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </div>
+                        </t>
+                    </section>
+                </div>
+
+                <!-- 3. Sales journey -->
+                <section class="o_odo20_panel o_odo20_pipeline_panel" t-if="this.pipelineSteps">
+                    <header class="o_odo20_panel_head">
+                        <div>
+                            <h3 t-out="this.tx.pipelineTitle"/>
+                            <small t-out="this.tx.pipelineSub"/>
+                        </div>
+                    </header>
+                    <div class="o_odo20_pipeline">
+                        <t t-foreach="this.pipelineSteps" t-as="s" t-key="s.key">
+                            <div t-att-class="'o_odo20_step o_odo20_step_' + s.key + (s_first ? ' o_odo20_step_first' : '') + (s_last ? ' o_odo20_step_last' : '')" t-on-click="() => this.open(s.open)">
+                                <div class="o_odo20_step_icon"><i t-att-class="'fa ' + s.icon"/></div>
+                                <div class="o_odo20_step_label" t-out="s.label"/>
+                                <div class="o_odo20_step_count" t-out="s.count"/>
+                                <div class="o_odo20_step_amount o_odo20_num" t-out="s.amount"/>
+                                <div class="o_odo20_step_bar"><div t-att-style="'width:' + s.pct + '%'"/></div>
+                            </div>
+                        </t>
+                    </div>
+                </section>
+
+                <!-- 4. Posted invoices / ZATCA -->
+                <div class="o_odo20_minis" t-if="this.miniCards.length">
+                    <t t-foreach="this.miniCards" t-as="m" t-key="m.key">
+                        <section t-att-class="'o_odo20_mini' + (m.alert ? ' o_odo20_mini_alert' : '')" t-att-style="'--odo20-c:' + m.color">
+                            <i t-att-class="'fa ' + m.icon + ' o_odo20_mini_watermark'"/>
+                            <div class="o_odo20_mini_main" t-on-click="() => this.open(m.open)">
+                                <span class="o_odo20_mini_icon"><i t-att-class="'fa ' + m.icon"/></span>
+                                <div class="o_odo20_mini_text">
+                                    <div class="o_odo20_mini_title" t-out="m.title"/>
+                                    <t t-if="m.message">
+                                        <div class="o_odo20_mini_message" t-out="m.message"/>
+                                        <div class="o_odo20_mini_sub" t-if="m.hint" t-out="m.hint"/>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="o_odo20_mini_value o_odo20_num" t-out="m.value"/>
+                                        <div class="o_odo20_mini_sub"><span class="o_odo20_num" t-out="m.sub"/></div>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="o_odo20_mini_progress" t-if="m.progress">
+                                <div class="o_odo20_mini_progress_head">
+                                    <span t-out="m.progress.label"/>
+                                    <b t-out="m.progress.percent + '%'"/>
+                                </div>
+                                <div class="o_odo20_mini_bar"><div t-att-style="'width:' + m.progress.percent + '%'"/></div>
+                            </div>
+                            <div class="o_odo20_mini_rows" t-if="m.rows.length">
+                                <t t-foreach="m.rows" t-as="row" t-key="row_index">
+                                    <div t-att-class="'o_odo20_mini_row' + (row.open ? ' o_odo20_clickable' : '')" t-on-click="() => this.open(row.open)">
+                                        <span t-out="row.label"/>
+                                        <b class="o_odo20_num" t-out="row.value"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </section>
+                    </t>
+                </div>
+
+                <div class="o_odo20_empty" t-if="this.isEmpty" t-out="this.tx.empty"/>
+            </div>
+        </div>
+    </t>
+</templates>

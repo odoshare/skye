@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Restrictions on ['out_invoice', 'out_refund', 'out_receipt'] only (AND-ed for every user, portal users not concerned):
+         301 no access to them at all, 313 only his own (salesperson / buyer or creator) -->
+    <record id="restrict_si_access" model="ir.access">
+        <field name="name">Permissions 301: Sales invoices</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_201_invoice_permissions.g_si_access')) else [('move_type', 'not in', ['out_invoice', 'out_refund', 'out_receipt'])]</field>
+    </record>
+    <record id="restrict_si_own" model="ir.access">
+        <field name="name">Permissions 313: own Sales invoices</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_201_invoice_permissions.g_si_all_docs')) else ['|', ('move_type', 'not in', ['out_invoice', 'out_refund', 'out_receipt']), '|', ('invoice_user_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+    </record>
+</odoo>

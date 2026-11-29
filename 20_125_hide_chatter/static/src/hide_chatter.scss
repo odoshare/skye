@@ -1,0 +1,19 @@
+// Skye (20_125_hide_chatter): the chatter (Send message / Log note / Activities, messages, followers, attachments)
+// is hidden on every form; the form takes the whole width. Odoo keeps recording the history (see
+// 20_077_activity_log to show it under the documents).
+html body.o_web_client {
+    .o-mail-Form-chatter,
+    .o-mail-ChatterContainer.o-mail-Form-chatter,
+    .o_form_view .o-mail-Chatter {
+        display: none !important;
+    }
+    // the sheet uses the whole width once the chatter column is gone
+    .o_form_view .o_form_renderer.o_form_with_side_chatter,
+    .o_form_view .o_form_renderer:has(> .o-mail-Form-chatter) {
+        flex-direction: column !important;
+        > .o_form_sheet_bg {
+            max-width: 100% !important;
+            flex: 1 1 auto !important;
+        }
+    }
+}

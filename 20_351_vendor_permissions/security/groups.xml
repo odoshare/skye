@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_vend_access" model="res.groups">
+        <field name="name">701 - Vendors: Open the vendors screens (menus)</field>
+    </record>
+    <record id="g_vend_create" model="res.groups">
+        <field name="name">702 - Vendors: Add a new vendor</field>
+    </record>
+    <record id="g_vend_edit" model="res.groups">
+        <field name="name">703 - Vendors: Edit vendor data (name, address, VAT, contact)</field>
+    </record>
+    <record id="g_vend_all" model="res.groups">
+        <field name="name">704 - Vendors: See all vendors (without it: only those he created)</field>
+    </record>
+    <record id="g_vend_archive" model="res.groups">
+        <field name="name">705 - Vendors: Archive and unarchive vendors</field>
+    </record>
+    <record id="g_vend_delete" model="res.groups">
+        <field name="name">706 - Vendors: Delete vendors</field>
+    </record>
+    <record id="g_vend_terms" model="res.groups">
+        <field name="name">707 - Vendors: Change the payment terms of the vendor</field>
+    </record>
+    <record id="g_vend_accounts" model="res.groups">
+        <field name="name">708 - Vendors: Change the accounting account of the vendor</field>
+    </record>
+    <record id="g_vend_balance" model="res.groups">
+        <field name="name">709 - Vendors: See the balance and the transactions of the vendor</field>
+    </record>
+</odoo>

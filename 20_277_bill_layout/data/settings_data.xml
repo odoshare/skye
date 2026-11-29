@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The single settings record (xml id 20_277_bill_layout.purchase_invoice_settings_default).
+         Created by code only if it does not exist, so module updates (even with Force init) never change the saved
+         settings. Default colour: blue of the purchases (#1C7ED6); blue Print button on. -->
+    <record id="action_ensure_settings" model="ir.actions.server">
+        <field name="name">Purchase invoice settings: create the settings record</field>
+        <field name="model_id" ref="model_x_20_277_bill_layout_settings"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+rec = env.ref('20_277_bill_layout.purchase_invoice_settings_default', raise_if_not_found=False)
+if not rec:
+    rec = env['x_20_277_bill_layout_settings'].sudo().with_context(lang='en_US').create({
+        'x_name': 'Purchase Invoice Settings', 'x_color': '#1C7ED6', 'x_direction': 'rtl', 'x_show_print_button': True})
+    env['ir.model.data'].sudo().create({
+        'module': '20_277_bill_layout',
+        'name': 'purchase_invoice_settings_default',
+        'model': 'x_20_277_bill_layout_settings',
+        'res_id': rec.id,
+        'noupdate': True,
+    })
+rec = rec.sudo()
+langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+if langs:
+    rec.update_field_translations('x_name', dict((code, 'إعدادات فاتورة المشتريات') for code in langs))
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_ensure_settings')]"/>
+</odoo>

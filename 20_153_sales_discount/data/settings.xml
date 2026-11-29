@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Discount settings of a section (quotations 150 / sales invoices 200): the way of the discount on the line and
+         on the total shown in the documents (percent or amount, one of them). Edited in the settings page of the
+         section (gear of the list > Settings > tab "Discount"). -->
+    <record id="model_x_odo20_disc_cfg" model="ir.model">
+        <field name="name">Skye Discount Settings</field>
+        <field name="model">x_odo20_disc_cfg</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_disc_cfg__x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_disc_cfg"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Name</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_disc_cfg__x_section" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_disc_cfg"/>
+        <field name="name">x_section</field>
+        <field name="field_description">Section</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_disc_cfg__x_line_mode" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_disc_cfg"/>
+        <field name="name">x_line_mode</field>
+        <field name="field_description">Discount on the line</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('percent', 'نسبة % / Percent'), ('fixed', 'قيمة / Amount')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_disc_cfg__x_total_mode" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_disc_cfg"/>
+        <field name="name">x_total_mode</field>
+        <field name="field_description">Discount on the total</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('percent', 'نسبة % / Percent'), ('fixed', 'قيمة / Amount')]</field>
+        <field name="state">manual</field>
+    </record>
+    <!-- sales invoices: the account and the journal of the discount entry -->
+    <record id="field_x_odo20_disc_cfg__x_account_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_disc_cfg"/>
+        <field name="name">x_account_id</field>
+        <field name="field_description">Discount allowed account</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.account</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_disc_cfg__x_journal_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_disc_cfg"/>
+        <field name="name">x_journal_id</field>
+        <field name="field_description">Journal of the discount entry</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.journal</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <!-- read by every user (the documents); written from the settings page (opened by the gear permission) -->
+    <record id="access_x_odo20_disc_cfg_user" model="ir.access">
+        <field name="name">x_odo20_disc_cfg user</field>
+        <field name="model_id" ref="model_x_odo20_disc_cfg"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">ru</field>
+    </record>
+
+    <!-- one record per section; by default the discount by amount, on the line and on the total -->
+    <record id="disc_cfg_150" model="x_odo20_disc_cfg" forcecreate="True">
+        <field name="x_name">عروض الأسعار / Quotations</field>
+        <field name="x_section">150</field>
+        <field name="x_line_mode">fixed</field>
+        <field name="x_total_mode">fixed</field>
+    </record>
+    <record id="disc_cfg_200" model="x_odo20_disc_cfg" forcecreate="True">
+        <field name="x_name">فواتير المبيعات / Sales Invoices</field>
+        <field name="x_section">200</field>
+        <field name="x_line_mode">fixed</field>
+        <field name="x_total_mode">fixed</field>
+    </record>
+    <function model="ir.model.data" name="write">
+        <value model="ir.model.data" search="[('module', '=', '20_153_sales_discount'), ('name', 'in', ['disc_cfg_150', 'disc_cfg_200'])]"/>
+        <value eval="{'noupdate': True}"/>
+    </function>
+
+    <record id="view_x_odo20_disc_cfg_form" model="ir.ui.view">
+        <field name="name">x_odo20_disc_cfg.form</field>
+        <field name="model">x_odo20_disc_cfg</field>
+        <field name="arch" type="xml">
+            <form string="Discount" create="0" delete="0" class="o_odo20_disc_cfg">
+                <field name="x_section" invisible="1"/>
+                <sheet>
+                    <div class="o_odo20_dc_row">
+                        <div class="o_odo20_dc_box">
+                            <div class="o_odo20_dc_title">الخصم على البند <span>Discount on the line</span></div>
+                            <field name="x_line_mode" widget="radio" required="1"/>
+                            <div class="o_odo20_dc_hint">بيظهر في خانة «الخصم» في كل بند.</div>
+                        </div>
+                        <div class="o_odo20_dc_box">
+                            <div class="o_odo20_dc_title">الخصم على الإجمالي <span>Discount on the total</span></div>
+                            <field name="x_total_mode" widget="radio" required="1"/>
+                            <div class="o_odo20_dc_hint">بيظهر في جدول تجميع المبالغ، وبيتخصم من الإجمالي مع الضريبة.</div>
+                        </div>
+                    </div>
+                    <div class="o_odo20_dc_box o_odo20_dc_acc" invisible="x_section != '200'">
+                        <div class="o_odo20_dc_title">قيد الخصم على الإجمالي <span>Total discount entry</span></div>
+                        <div class="o_odo20_dc_hint">
+                            الفاتورة نفسها مابتتغيرش. لما تترحّل، بيتعمل قيد خصم ويتسوّى معاها، فالعميل يبقى عليه الصافي.
+                            لو الخانات فاضية بيتاخد حساب «خسائر الخصم النقدي» بتاع الشركة، وأول دفتر عمليات متنوعة.
+                        </div>
+                        <div class="o_odo20_dc_fields">
+                            <div><label for="x_account_id" string="حساب الخصم المسموح به"/><field name="x_account_id" domain="[('account_type', 'in', ('expense', 'expense_direct_cost'))]" options="{'no_create': True}"/></div>
+                            <div><label for="x_journal_id" string="دفتر القيد"/><field name="x_journal_id" domain="[('type', '=', 'general')]" options="{'no_create': True}"/></div>
+                        </div>
+                    </div>
+                    <div class="o_odo20_dc_note">
+                        بيظهر في المستند نوع واحد بس لكل خصم (نسبة أو قيمة)، وللمستخدم اللي عنده صلاحيته في قسم الصلاحيات.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_disc_cfg_150" model="ir.actions.act_window">
+        <field name="name">إعدادات الخصم — عروض الأسعار</field>
+        <field name="res_model">x_odo20_disc_cfg</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="disc_cfg_150"/>
+        <field name="view_id" ref="view_x_odo20_disc_cfg_form"/>
+    </record>
+    <record id="action_disc_cfg_200" model="ir.actions.act_window">
+        <field name="name">إعدادات الخصم — فواتير المبيعات</field>
+        <field name="res_model">x_odo20_disc_cfg</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="disc_cfg_200"/>
+        <field name="view_id" ref="view_x_odo20_disc_cfg_form"/>
+    </record>
+</odoo>

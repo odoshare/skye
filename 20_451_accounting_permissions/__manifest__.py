@@ -1,0 +1,26 @@
+# -*- coding: utf-8 -*-
+{
+    'name': '451 · Permissions: Accounts',
+    'summary': 'Permissions tab "Accounts": journal entries (create, edit, post, reverse, reset, delete, own), chart of accounts, taxes, payment terms, journals, reports, lock dates',
+    'description': 'Numbered permissions 901-922 of the Accounts section, enforced on the server (rules and restrictions).',
+    'author': 'OdoShare company',
+    'website': 'https://odoshare.com',
+    'support': 'info@odoshare.com',
+    'license': 'LGPL-3',
+    'category': 'Skye/Sections',
+    'version': '20.0.1.0.1',
+    'depends': ['20_001_base', '20_002_permissions', 'account'],
+    'data': [
+        'security/groups.xml',
+        'data/catalog.xml',
+        'data/flags.xml',
+        'security/restrictions.xml',
+        'data/menus.xml',
+        'views/users_page.xml',
+        'views/move_views.xml',
+        'data/rules.xml',
+        'data/cleanup.xml',
+    ],
+    'installable': True,
+    'application': False,
+}

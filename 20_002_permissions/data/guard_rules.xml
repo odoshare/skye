@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "Access Rights" users (not administrators) may change permissions only within what they see:
+         not their own permissions, not hidden permissions, not permissions outside the allowed scope. -->
+    <record id="rule_guard_perm_edit" model="base.automation">
+        <field name="name">Permissions: protect permission changes</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('field_res_users__x_odo20_perm_enabled'), ref('field_res_users__x_odo20_perm_ids')])]"/>
+    </record>
+    <record id="action_guard_perm_edit" model="ir.actions.server">
+        <field name="name">Permissions: protect permission changes</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="base_automation_id" ref="rule_guard_perm_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+L = lambda ar, en: ar if ((env.user.lang or '').startswith('ar')) else en
+user = env.user
+def has_right(u, probe):
+    if not probe:
+        return True
+    if probe.startswith('group:'):
+        return u.has_group(probe[6:])
+    model, op = probe.split(':')
+    if model not in env:
+        return False
+    return env[model].with_user(u).has_access(op)
+if not user.has_group('base.group_system') and user.id != 1:
+    s = env.ref('20_002_permissions.perm_settings', raise_if_not_found=False)
+    scope = (s and s.sudo().x_ar_scope) or 'general'
+    levels = ['general', 'custom'] if scope == 'both' else [scope]
+    old_values = env.context.get('old_values') or {}
+    for rec in records:
+        old = old_values.get(rec.id)
+        if rec.id == user.id and (old is None or 'x_odo20_perm_ids' in old or 'x_odo20_perm_enabled' in old):
+            raise UserError(L('لا يمكنك تعديل صلاحياتك بنفسك. يُرجى التواصل مع مدير النظام.', 'You cannot change your own permissions. Please contact an administrator.'))
+        before = old.get('x_odo20_perm_ids') if old else None
+        if before is None:
+            before = env['x_odo20_perm']
+        changed = (rec.x_odo20_perm_ids - before) | (before - rec.x_odo20_perm_ids)
+        # the automatic ticks when permissions are just enabled (exactly what his usual Odoo rights allow) are accepted
+        if old is not None and not before and old.get('x_odo20_perm_enabled') is not True and rec.x_odo20_perm_enabled:
+            auto = env['x_odo20_perm'].sudo().search([]).filtered(lambda p: p.x_probe != 'none:none')
+            if rec.x_odo20_perm_ids.sudo() == auto:
+                continue
+        # automatic filling of tabs that were empty: every permission (see action_sync_groups); enabling with
+        # everything ticked is the same as not enabled, so it gives nothing more
+        empty_before = set(env['x_odo20_perm'].sudo().search([]).mapped('x_section')) - set(before.sudo().mapped('x_section'))
+        # automatic ticking when his Odoo rights change: the permissions allowed now and not at the last check
+        rights_before = set(filter(None, (old.get('x_odo20_perm_rights') or '').split(','))) if (old and 'x_odo20_perm_rights' in old) else None
+        for p in changed.sudo():
+            if p in rec.x_odo20_perm_ids and p.x_section in empty_before and p.x_probe != 'none:none':
+                continue
+            if p in rec.x_odo20_perm_ids and rights_before is not None and p.x_code not in rights_before and has_right(rec, p.x_probe):
+                continue
+            if p.x_hidden or p.x_level not in levels:
+                raise UserError(L('لا يمكنك تغيير الصلاحية رقم %s (%s). يتحكم فيها مدير النظام فقط.', 'You cannot change permission No. %s (%s). Only administrators control it.') % (p.x_number, p.with_context(lang=user.lang).x_label))
+]]></field>
+    </record>
+</odoo>

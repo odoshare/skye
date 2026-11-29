@@ -1,0 +1,11 @@
+// Skye company name (20_053_company_name): name of the current company in the header, before the systray
+.o_odo20_company {
+    align-items: center;
+    padding: 0 18px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--odo20-text);
+    white-space: nowrap;
+}
+
+

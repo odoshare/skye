@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_x_odo20_voucher_settings_form" model="ir.ui.view">
+        <field name="name">x_odo20_voucher_settings.form</field>
+        <field name="model">x_odo20_voucher_settings</field>
+        <field name="arch" type="xml">
+            <form string="Voucher Settings">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Voucher Settings</h1>
+                        <div class="text-muted">Design "Voucher 1": receipt vouchers, payment vouchers and internal transfers</div>
+                    </div>
+                    <div class="alert alert-info mt-3" role="alert">يُؤخذ رأس السند وتذييله من <b>الإعدادات ← التصميم</b> (وحدة «التصميم»)، وإذا لم تكن مثبتة يُستخدم رأس الشركة الخاص بهذا التصميم.<br/>في قائمة طباعة السندات: <b>سند 1 R</b> (من اليمين إلى اليسار) و<b>سند 1 L</b> (من اليسار إلى اليمين).</div>
+                    <group>
+                        <group string="Colours">
+                            <field name="x_color_in" widget="color" placeholder="#2F9E44"/>
+                            <field name="x_color_out" widget="color" placeholder="#E03131"/>
+                            <field name="x_color_transfer" widget="color" placeholder="#7048E8"/>
+                            <field name="x_label_scale" placeholder="No enlargement"/>
+                            <field name="x_font_scale" placeholder="No enlargement"/>
+                        </group>
+                        <group string="Content">
+                            <field name="x_show_invoices" widget="boolean_toggle"/>
+                            <field name="x_show_signatures" widget="boolean_toggle"/>
+                            <field name="x_company_id" placeholder="All companies" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Printing">
+                        <field name="x_show_print_button" widget="boolean_toggle"/>
+                        <field name="x_direction" widget="radio" options="{'horizontal': true}"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="x_notes" nolabel="1" colspan="2" placeholder="Fixed text printed at the bottom of every voucher."/>
+                    </group>
+                    <field name="x_name" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_x_odo20_voucher_settings" model="ir.actions.act_window">
+        <field name="name">Voucher Settings</field>
+        <field name="res_model">x_odo20_voucher_settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_x_odo20_voucher_settings_form"/>
+        <field name="res_id" ref="voucher_settings_default"/>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_x_odo20_voucher_settings"
+              name="Voucher Settings"
+              parent="account.menu_finance_configuration"
+              action="action_x_odo20_voucher_settings"
+              groups="account.group_account_manager"
+              sequence="3"/>
+</odoo>

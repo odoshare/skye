@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Product form: lock / hide what the current user may not use. A product being created (no id yet) is
+         editable when the user may create products. -->
+    <record id="view_product_form_odo20_perm_products" model="ir.ui.view">
+        <field name="name">product.template.form.20_426_products_permissions</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="x_odo20_can_prod_edit" invisible="1"/>
+                <field name="x_odo20_can_prod_sale_price" invisible="1"/>
+                <field name="x_odo20_can_prod_cost_view" invisible="1"/>
+                <field name="x_odo20_can_prod_cost" invisible="1"/>
+                <field name="x_odo20_can_prod_tax" invisible="1"/>
+                <field name="x_odo20_can_prod_code" invisible="1"/>
+                <field name="x_odo20_can_prod_archive" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_prod_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='type']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_prod_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='categ_id']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_prod_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='description_sale']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_prod_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='sale_ok']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_prod_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='purchase_ok']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_prod_edit" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='list_price']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_prod_sale_price" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='standard_price']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_prod_cost" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='standard_price']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_prod_cost_view" separator=" or "/>
+            </xpath>
+            <xpath expr="//label[@for='standard_price']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_can_prod_cost_view" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='taxes_id']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_prod_tax" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='supplier_taxes_id']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_prod_tax" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='default_code']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_prod_code" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='barcode']" position="attributes">
+                <attribute name="readonly" add="id and not x_odo20_can_prod_code" separator=" or "/>
+            </xpath>
+        </field>
+    </record>
+    <!-- Product list: the cost column follows 505 -->
+    <record id="view_product_list_odo20_perm_products" model="ir.ui.view">
+        <field name="name">product.template.list.20_426_products_permissions</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='standard_price']" position="attributes">
+                <attribute name="groups">20_426_products_permissions.g_prod_cost_view</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

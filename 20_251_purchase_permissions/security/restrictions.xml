@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Restrictions (AND-ed for every user, portal users not concerned): 201 no access to the section,
+         210 only his own documents (buyer or creator) -->
+    <record id="restrict_pur_order_access" model="ir.access">
+        <field name="name">Permissions 201: purchases section (order)</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_251_purchase_permissions.g_pur_access')) else [('id', '=', 0)]</field>
+    </record>
+    <record id="restrict_pur_order_own" model="ir.access">
+        <field name="name">Permissions 210: own purchase documents (order)</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_251_purchase_permissions.g_pur_all_docs')) else ['|', ('user_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="restrict_pur_line_access" model="ir.access">
+        <field name="name">Permissions 201: purchases section (line)</field>
+        <field name="model_id" ref="purchase.model_purchase_order_line"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_251_purchase_permissions.g_pur_access')) else [('id', '=', 0)]</field>
+    </record>
+    <record id="restrict_pur_line_own" model="ir.access">
+        <field name="name">Permissions 210: own purchase documents (line)</field>
+        <field name="model_id" ref="purchase.model_purchase_order_line"/>
+        <field name="operation">crud</field>
+        <field name="domain">[(1, '=', 1)] if (user.share or user.has_group('20_251_purchase_permissions.g_pur_all_docs')) else ['|', ('order_id.user_id', '=', user.id), ('order_id.create_uid', '=', user.id)]</field>
+    </record>
+</odoo>

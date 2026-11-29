@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The home page (OWL client action, see static/src/home_dashboard.js) -->
+    <record id="action_home" model="ir.actions.client">
+        <field name="name">Home</field>
+        <field name="tag">20_025_main_dashboard</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- "Home" app, first in the apps menu -->
+    <menuitem id="menu_home_root" name="Home" action="action_home" sequence="-100"
+              web_icon="20_025_main_dashboard,static/src/img/home_app.png" groups="base.group_user"/>
+</odoo>

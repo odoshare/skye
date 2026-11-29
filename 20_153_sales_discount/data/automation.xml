@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- sale_order_line: discount of the line (percent / fixed amount) -->
+    <record id="action_sale_order_line_line_discount" model="ir.actions.server">
+        <field name="name">Skye: line discount (sale_order_line)</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[# Skye: discount of the line entered as a percent or as a fixed amount on the line total -> Odoo discount (%)
+for line in (record if env.context.get('onchange_self') else records):
+    mode = line.x_odo20_disc_mode
+    if not mode:
+        continue
+    value = line.x_odo20_disc_value or 0.0
+    if mode == 'fixed':
+        base = (line.product_uom_qty or 0.0) * (line.price_unit or 0.0)
+        pct = value / base * 100.0 if base else 0.0
+    else:
+        pct = value
+    pct = max(0.0, min(100.0, pct))
+    if abs((line.discount or 0.0) - pct) > 1e-9:
+        if env.context.get('onchange_self'):
+            action = {'value': {'discount': pct}}
+        else:
+            line.write({'discount': pct})]]></field>
+    </record>
+    <record id="automation_sale_order_line_line_discount_ui" model="base.automation">
+        <field name="name">Skye: line discount in the screen (sale_order_line)</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="trigger">on_change</field>
+        <field name="on_change_field_ids" eval="[(6, 0, [ref('sale.field_sale_order_line__product_uom_qty'), ref('sale.field_sale_order_line__price_unit'), ref('field_sale_order_line__x_odo20_disc_mode'), ref('field_sale_order_line__x_odo20_disc_value'), ref('sale.field_sale_order_line__product_id'), ])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_sale_order_line_line_discount')])]"/>
+    </record>
+    <record id="automation_sale_order_line_line_discount_save" model="base.automation">
+        <field name="name">Skye: line discount on save (sale_order_line)</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('sale.field_sale_order_line__product_uom_qty'), ref('sale.field_sale_order_line__price_unit'), ref('field_sale_order_line__x_odo20_disc_mode'), ref('field_sale_order_line__x_odo20_disc_value'), ref('sale.field_sale_order_line__product_id'), ])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_sale_order_line_line_discount')])]"/>
+    </record>
+    <!-- account_move_line: discount of the line (percent / fixed amount) -->
+    <record id="action_account_move_line_line_discount" model="ir.actions.server">
+        <field name="name">Skye: line discount (account_move_line)</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[# Skye: discount of the line entered as a percent or as a fixed amount on the line total -> Odoo discount (%)
+for line in (record if env.context.get('onchange_self') else records):
+    mode = line.x_odo20_disc_mode
+    if not mode:
+        continue
+    value = line.x_odo20_disc_value or 0.0
+    if mode == 'fixed':
+        base = (line.quantity or 0.0) * (line.price_unit or 0.0)
+        pct = value / base * 100.0 if base else 0.0
+    else:
+        pct = value
+    pct = max(0.0, min(100.0, pct))
+    if abs((line.discount or 0.0) - pct) > 1e-9:
+        if env.context.get('onchange_self'):
+            action = {'value': {'discount': pct}}
+        else:
+            line.write({'discount': pct})]]></field>
+    </record>
+    <record id="automation_account_move_line_line_discount_ui" model="base.automation">
+        <field name="name">Skye: line discount in the screen (account_move_line)</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="trigger">on_change</field>
+        <field name="on_change_field_ids" eval="[(6, 0, [ref('account.field_account_move_line__quantity'), ref('account.field_account_move_line__price_unit'), ref('field_account_move_line__x_odo20_disc_mode'), ref('field_account_move_line__x_odo20_disc_value'), ref('account.field_account_move_line__product_id'), ])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_account_move_line_line_discount')])]"/>
+    </record>
+    <record id="automation_account_move_line_line_discount_save" model="base.automation">
+        <field name="name">Skye: line discount on save (account_move_line)</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move_line__quantity'), ref('account.field_account_move_line__price_unit'), ref('field_account_move_line__x_odo20_disc_mode'), ref('field_account_move_line__x_odo20_disc_value'), ref('account.field_account_move_line__product_id'), ])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_account_move_line_line_discount')])]"/>
+    </record>
+    <!-- quotation: discount on the total (only figures: no line, no entry) -->
+    <record id="action_sale_order_total_discount" model="ir.actions.server">
+        <field name="name">Skye: discount on the total (quotation)</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[# Skye: discount on the total of the quotation typed without the screen takes the way of the section
+for order in records:
+    if order.x_odo20_tdisc_value and not order.x_odo20_tdisc_mode and order.x_odo20_td_allowed:
+        order.write({'x_odo20_tdisc_mode': order.x_odo20_td_allowed})]]></field>
+    </record>
+    <record id="automation_sale_order_total_discount" model="base.automation">
+        <field name="name">Skye: discount on the total (quotation)</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('field_sale_order__x_odo20_tdisc_value')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_sale_order_total_discount')])]"/>
+    </record>
+    <!-- sales invoice: discount on the total -> discount entry reconciled with the invoice when posted -->
+    <record id="action_account_move_total_discount" model="ir.actions.server">
+        <field name="name">Skye: discount on the total (invoice)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[# Skye: discount on the total of a sales invoice
+# The invoice is not changed (lines, VAT, total with VAT). When it is posted, a discount entry is made in the
+# miscellaneous journal: debit the discount allowed account, credit the receivable of the customer, and it is
+# reconciled with the invoice: the customer owes the net. Reset to draft / cancel: the discount entry is removed.
+for move in records:
+    if move.move_type != 'out_invoice':
+        continue
+    company = move.company_id
+    # invoice made from a quotation: take its discount on the total (as an amount), once
+    if move.state == 'draft' and not move.x_odo20_tdisc_adopted and move.invoice_line_ids.sale_line_ids:
+        orders = move.invoice_line_ids.sale_line_ids.order_id
+        vals = {'x_odo20_tdisc_adopted': True}
+        if len(orders) == 1 and orders.x_odo20_tdisc_amount and not move.x_odo20_tdisc_value:
+            vals.update({'x_odo20_tdisc_mode': 'fixed', 'x_odo20_tdisc_value': orders.x_odo20_tdisc_amount})
+        # the way and the value of the discount of each line, from its quotation line
+        commands = []
+        for line in move.invoice_line_ids:
+            sline = line.sale_line_ids[:1]
+            if sline and sline.x_odo20_disc_mode and not line.x_odo20_disc_mode:
+                commands.append((1, line.id, {'x_odo20_disc_mode': sline.x_odo20_disc_mode, 'x_odo20_disc_value': sline.x_odo20_disc_value}))
+        if commands:
+            vals['invoice_line_ids'] = commands
+        move.write(vals)
+    # typed without the screen: the way of the section
+    if move.state == 'draft' and move.x_odo20_tdisc_value and not move.x_odo20_tdisc_mode and move.x_odo20_td_allowed:
+        move.write({'x_odo20_tdisc_mode': move.x_odo20_td_allowed})
+    entry = move.x_odo20_tdisc_move_id
+    if move.state != 'posted':
+        if entry:
+            entry = entry.sudo()
+            entry.line_ids.remove_move_reconcile()
+            if entry.state == 'posted':
+                entry.button_draft()
+            entry.unlink()
+            move.write({'x_odo20_tdisc_move_id': False})
+        continue
+    amount = move.x_odo20_tdisc_amount
+    if entry or not amount:
+        continue
+    cfg = env.ref('20_153_sales_discount.disc_cfg_200', raise_if_not_found=False)
+    account = (cfg.x_account_id if cfg else False) or company.account_journal_early_pay_discount_loss_account_id
+    journal = (cfg.x_journal_id if cfg else False) or env['account.journal'].sudo().search([('type', '=', 'general'), ('company_id', 'in', company.ids)], limit=1)
+    if not account or not journal:
+        raise UserError('حدد حساب «خصم مسموح به» ودفتر القيود في إعدادات الخصم (ترس قائمة الفواتير ← الإعدادات ← الخصم).')
+    receivables = move.line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable' and not l.reconciled)
+    if not receivables:
+        continue
+    rec_account = receivables[0].account_id
+    date = move.invoice_date or move.date
+    sign_amount = amount
+    balance = move.currency_id._convert(amount, company.currency_id, company, date)
+    label = 'خصم على الإجمالي / Total Discount — %s' % move.name
+    partner = move.commercial_partner_id
+    entry = env['account.move'].sudo().create({
+        'move_type': 'entry',
+        'journal_id': journal.id,
+        'date': date,
+        'ref': label,
+        'company_id': company.id,
+        'line_ids': [
+            (0, 0, {'account_id': account.id, 'partner_id': partner.id, 'name': label,
+                    'currency_id': move.currency_id.id, 'amount_currency': sign_amount, 'balance': balance}),
+            (0, 0, {'account_id': rec_account.id, 'partner_id': partner.id, 'name': label,
+                    'currency_id': move.currency_id.id, 'amount_currency': -sign_amount, 'balance': -balance}),
+        ],
+    })
+    entry.action_post()
+    (receivables + entry.line_ids.filtered(lambda l: l.account_id == rec_account)).reconcile()
+    move.write({'x_odo20_tdisc_move_id': entry.id})]]></field>
+    </record>
+    <record id="automation_account_move_total_discount" model="base.automation">
+        <field name="name">Skye: discount on the total (invoice)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move__state'), ref('account.field_account_move__invoice_line_ids'), ref('field_account_move__x_odo20_tdisc_value')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_account_move_total_discount')])]"/>
+    </record>
+    <!-- sale_order: the discount on the total typed in the screen takes the way of the section (percent / amount) -->
+    <record id="action_sale_order_tdisc_mode" model="ir.actions.server">
+        <field name="name">Skye: type of the discount on the total (sale_order)</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[for doc in (record if env.context.get('onchange_self') else records):
+    mode = doc.x_odo20_td_allowed
+    if mode and doc.x_odo20_tdisc_mode != mode:
+        if env.context.get('onchange_self'):
+            action = {'value': {'x_odo20_tdisc_mode': mode}}
+        else:
+            doc.write({'x_odo20_tdisc_mode': mode})]]></field>
+    </record>
+    <record id="automation_sale_order_tdisc_mode" model="base.automation">
+        <field name="name">Skye: type of the discount on the total (sale_order)</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="trigger">on_change</field>
+        <field name="on_change_field_ids" eval="[(6, 0, [ref('field_sale_order__x_odo20_tdisc_value')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_sale_order_tdisc_mode')])]"/>
+    </record>
+    <!-- account_move: the discount on the total typed in the screen takes the way of the section (percent / amount) -->
+    <record id="action_account_move_tdisc_mode" model="ir.actions.server">
+        <field name="name">Skye: type of the discount on the total (account_move)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[for doc in (record if env.context.get('onchange_self') else records):
+    mode = doc.x_odo20_td_allowed
+    if mode and doc.x_odo20_tdisc_mode != mode:
+        if env.context.get('onchange_self'):
+            action = {'value': {'x_odo20_tdisc_mode': mode}}
+        else:
+            doc.write({'x_odo20_tdisc_mode': mode})]]></field>
+    </record>
+    <record id="automation_account_move_tdisc_mode" model="base.automation">
+        <field name="name">Skye: type of the discount on the total (account_move)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_change</field>
+        <field name="on_change_field_ids" eval="[(6, 0, [ref('field_account_move__x_odo20_tdisc_value')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_account_move_tdisc_mode')])]"/>
+    </record>
+    <!-- 20.0.1.0.0 test builds had a default "percent" for the type of the discount on the total: removed (the type
+         comes from the settings of the section) -->
+    <delete model="ir.default" search="[('field_id.name', '=', 'x_odo20_tdisc_mode')]"/>
+</odoo>

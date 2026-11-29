@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Design templates: used by the live preview (form), the PDF preview and any print module.
+        Public templates for the print modules:
+          20_100_print_design.header : <div class="header"> with the header of the company design
+          20_100_print_design.footer : <div class="footer"> with the footer of the company design
+        Optional variables: design (x_odo20_design record), company (res.company). Without them the
+        design of the current company is used. Old wkhtmltopdf: tables and inline colours only.
+    -->
+
+    <!-- Fonts + styles (PDF and preview) -->
+    <template id="styles">
+        <style>
+            @font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Regular.ttf') format('truetype'); font-weight: 400; }
+            @font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Bold.ttf') format('truetype'); font-weight: 700; }
+            @font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+            @font-face { font-family: 'Montserrat'; src: url('/web/static/fonts/google/Montserrat/Montserrat-Regular.ttf') format('truetype'); font-weight: 400; }
+            @font-face { font-family: 'Montserrat'; src: url('/web/static/fonts/google/Montserrat/Montserrat-Bold.ttf') format('truetype'); font-weight: 700; }
+            @font-face { font-family: 'Open Sans'; src: url('/web/static/fonts/google/Open_Sans/Open_Sans-Regular.ttf') format('truetype'); font-weight: 400; }
+            @font-face { font-family: 'Open Sans'; src: url('/web/static/fonts/google/Open_Sans/Open_Sans-Bold.ttf') format('truetype'); font-weight: 700; }
+            @font-face { font-family: 'Raleway'; src: url('/web/static/fonts/google/Raleway/Raleway-Regular.ttf') format('truetype'); font-weight: 400; }
+            @font-face { font-family: 'Raleway'; src: url('/web/static/fonts/google/Raleway/Raleway-Bold.ttf') format('truetype'); font-weight: 700; }
+            @font-face { font-family: 'Roboto'; src: url('/web/static/fonts/google/Roboto/Roboto-Regular.ttf') format('truetype'); font-weight: 400; }
+            @font-face { font-family: 'Roboto'; src: url('/web/static/fonts/google/Roboto/Roboto-Bold.ttf') format('truetype'); font-weight: 700; }
+            @font-face { font-family: 'Oswald'; src: url('/web/static/fonts/google/Oswald/Oswald-Regular.ttf') format('truetype'); font-weight: 400; }
+            @font-face { font-family: 'Oswald'; src: url('/web/static/fonts/google/Oswald/Oswald-Bold.ttf') format('truetype'); font-weight: 700; }
+            .o17d { font-family: 'Tajawal', sans-serif; line-height: 1.35; }
+            /* no opacity: the PDF engine (wkhtmltopdf) drops semi-transparent elements in the header */
+            /* no borders at all: Bootstrap gives the table cells "border-style: solid" with a width 0, which the PDF
+               engine (wkhtmltopdf) draws as thin lines (a box around the header): the style itself is set to none */
+            .o17d.o17d table { width: 100%; border-collapse: collapse; border: 0 none !important; border-style: none !important; margin: 0 !important; background: transparent !important; box-shadow: none !important; }
+            .o17d.o17d tr, .o17d.o17d td, .o17d.o17d tbody, .o17d.o17d thead { border: 0 none !important; border-style: none !important; background: transparent !important; vertical-align: middle; padding: 0 !important; box-shadow: none !important; }
+            .o17d-ar { font-family: 'Tajawal', sans-serif; font-weight: 800; direction: rtl; }
+            .o17d-en { font-weight: 700; letter-spacing: 0.2px; direction: ltr; }
+            .o17d-details { margin-top: 1.5mm; }
+            .o17d-details div { white-space: nowrap; }
+            .o17d-line { margin-top: 2.5mm; height: 0.8mm; }
+            .o17d-line2 { height: 0.2mm; margin-top: 0.7mm; }
+            .o17d-foot-line { height: 0.35mm; margin-bottom: 2mm; }
+
+        </style>
+    </template>
+
+    <!-- Header content (variables: design, header_src, logo_src) -->
+    <template id="header_html">
+        <t t-set="d" t-value="design"/>
+        <!-- texts black unless a colour is chosen for each of them; the line under the header black -->
+        <t t-set="text_color" t-value="'#000000'"/>
+        <t t-set="accent" t-value="'#000000'"/>
+        <t t-set="font_en" t-value="d.x_font_en or 'Tajawal'"/>
+        <t t-set="layout" t-value="d.x_text_layout or 'stack_right'"/>
+        <!-- colour of each text (empty: the text colour) -->
+        <t t-set="c_ar" t-value="d.x_name_ar_color or text_color"/>
+        <t t-set="c_en" t-value="d.x_name_en_color or text_color"/>
+        <t t-set="c_det" t-value="d.x_details_color or text_color"/>
+        <t t-set="name_pt" t-value="d.x_name_size or 18"/>
+        <t t-set="logo_mm" t-value="d.x_logo_height or 18"/>
+        <div class="o17d o17d-head" t-attf-style="color: #{text_color};">
+            <t t-if="d.x_header_mode == 'image'">
+                <div t-if="header_src" t-attf-style="position: relative; left: #{d.x_header_img_shift or 0}mm; text-align: #{'center' if d.x_header_img_align in ('center', 'full', False) else d.x_header_img_align};">
+                    <img t-att-src="header_src" alt="Header"
+                         t-att-style="'width: 100%;' if d.x_header_img_align == 'full' else 'height: ' + str(d.x_header_img_height or 25) + 'mm; max-width: 100%;'"/>
+                </div>
+            </t>
+            <t t-else="">
+                <div t-attf-style="position: relative; left: #{d.x_text_shift or 0}mm;">
+                    <t t-if="layout == 'sides'">
+                        <!-- dir ltr: the columns stay in this order also in Arabic documents (right to left pages) -->
+                        <table dir="ltr" style="direction: ltr; border: 0 none !important; border-style: none !important; box-shadow: none !important;">
+                            <tr>
+                                <td class="o17d-en" t-attf-style="border: 0 none !important; border-style: none !important; color: #{c_en}; width: 40%; text-align: left; font-family: '#{font_en}', sans-serif; font-size: #{d.x_name_en_size or name_pt * 0.85}pt;" t-out="d.x_name_en or ''"/>
+                                <td style="border: 0 none !important; border-style: none !important; width: 20%; text-align: center; border-style: none;">
+                                    <img t-if="d.x_show_logo and logo_src" t-att-src="logo_src" t-attf-style="max-height: #{logo_mm}mm; max-width: 40mm;" alt="Logo"/>
+                                </td>
+                                <td class="o17d-ar" t-attf-style="border: 0 none !important; border-style: none !important; color: #{c_ar}; width: 40%; text-align: right; font-size: #{name_pt}pt;" t-out="d.x_name_ar or ''"/>
+                            </tr>
+                        </table>
+                    </t>
+                    <!-- names on one side (the Arabic name, the English name under it, then the small details), the logo
+                         on the other side; the lines of the names are centred on each other -->
+                    <t t-elif="layout in ('stack_right', 'stack_left')">
+                        <!-- dir ltr: the columns stay in this order also in Arabic documents (right to left pages) -->
+                        <table dir="ltr" style="direction: ltr; border: 0 none !important; border-style: none !important; box-shadow: none !important;">
+                            <tr>
+                                <td t-if="layout == 'stack_right'" style="border: 0 none !important; border-style: none !important; width: 45%; text-align: left;">
+                                    <img t-if="d.x_show_logo and logo_src" t-att-src="logo_src" t-attf-style="max-height: #{logo_mm}mm; max-width: 80mm;" alt="Logo"/>
+                                </td>
+                                <td t-attf-style="width: 55%; text-align: #{'right' if layout == 'stack_right' else 'left'};">
+                                    <div style="display: inline-block; text-align: center;">
+                                        <div class="o17d-ar" t-attf-style="color: #{c_ar}; font-size: #{name_pt}pt; line-height: 1.25;" t-out="d.x_name_ar or ''"/>
+                                        <div class="o17d-en" t-attf-style="color: #{c_en}; font-family: '#{font_en}', sans-serif; font-size: #{d.x_name_en_size or name_pt * 0.85}pt; line-height: 1.25;" t-out="d.x_name_en or ''"/>
+                                        <div t-if="d.x_details" class="o17d-details" t-attf-style="color: #{c_det}; font-size: #{d.x_details_size or 9}pt; margin-top: 0.8mm;">
+                                            <t t-foreach="(d.x_details or '').splitlines()" t-as="line">
+                                                <div t-if="line.strip()" t-out="line"/>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td t-if="layout == 'stack_left'" style="border: 0 none !important; border-style: none !important; width: 45%; text-align: right;">
+                                    <img t-if="d.x_show_logo and logo_src" t-att-src="logo_src" t-attf-style="max-height: #{logo_mm}mm; max-width: 80mm;" alt="Logo"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </t>
+                    <t t-else="">
+                        <div style="text-align: center;">
+                            <img t-if="d.x_show_logo and logo_src" t-att-src="logo_src" t-attf-style="max-height: #{logo_mm}mm; max-width: 40mm; margin-bottom: 1.5mm;" alt="Logo"/>
+                            <div class="o17d-ar" t-attf-style="color: #{c_ar}; font-size: #{name_pt}pt;" t-out="d.x_name_ar or ''"/>
+                            <div class="o17d-en" t-attf-style="color: #{c_en}; font-family: '#{font_en}', sans-serif; font-size: #{d.x_name_en_size or name_pt * 0.7}pt;" t-out="d.x_name_en or ''"/>
+                        </div>
+                    </t>
+                    <div t-if="d.x_details and layout not in ('stack_right', 'stack_left')" class="o17d-details" t-attf-style="color: #{c_det}; text-align: center; font-size: #{d.x_details_size or 9}pt;">
+                        <t t-foreach="(d.x_details or '').splitlines()" t-as="line">
+                            <div t-if="line.strip()" t-out="line"/>
+                        </t>
+                    </div>
+                </div>
+                <t t-if="d.x_show_line">
+                    <div class="o17d-line" t-attf-style="background-color: #{accent};"/>
+                    <div class="o17d-line2" t-attf-style="background-color: #{accent};"/>
+                </t>
+            </t>
+        </div>
+    </template>
+
+    <!-- Footer content (variables: design, footer_src) -->
+    <template id="footer_html">
+        <t t-set="d" t-value="design"/>
+        <div class="o17d o17d-foot" style="color: #000000;">
+            <t t-if="d.x_footer_mode == 'image'">
+                <div t-if="footer_src" t-attf-style="position: relative; left: #{d.x_footer_img_shift or 0}mm; text-align: #{'center' if d.x_footer_img_align in ('center', 'full', False) else d.x_footer_img_align};">
+                    <img t-att-src="footer_src" alt="Footer"
+                         t-att-style="'width: 100%;' if d.x_footer_img_align == 'full' else 'height: ' + str(d.x_footer_img_height or 15) + 'mm; max-width: 100%;'"/>
+                </div>
+            </t>
+            <t t-else="">
+                <div t-if="d.x_footer_line" class="o17d-foot-line" style="background-color: #000000;"/>
+                <div class="o17d-foot-text" t-attf-style="position: relative; left: #{d.x_footer_shift or 0}mm; text-align: #{d.x_footer_align or 'center'}; font-size: #{d.x_footer_size or 8}pt;" t-att-dir="'rtl' if (d.x_footer_align or 'center') == 'right' else None">
+                    <t t-foreach="(d.x_footer_text or '').splitlines()" t-as="line">
+                        <div t-if="line.strip()" t-out="line"/>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </template>
+
+    <!-- Design of the company (sets "design" when not given) -->
+    <template id="get_design">
+        <t t-set="design" t-value="design or env['x_odo20_design'].sudo().search([('x_company_id', '=', (company or env.company).id)], limit=1)"/>
+    </template>
+
+    <!-- Public: report header -->
+    <template id="header">
+        <!-- the design of the company (inline: a t-set made inside a called template does not reach the caller) -->
+        <t t-set="design" t-value="design or env['x_odo20_design'].sudo().search([('x_company_id', '=', (company or env.company).id)], limit=1)"/>
+        <div t-attf-class="header o_company_#{(company or env.company).id}_layout">
+            <t t-if="design">
+                <t t-call="20_100_print_design.styles"/>
+                <t t-call="20_100_print_design.header_html" header_src="design.x_header_image and image_data_uri(design.x_header_image)" logo_src="(company or env.company).logo and image_data_uri((company or env.company).logo)"/>
+            </t>
+        </div>
+    </template>
+
+    <!-- Public: report footer -->
+    <template id="footer">
+        <!-- the design of the company (inline: a t-set made inside a called template does not reach the caller) -->
+        <t t-set="design" t-value="design or env['x_odo20_design'].sudo().search([('x_company_id', '=', (company or env.company).id)], limit=1)"/>
+        <div t-attf-class="footer o_company_#{(company or env.company).id}_layout">
+            <t t-if="design">
+                <t t-call="20_100_print_design.styles"/>
+                <t t-call="20_100_print_design.footer_html" footer_src="design.x_footer_image and image_data_uri(design.x_footer_image)"/>
+            </t>
+        </div>
+    </template>
+
+    <!-- Live preview in the form: an A4-wide page with the header, sample content and the footer -->
+    <template id="preview_html">
+        <div style="overflow-x: auto; padding: 4px 0;">
+            <t t-call="20_100_print_design.styles"/>
+            <div style="width: 210mm; min-height: 150mm; margin: 0 auto; background: #FFFFFF; box-shadow: 0 6px 24px rgba(16,24,40,0.12); border-radius: 6px; padding: 10mm 12mm; position: relative;">
+                <t t-call="20_100_print_design.header_html"/>
+                <div style="margin: 9mm 0; color: #ADB5BD; font-family: 'Tajawal', sans-serif;">
+                    <div style="height: 4mm; width: 45%; background: #EEF1F5; border-radius: 2mm; margin-bottom: 3mm;"/>
+                    <div style="height: 3mm; width: 85%; background: #F3F5F8; border-radius: 2mm; margin-bottom: 2mm;"/>
+                    <div style="height: 3mm; width: 70%; background: #F3F5F8; border-radius: 2mm; margin-bottom: 6mm;"/>
+                    <div style="height: 22mm; width: 100%; background: #F7F9FB; border: 1px dashed #E3E8EE; border-radius: 3mm; text-align: center; line-height: 22mm; font-size: 10pt;">— content of the document · محتوى المستند —</div>
+                </div>
+                <t t-call="20_100_print_design.footer_html"/>
+            </div>
+        </div>
+    </template>
+
+    <!-- PDF preview -->
+    <template id="report_preview">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="design">
+                <t t-set="company" t-value="design.x_company_id or env.company"/>
+                <t t-call="20_100_print_design.header"/>
+                <div t-attf-class="article o_company_#{company.id}_layout" t-att-data-oe-model="design._name" t-att-data-oe-id="design.id">
+                    <div class="page" style="font-family: 'Tajawal', sans-serif;">
+                        <h3 style="text-align: center; color: #495057;">Preview · معاينة</h3>
+                        <p style="text-align: center; color: #868E96;">The header and the footer of this page are the ones of the design. · الهيدر والفوتر في هذه الصفحة هما المعتمدان في التصميم.</p>
+                    </div>
+                </div>
+                <t t-call="20_100_print_design.footer"/>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Form of this screen: "Bills List" first; "Save" / "Discard" while new or changed ("New" is hidden then).
+         In Odoo's form template itself (web.FormView), before the buttons of the screen: some screens use their own
+         copy of the buttons template (the quotation: sale_management), which an extension would not reach -->
+    <t t-name="20_275_bill_dashboard.FormView" t-inherit="web.FormView" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='control-panel-buttons']/t[1]" position="before">
+            <t t-if="this.odo20S275">
+                <button type="button" class="btn o_odo20_sec_list" t-on-click.stop="() => this.odo20S275OpenList()">
+                    <i class="oi" data-icon="format_list_bulleted"/> <span t-out="this.odo20S275Text.list"/>
+                </button>
+                <t t-if="this.odo20S275Dirty">
+                    <button type="button" class="btn btn-primary o_odo20_sec_save" data-hotkey="s" t-on-click.stop="() => this.saveButtonClicked({closable: true})">
+                        <i class="oi" data-icon="save"/> <span t-out="this.odo20S275Text.save"/>
+                    </button>
+                    <button type="button" class="btn o_odo20_sec_discard" data-hotkey="j" t-on-click.stop="() => this.discard()">
+                        <i class="oi" data-icon="undo"/> <span t-out="this.odo20S275Text.discard"/>
+                    </button>
+                </t>
+            </t>
+        </xpath>
+    </t>
+
+    <!-- "More Actions": Duplicate, prints -->
+    <t t-name="20_275_bill_dashboard.MoreActions">
+        <span t-ref="this.root" class="o_odo20_sec_more_root">
+            <Dropdown position="'bottom-end'" menuClass="'o_odo20_more_menu'" beforeOpen.bind="this.beforeOpen">
+                <button class="btn btn-secondary o_odo20_sec_more">
+                    <i class="oi" data-icon="description"/> <span t-out="this.text.more"/> <i class="oi o_odo20_more_caret" data-icon="arrow_drop_down"/>
+                </button>
+                <t t-set-slot="content">
+                    <DropdownItem t-if="this.hasPreview" onSelected="() => this.preview()">
+                        <i class="oi" data-icon="visibility"/> <span t-out="this.text.preview"/>
+                    </DropdownItem>
+                    <DropdownItem onSelected="() => this.duplicate()">
+                        <i class="oi" data-icon="content_copy"/> <span t-out="this.text.duplicate"/>
+                    </DropdownItem>
+                    <t t-if="this.state.prints.length">
+                        <div class="dropdown-header o_odo20_sec_hdr" t-out="this.text.prints"/>
+                        <t t-foreach="this.state.prints" t-as="rep" t-key="rep.id">
+                            <DropdownItem onSelected="() => this.print(rep)">
+                                <i class="oi" data-icon="print"/> <span t-out="rep.name"/>
+                            </DropdownItem>
+                        </t>
+                    </t>
+                </t>
+            </Dropdown>
+        </span>
+    </t>
+
+    <!-- the gear of the list, before the view switcher ("List" / "Cards"): opens the settings page of the section -->
+    <t t-name="20_275_bill_dashboard.ControlPanel" t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='this.env.config.viewSwitcherEntries?.length &gt; 1']" position="before">
+            <Odo20S275Gear t-if="this.odo20S275Gear"/>
+        </xpath>
+    </t>
+    <t t-name="20_275_bill_dashboard.Gear">
+        <div class="o_odo20_gear" t-if="this.allowed">
+            <button class="btn o_odo20_gear_btn" t-att-title="this.text.settings" t-on-click="() => this.open()">
+                <i class="oi" data-icon="settings"/>
+            </button>
+        </div>
+    </t>
+    <!-- the settings page of the section -->
+    <t t-name="20_275_bill_dashboard.Settings">
+        <div class="o_action o_odo20_secset o_odo20_s275_settings" style="--odo20-new: #1971C2;">
+            <div class="o_odo20_secset_head">
+                <button class="btn o_odo20_secset_back" t-on-click="() => this.back()">
+                    <i class="oi" data-icon="arrow_back"/> <span t-out="this.text.back"/>
+                </button>
+                <div class="o_odo20_secset_title">
+                    <i class="oi" data-icon="settings"/> <span t-out="this.text.title"/>
+                </div>
+                <button class="btn o_odo20_secset_save" t-if="this.state.allowed and this.state.print"
+                        t-on-click="() => this.save()" t-out="this.text.save"/>
+            </div>
+            <div class="o_odo20_secset_body" t-if="this.state.ready and this.state.allowed">
+                <div class="o_odo20_secset_tabs">
+                    <t t-foreach="this.tabs" t-as="tab" t-key="tab.key">
+                        <button class="btn o_odo20_secset_tab" t-att-class="{ active: this.state.tab === tab.key }"
+                                t-on-click="() => this.state.tab = tab.key">
+                            <i class="oi" t-att-data-icon="tab.icon"/> <span t-out="tab.label"/>
+                        </button>
+                    </t>
+                </div>
+                <div class="o_odo20_secset_content">
+                    <t t-if="this.state.tab === 'print'">
+                        <div class="o_odo20_secset_card">
+                            <div class="o_odo20_secset_card_title" t-out="this.text.printTitle"/>
+                            <div class="o_odo20_secset_note" t-if="this.text.printNote" t-out="this.text.printNote"/>
+                            <t t-if="this.state.print">
+                                <View t-props="this.viewProps"/>
+                            </t>
+                            <div class="o_odo20_secset_missing" t-else="" t-out="this.text.missing"/>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,81 @@
+// Skye Global Rules (20_129_global_rules)
+
+// ---------------- Save: a big button with the word "Save" ----------------
+html body.o_web_client .o_form_status_indicator .o_form_button_save.o_odo20_save {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 22px !important;
+    min-height: 36px;
+    font-size: 1rem;
+    font-weight: 800;
+    border-radius: 9px;
+    .oi {
+        font-size: 1.1rem;
+    }
+}
+
+// ---------------- no sending by e-mail ----------------
+html body.o_web_client {
+    :is(button, a)[name="action_invoice_sent"],
+    :is(button, a)[name="action_send_and_print"],
+    :is(button, a)[name="action_quotation_send"],
+    :is(button, a)[name="action_rfq_send"],
+    :is(button, a)[name="action_send_mail"],
+    :is(button, a)[name="action_send_receipt"],
+    :is(button, a)[name="action_reset_password"],
+    :is(button, a)[name="action_totp_invite"],
+    // settings: "Invite New Users" (sends an invitation e-mail)
+    .o_setting_box:has(.o_user_emails),
+    .o_setting_box:has(.o_web_settings_invite) {
+        display: none !important;
+    }
+}
+
+// ---------------- no attaching files ----------------
+html body.o_web_client {
+    // documents: attachment fields (several files): no upload button. One-file fields (Import Module, bank
+    // statements, certificates...) keep their button: they are tools of the program, not attachments.
+    .o_field_many2many_binary .o_attach,
+    .o_field_many2many_binary .o_file_input,
+    // chatter / activities: attach buttons
+    .o-mail-Chatter-attachFiles,
+    .o-mail-Chatter-fileUploader,
+    .o-mail-Activity .o_file_uploader,
+    .o-mail-Composer button[title="Attach files"],
+    .o-mail-Composer [name="upload-files"] {
+        display: none !important;
+    }
+}
+// drop zones of the messages (with the paper clip): not shown, the dropped file is ignored
+.o-Dropzone:has(h4 > [data-icon="attach_file"]),
+.o-mail-Composer-dropzone {
+    display: none !important;
+}
+
+// document lines: the titles that add a line look clickable
+html body.o_web_client thead th.o_odo20_gr_add {
+    cursor: pointer !important;
+}
+
+// document lines: a little more space between "Add a product" and "Add a note"
+html body.o_web_client .o_field_x2many_list_row_add > :is(button, a) + :is(button, a) {
+    margin-inline-start: 26px !important;
+}
+
+// document lines: "Add a product" / "Add a note" in the colour of the section (20_051_tiles: --odo20-new);
+// Odoo 20 draws them as link buttons
+html body.o_web_client .o_form_view .o_field_x2many .o_field_x2many_list_row_add > :is(a, button) {
+    color: var(--odo20-new, var(--odo20-doc-c, #1971C2)) !important;
+    font-weight: 600;
+    &:first-child {
+        font-weight: 800;
+    }
+    &:hover {
+        color: color-mix(in srgb, var(--odo20-new, #1971C2) 80%, #000) !important;
+    }
+}
+html body.o_web_client .o_form_view .o_field_x2many .o_field_x2many_list_row_add > :is(a, button):first-child {
+    padding-inline-start: 0 !important;
+    margin-inline-start: 0 !important;
+}

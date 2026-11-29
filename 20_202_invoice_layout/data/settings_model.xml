@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Custom model holding the invoice print settings (data-only, no Python) -->
+    <record id="model_x_odo20_invoice_settings" model="ir.model">
+        <field name="name">Invoice Settings</field>
+        <field name="model">x_odo20_invoice_settings</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Name</field>
+        <field name="ttype">char</field>
+        <field name="translate" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_company_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_company_id</field>
+        <field name="field_description">Company</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.company</field>
+        <field name="on_delete">cascade</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_color" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_color</field>
+        <field name="field_description">Main Colour</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_show_bank" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_show_bank</field>
+        <field name="field_description">Show Bank Details</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_bank_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_bank_name</field>
+        <field name="field_description">Bank Name</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_iban" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_iban</field>
+        <field name="field_description">IBAN</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_beneficiary" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_beneficiary</field>
+        <field name="field_description">Beneficiary Name</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_terms" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_terms</field>
+        <field name="field_description">Terms and Conditions (centred)</field>
+        <field name="ttype">text</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_font_scale" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_font_scale</field>
+        <field name="field_description">Content Scale</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('0', 'No enlargement'), ('5', '5%'), ('10', '10%'), ('15', '15%'), ('20', '20%'), ('25', '25%'), ('30', '30%'), ('35', '35%'), ('40', '40%'), ('45', '45%'), ('50', '50%')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_label_scale" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_label_scale</field>
+        <field name="field_description">Label Scale</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('0', 'No enlargement'), ('5', '5%'), ('10', '10%'), ('15', '15%'), ('20', '20%'), ('25', '25%'), ('30', '30%'), ('35', '35%'), ('40', '40%'), ('45', '45%'), ('50', '50%')]</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_terms_ar" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_terms_ar</field>
+        <field name="field_description">Terms and Conditions in Arabic</field>
+        <field name="ttype">text</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_terms_en" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_terms_en</field>
+        <field name="field_description">Terms and Conditions in English</field>
+        <field name="ttype">text</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_show_print_button" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_show_print_button</field>
+        <field name="field_description">Orange Print button in invoices</field>
+        <field name="help">Shows an orange "Print" button beside "Preview" in customer invoices and credit notes, which prints this design (Tax Invoice 1) directly.</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_direction" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_direction</field>
+        <field name="field_description">Direction of the Print button and the preview</field>
+        <field name="help">R: right to left (Invoice 1 R). L: left to right (Invoice 1 L). Used by the orange Print button and by "Preview" / the standard prints when this design replaces them. Both are always in the Print menu.</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('rtl', 'R - right to left'), ('ltr', 'L - left to right')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_replace_standard" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_replace_standard</field>
+        <field name="field_description">Use this design in Preview and the standard prints</field>
+        <field name="help">"Preview", the standard print "Invoices" of Odoo, the customer portal, the PDF sent by e-mail and the orange Print button use this design (Tax Invoice 1) instead of Odoo's invoice; with the ZATCA e-invoicing module these prints are PDF/A-3 files with the e-invoice XML inside. Only one invoice design should have this option on.</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- Invoices: the orange Print button is shown (option of the settings, read on every display) -->
+    <record id="field_move_x_odo20_show_print_1" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_show_print_1</field>
+        <field name="field_description">Show the orange Print button (Tax Invoice 1)</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="compute"><![CDATA[
+Cfg = self.env['x_odo20_invoice_settings'].sudo()
+for rec in self:
+    company = rec.company_id.id or self.env.company.id
+    cfg = Cfg.search([('x_company_id', '=', company)], limit=1) or Cfg.search([('x_company_id', '=', False)], limit=1)
+    rec['x_odo20_show_print_1'] = bool(cfg.x_show_print_button)
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <!-- Invoices: the orange Print button prints Odoo's standard "Invoices" (this design, and PDF/A-3 with the e-invoice
+         XML when the ZATCA e-invoicing module is installed) when "Use this design in Preview and the standard prints" is on -->
+    <record id="field_move_x_odo20_print_1_std" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_print_1_std</field>
+        <field name="field_description">Orange Print button prints the standard Invoices (Tax Invoice 1)</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="compute"><![CDATA[
+Cfg = self.env['x_odo20_invoice_settings'].sudo()
+for rec in self:
+    company = rec.company_id.id or self.env.company.id
+    cfg = Cfg.search([('x_company_id', '=', company)], limit=1) or Cfg.search([('x_company_id', '=', False)], limit=1)
+    rec['x_odo20_print_1_std'] = bool(cfg.x_replace_standard)
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <!-- Invoices: the orange Print button prints the L version (direction of the settings) -->
+    <record id="field_move_x_odo20_print_1_ltr" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_print_1_ltr</field>
+        <field name="field_description">Orange Print button prints L (Tax Invoice 1)</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="compute"><![CDATA[
+Cfg = self.env['x_odo20_invoice_settings'].sudo()
+for rec in self:
+    company = rec.company_id.id or self.env.company.id
+    cfg = Cfg.search([('x_company_id', '=', company)], limit=1) or Cfg.search([('x_company_id', '=', False)], limit=1)
+    rec['x_odo20_print_1_ltr'] = cfg.x_direction == 'ltr'
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="access_x_odo20_invoice_settings_manager" model="ir.access">
+        <field name="name">x_odo20_invoice_settings manager</field>
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="group_id" ref="account.group_account_manager"/>
+        <field name="operation">crud</field>
+    </record>
+    <record id="access_x_odo20_invoice_settings_user" model="ir.access">
+        <field name="name">x_odo20_invoice_settings user</field>
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">r</field>
+    </record>
+</odoo>

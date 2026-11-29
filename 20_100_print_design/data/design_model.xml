@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Design of the printed documents: one record per company -->
+    <record id="model_x_odo20_design" model="ir.model">
+        <field name="name">Design</field>
+        <field name="model">x_odo20_design</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Name</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_company_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_company_id</field>
+        <field name="field_description">Company</field>
+        <field name="ttype">many2one</field>
+        <field name="state">manual</field>
+        <field name="relation">res.company</field>
+        <field name="on_delete">cascade</field>
+    </record>
+    <record id="field_x_header_mode" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_header_mode</field>
+        <field name="field_description">Header type</field>
+        <field name="ttype">selection</field>
+        <field name="state">manual</field>
+        <field name="selection">[('text', 'Text'), ('image', 'Image')]</field>
+    </record>
+    <record id="field_x_footer_mode" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_footer_mode</field>
+        <field name="field_description">Footer type</field>
+        <field name="ttype">selection</field>
+        <field name="state">manual</field>
+        <field name="selection">[('text', 'Text'), ('image', 'Image')]</field>
+    </record>
+    <record id="field_x_header_image" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_header_image</field>
+        <field name="field_description">Header image</field>
+        <field name="ttype">binary</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_header_img_height" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_header_img_height</field>
+        <field name="field_description">Header image height (mm)</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_header_img_align" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_header_img_align</field>
+        <field name="field_description">Header image alignment</field>
+        <field name="ttype">selection</field>
+        <field name="state">manual</field>
+        <field name="selection">[('center', 'Centre'), ('right', 'Right'), ('left', 'Left'), ('full', 'Full width')]</field>
+    </record>
+    <record id="field_x_header_img_shift" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_header_img_shift</field>
+        <field name="field_description">Header image shift (mm)</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_footer_image" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_footer_image</field>
+        <field name="field_description">Footer image</field>
+        <field name="ttype">binary</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_footer_img_height" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_footer_img_height</field>
+        <field name="field_description">Footer image height (mm)</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_footer_img_align" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_footer_img_align</field>
+        <field name="field_description">Footer image alignment</field>
+        <field name="ttype">selection</field>
+        <field name="state">manual</field>
+        <field name="selection">[('center', 'Centre'), ('right', 'Right'), ('left', 'Left'), ('full', 'Full width')]</field>
+    </record>
+    <record id="field_x_footer_img_shift" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_footer_img_shift</field>
+        <field name="field_description">Footer image shift (mm)</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_name_ar" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_name_ar</field>
+        <field name="field_description">Company name (Arabic)</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_name_en" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_name_en</field>
+        <field name="field_description">Company name (English)</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_details" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_details</field>
+        <field name="field_description">Details</field>
+        <field name="ttype">text</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_show_logo" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_show_logo</field>
+        <field name="field_description">Show the company logo</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_text_layout" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_text_layout</field>
+        <field name="field_description">Layout</field>
+        <field name="ttype">selection</field>
+        <field name="state">manual</field>
+        <field name="selection">[('stack_right', 'Names right (Arabic above English), logo left'), ('stack_left', 'Names left (Arabic above English), logo right'), ('sides', 'Arabic right, English left'), ('center', 'Centred')]</field>
+    </record>
+    <record id="field_x_font_en" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_font_en</field>
+        <field name="field_description">English font</field>
+        <field name="ttype">selection</field>
+        <field name="state">manual</field>
+        <field name="selection">[('Tajawal', 'Tajawal'), ('Montserrat', 'Montserrat'), ('Open Sans', 'Open Sans'), ('Raleway', 'Raleway'), ('Roboto', 'Roboto'), ('Oswald', 'Oswald')]</field>
+    </record>
+    <record id="field_x_name_size" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_name_size</field>
+        <field name="field_description">Name size (pt)</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_name_en_size" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_name_en_size</field>
+        <field name="field_description">English name size (pt)</field>
+        <field name="help">Empty: a size proportional to the Arabic name.</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_logo_height" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_logo_height</field>
+        <field name="field_description">Logo height (mm)</field>
+        <field name="help">Empty: 18 mm.</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_header_area" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_header_area</field>
+        <field name="field_description">Header height (mm)</field>
+        <field name="help">Height of the header in the printed documents; the documents start right under it. Empty: calculated from the header (texts, logo or image).</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_details_size" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_details_size</field>
+        <field name="field_description">Details size (pt)</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_text_color" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_text_color</field>
+        <field name="field_description">Text colour</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_name_ar_color" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_name_ar_color</field>
+        <field name="field_description">Arabic name colour</field>
+        <field name="help">Empty: the text colour.</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_name_en_color" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_name_en_color</field>
+        <field name="field_description">English name colour</field>
+        <field name="help">Empty: the text colour.</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_details_color" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_details_color</field>
+        <field name="field_description">Details colour</field>
+        <field name="help">Empty: the text colour.</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_accent_color" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_accent_color</field>
+        <field name="field_description">Line colour</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_show_line" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_show_line</field>
+        <field name="field_description">Line under the header</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_text_shift" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_text_shift</field>
+        <field name="field_description">Header text shift (mm)</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_footer_text" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_footer_text</field>
+        <field name="field_description">Footer text</field>
+        <field name="ttype">text</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_footer_size" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_footer_size</field>
+        <field name="field_description">Footer text size (pt)</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_footer_align" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_footer_align</field>
+        <field name="field_description">Footer text alignment</field>
+        <field name="ttype">selection</field>
+        <field name="state">manual</field>
+        <field name="selection">[('center', 'Centre'), ('right', 'Right'), ('left', 'Left')]</field>
+    </record>
+    <record id="field_x_footer_shift" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_footer_shift</field>
+        <field name="field_description">Footer text shift (mm)</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_footer_line" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="name">x_footer_line</field>
+        <field name="field_description">Line above the footer</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- Everybody reads the design (reports are printed by all users); only administrators change it
+         (Odoo 20: access rights are ir.access, operation = subset of "crud") -->
+    <record id="access_x_odo20_design_user" model="ir.access">
+        <field name="name">x_odo20_design user</field>
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">r</field>
+    </record>
+    <record id="access_x_odo20_design_admin" model="ir.access">
+        <field name="name">x_odo20_design admin</field>
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="group_id" ref="base.group_system"/>
+        <field name="operation">crud</field>
+    </record>
+</odoo>

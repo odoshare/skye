@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Server-side checks on MANUAL journal entries and on the accounting settings -->
+    <record id="rule_je_create" model="base.automation">
+        <field name="name">Permissions: create manual entries</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_create</field>
+        <field name="filter_domain">[('move_type', '=', 'entry')]</field>
+    </record>
+    <record id="action_je_create" model="ir.actions.server">
+        <field name="name">Permissions: create manual entries</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_je_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+def manual(m):
+    if m.move_type != 'entry' or m.origin_payment_id or m.statement_line_id or m.tax_cash_basis_origin_move_id:
+        return False
+    if m.exchange_diff_partial_ids or m.journal_id == m.company_id.currency_exchange_journal_id:
+        return False
+    if 'stock_move_ids' in m and m.stock_move_ids:
+        return False
+    return True
+
+# made from the journal entries screen (default_move_type = entry) or a reversal of an entry
+for rec in records:
+    if not manual(rec):
+        continue
+    if rec.reversed_entry_id:
+        if not ok('acc_entry_reverse'):
+            deny('acc_entry_reverse')
+    elif env.context.get('default_move_type') == 'entry' and not ok('acc_entry_create'):
+        deny('acc_entry_create')
+]]></field>
+    </record>
+    <record id="rule_je_edit" model="base.automation">
+        <field name="name">Permissions: edit manual entries</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move__line_ids'), ref('account.field_account_move__date'), ref('account.field_account_move__ref'), ref('account.field_account_move__journal_id'), ref('account.field_account_move__partner_id'), ref('account.field_account_move__currency_id')])]"/>
+        <field name="filter_pre_domain">[('state', '=', 'draft'), ('move_type', '=', 'entry')]</field>
+        <field name="filter_domain">[('state', '=', 'draft')]</field>
+    </record>
+    <record id="action_je_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit manual entries</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_je_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+def manual(m):
+    if m.move_type != 'entry' or m.origin_payment_id or m.statement_line_id or m.tax_cash_basis_origin_move_id:
+        return False
+    if m.exchange_diff_partial_ids or m.journal_id == m.company_id.currency_exchange_journal_id:
+        return False
+    if 'stock_move_ids' in m and m.stock_move_ids:
+        return False
+    return True
+
+if not ok('acc_entry_edit'):
+    for rec in records:
+        if manual(rec) and rec.create_date != rec.write_date:
+            deny('acc_entry_edit', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_je_post" model="base.automation">
+        <field name="name">Permissions: post manual entries</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move__state')])]"/>
+        <field name="filter_pre_domain">[('state', '=', 'draft'), ('move_type', '=', 'entry')]</field>
+        <field name="filter_domain">[('state', '=', 'posted')]</field>
+    </record>
+    <record id="action_je_post" model="ir.actions.server">
+        <field name="name">Permissions: post manual entries</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_je_post"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+def manual(m):
+    if m.move_type != 'entry' or m.origin_payment_id or m.statement_line_id or m.tax_cash_basis_origin_move_id:
+        return False
+    if m.exchange_diff_partial_ids or m.journal_id == m.company_id.currency_exchange_journal_id:
+        return False
+    if 'stock_move_ids' in m and m.stock_move_ids:
+        return False
+    return True
+
+if not ok('acc_entry_post'):
+    for rec in records:
+        if manual(rec):
+            deny('acc_entry_post', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_je_draft" model="base.automation">
+        <field name="name">Permissions: reset entries to draft</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move__state')])]"/>
+        <field name="filter_pre_domain">[('state', '=', 'posted'), ('move_type', '=', 'entry')]</field>
+        <field name="filter_domain">[('state', '=', 'draft')]</field>
+    </record>
+    <record id="action_je_draft" model="ir.actions.server">
+        <field name="name">Permissions: reset entries to draft</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_je_draft"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+def manual(m):
+    if m.move_type != 'entry' or m.origin_payment_id or m.statement_line_id or m.tax_cash_basis_origin_move_id:
+        return False
+    if m.exchange_diff_partial_ids or m.journal_id == m.company_id.currency_exchange_journal_id:
+        return False
+    if 'stock_move_ids' in m and m.stock_move_ids:
+        return False
+    return True
+
+if not ok('acc_entry_draft'):
+    for rec in records:
+        if manual(rec):
+            deny('acc_entry_draft', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_je_unlink" model="base.automation">
+        <field name="name">Permissions: delete entries</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_unlink</field>
+        <field name="filter_domain">[('move_type', '=', 'entry')]</field>
+    </record>
+    <record id="action_je_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete entries</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_je_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+def manual(m):
+    if m.move_type != 'entry' or m.origin_payment_id or m.statement_line_id or m.tax_cash_basis_origin_move_id:
+        return False
+    if m.exchange_diff_partial_ids or m.journal_id == m.company_id.currency_exchange_journal_id:
+        return False
+    if 'stock_move_ids' in m and m.stock_move_ids:
+        return False
+    return True
+
+if not ok('acc_entry_delete'):
+    for rec in records:
+        if manual(rec):
+            deny('acc_entry_delete', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_o_account_create" model="base.automation">
+        <field name="name">Permissions: create accounts</field>
+        <field name="model_id" ref="account.model_account_account"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_o_account_create" model="ir.actions.server">
+        <field name="name">Permissions: create accounts</field>
+        <field name="model_id" ref="account.model_account_account"/>
+        <field name="base_automation_id" ref="rule_o_account_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_account_create'):
+    deny('acc_account_create')
+]]></field>
+    </record>
+    <record id="rule_o_account_edit" model="base.automation">
+        <field name="name">Permissions: edit accounts</field>
+        <field name="model_id" ref="account.model_account_account"/>
+        <field name="trigger">on_write</field>
+    </record>
+    <record id="action_o_account_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit accounts</field>
+        <field name="model_id" ref="account.model_account_account"/>
+        <field name="base_automation_id" ref="rule_o_account_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_account_edit'):
+    for rec in records:
+        if rec.create_date == rec.write_date:
+            # written while being created (same transaction) = part of "create"
+            if not ok('acc_account_create'):
+                deny('acc_account_create')
+        else:
+            deny('acc_account_edit', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_o_account_unlink" model="base.automation">
+        <field name="name">Permissions: delete accounts</field>
+        <field name="model_id" ref="account.model_account_account"/>
+        <field name="trigger">on_unlink</field>
+    </record>
+    <record id="action_o_account_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete accounts</field>
+        <field name="model_id" ref="account.model_account_account"/>
+        <field name="base_automation_id" ref="rule_o_account_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_account_delete'):
+    deny('acc_account_delete')
+]]></field>
+    </record>
+    <record id="rule_o_tax_create" model="base.automation">
+        <field name="name">Permissions: create taxes</field>
+        <field name="model_id" ref="account.model_account_tax"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_o_tax_create" model="ir.actions.server">
+        <field name="name">Permissions: create taxes</field>
+        <field name="model_id" ref="account.model_account_tax"/>
+        <field name="base_automation_id" ref="rule_o_tax_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_tax_create'):
+    deny('acc_tax_create')
+]]></field>
+    </record>
+    <record id="rule_o_tax_edit" model="base.automation">
+        <field name="name">Permissions: edit taxes</field>
+        <field name="model_id" ref="account.model_account_tax"/>
+        <field name="trigger">on_write</field>
+    </record>
+    <record id="action_o_tax_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit taxes</field>
+        <field name="model_id" ref="account.model_account_tax"/>
+        <field name="base_automation_id" ref="rule_o_tax_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_tax_edit'):
+    for rec in records:
+        if rec.create_date == rec.write_date:
+            # written while being created (same transaction) = part of "create"
+            if not ok('acc_tax_create'):
+                deny('acc_tax_create')
+        else:
+            deny('acc_tax_edit', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_o_tax_unlink" model="base.automation">
+        <field name="name">Permissions: delete taxes</field>
+        <field name="model_id" ref="account.model_account_tax"/>
+        <field name="trigger">on_unlink</field>
+    </record>
+    <record id="action_o_tax_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete taxes</field>
+        <field name="model_id" ref="account.model_account_tax"/>
+        <field name="base_automation_id" ref="rule_o_tax_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_tax_delete'):
+    deny('acc_tax_delete')
+]]></field>
+    </record>
+    <record id="rule_o_term_create" model="base.automation">
+        <field name="name">Permissions: create payment terms</field>
+        <field name="model_id" ref="account.model_account_payment_term"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_o_term_create" model="ir.actions.server">
+        <field name="name">Permissions: create payment terms</field>
+        <field name="model_id" ref="account.model_account_payment_term"/>
+        <field name="base_automation_id" ref="rule_o_term_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_term_create'):
+    deny('acc_term_create')
+]]></field>
+    </record>
+    <record id="rule_o_term_edit" model="base.automation">
+        <field name="name">Permissions: edit payment terms</field>
+        <field name="model_id" ref="account.model_account_payment_term"/>
+        <field name="trigger">on_write</field>
+    </record>
+    <record id="action_o_term_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit payment terms</field>
+        <field name="model_id" ref="account.model_account_payment_term"/>
+        <field name="base_automation_id" ref="rule_o_term_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_term_edit'):
+    for rec in records:
+        if rec.create_date == rec.write_date:
+            # written while being created (same transaction) = part of "create"
+            if not ok('acc_term_create'):
+                deny('acc_term_create')
+        else:
+            deny('acc_term_edit', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_o_term_unlink" model="base.automation">
+        <field name="name">Permissions: delete payment terms</field>
+        <field name="model_id" ref="account.model_account_payment_term"/>
+        <field name="trigger">on_unlink</field>
+    </record>
+    <record id="action_o_term_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete payment terms</field>
+        <field name="model_id" ref="account.model_account_payment_term"/>
+        <field name="base_automation_id" ref="rule_o_term_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_term_delete'):
+    deny('acc_term_delete')
+]]></field>
+    </record>
+    <record id="rule_o_journal_create" model="base.automation">
+        <field name="name">Permissions: create journals</field>
+        <field name="model_id" ref="account.model_account_journal"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_o_journal_create" model="ir.actions.server">
+        <field name="name">Permissions: create journals</field>
+        <field name="model_id" ref="account.model_account_journal"/>
+        <field name="base_automation_id" ref="rule_o_journal_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_journal_create'):
+    deny('acc_journal_create')
+]]></field>
+    </record>
+    <record id="rule_o_journal_edit" model="base.automation">
+        <field name="name">Permissions: edit journals</field>
+        <field name="model_id" ref="account.model_account_journal"/>
+        <field name="trigger">on_write</field>
+    </record>
+    <record id="action_o_journal_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit journals</field>
+        <field name="model_id" ref="account.model_account_journal"/>
+        <field name="base_automation_id" ref="rule_o_journal_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_journal_edit'):
+    for rec in records:
+        if rec.create_date == rec.write_date:
+            # written while being created (same transaction) = part of "create"
+            if not ok('acc_journal_create'):
+                deny('acc_journal_create')
+        else:
+            deny('acc_journal_edit', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_o_journal_unlink" model="base.automation">
+        <field name="name">Permissions: delete journals</field>
+        <field name="model_id" ref="account.model_account_journal"/>
+        <field name="trigger">on_unlink</field>
+    </record>
+    <record id="action_o_journal_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete journals</field>
+        <field name="model_id" ref="account.model_account_journal"/>
+        <field name="base_automation_id" ref="rule_o_journal_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_journal_delete'):
+    deny('acc_journal_delete')
+]]></field>
+    </record>
+    <record id="rule_lock_dates" model="base.automation">
+        <field name="name">Permissions: change the lock dates</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_res_company__fiscalyear_lock_date'), ref('account.field_res_company__tax_lock_date'), ref('account.field_res_company__sale_lock_date'), ref('account.field_res_company__purchase_lock_date'), ref('account.field_res_company__hard_lock_date')])]"/>
+    </record>
+    <record id="action_lock_dates" model="ir.actions.server">
+        <field name="name">Permissions: change the lock dates</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="base_automation_id" ref="rule_lock_dates"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_451_accounting_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('acc_lock_date'):
+    deny('acc_lock_date')
+]]></field>
+    </record>
+</odoo>

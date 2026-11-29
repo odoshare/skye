@@ -1,0 +1,22 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_450_accounting_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_450_accounting_dashboard
+#: model:ir.actions.client,name:20_450_accounting_dashboard.action_dashboard
+msgid "Accounts dashboard"
+msgstr "لوحة الحسابات"
+
+#. module: 20_450_accounting_dashboard
+#: model:ir.ui.menu,name:20_450_accounting_dashboard.menu_dashboard
+msgid "Accounts dashboard"
+msgstr "لوحة الحسابات"

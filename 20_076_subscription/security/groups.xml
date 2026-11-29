@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Only members can renew / edit the subscription, grant this group, or uninstall the module -->
+    <record id="group_subscription_manager" model="res.groups">
+        <field name="name">Subscription Manager</field>
+    </record>
+</odoo>

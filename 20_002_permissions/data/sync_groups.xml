@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Keeps the hidden permission groups in line with the user's permissions.
+         Administrator -> every permission group, always.
+         Not enabled  -> the user gets every permission group (no restriction).
+         Enabled      -> the user gets only the groups of his ticked permissions. -->
+    <!-- Codes of the permissions his Odoo rights allowed at the last check (to tick only the NEW ones when his rights change) -->
+    <record id="field_res_users__x_odo20_perm_rights" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="name">x_odo20_perm_rights</field>
+        <field name="field_description">Permissions allowed by the Odoo rights</field>
+        <field name="ttype">text</field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="action_snapshot_rights" model="ir.actions.server">
+        <field name="name">Permissions: remember the rights of the enabled users</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+perms = env['x_odo20_perm'].sudo().with_context(active_test=False).search([('x_group_id', '!=', False)])
+def has_right(u, probe):
+    if not probe:
+        return True
+    if probe.startswith('group:'):
+        return u.has_group(probe[6:])
+    model, op = probe.split(':')
+    if model not in env:
+        return False
+    return env[model].with_user(u).has_access(op)
+users = env['res.users'].sudo().with_context(active_test=False).search([('share', '=', False), ('x_odo20_perm_enabled', '=', True), ('x_odo20_perm_rights', '=', False)])
+for u in users:
+    codes = [p.x_code for p in perms if has_right(u, p.x_probe)]
+    u.sudo().write({'x_odo20_perm_rights': ','.join(sorted(codes))})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_snapshot_rights')]"/>
+
+    <record id="rule_sync_groups" model="base.automation">
+        <field name="name">Permissions: synchronise the user groups</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('field_res_users__x_odo20_perm_enabled'), ref('field_res_users__x_odo20_perm_ids'), ref('base.field_res_users__group_ids')])]"/>
+    </record>
+    <record id="action_sync_groups" model="ir.actions.server">
+        <field name="name">Permissions: synchronise the user groups</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="base_automation_id" ref="rule_sync_groups"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+perms = env['x_odo20_perm'].sudo().with_context(active_test=False).search([('x_group_id', '!=', False)])
+old_values = env.context.get('old_values') or {}
+def has_right(u, probe):
+    if not probe:
+        return True
+    if probe.startswith('group:'):
+        return u.has_group(probe[6:])
+    model, op = probe.split(':')
+    if model not in env:
+        return False
+    return env[model].with_user(u).has_access(op)
+for u in records.sudo():
+    if u.share:
+        continue
+    # The user gets his permissions like his usual Odoo rights:
+    #  - permissions just enabled: every tab (section) that has NO tick gets EVERY permission ticked
+    #    (also when the administrator ticked something in another tab in the same save, or when he is enabled again)
+    #  - his Odoo rights changed (e.g. Invoicing given later): the permissions that his rights allow NOW and did not
+    #    allow before (x_odo20_perm_rights = codes allowed at the last check) are ticked; what the administrator
+    #    unticked himself stays unticked
+    old = old_values.get(u.id) or {}
+    just_enabled = u.x_odo20_perm_enabled and 'x_odo20_perm_enabled' in old and not old.get('x_odo20_perm_enabled')
+    rights_changed = False
+    if u.x_odo20_perm_enabled and 'group_ids' in old:
+        perm_groups = perms.mapped('x_group_id')
+        before_groups = old.get('group_ids') or env['res.groups']
+        rights_changed = (before_groups - perm_groups) != (u.group_ids - perm_groups)
+    if just_enabled or rights_changed:
+        allowed = env['x_odo20_perm']
+        for p in perms:
+            if has_right(u, p.x_probe):
+                allowed |= p
+        add = env['x_odo20_perm']
+        if just_enabled:
+            # EVERY permission of the tabs that have no tick (enabling changes nothing; the administrator then unticks
+            # what the user must not do). Never-automatic permissions (probe none:none, e.g. 1010) stay unticked.
+            ticked_sections = set(u.x_odo20_perm_ids.mapped('x_section'))
+            for p in perms:
+                if p.x_section not in ticked_sections and p.x_probe != 'none:none':
+                    add |= p
+        else:
+            before_codes = set(filter(None, (u.x_odo20_perm_rights or '').split(',')))
+            for p in allowed:
+                if p.x_code not in before_codes:
+                    add |= p
+        u.write({'x_odo20_perm_ids': [(4, p.id) for p in add],
+                 'x_odo20_perm_rights': ','.join(sorted(allowed.mapped('x_code'))),
+                 'x_odo20_perm_sections': ','.join(sorted(set(perms.mapped('x_section'))))})
+    mine = u.x_odo20_perm_ids
+    # administrators always have every permission (also the buttons shown by the groups)
+    admin = u.has_group('base.group_system')
+    cmds = []
+    for p in perms:
+        allowed = admin or (not u.x_odo20_perm_enabled) or (p in mine)
+        has = p.x_group_id in u.group_ids
+        if allowed and not has:
+            cmds.append((4, p.x_group_id.id))
+        elif has and not allowed:
+            cmds.append((3, p.x_group_id.id))
+    if cmds:
+        u.write({'group_ids': cmds})
+]]></field>
+    </record>
+
+    <!-- Button (Action menu of the user, administrators): tick EVERY permission in every tab (replaces the current
+         ticks; never-automatic permissions such as 1010 are left as they are). Fixes a user whose tabs stayed empty. -->
+    <record id="action_fill_from_rights" model="ir.actions.server">
+        <field name="name">Tick all the permissions</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="binding_model_id" ref="base.model_res_users"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_system')])]"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+perms = env['x_odo20_perm'].sudo().with_context(active_test=False).search([('x_group_id', '!=', False)])
+def has_right(u, probe):
+    if not probe:
+        return True
+    if probe.startswith('group:'):
+        return u.has_group(probe[6:])
+    model, op = probe.split(':')
+    if model not in env:
+        return False
+    return env[model].with_user(u).has_access(op)
+for u in records.sudo().filtered(lambda r: not r.share and r.x_odo20_perm_enabled):
+    rights = perms.filtered(lambda p: has_right(u, p.x_probe))
+    mine = perms.filtered(lambda p: p.x_probe != 'none:none') | (u.x_odo20_perm_ids & perms.filtered(lambda p: p.x_probe == 'none:none'))
+    u.write({'x_odo20_perm_ids': [(6, 0, mine.ids)], 'x_odo20_perm_rights': ','.join(sorted(rights.mapped('x_code'))),
+             'x_odo20_perm_sections': ','.join(sorted(set(perms.mapped('x_section'))))})
+]]></field>
+    </record>
+
+    <!-- On install / update: apply to every internal user (nobody is restricted until enabled) -->
+    <record id="action_sync_all_users" model="ir.actions.server">
+        <field name="name">Permissions: synchronise all users</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+users = env['res.users'].sudo().with_context(active_test=False).search([('share', '=', False)])
+env.ref('20_002_permissions.action_sync_groups').with_context(active_model='res.users', active_ids=users.ids, active_id=users[:1].id).run()
+]]></field>
+    </record>
+</odoo>

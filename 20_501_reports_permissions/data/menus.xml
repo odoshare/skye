@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1101: the menu "Quarterly VAT Returns" (reports page) gets the hidden group g_rep_access -->
+    <record id="action_menus" model="ir.actions.server">
+        <field name="name">Permissions: reports menu</field>
+        <field name="model_id" ref="base.model_ir_ui_menu"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+g = env.ref('20_501_reports_permissions.g_rep_access')
+m = env.ref('20_500_reports_dashboard.menu_reports_vat', raise_if_not_found=False)
+if m and g not in m.group_ids:
+    m.sudo().write({'group_ids': [(4, g.id)]})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_menus')]"/>
+</odoo>

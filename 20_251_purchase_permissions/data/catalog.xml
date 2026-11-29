@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The permissions of this section: created / refreshed on every install or update -->
+    <record id="action_catalog" model="ir.actions.server">
+        <field name="name">Permissions: 20_251_purchase_permissions definitions</field>
+        <field name="model_id" ref="20_002_permissions.model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (201, 'pur_access', 'purchase', 'general', 'الدخول لقسم المشتريات (طلبات عروض الأسعار وأوامر الشراء)', 'Access the Purchases section (RFQs and purchase orders)', 'purchase.order:read'),
+    (202, 'pur_create', 'purchase', 'general', 'إنشاء طلبات عروض الأسعار', 'Create RFQs', 'purchase.order:create'),
+    (203, 'pur_edit', 'purchase', 'general', 'تعديل طلبات عروض الأسعار', 'Edit RFQs', 'purchase.order:write'),
+    (204, 'pur_confirm', 'purchase', 'general', 'اعتماد طلب عرض السعر (تحويله إلى أمر شراء)', 'Confirm an RFQ (turn it into a purchase order)', 'purchase.order:write'),
+    (205, 'pur_send', 'purchase', 'general', 'إرسال طلب عرض السعر وأمر الشراء بالبريد الإلكتروني', 'Send the RFQ / purchase order by e-mail', 'purchase.order:read'),
+    (206, 'pur_bill', 'purchase', 'general', 'إنشاء فاتورة المورد من أمر الشراء', 'Create the vendor bill from the purchase order', 'account.move:create'),
+    (207, 'pur_approve', 'purchase', 'custom', 'الموافقة على أوامر الشراء التي تحتاج موافقة', 'Approve purchase orders waiting for approval', 'group:purchase.group_purchase_manager'),
+    (208, 'pur_cancel', 'purchase', 'custom', 'إلغاء طلبات عروض الأسعار وأوامر الشراء', 'Cancel RFQs and purchase orders', 'purchase.order:write'),
+    (209, 'pur_delete', 'purchase', 'custom', 'حذف طلبات عروض الأسعار', 'Delete RFQs', 'purchase.order:unlink'),
+    (210, 'pur_all_docs', 'purchase', 'custom', 'مشاهدة مستندات المستخدمين الآخرين (بدونها: مستنداته فقط)', 'See the documents of other users (without it: only his own)', 'purchase.order:read'),
+    (211, 'pur_edit_confirmed', 'purchase', 'custom', 'تعديل أمر الشراء بعد اعتماده', 'Edit a purchase order after confirmation', 'purchase.order:write'),
+    (212, 'pur_draft', 'purchase', 'custom', 'إعادة الأمر الملغى إلى طلب عرض سعر', 'Set a cancelled order back to RFQ', 'purchase.order:write'),
+    (213, 'pur_unlock', 'purchase', 'custom', 'فتح قفل أمر الشراء المقفول', 'Unlock a locked purchase order', 'group:purchase.group_purchase_manager'),
+    (214, 'pur_price', 'purchase', 'custom', 'تغيير سعر الشراء في البنود (بدونها: السعر ثابت على سعر المورد أو التكلفة)', 'Change the purchase price on the lines (without it: the vendor price / cost is fixed)', 'purchase.order:write'),
+    (215, 'pur_discount', 'purchase', 'custom', 'إعطاء خصم في البنود', 'Give a discount on the lines', 'purchase.order:write'),
+    (216, 'pur_tax', 'purchase', 'custom', 'تغيير الضرائب في البنود (إضافة أو حذف أو استبدال)', 'Change the taxes on the lines (add, remove or replace)', 'purchase.order:write'),
+    (217, 'pur_seller_create', 'purchase', 'custom', 'إضافة سعر مورد جديد للمنتج', 'Add a new vendor price to a product', 'product.supplierinfo:create'),
+    (218, 'pur_seller_edit', 'purchase', 'custom', 'تعديل أسعار الموردين الموجودة', 'Edit existing vendor prices', 'product.supplierinfo:write'),
+    (219, 'pur_seller_delete', 'purchase', 'custom', 'حذف أسعار الموردين', 'Delete vendor prices', 'product.supplierinfo:unlink'),
+    (220, 'pur_note_first', 'purchase', 'custom', 'إضافة ملاحظة قبل أول بند منتج (بدونها: «إضافة ملاحظة» تظهر بعد إضافة أول منتج)', 'Add a note before the first product line (without it: "Add a note" shows once a product line is added)', 'none:none'),
+    (221, 'pur_list_gear', 'purchase', 'custom', 'ترس الإعدادات في قائمة المشتريات (الطباعة وغيرها)', 'Settings gear in the purchases list (print and more)', 'purchase.order:read'),
+    (222, 'pur_list_export', 'purchase', 'custom', 'التصدير من قائمة المشتريات (PDF / Excel / CSV)', 'Export from the purchases list (PDF / Excel / CSV)', 'purchase.order:read'),
+    (223, 'pur_list_import', 'purchase', 'custom', 'الاستيراد في قائمة المشتريات (رفع ملفات / استيراد سجلات)', 'Import in the purchases list (upload files / import records)', 'none:none')
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_251_purchase_permissions', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog')]"/>
+</odoo>

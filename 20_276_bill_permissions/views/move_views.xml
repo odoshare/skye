@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Purchase invoices: hide / lock what the current user may not use (the server rules refuse it in any other way) -->
+    <record id="view_move_form_odo20_perm_purchase_invoice" model="ir.ui.view">
+        <field name="name">account.move.form.20_276_bill_permissions</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="x_odo20_can_pb_edit" invisible="1"/>
+                <field name="x_odo20_can_pb_post" invisible="1"/>
+                <field name="x_odo20_can_pb_send" invisible="1"/>
+                <field name="x_odo20_can_pb_pay" invisible="1"/>
+                <field name="x_odo20_can_pb_refund_create" invisible="1"/>
+                <field name="x_odo20_can_pb_refund_edit" invisible="1"/>
+                <field name="x_odo20_can_pb_refund_post" invisible="1"/>
+                <field name="x_odo20_can_pb_draft" invisible="1"/>
+                <field name="x_odo20_can_pb_cancel" invisible="1"/>
+                <field name="x_odo20_can_pb_price" invisible="1"/>
+                <field name="x_odo20_can_pb_discount" invisible="1"/>
+                <field name="x_odo20_can_pb_tax" invisible="1"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_post'][1]" position="attributes">
+                <attribute name="invisible" add="(move_type in ('in_invoice', 'in_receipt') and not x_odo20_can_pb_post) or (move_type == 'in_refund' and not x_odo20_can_pb_refund_post)" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_post'][2]" position="attributes">
+                <attribute name="invisible" add="(move_type in ('in_invoice', 'in_receipt') and not x_odo20_can_pb_post) or (move_type == 'in_refund' and not x_odo20_can_pb_refund_post)" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_invoice_sent'][1]" position="attributes">
+                <attribute name="invisible" add="move_type in ('in_invoice', 'in_refund', 'in_receipt') and not x_odo20_can_pb_send" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_print_pdf'][1]" position="attributes">
+                <attribute name="invisible" add="move_type in ('in_invoice', 'in_refund', 'in_receipt') and not x_odo20_can_pb_send" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_register_payment'][1]" position="attributes">
+                <attribute name="invisible" add="move_type in ('in_invoice', 'in_refund', 'in_receipt') and not x_odo20_can_pb_pay" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_invoice_sent'][2]" position="attributes">
+                <attribute name="invisible" add="move_type in ('in_invoice', 'in_refund', 'in_receipt') and not x_odo20_can_pb_send" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_print_pdf'][2]" position="attributes">
+                <attribute name="invisible" add="move_type in ('in_invoice', 'in_refund', 'in_receipt') and not x_odo20_can_pb_send" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_register_payment'][2]" position="attributes">
+                <attribute name="invisible" add="move_type in ('in_invoice', 'in_refund', 'in_receipt') and not x_odo20_can_pb_pay" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_reverse']" position="attributes">
+                <attribute name="invisible" add="move_type in ('in_invoice', 'in_refund', 'in_receipt') and not x_odo20_can_pb_refund_create" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='button_cancel'][2]" position="attributes">
+                <attribute name="invisible" add="move_type in ('in_invoice', 'in_refund', 'in_receipt') and not x_odo20_can_pb_cancel" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='button_draft']" position="attributes">
+                <attribute name="invisible" add="move_type in ('in_invoice', 'in_refund', 'in_receipt') and not x_odo20_can_pb_draft" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']" position="attributes">
+                <attribute name="readonly" add="(move_type in ('in_invoice', 'in_receipt') and state == 'draft' and id and not x_odo20_can_pb_edit) or (move_type == 'in_refund' and state == 'draft' and id and not x_odo20_can_pb_refund_edit)" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_payment_term_id']" position="attributes">
+                <attribute name="readonly" add="(move_type in ('in_invoice', 'in_receipt') and state == 'draft' and id and not x_odo20_can_pb_edit) or (move_type == 'in_refund' and state == 'draft' and id and not x_odo20_can_pb_refund_edit)" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='ref']" position="attributes">
+                <attribute name="readonly" add="(move_type in ('in_invoice', 'in_receipt') and state == 'draft' and id and not x_odo20_can_pb_edit) or (move_type == 'in_refund' and state == 'draft' and id and not x_odo20_can_pb_refund_edit)" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='price_unit']" position="attributes">
+                <attribute name="readonly" add="not parent.x_odo20_can_pb_price" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='discount']" position="attributes">
+                <attribute name="readonly" add="not parent.x_odo20_can_pb_discount" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='tax_ids']" position="attributes">
+                <attribute name="readonly" add="not parent.x_odo20_can_pb_tax" separator=" or "/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Numbers of the buttons of the customer / vendor (not stored): documents of this customer / vendor only (its
+         company and its contacts) -->
+    <record id="field_res_partner__x_odo20_quote_count" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_quote_count</field>
+        <field name="field_description">Quotations</field>
+        <field name="ttype">integer</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="compute"><![CDATA[
+Model = self.env['sale.order'].sudo()
+for rec in self:
+    partner = rec.commercial_partner_id or rec
+    rec['x_odo20_quote_count'] = Model.search_count([('partner_id', 'child_of', partner.ids)] + []) if partner.id else 0
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_res_partner__x_odo20_invoice_count" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_invoice_count</field>
+        <field name="field_description">Invoices</field>
+        <field name="ttype">integer</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="compute"><![CDATA[
+Model = self.env['account.move'].sudo()
+for rec in self:
+    partner = rec.commercial_partner_id or rec
+    rec['x_odo20_invoice_count'] = Model.search_count([('partner_id', 'child_of', partner.ids)] + [('move_type', 'in', ('out_invoice', 'out_refund', 'in_invoice', 'in_refund'))]) if partner.id else 0
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_res_partner__x_odo20_receipt_count" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_receipt_count</field>
+        <field name="field_description">Receipts</field>
+        <field name="ttype">integer</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="compute"><![CDATA[
+Model = self.env['account.payment'].sudo()
+for rec in self:
+    partner = rec.commercial_partner_id or rec
+    rec['x_odo20_receipt_count'] = Model.search_count([('partner_id', 'child_of', partner.ids)] + [('payment_type', '=', 'inbound')]) if partner.id else 0
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_res_partner__x_odo20_payment_count" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_payment_count</field>
+        <field name="field_description">Payments</field>
+        <field name="ttype">integer</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="compute"><![CDATA[
+Model = self.env['account.payment'].sudo()
+for rec in self:
+    partner = rec.commercial_partner_id or rec
+    rec['x_odo20_payment_count'] = Model.search_count([('partner_id', 'child_of', partner.ids)] + [('payment_type', '=', 'outbound')]) if partner.id else 0
+]]></field>
+        <field name="state">manual</field>
+    </record>
+</odoo>

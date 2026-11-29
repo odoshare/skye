@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Odoo 20 Dropdown: the default slot is the toggler (our button), the items are in the "content" slot -->
+    <t t-name="20_134_invoice_form.InvoiceMore">
+        <span t-ref="this.root" class="o_odo20_more_root">
+            <Dropdown position="'bottom-end'" menuClass="'o_odo20_more_menu'">
+                <button class="btn btn-secondary o_odo20_more">
+                    <i class="oi" data-icon="more_horiz"/> <span t-out="this.label"/> <i class="oi o_odo20_more_caret" data-icon="arrow_drop_down"/>
+                </button>
+                <t t-set-slot="content">
+                    <t t-foreach="this.items" t-as="item" t-key="item.name">
+                        <DropdownItem onSelected="() => this.open(item)">
+                            <i class="oi" t-att-data-icon="item.name === 'aml_tab' ? 'list_alt' : 'info'"/> <span t-out="item.label"/>
+                        </DropdownItem>
+                    </t>
+                </t>
+            </Dropdown>
+        </span>
+    </t>
+</templates>

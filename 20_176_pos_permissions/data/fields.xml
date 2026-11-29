@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The points of sale assigned to the user: 1009 (only these) and 1010 (the register opened at login) -->
+    <record id="field_res_users__x_odo20_pos_config_ids" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="name">x_odo20_pos_config_ids</field>
+        <field name="field_description">Assigned Points of Sale</field>
+        <field name="ttype">many2many</field>
+        <field name="relation">pos.config</field>
+        <field name="relation_table">x_odo20_pos_config_res_users_rel</field>
+        <field name="column1">user_id</field>
+        <field name="column2">config_id</field>
+        <field name="state">manual</field>
+    </record>
+</odoo>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Dates of the documents lists, in the control panel next to the search bar -->
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_control_panel_actions')]" position="inside">
+            <Odo20ListDates t-if="this.odo20ListDates"/>
+        </xpath>
+    </t>
+
+    <t t-name="20_130_list_dates.ListDates">
+        <div class="o_odo20_dates_bar">
+            <!-- date range: the real dates of the results, or the chosen ones; a click opens the calendar -->
+            <div t-att-class="'o_odo20_inv_dates' + ((this.state.from or this.state.to) ? ' o_odo20_on' : '')" t-ref="this.datesRef">
+                <span t-att-class="this.dayClass('from')" t-att-title="this.tx.from" t-on-click="() => this.openPicker('from')">
+                    <t t-out="this.fmt(this.shownFrom)"/>
+                </span>
+                <!-- arrow from "From" to "To" (SVG: not flipped by Odoo's right-to-left styles) -->
+                <svg t-att-class="'o_odo20_inv_arrow' + (this.isArabic ? ' o_odo20_to_left' : '')" viewBox="0 0 24 12" width="22" height="11" aria-hidden="true">
+                    <path d="M1 6 H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    <path d="M14 1.5 L21.5 6 L14 10.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+                <span t-att-class="this.dayClass('to')" t-att-title="this.tx.to" t-on-click="() => this.openPicker('to')">
+                    <t t-out="this.fmt(this.shownTo)"/>
+                </span>
+                <button t-if="this.state.from or this.state.to" type="button" class="o_odo20_inv_dates_clear" t-att-title="this.tx.clearDates" t-on-click="() => this.clearDates()">
+                    <i class="oi" data-icon="close"/>
+                </button>
+
+                <!-- calendar -->
+                <div t-if="this.state.cal" t-att-class="'o_odo20_cal o_odo20_cal_' + this.state.cal.which">
+                    <t t-set="c" t-value="this.calendar"/>
+                    <div class="o_odo20_cal_title"><i class="oi" t-att-data-icon="c.icon"/><span t-out="c.title"/></div>
+                    <div class="o_odo20_cal_nav">
+                        <button type="button" t-on-click="() => this.moveMonth(-1)"><i class="oi" t-att-data-icon="this.isArabic ? 'chevron_right' : 'chevron_left'"/></button>
+                        <span class="o_odo20_cal_month" t-out="c.monthLabel"/>
+                        <button type="button" t-on-click="() => this.moveMonth(1)"><i class="oi" t-att-data-icon="this.isArabic ? 'chevron_left' : 'chevron_right'"/></button>
+                    </div>
+                    <div class="o_odo20_cal_grid">
+                        <t t-foreach="c.weekdays" t-as="wd" t-key="wd_index">
+                            <span class="o_odo20_cal_wd" t-out="wd"/>
+                        </t>
+                        <t t-foreach="c.weeks" t-as="week" t-key="week.key">
+                            <t t-foreach="week.days" t-as="day" t-key="day.iso">
+                                <button type="button" t-att-class="day.cls" t-on-click="() => this.pickDay(day.iso)" t-out="day.day"/>
+                            </t>
+                        </t>
+                    </div>
+                    <div class="o_odo20_cal_foot">
+                        <button type="button" class="o_odo20_cal_today" t-on-click="() => this.pickToday()"><i class="oi" data-icon="today"/> <t t-out="this.tx.today"/></button>
+                        <button type="button" class="o_odo20_cal_clear" t-if="this.state.cal.which === 'from' ? this.state.from : this.state.to" t-on-click="() => this.clearOne()"><i class="oi" data-icon="close"/> <t t-out="this.tx.clearDates"/></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

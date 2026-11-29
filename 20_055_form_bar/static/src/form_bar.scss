@@ -1,0 +1,31 @@
+// Skye form bar (20_055_form_bar)
+// forms on one line (form_oneline.js): the bar of the form (buttons + status) shown in the line of the
+// control panel, between the breadcrumb and the pager, when it fits there
+html body.o_web_client .o_form_view .o_form_statusbar.o_odo20_sb_up {
+    position: fixed !important; // over Bootstrap's .position-relative of the bar
+    z-index: 20;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    > .o_statusbar_buttons {
+        flex-wrap: nowrap;
+        gap: 4px !important;
+        .btn {
+            padding: 3px 9px;
+            font-size: 0.84rem;
+            white-space: nowrap;
+        }
+    }
+    .o_statusbar_status .o_arrow_button {
+        font-size: 0.84rem;
+    }
+    // the status on its own at the end of the line (form_oneline.js), next to the pager
+    > .o_field_statusbar.o_odo20_sb_status_end {
+        position: fixed;
+        z-index: 21;
+        margin: 0 !important;
+    }
+}

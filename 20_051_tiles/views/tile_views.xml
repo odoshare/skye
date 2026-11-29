@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_x_odo20_tile_list" model="ir.ui.view">
+        <field name="name">x_odo20_tile.list</field>
+        <field name="model">x_odo20_tile</field>
+        <field name="arch" type="xml">
+            <list string="Interface Shortcuts" editable="bottom">
+                <field name="x_sequence" widget="handle"/>
+                <field name="x_name"/>
+                <field name="x_subtitle"/>
+                <field name="x_action_id" options="{'no_create': True}"/>
+                <field name="x_icon" placeholder="receipt_long"/>
+                <field name="x_color" widget="color"/>
+                <field name="x_admin_only" widget="boolean_toggle"/>
+                <field name="x_active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_x_odo20_tile" model="ir.actions.act_window">
+        <field name="name">Interface Shortcuts</field>
+        <field name="res_model">x_odo20_tile</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_x_odo20_tile_list"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a new shortcut</p>
+            <p>Each shortcut appears as a coloured tile below the top bar and opens the selected screen when clicked. The icon is a Material Symbols name (fonts.google.com/icons) such as receipt_long, group or shopping_cart. After saving, reload the page to see the changes.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_x_odo20_tile"
+              name="Interface Shortcuts"
+              parent="base.menu_administration"
+              action="action_x_odo20_tile"
+              groups="base.group_system"
+              sequence="90"/>
+</odoo>

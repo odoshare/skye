@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One design per company, created by code only if missing (never reset by an update / Force init),
+         pre-filled from the company data. Also used by the menu to open the design of the current company. -->
+    <record id="action_ensure_designs" model="ir.actions.server">
+        <field name="name">Design: create the designs of the companies</field>
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+Design = env['x_odo20_design'].sudo()
+# Odoo 20 has no commercial registration field on the company: used only when a module adds it
+has_registry = 'company_registry' in env['res.company'].fields_get()
+for company in env['res.company'].sudo().search([]):
+    if Design.search_count([('x_company_id', '=', company.id)]):
+        continue
+    vat_line = ' | '.join(x for x in [
+        company.vat and ('الرقم الضريبي: %s' % company.vat),
+        has_registry and company['company_registry'] and ('السجل التجاري: %s' % company['company_registry']),
+    ] if x)
+    contact_line = ' | '.join(x for x in [company.phone, company.email, company.website] if x)
+    address = ' - '.join(x for x in [company.street, company.city, company.country_id.name] if x)
+    Design.create({
+        'x_name': company.name,
+        'x_company_id': company.id,
+        'x_header_mode': 'text',
+        'x_footer_mode': 'text',
+        'x_header_img_height': 25,
+        'x_header_img_align': 'center',
+        'x_header_img_shift': 0,
+        'x_footer_img_height': 15,
+        'x_footer_img_align': 'center',
+        'x_footer_img_shift': 0,
+        'x_name_ar': company.name,
+        'x_name_en': company.name,
+        'x_details': '\n'.join(x for x in [vat_line, contact_line] if x),
+        'x_show_logo': True,
+        'x_text_layout': 'stack_right',
+        'x_font_en': 'Oswald',
+        'x_name_size': 16,
+        'x_name_en_size': 14,
+        'x_logo_height': 16,
+        'x_details_size': 9,
+        'x_text_color': '#1F2933',
+        'x_accent_color': '#1971C2',
+        'x_show_line': False,
+        'x_text_shift': 0,
+        'x_footer_text': '\n'.join(x for x in [address, contact_line] if x),
+        'x_footer_size': 8,
+        'x_footer_align': 'center',
+        'x_footer_shift': 0,
+        'x_footer_line': True,
+    })
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_ensure_designs')]"/>
+
+    <!-- Once (system parameter 20_100_print_design.stack_layout_v1): the existing text headers take the default look
+         "names right (Arabic above English), logo left" with the English font Oswald and no line under the header.
+         Later changes made by the user are kept (it is not done again). -->
+    <record id="action_default_stack_layout" model="ir.actions.server">
+        <field name="name">Design: default text header (names right, logo left)</field>
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+ICP = env['ir.config_parameter'].sudo()
+if not ICP.get_bool('20_100_print_design.stack_layout_v1'):
+    for design in env['x_odo20_design'].sudo().search([]):
+        vals = {'x_text_layout': 'stack_right', 'x_show_logo': True, 'x_show_line': False}
+        if (design.x_font_en or 'Tajawal') in ('Tajawal', 'Montserrat'):
+            vals['x_font_en'] = 'Oswald'
+        if not design.x_name_en_size:
+            vals['x_name_size'] = 16
+            vals['x_name_en_size'] = 14
+        if not design.x_logo_height:
+            vals['x_logo_height'] = 16
+        design.write(vals)
+    ICP.set_bool('20_100_print_design.stack_layout_v1', True)
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_default_stack_layout')]"/>
+
+    <!-- Menu: open the design of the current company -->
+    <record id="action_open_design" model="ir.actions.server">
+        <field name="name">Design</field>
+        <field name="model_id" ref="model_x_odo20_design"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+env.ref('20_100_print_design.action_ensure_designs').sudo().run()
+design = env['x_odo20_design'].search([('x_company_id', '=', env.company.id)], limit=1)
+action = {
+    'type': 'ir.actions.act_window',
+    'name': design.x_name or 'Design',
+    'res_model': 'x_odo20_design',
+    'res_id': design.id,
+    'views': [[env.ref('20_100_print_design.view_x_odo20_design_form').id, 'form']],
+    'target': 'current',
+}
+]]></field>
+    </record>
+</odoo>

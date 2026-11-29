@@ -1,0 +1,916 @@
+/* Reports page (VAT by quarter) */
+$rep-ink: #1f2933;
+$rep-muted: #6b7785;
+$rep-line: #e3e9ef;
+// previous quarter (return to file): yellow
+$rep-yellow: #FAB005;
+$rep-yellow-ink: #3B2F00;
+$rep-yellow-soft: #FFF9DB;
+$rep-yellow-line: #FFE066;
+
+.o_odo20_acc_reports {
+    --rep-accent: var(--odo20-new, #0C8599);
+    --rep-accent-soft: color-mix(in srgb, var(--rep-accent) 9%, #FFFFFF);
+    --rep-accent-mid: color-mix(in srgb, var(--rep-accent) 18%, #FFFFFF);
+    color: $rep-ink;
+}
+html .o_web_client > .o_action_manager > .o_action.o_odo20_acc_reports {
+    /* .o_action sets overflow: hidden; the page itself scrolls */
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #f1f6fb;
+}
+// full width, like the other screens (no centred "page")
+.o_odo20_rep_inner {
+    width: 100%;
+    padding: 8px 14px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+// latin digits and a stable direction for numbers (minus sign on the correct side)
+.o_odo20_acc_reports .o_odo20_n {
+    /*rtl:ignore*/
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+}
+
+// ---------------- header ----------------
+// one line: the title, the section buttons beside it, then the actions of the home page
+.o_odo20_rep_header {
+    display: flex;
+    align-items: center;
+    gap: 6px 12px;
+    flex-wrap: wrap;
+    > .o_odo20_rep_heading,
+    > .o_odo20_rep_actions {
+        flex: 0 0 auto;
+    }
+    > .o_odo20_rep_nav {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+    > .o_odo20_rep_actions {
+        margin-inline-start: auto;
+    }
+}
+.o_odo20_rep_heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    // the title only (the section is the active button beside it)
+    > div {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    h1 {
+        margin: 0;
+        white-space: nowrap;
+        font-size: 1.15rem;
+        font-weight: 800;
+        line-height: 1.2;
+        color: $rep-ink;
+    }
+}
+.o_odo20_rep_icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--rep-accent) 75%, #FFFFFF), var(--rep-accent));
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--rep-accent) 30%, transparent);
+}
+.o_odo20_rep_sub {
+    color: $rep-muted;
+    font-size: 0.85rem;
+}
+.o_odo20_rep_actions {
+    display: flex;
+    gap: 8px;
+}
+.o_odo20_acc_reports .btn.o_odo20_rep_btn {
+    background: #FFFFFF;
+    border: 1px solid $rep-line;
+    color: $rep-ink;
+    border-radius: 8px;
+    font-weight: 700;
+    padding: 3px 10px;
+    line-height: 1.5;
+    &:hover {
+        border-color: var(--rep-accent);
+        color: var(--rep-accent);
+    }
+}
+
+.o_odo20_rep_msg {
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    color: $rep-muted;
+    font-weight: 600;
+    &.o_odo20_rep_msg_error {
+        color: #B42318;
+        background: #FEF3F2;
+        border: 1px solid #FECDCA;
+    }
+}
+
+// ---------------- cards ----------------
+.o_odo20_rep_card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    border: 1px solid $rep-line;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+    overflow: hidden;
+}
+.o_odo20_rep_card_head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px 14px;
+    h2 {
+        margin: 6px 0 2px;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: $rep-ink;
+    }
+}
+.o_odo20_rep_kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--rep-accent);
+    background: var(--rep-accent-soft);
+    border-radius: 20px;
+    padding: 3px 12px;
+}
+.o_odo20_rep_months {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: $rep-muted;
+    margin-inline-start: 8px;
+}
+.o_odo20_rep_period {
+    color: $rep-muted;
+    font-size: 0.85rem;
+}
+
+// ---------------- the five cards of a quarter ----------------
+.o_odo20_rep_kpis {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    padding: 0 22px 22px;
+}
+.o_odo20_rep_kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid $rep-line;
+    background: #FAFCFD;
+    text-decoration: none !important;
+    color: $rep-ink !important;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    &:hover {
+        border-color: var(--rep-accent);
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--rep-accent) 14%, transparent);
+    }
+    .o_odo20_rep_kpi_label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: $rep-muted;
+        i {
+            color: var(--rep-accent);
+        }
+    }
+    .o_odo20_rep_kpi_value {
+        font-size: 1.45rem;
+        font-weight: 800;
+    }
+    &.o_odo20_rep_kpi_net {
+        background: var(--rep-accent);
+        border-color: var(--rep-accent);
+        color: #FFFFFF !important;
+        .o_odo20_rep_kpi_label,
+        .o_odo20_rep_kpi_label i {
+            color: rgba(255, 255, 255, 0.92);
+        }
+        &:hover {
+            box-shadow: none;
+        }
+    }
+}
+
+// ---------------- previous quarter: yellow ----------------
+.o_odo20_rep_due {
+    background: $rep-yellow-soft;
+    border-color: $rep-yellow-line;
+    .o_odo20_rep_kicker {
+        background: $rep-yellow;
+        color: $rep-yellow-ink;
+    }
+    .o_odo20_rep_kpi {
+        background: #FFFFFF;
+        border-color: $rep-yellow-line;
+        .o_odo20_rep_kpi_label i {
+            color: #E67700;
+        }
+        &:hover {
+            border-color: $rep-yellow;
+            box-shadow: 0 4px 12px rgba(250, 176, 5, 0.25);
+        }
+        &.o_odo20_rep_kpi_net {
+            background: $rep-yellow;
+            border-color: $rep-yellow;
+            color: $rep-yellow-ink !important;
+            .o_odo20_rep_kpi_label,
+            .o_odo20_rep_kpi_label i {
+                color: $rep-yellow-ink;
+            }
+        }
+    }
+}
+.o_odo20_rep_deadline {
+    flex: 0 0 auto;
+    text-align: center;
+    border-radius: 14px;
+    padding: 10px 18px;
+    background: #FFFFFF;
+    border: 1px solid $rep-yellow-line;
+    min-width: 170px;
+    .o_odo20_rep_deadline_label {
+        font-size: 0.78rem;
+        color: $rep-muted;
+        font-weight: 700;
+    }
+    .o_odo20_rep_deadline_date {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #E67700;
+    }
+    .o_odo20_rep_deadline_left {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: $rep-ink;
+    }
+    &.o_odo20_rep_deadline_late {
+        .o_odo20_rep_deadline_date,
+        .o_odo20_rep_deadline_left {
+            color: #B42318;
+        }
+    }
+}
+
+// ---------------- previous quarters ----------------
+.o_odo20_rep_quarters {
+    width: calc(100% - 44px);
+    margin: 0 22px 22px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid $rep-line;
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 0.92rem;
+    > thead > tr > th,
+    > tbody > tr > td {
+        padding: 12px 14px;
+        border-bottom: 1px solid $rep-line;
+        text-align: start;
+    }
+    > thead > tr > th.o_odo20_rep_num,
+    > tbody > tr > td.o_odo20_rep_num {
+        text-align: end;
+        white-space: nowrap;
+    }
+    > thead > tr > th {
+        background: #F7F9FB;
+        color: $rep-muted;
+        font-weight: 700;
+        font-size: 0.84rem;
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+    > tbody > tr:last-child > td {
+        border-bottom: 0;
+    }
+    > tbody > tr:hover > td {
+        background: var(--rep-accent-soft);
+    }
+    a {
+        color: $rep-ink;
+        text-decoration: none;
+        &:hover {
+            color: var(--rep-accent);
+        }
+    }
+    .o_odo20_rep_qname {
+        font-weight: 800;
+        white-space: nowrap;
+    }
+    .o_odo20_rep_qperiod {
+        color: $rep-muted;
+    }
+    .o_odo20_rep_qnet {
+        font-weight: 800;
+        color: var(--rep-accent);
+        &.o_odo20_rep_qnet_claim {
+            color: #2B8A3E;
+        }
+    }
+}
+
+.o_odo20_rep_notes {
+    color: $rep-muted;
+    font-size: 0.8rem;
+    margin: 0 4px;
+    i {
+        color: var(--rep-accent);
+    }
+}
+
+@media (max-width: 991px) {
+    .o_odo20_rep_kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .o_odo20_rep_card_head {
+        flex-direction: column;
+    }
+}
+
+// ---------------- section buttons ----------------
+.o_odo20_rep_home_link {
+    color: inherit !important;
+    text-decoration: none !important;
+}
+.o_odo20_rep_nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+.o_odo20_acc_reports .o_odo20_rep_navbtn {
+    --btn: #1971C2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid $rep-line;
+    background: #FFFFFF;
+    color: $rep-ink;
+    border-radius: 8px;
+    padding: 3px 9px;
+    line-height: 1.5;
+    font-weight: 700;
+    font-size: 0.84rem;
+    white-space: nowrap;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    i {
+        color: var(--btn);
+        font-size: 1rem;
+    }
+    &:hover {
+        border-color: var(--btn);
+        box-shadow: 0 3px 10px color-mix(in srgb, var(--btn) 18%, transparent);
+    }
+    &.active {
+        background: var(--btn);
+        border-color: var(--btn);
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px color-mix(in srgb, var(--btn) 30%, transparent);
+        i {
+            color: #FFFFFF;
+        }
+    }
+}
+
+// ---------------- reports of a section ----------------
+.o_odo20_rep_catalog {
+    --sec: #1971C2;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+}
+.o_odo20_rep_catcard {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: #FFFFFF;
+    border: 1px solid $rep-line;
+    border-radius: 14px;
+    text-decoration: none !important;
+    color: $rep-ink !important;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    &:hover {
+        border-color: var(--sec);
+        box-shadow: 0 6px 16px color-mix(in srgb, var(--sec) 16%, transparent);
+        transform: translateY(-1px);
+        .o_odo20_rep_catgo {
+            color: var(--sec);
+        }
+    }
+}
+.o_odo20_rep_caticon {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--sec);
+    background: color-mix(in srgb, var(--sec) 11%, #FFFFFF);
+}
+.o_odo20_rep_cattext {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+.o_odo20_rep_catname {
+    font-weight: 800;
+    font-size: 0.98rem;
+}
+.o_odo20_rep_catdesc {
+    color: $rep-muted;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+.o_odo20_rep_catgo {
+    color: #ADB5BD;
+}
+
+// ---------------- one report ----------------
+.o_odo20_rv {
+    --sec: #1971C2;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.o_odo20_rv_head {
+    display: flex;
+    align-items: center;
+    gap: 6px 8px;
+    flex-wrap: wrap;
+    background: #FFFFFF;
+    border: 1px solid $rep-line;
+    border-radius: 12px;
+    padding: 5px 10px;
+    border-top: 3px solid var(--sec);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+.o_odo20_rv_icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    background: var(--sec);
+    font-size: 0.9rem;
+}
+// the report name (the section and the period are printed only: on screen they are the filters beside it)
+.o_odo20_rv_title {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    min-width: 0;
+    h2 {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+}
+.o_odo20_acc_reports .o_odo20_print_only {
+    display: none;
+}
+.o_odo20_rv_sub {
+    color: $rep-muted;
+    font-size: 0.82rem;
+}
+.o_odo20_rv_actions {
+    display: flex;
+    gap: 5px;
+    margin-inline-start: auto;
+}
+.o_odo20_acc_reports .btn.o_odo20_rv_ibtn {
+    padding: 3px 9px;
+}
+// the filters, in the line of the report name
+.o_odo20_rv_filters {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 10px;
+    .form-select,
+    .form-control {
+        border-radius: 8px;
+        height: 30px;
+        min-height: 30px;
+        padding-top: 2px;
+        padding-bottom: 2px;
+        font-size: 0.85rem;
+    }
+    .form-select {
+        padding-inline-end: 28px;
+    }
+}
+// one line: the label beside its field
+.o_odo20_rv_field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    > span {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: $rep-muted;
+        white-space: nowrap;
+    }
+    .form-select {
+        min-width: 0;
+        width: auto;
+        max-width: 160px;
+    }
+}
+.o_odo20_rv_date {
+    input {
+        border: 1px solid #CED4DA;
+        border-radius: 8px;
+        padding: 2px 8px;
+        height: 30px;
+        width: 112px;
+        font-size: 0.85rem;
+    }
+}
+// many2one filter: one box (the border on the input only, not on its wrappers)
+.o_odo20_rv_m2o {
+    .o_record_selector,
+    .o-autocomplete,
+    div.o_input {
+        border: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        box-shadow: none !important;
+        background: transparent;
+    }
+    input {
+        border: 1px solid #CED4DA !important;
+        border-radius: 8px;
+        padding: 2px 8px !important;
+        height: 30px;
+        width: 165px;
+        font-size: 0.85rem;
+    }
+}
+.o_odo20_rv_search {
+    > span {
+        display: none;
+    }
+    .form-control {
+        width: 150px;
+    }
+}
+.o_odo20_rv_check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+.o_odo20_rv_expand {
+    .btn {
+        padding: 2px 6px;
+        font-weight: 600;
+        color: var(--sec);
+    }
+}
+.o_odo20_rv_card {
+    background: #FFFFFF;
+    border: 1px solid $rep-line;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+.o_odo20_rv_scroll {
+    overflow-x: auto;
+}
+.o_odo20_rv_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    // numbers of the same width: the amounts line up from row to row
+    font-variant-numeric: tabular-nums;
+    > thead > tr > th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: color-mix(in srgb, var(--sec) 7%, #FFFFFF);
+        color: #495057;
+        font-weight: 700;
+        font-size: 0.8rem;
+        padding: 8px 12px;
+        border-bottom: 2px solid color-mix(in srgb, var(--sec) 30%, #FFFFFF);
+        text-align: start;
+        white-space: nowrap;
+    }
+    > tbody > tr > td,
+    > tfoot > tr > td {
+        padding: 7px 12px;
+        border-bottom: 1px solid #F0F3F7;
+        text-align: start;
+        vertical-align: middle;
+    }
+    // light stripes: easier to follow a line across the amounts
+    > tbody > tr:nth-child(even) > td {
+        background: #FBFCFD;
+    }
+    .o_odo20_rv_num {
+        text-align: end !important;
+        white-space: nowrap;
+    }
+    // the columns take only the width of their text (no big gaps in the middle);
+    // the remaining width of the page goes to an empty last column, so the design stays full width
+    > thead > tr > th,
+    > tbody > tr > td,
+    > tfoot > tr > td {
+        width: 1%;
+        white-space: nowrap;
+    }
+    > thead > tr > th:not(:first-child):not(.o_odo20_rv_fill),
+    > tbody > tr > td:not(:first-child):not(.o_odo20_rv_fill),
+    > tfoot > tr > td:not(:first-child):not(.o_odo20_rv_fill) {
+        min-width: 120px;
+        padding-inline-start: 34px;
+    }
+    > thead > tr > th:first-child,
+    > tbody > tr > td:first-child,
+    > tfoot > tr > td:first-child {
+        min-width: 220px;
+        padding-inline-start: 18px;
+    }
+    > thead > tr > th.o_odo20_rv_fill,
+    > tbody > tr > td.o_odo20_rv_fill,
+    > tfoot > tr > td.o_odo20_rv_fill {
+        width: auto;
+        min-width: 0;
+        padding: 0;
+    }
+    > tbody > tr:hover > td {
+        background: color-mix(in srgb, var(--sec) 5%, #FFFFFF);
+    }
+    > tbody > tr.o_odo20_rv_group > td {
+        background: #FAFBFC;
+    }
+    > tbody > tr.o_odo20_rv_subgroup > td {
+        background: #FDFDFE;
+    }
+    > tbody > tr.o_odo20_rv_bold > td {
+        font-weight: 800;
+    }
+    > tbody > tr.o_odo20_rv_subtotal > td {
+        background: color-mix(in srgb, var(--sec) 6%, #FFFFFF);
+    }
+    > tbody > tr.o_odo20_rv_total > td {
+        background: color-mix(in srgb, var(--sec) 14%, #FFFFFF);
+        border-top: 2px solid color-mix(in srgb, var(--sec) 40%, #FFFFFF);
+    }
+    > tbody > tr.o_odo20_rv_muted > td {
+        color: $rep-muted;
+        font-style: italic;
+    }
+    // the total: a light band in the colour of the section, dark text (not a heavy solid bar)
+    > tfoot > tr > td {
+        background: color-mix(in srgb, var(--sec) 11%, #FFFFFF);
+        color: $rep-ink;
+        font-weight: 800;
+        border-top: 2px solid color-mix(in srgb, var(--sec) 45%, #FFFFFF);
+        border-bottom: 0;
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+    a {
+        color: inherit;
+        text-decoration: none;
+        &:hover {
+            color: var(--sec);
+            text-decoration: underline;
+        }
+    }
+    .o_odo20_rv_neg {
+        color: #C92A2A;
+    }
+    > tfoot .o_odo20_rv_neg {
+        color: #C92A2A;
+    }
+    &.o_odo20_rv_busy {
+        opacity: 0.55;
+    }
+}
+.o_odo20_rv_first {
+    white-space: nowrap;
+    max-width: 640px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.o_odo20_rv_indent {
+    display: inline-block;
+}
+.o_odo20_rv_toggle {
+    display: inline-block;
+    width: 16px;
+    color: var(--sec) !important;
+    text-decoration: none !important;
+}
+.o_odo20_rv_link {
+    cursor: pointer;
+}
+.o_odo20_acc_reports .o_odo20_rv_input {
+    width: 150px;
+    margin-inline-start: auto;
+    text-align: end;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: #FFF9DB;
+    border-color: #FFE066;
+}
+.o_odo20_rv_note {
+    margin: 10px 14px !important;
+}
+
+// ---------------- printing: the page only ----------------
+@media print {
+    .o_main_navbar,
+    .o_odo20_footer,
+    .o_odo20_no_print,
+    .o_notification_manager {
+        display: none !important;
+    }
+    .o_web_client > *:not(.o_action_manager) {
+        display: none !important;
+    }
+    html .o_web_client > .o_action_manager > .o_action.o_odo20_acc_reports {
+        overflow: visible !important;
+        height: auto !important;
+        background: #FFFFFF;
+    }
+    .o_odo20_rep_card {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+    .o_odo20_rv_scroll {
+        overflow: visible !important;
+    }
+    .o_odo20_rv_table > thead > tr > th {
+        position: static;
+    }
+    .o_odo20_rv_head {
+        border: 0;
+        padding: 0 0 8px;
+    }
+    .o_odo20_acc_reports .o_odo20_print_only {
+        display: block;
+    }
+    .o_odo20_acc_reports {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+// "Export" button: Excel, PDF, PDF landscape
+.o_odo20_acc_reports .btn.o_odo20_rep_export {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    .o_odo20_rep_caret {
+        font-size: 0.75em;
+        opacity: 0.6;
+    }
+}
+.o_odo20_rep_export_menu {
+    min-width: 150px;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid #E3E8EE;
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.1);
+    .dropdown-item {
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        .fa {
+            width: 16px;
+            text-align: center;
+        }
+    }
+}
+
+// ---------------- Odoo 20 has no Font Awesome: the "fa fa-..." classes of the reports are drawn with Odoo's
+// Material Symbols font (ligatures), same class names as in Odoo 17
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa {
+    display: inline-block;
+    font-family: var(--icon-font-family, 'Material Symbols Outlined') !important;
+    font-style: normal;
+    font-weight: 400 !important;
+    font-size: 1.2em;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    vertical-align: -0.18em;
+    &::before {
+        display: inline-block;
+        text-rendering: geometricPrecision;
+        word-break: keep-all;
+    }
+}
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-address-book-o::before { content: "badge"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-arrow-down::before { content: "arrow_downward"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-arrow-up::before { content: "arrow_upward"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-balance-scale::before { content: "balance"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-bar-chart::before { content: "bar_chart"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-book::before { content: "book"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-building::before { content: "business"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-calendar::before { content: "calendar_today"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-caret-down::before { content: "arrow_drop_down"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-caret-right::before { content: "arrow_right"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-chevron-left::before { content: "chevron_left"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-chevron-right::before { content: "chevron_right"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-circle-o-notch::before { content: "progress_activity"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-clock-o::before { content: "schedule"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-cube::before { content: "deployed_code"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-cubes::before { content: "inventory_2"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-download::before { content: "download"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-exchange::before { content: "swap_horiz"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-exclamation-circle::before { content: "error"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-exclamation-triangle::before { content: "warning"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-file-excel-o::before { content: "table"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-file-o::before { content: "description"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-file-pdf-o::before { content: "picture_as_pdf"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-file-text::before { content: "description"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-file-text-o::before { content: "receipt_long"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-handshake-o::before { content: "handshake"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-history::before { content: "history"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-home::before { content: "home"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-hourglass-end::before { content: "hourglass_bottom"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-hourglass-half::before { content: "hourglass_empty"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-hourglass-start::before { content: "hourglass_top"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-info-circle::before { content: "info"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-line-chart::before { content: "show_chart"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-list-alt::before { content: "list_alt"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-list-ol::before { content: "format_list_numbered"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-map-marker::before { content: "location_on"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-minus-circle::before { content: "remove_circle"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-minus-square-o::before { content: "indeterminate_check_box"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-money::before { content: "payments"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-percent::before { content: "percent"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-desktop::before { content: "storefront"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-credit-card::before { content: "credit_card"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-pie-chart::before { content: "pie_chart"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-plus-square-o::before { content: "add_box"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-random::before { content: "shuffle"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-refresh::before { content: "refresh"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-reply::before { content: "reply"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-shopping-bag::before { content: "shopping_bag"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-shopping-cart::before { content: "shopping_cart"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-sitemap::before { content: "account_tree"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-th-list::before { content: "view_list"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-truck::before { content: "local_shipping"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-undo::before { content: "undo"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-university::before { content: "account_balance"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-upload::before { content: "upload"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-user::before { content: "person"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-users::before { content: "group"; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-spin { animation: o_odo20_rep_spin 1s linear infinite; }
+:is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-rotate-90 { transform: rotate(90deg); }
+@keyframes o_odo20_rep_spin { to { transform: rotate(360deg); } }

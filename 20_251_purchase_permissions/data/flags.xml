@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Flags for the views: may the CURRENT user ...? (computed, not stored) -->
+    <record id="field_purchase_order__x_odo20_can_pur_edit" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_can_pur_edit</field>
+        <field name="field_description">Can pur_edit</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_251_purchase_permissions.g_pur_edit')
+for rec in self:
+    rec['x_odo20_can_pur_edit'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_purchase_order__x_odo20_can_pur_confirm" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_can_pur_confirm</field>
+        <field name="field_description">Can pur_confirm</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_251_purchase_permissions.g_pur_confirm')
+for rec in self:
+    rec['x_odo20_can_pur_confirm'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_purchase_order__x_odo20_can_pur_send" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_can_pur_send</field>
+        <field name="field_description">Can pur_send</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_251_purchase_permissions.g_pur_send')
+for rec in self:
+    rec['x_odo20_can_pur_send'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_purchase_order__x_odo20_can_pur_bill" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_can_pur_bill</field>
+        <field name="field_description">Can pur_bill</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_251_purchase_permissions.g_pur_bill')
+for rec in self:
+    rec['x_odo20_can_pur_bill'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_purchase_order__x_odo20_can_pur_approve" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_can_pur_approve</field>
+        <field name="field_description">Can pur_approve</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_251_purchase_permissions.g_pur_approve')
+for rec in self:
+    rec['x_odo20_can_pur_approve'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_purchase_order__x_odo20_can_pur_cancel" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_can_pur_cancel</field>
+        <field name="field_description">Can pur_cancel</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_251_purchase_permissions.g_pur_cancel')
+for rec in self:
+    rec['x_odo20_can_pur_cancel'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_purchase_order__x_odo20_can_pur_edit_confirmed" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_can_pur_edit_confirmed</field>
+        <field name="field_description">Can pur_edit_confirmed</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_251_purchase_permissions.g_pur_edit_confirmed')
+for rec in self:
+    rec['x_odo20_can_pur_edit_confirmed'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_purchase_order__x_odo20_can_pur_draft" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_can_pur_draft</field>
+        <field name="field_description">Can pur_draft</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_251_purchase_permissions.g_pur_draft')
+for rec in self:
+    rec['x_odo20_can_pur_draft'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_purchase_order__x_odo20_can_pur_unlock" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_can_pur_unlock</field>
+        <field name="field_description">Can pur_unlock</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_251_purchase_permissions.g_pur_unlock')
+for rec in self:
+    rec['x_odo20_can_pur_unlock'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_purchase_order__x_odo20_can_pur_price" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_can_pur_price</field>
+        <field name="field_description">Can pur_price</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_251_purchase_permissions.g_pur_price')
+for rec in self:
+    rec['x_odo20_can_pur_price'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_purchase_order__x_odo20_can_pur_discount" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_can_pur_discount</field>
+        <field name="field_description">Can pur_discount</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_251_purchase_permissions.g_pur_discount')
+for rec in self:
+    rec['x_odo20_can_pur_discount'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_purchase_order__x_odo20_can_pur_tax" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="name">x_odo20_can_pur_tax</field>
+        <field name="field_description">Can pur_tax</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_251_purchase_permissions.g_pur_tax')
+for rec in self:
+    rec['x_odo20_can_pur_tax'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+</odoo>

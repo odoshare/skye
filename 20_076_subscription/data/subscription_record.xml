@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The single subscription record (xml id 20_076_subscription.subscription_main).
+         Created by code only if it does not exist, so module updates (even with Force init)
+         never change the subscription values. Created without a start date:
+         status "unset" (non-administrators blocked) until the provider sets it. -->
+    <record id="action_ensure_subscription" model="ir.actions.server">
+        <field name="name">System subscription: create the subscription record</field>
+        <field name="model_id" ref="model_x_odo20_subscription"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+# Default texts in English (source) and Arabic (written for every active Arabic language)
+DEFAULTS = {
+    'x_name': ('System Subscription', 'اشتراك النظام'),
+    'x_warning_message': (
+        'Notice: the system subscription ends on {date}, in {days}. Please contact your service provider to renew it before it ends, so that work on the system does not stop.',
+        'تنبيه: ينتهي اشتراك النظام بتاريخ {date}، أي بعد {days}. يُرجى التواصل مع مزوّد الخدمة لتجديد الاشتراك قبل انتهائه، حتى لا يتوقف العمل على النظام.'),
+    'x_expired_message': (
+        'The system subscription expired on {date}. The system cannot be used until the subscription is renewed. Please contact your service provider.',
+        'انتهى اشتراك النظام بتاريخ {date}. لا يمكن استخدام النظام حتى يُجدَّد الاشتراك. يُرجى التواصل مع مزوّد الخدمة.'),
+    'x_unset_message': (
+        'The start date of the system subscription has not been set yet, and the system cannot be used until it is set. Please contact your service provider.',
+        'لم يُحدَّد تاريخ بداية اشتراك النظام بعد، ولا يمكن استخدام النظام حتى يُحدَّد. يُرجى التواصل مع مزوّد الخدمة.'),
+}
+ar_langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+sub = env.ref('20_076_subscription.subscription_main', raise_if_not_found=False)
+if not sub:
+    vals = {'x_period': '12', 'x_warning_days': 30, 'x_contact': 'OdoShare company - info@odoshare.com - odoshare.com'}
+    for f, (en, ar) in DEFAULTS.items():
+        vals[f] = en
+    sub = env['x_odo20_subscription'].sudo().with_context(lang='en_US').create(vals)
+    env['ir.model.data'].sudo().create({
+        'module': '20_076_subscription',
+        'name': 'subscription_main',
+        'model': 'x_odo20_subscription',
+        'res_id': sub.id,
+        'noupdate': True,
+    })
+    fresh = True
+else:
+    imd = env['ir.model.data'].sudo().search([('module', '=', '20_076_subscription'), ('name', '=', 'subscription_main')])
+    if not imd.noupdate:
+        imd.write({'noupdate': True})
+    fresh = False
+sub = sub.sudo()
+for f, (en, ar) in DEFAULTS.items():
+    src = sub.with_context(lang='en_US')[f] or ''
+    # source still empty or still the Arabic default (records created before the texts became bilingual)
+    if not src or src == ar:
+        sub.with_context(lang='en_US').write({f: en})
+        src = en
+    if src == en:
+        todo = {}
+        for code in ar_langs:
+            cur = sub.with_context(lang=code)[f] or ''
+            if fresh or not cur or cur == en or cur == ar:
+                todo[code] = ar
+        if todo:
+            # update_field_translations: never touches the English source
+            sub.update_field_translations(f, todo)
+# Technical support link: a default (WhatsApp of 0554545300) written once only; afterwards it is the
+# provider's choice (replace it with the WhatsApp group link, or empty it to hide "Technical support")
+ICP = env['ir.config_parameter'].sudo()
+if not ICP.get_bool('20_076_subscription.support_link_set'):
+    if not sub.x_support_link:
+        sub.write({'x_support_link': 'https://wa.me/966554545300'})
+    ICP.set_bool('20_076_subscription.support_link_set', True)
+env.ref('20_076_subscription.action_compute_status').run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_ensure_subscription')]"/>
+
+    <!-- A language activated later: write the Arabic default texts for it too -->
+    <record id="rule_lang_activated" model="base.automation">
+        <field name="name">System subscription: language activated</field>
+        <field name="model_id" ref="base.model_res_lang"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('base.field_res_lang__active')])]"/>
+        <field name="filter_domain">[('active', '=', True), ('code', '=like', 'ar%')]</field>
+    </record>
+    <record id="action_lang_activated" model="ir.actions.server">
+        <field name="name">System subscription: language activated</field>
+        <field name="model_id" ref="base.model_res_lang"/>
+        <field name="base_automation_id" ref="rule_lang_activated"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code">env.ref('20_076_subscription.action_ensure_subscription').sudo().run()</field>
+    </record>
+</odoo>

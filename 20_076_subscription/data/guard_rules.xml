@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Notes: automation actions run as sudo but env.user stays the real user. The user form writes groups
+         through computed fields, so the user rule uses pre/post domains with no watched fields. -->
+
+    <!-- Only a subscription manager can grant the "Subscription Manager" group (user form) -->
+    <record id="rule_guard_user_group" model="base.automation">
+        <field name="name">System subscription: granting the Subscription Manager group from the user form</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(5, 0, 0)]"/>
+        <field name="filter_pre_domain" eval="str([('group_ids', 'not in', [ref('group_subscription_manager')])])"/>
+        <field name="filter_domain" eval="str([('group_ids', 'in', [ref('group_subscription_manager')])])"/>
+    </record>
+    <record id="action_guard_user_group" model="ir.actions.server">
+        <field name="name">System subscription: granting the Subscription Manager group from the user form</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="base_automation_id" ref="rule_guard_user_group"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+L = lambda ar, en: ar if ((env.user.lang or '').startswith('ar')) else en
+if env.user in records or not env.user.has_group('20_076_subscription.group_subscription_manager'):
+    raise UserError(L('لا يملك صلاحية منح مجموعة «مدير الاشتراك» إلا مدير الاشتراك.', 'Only a subscription manager can grant the "Subscription Manager" group.'))
+]]></field>
+    </record>
+
+    <!-- Same, from the group form -->
+    <record id="rule_guard_group_users" model="base.automation">
+        <field name="name">System subscription: changing the members of the Subscription Manager group</field>
+        <field name="model_id" ref="base.model_res_groups"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('base.field_res_groups__user_ids')])]"/>
+        <field name="filter_domain" eval="str([('id', '=', ref('group_subscription_manager'))])"/>
+    </record>
+    <record id="action_guard_group_users" model="ir.actions.server">
+        <field name="name">System subscription: changing the members of the Subscription Manager group</field>
+        <field name="model_id" ref="base.model_res_groups"/>
+        <field name="base_automation_id" ref="rule_guard_group_users"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+L = lambda ar, en: ar if ((env.user.lang or '').startswith('ar')) else en
+old_values = env.context.get('old_values') or {}
+for grp in records:
+    old_users = old_values.get(grp.id, {}).get('user_ids')
+    if old_users is not None and env.user not in old_users:
+        raise UserError(L('لا يملك صلاحية تعديل أعضاء مجموعة «مدير الاشتراك» إلا مدير الاشتراك.', 'Only a subscription manager can change the members of the "Subscription Manager" group.'))
+]]></field>
+    </record>
+
+    <!-- Only a subscription manager can uninstall this module -->
+    <record id="rule_guard_uninstall" model="base.automation">
+        <field name="name">System subscription: prevent uninstalling the module</field>
+        <field name="model_id" ref="base.model_ir_module_module"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('base.field_ir_module_module__state')])]"/>
+        <field name="filter_domain">[('name', '=', '20_076_subscription'), ('state', '=', 'to remove')]</field>
+    </record>
+    <record id="action_guard_uninstall" model="ir.actions.server">
+        <field name="name">System subscription: prevent uninstalling the module</field>
+        <field name="model_id" ref="base.model_ir_module_module"/>
+        <field name="base_automation_id" ref="rule_guard_uninstall"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+L = lambda ar, en: ar if ((env.user.lang or '').startswith('ar')) else en
+if env.uid != 1 and not env.user.has_group('20_076_subscription.group_subscription_manager'):
+    raise UserError(L('لا يملك صلاحية إزالة وحدة «اشتراك النظام» إلا مدير الاشتراك.', 'Only a subscription manager can uninstall the "System Subscription" module.'))
+]]></field>
+    </record>
+</odoo>

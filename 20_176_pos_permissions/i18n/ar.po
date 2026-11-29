@@ -1,0 +1,31 @@
+# Arabic translation of 20_176_pos_permissions
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+
+#. module: 20_176_pos_permissions
+#: model_terms:ir.ui.view,arch_db:20_176_pos_permissions.view_users_form_odo20_perm_pos
+msgid "Point of Sale"
+msgstr "نقاط البيع"
+
+#. module: 20_176_pos_permissions
+#: model_terms:ir.ui.view,arch_db:20_176_pos_permissions.view_users_form_odo20_perm_pos
+msgid "General permissions"
+msgstr "صلاحيات عامة"
+
+#. module: 20_176_pos_permissions
+#: model_terms:ir.ui.view,arch_db:20_176_pos_permissions.view_users_form_odo20_perm_pos
+msgid "Custom permissions"
+msgstr "صلاحيات مخصصة"
+
+#. module: 20_176_pos_permissions
+#: model_terms:ir.ui.view,arch_db:20_176_pos_permissions.view_users_form_odo20_perm_pos
+msgid "Assigned points of sale"
+msgstr "نقاط البيع المخصصة له"
+
+#. module: 20_176_pos_permissions
+#: model_terms:ir.ui.view,arch_db:20_176_pos_permissions.view_users_form_odo20_perm_pos
+msgid "Used by 1009 (when it is not ticked) and 1010: the register opened at login is the first of them."
+msgstr "بتتستخدم مع 1009 (لما تكون مش متعلّمة) ومع 1010: الكاشير اللي بيفتح عند الدخول هو أول واحدة فيهم."

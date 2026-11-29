@@ -1,0 +1,347 @@
+/**
+ * Sections (buttons) of the Reports page and their reports.
+ *
+ * Report kinds (see report_view.js):
+ *  - docs:      list of documents (search_read), optional grouping, totals; a row opens its document
+ *  - analysis:  totals grouped by one field (read_group), rows expand by a second field, comparison with the
+ *               previous period; a row opens its records
+ *  - zatca:     VAT return table (lines 1–16) of the ZATCA portal
+ *  - statement: customer / vendor statement (opening balance, lines, running balance)
+ *  - aged:      aged receivables / payables
+ *  - collections: payments collected on customer invoices, by salesperson
+ *  - trial:     trial balance
+ *  - ledger:    general ledger / cash and bank book (balances by account, expandable to journal items)
+ *  - pnl:       profit and loss
+ *  - balance:   balance sheet
+ *  - movement:  product movement (opening quantity, in, out, balance)
+ *
+ * Common keys: key, name {ar,en}, desc {ar,en}, icon, kind, model, requires (models), dateField, datetime,
+ * dateMode ("range" | "upto" | "none"), period (default preset), domain (fixed domain), partner / product
+ * (field of the partner / product filter).
+ */
+
+const L = (ar, en) => ({ ar, en });
+
+// ---------------------------------------------------------------- columns
+const C = {
+    number: { field: "name", label: L("الرقم", "Number"), type: "text" },
+    invDate: { field: "invoice_date", label: L("التاريخ", "Date"), type: "date" },
+    dueDate: { field: "invoice_date_due", label: L("تاريخ الاستحقاق", "Due date"), type: "date" },
+    customer: { field: "partner_id", label: L("العميل", "Customer"), type: "m2o" },
+    vendor: { field: "partner_id", label: L("المورد", "Vendor"), type: "m2o" },
+    vat: { related: ["partner_id", "res.partner", "vat"], label: L("الرقم الضريبي", "VAT number"), type: "text" },
+    salesperson: { field: "invoice_user_id", label: L("المندوب", "Salesperson"), type: "m2o" },
+    vendorRef: { field: "ref", label: L("رقم فاتورة المورد", "Vendor reference"), type: "text" },
+    untaxed: { field: "amount_untaxed_signed", label: L("الإجمالي قبل الضريبة", "Untaxed amount"), type: "num", abs: true },
+    tax: { field: "amount_tax_signed", label: L("الضريبة", "VAT"), type: "num", abs: true },
+    total: { field: "amount_total_signed", label: L("الإجمالي", "Total"), type: "num", abs: true },
+    residual: { field: "amount_residual_signed", label: L("المتبقي", "Amount due"), type: "num", abs: true },
+    payState: { field: "payment_state", label: L("حالة السداد", "Payment status"), type: "sel" },
+};
+const invoiceCols = (party) => [C.number, C.invDate, C.dueDate, party === "customer" ? C.customer : C.vendor,
+    ...(party === "customer" ? [C.salesperson] : [C.vendorRef]), C.untaxed, C.tax, C.total, C.residual, C.payState];
+const taxCols = (party) => [C.number, C.invDate, party === "customer" ? C.customer : C.vendor, C.vat,
+    ...(party === "customer" ? [] : [C.vendorRef]), C.untaxed, C.tax, C.total];
+
+const G = {
+    partner: { key: "partner_id", label: L("الشريك", "Partner") },
+    customer: { key: "partner_id", label: L("العميل", "Customer") },
+    vendor: { key: "partner_id", label: L("المورد", "Vendor") },
+    product: { key: "product_id", label: L("المنتج", "Product") },
+    salesperson: { key: "user_id", label: L("المندوب", "Salesperson") },
+    invSalesperson: { key: "invoice_user_id", label: L("المندوب", "Salesperson") },
+    buyer: { key: "user_id", label: L("المشتري (المسؤول)", "Buyer") },
+    journal: { key: "journal_id", label: L("دفتر اليومية", "Journal") },
+    account: { key: "account_id", label: L("الحساب", "Account") },
+    location: { key: "location_id", label: L("الموقع", "Location") },
+    destination: { key: "location_dest_id", label: L("الوجهة", "Destination") },
+    pickingType: { key: "picking_type_id", label: L("نوع العملية", "Operation type") },
+    team: { key: "team_id", label: L("فريق المبيعات", "Sales team") },
+    state: { key: "state", label: L("الحالة", "Status") },
+    payState: { key: "payment_state", label: L("حالة السداد", "Payment status") },
+    lot: { key: "lot_id", label: L("رقم التشغيلة / التسلسل", "Lot / serial number") },
+    move: { key: "move_id", label: L("القيد", "Journal entry") },
+    month: (f) => ({ key: `${f}:month`, label: L("الشهر", "Month") }),
+    quarter: (f) => ({ key: `${f}:quarter`, label: L("الربع", "Quarter") }),
+    day: (f) => ({ key: `${f}:day`, label: L("اليوم", "Day") }),
+    categ: (f) => ({ key: f, label: L("فئة المنتج", "Product category") }),
+};
+
+// ---------------------------------------------------------------- shared definitions
+const invoiceDocs = (key, name, desc, icon, moveType, party, extra = {}) => ({
+    key, name, desc, icon, kind: "docs", model: "account.move", dateField: "invoice_date",
+    domain: [["move_type", "=", moveType], ["state", "=", "posted"]],
+    columns: invoiceCols(party), partner: "partner_id",
+    groupbys: [party === "customer" ? G.customer : G.vendor, ...(party === "customer" ? [G.invSalesperson] : []),
+        G.payState, G.month("invoice_date")],
+    order: "invoice_date desc, name desc", ...extra,
+});
+const taxDocs = (key, name, desc, icon, moveType, party) => ({
+    key, name, desc, icon, kind: "docs", model: "account.move", dateField: "invoice_date", period: "last_quarter",
+    domain: [["move_type", "=", moveType], ["state", "=", "posted"]],
+    columns: taxCols(party), partner: "partner_id",
+    groupbys: [party === "customer" ? G.customer : G.vendor, G.month("invoice_date")],
+    order: "invoice_date, name",
+});
+const invoiceAnalysis = (key, name, desc, icon, types, party, groupby, sign) => ({
+    key, name, desc, icon, kind: "analysis", model: "account.invoice.report", dateField: "invoice_date",
+    domain: [["move_type", "in", types], ["state", "=", "posted"]],
+    measures: [
+        { field: "quantity", label: L("الكمية", "Quantity"), type: "qty", sign },
+        { field: "price_subtotal", label: L("المبلغ قبل الضريبة", "Untaxed amount"), type: "num", sign },
+        { field: "price_total", label: L("المبلغ شامل الضريبة", "Total"), type: "num", sign },
+        ...(party === "customer" ? [{ field: "price_margin", label: L("الهامش", "Margin"), type: "num" }] : []),
+    ],
+    groupbys: [party === "customer" ? G.customer : G.vendor, G.product, G.categ("product_categ_id"),
+        ...(party === "customer" ? [G.invSalesperson] : []), G.month("invoice_date"), G.quarter("invoice_date")],
+    groupby, partner: "partner_id", product: "product_id",
+});
+
+const saleAnalysis = (key, name, desc, icon, groupby) => ({
+    key, name, desc, icon, kind: "analysis", model: "sale.report", requires: ["sale.order"],
+    dateField: "date", datetime: true, domain: [["state", "=", "sale"]],
+    measures: [
+        { field: "product_uom_qty", label: L("الكمية المطلوبة", "Ordered quantity"), type: "qty" },
+        { field: "qty_delivered", label: L("الكمية المسلّمة", "Delivered quantity"), type: "qty" },
+        { field: "qty_invoiced", label: L("الكمية المفوترة", "Invoiced quantity"), type: "qty" },
+        { field: "price_subtotal", label: L("المبلغ قبل الضريبة", "Untaxed amount"), type: "num" },
+        { field: "price_total", label: L("الصافي شامل الضريبة", "Net incl. VAT"), type: "num" },
+    ],
+    groupbys: [G.customer, G.product, G.categ("categ_id"), G.salesperson, G.team, G.month("date"), G.quarter("date")],
+    groupby, partner: "partner_id", product: "product_id",
+});
+const purchaseAnalysis = (key, name, desc, icon, groupby) => ({
+    key, name, desc, icon, kind: "analysis", model: "purchase.report", requires: ["purchase.order"],
+    dateField: "date_order", datetime: true, domain: [["state", "in", ["purchase", "done"]]],
+    measures: [
+        { field: "qty_ordered", label: L("الكمية المطلوبة", "Ordered quantity"), type: "qty" },
+        { field: "qty_received", label: L("الكمية المستلمة", "Received quantity"), type: "qty" },
+        { field: "qty_billed", label: L("الكمية المفوترة", "Billed quantity"), type: "qty" },
+        { field: "untaxed_total", label: L("المبلغ قبل الضريبة", "Untaxed amount"), type: "num" },
+        { field: "price_total", label: L("الصافي شامل الضريبة", "Net incl. VAT"), type: "num" },
+    ],
+    groupbys: [G.vendor, G.product, G.categ("category_id"), G.buyer, G.month("date_order"), G.quarter("date_order")],
+    groupby, partner: "partner_id", product: "product_id",
+});
+
+
+// ---------------------------------------------------------------- point of sale (shown only when point_of_sale is installed)
+const POS_DONE = [["state", "in", ["paid", "done"]]];
+G.posConfig = { key: "config_id", label: L("نقطة البيع (الفرع)", "Point of sale (branch)") };
+G.posSession = { key: "session_id", label: L("الجلسة", "Session") };
+G.cashier = { key: "user_id", label: L("الكاشير", "Cashier") };
+G.payMethod = { key: "payment_method_id", label: L("طريقة الدفع", "Payment method") };
+const posAnalysis = (key, name, desc, icon, groupby, extra = {}) => ({
+    key, name, desc, icon, kind: "analysis", model: "report.pos.order", requires: ["pos.order"],
+    dateField: "date", datetime: true, domain: [["state", "in", ["paid", "done"]]],
+    measures: [
+        { field: "product_qty", label: L("الكمية", "Quantity"), type: "qty" },
+        { field: "price_sub_total", label: L("المبلغ قبل الخصم", "Amount before discount"), type: "num" },
+        { field: "price_total", label: L("الصافي شامل الضريبة", "Net incl. VAT"), type: "num" },
+        { field: "total_discount", label: L("الخصومات", "Discounts"), type: "num" },
+        { field: "margin", label: L("الهامش", "Margin"), type: "num" },
+    ],
+    groupbys: [G.product, G.categ("product_categ_id"), G.posConfig, G.cashier, G.posSession, G.customer, G.day("date"), G.month("date")],
+    groupby, partner: "partner_id", product: "product_id", ...extra,
+});
+const posOrderCols = [
+    { field: "name", label: L("الطلب", "Order"), type: "text" },
+    { field: "date_order", label: L("التاريخ", "Date"), type: "date" },
+    { field: "config_id", label: L("نقطة البيع", "Point of sale"), type: "m2o" },
+    { field: "user_id", label: L("الكاشير", "Cashier"), type: "m2o" },
+    { field: "partner_id", label: L("العميل", "Customer"), type: "m2o" },
+    { field: "amount_tax", label: L("الضريبة", "VAT"), type: "num" },
+    { field: "amount_total", label: L("الإجمالي", "Total"), type: "num" },
+    { field: "state", label: L("الحالة", "Status"), type: "sel" },
+];
+const posDocs = (key, name, desc, icon, domain) => ({
+    key, name, desc, icon, kind: "docs", model: "pos.order", requires: ["pos.order"],
+    dateField: "date_order", datetime: true, domain, partner: "partner_id",
+    columns: posOrderCols, groupbys: [G.posConfig, G.cashier, G.posSession, G.day("date_order"), G.month("date_order")],
+    order: "date_order desc, id desc",
+});
+
+const orderCols = (party) => [
+    { field: "name", label: L("الرقم", "Number"), type: "text" },
+    { field: "date_order", label: L("التاريخ", "Date"), type: "date" },
+    { field: "partner_id", label: party === "customer" ? L("العميل", "Customer") : L("المورد", "Vendor"), type: "m2o" },
+    { field: "user_id", label: party === "customer" ? L("المندوب", "Salesperson") : L("المشتري (المسؤول)", "Buyer"), type: "m2o" },
+    { field: "amount_untaxed", label: L("الإجمالي قبل الضريبة", "Untaxed amount"), type: "num" },
+    { field: "amount_total", label: L("الإجمالي", "Total"), type: "num" },
+];
+const saleDocs = (key, name, desc, icon, domain, extraCols = [], requiresFields = []) => ({
+    key, name, desc, icon, kind: "docs", model: "sale.order", requires: ["sale.order"], requiresFields,
+    dateField: "date_order", datetime: true, domain, partner: "partner_id",
+    columns: [...orderCols("customer"), ...extraCols],
+    groupbys: [G.customer, G.salesperson, G.month("date_order")], order: "date_order desc, id desc",
+});
+const purchaseDocs = (key, name, desc, icon, domain, extraCols = [], requiresFields = []) => ({
+    key, name, desc, icon, kind: "docs", model: "purchase.order", requires: ["purchase.order"], requiresFields,
+    dateField: "date_order", datetime: true, domain, partner: "partner_id",
+    columns: [...orderCols("vendor"), ...extraCols],
+    groupbys: [G.vendor, G.buyer, G.month("date_order")], order: "date_order desc, id desc",
+});
+const pickingDocs = (key, name, desc, icon, code) => ({
+    key, name, desc, icon, kind: "docs", model: "stock.picking", requires: ["stock.picking"],
+    dateField: "scheduled_date", datetime: true, domain: [["picking_type_code", "=", code], ["state", "!=", "cancel"]],
+    partner: "partner_id", product: "product_id",
+    columns: [
+        { field: "name", label: L("المرجع", "Reference"), type: "text" },
+        { field: "scheduled_date", label: L("التاريخ المجدول", "Scheduled date"), type: "date" },
+        { field: "date_done", label: L("تاريخ التنفيذ", "Done on"), type: "date" },
+        { field: "partner_id", label: L("الشريك", "Partner"), type: "m2o" },
+        { field: "origin", label: L("المستند المصدر", "Source document"), type: "text" },
+        { field: "location_id", label: L("من", "From"), type: "m2o" },
+        { field: "location_dest_id", label: L("إلى", "To"), type: "m2o" },
+        { field: "state", label: L("الحالة", "Status"), type: "sel" },
+    ],
+    groupbys: [G.partner, G.state, G.month("scheduled_date")], order: "scheduled_date desc, id desc",
+});
+const paymentDocs = (key, name, desc, icon, paymentType, partnerType) => ({
+    key, name, desc, icon, kind: "docs", model: "account.payment", dateField: "date",
+    // Odoo 20: a confirmed voucher is "in_process" (posted, not matched yet) or "paid" (no "posted" state)
+    domain: [["payment_type", "=", paymentType], ["partner_type", "=", partnerType], ["state", "in", ["in_process", "paid"]]],
+    partner: "partner_id",
+    columns: [
+        { field: "name", label: L("الرقم", "Number"), type: "text" },
+        { field: "date", label: L("التاريخ", "Date"), type: "date" },
+        { field: "partner_id", label: partnerType === "customer" ? L("العميل", "Customer") : L("المورد", "Vendor"), type: "m2o" },
+        { field: "journal_id", label: L("الخزينة / البنك", "Cash / bank"), type: "m2o" },
+        { field: "payment_method_line_id", label: L("طريقة الدفع", "Payment method"), type: "m2o" },
+        { field: "ref", label: L("البيان", "Memo"), type: "text" },
+        { field: "amount_company_currency_signed", label: L("المبلغ", "Amount"), type: "num", abs: true },
+    ],
+    groupbys: [partnerType === "customer" ? G.customer : G.vendor, G.journal, G.month("date")], order: "date desc, id desc",
+});
+
+const AGED_RECEIVABLE = { key: "aged_receivable", name: L("أعمار ديون العملاء", "Aged receivables"), desc: L("المبالغ المستحقة على العملاء موزّعة حسب مدة التأخير", "Amounts due from customers by days overdue"), icon: "fa-hourglass-end", kind: "aged", accountType: "asset_receivable", dateMode: "upto", period: "today", partner: "partner_id", partnerLabel: L("العميل", "Customer") };
+const AGED_PAYABLE = { key: "aged_payable", name: L("أعمار ديون الموردين", "Aged payables"), desc: L("المبالغ المستحقة للموردين موزّعة حسب مدة التأخير", "Amounts due to vendors by days overdue"), icon: "fa-hourglass-start", kind: "aged", accountType: "liability_payable", dateMode: "upto", period: "today", partner: "partner_id", partnerLabel: L("المورد", "Vendor") };
+
+// ---------------------------------------------------------------- sections
+export const SECTIONS = [
+    {
+        key: "tax", icon: "fa-percent", color: "#0C8599", name: L("تقرير الضريبة", "VAT report"),
+        reports: [
+            taxDocs("tax_sales", L("فواتير المبيعات", "Sales invoices"), L("فواتير المبيعات المرحّلة بالرقم الضريبي للعميل والضريبة", "Posted sales invoices with the customer's VAT number and VAT"), "fa-file-text-o", "out_invoice", "customer"),
+            taxDocs("tax_sales_refunds", L("مرتجع المبيعات", "Sales returns"), L("الإشعارات الدائنة للعملاء وضريبتها", "Customer credit notes and their VAT"), "fa-undo", "out_refund", "customer"),
+            taxDocs("tax_purchases", L("فواتير المشتريات", "Purchase invoices"), L("فواتير الموردين المرحّلة بالرقم الضريبي للمورد والضريبة", "Posted vendor bills with the vendor's VAT number and VAT"), "fa-file-text", "in_invoice", "vendor"),
+            taxDocs("tax_purchase_refunds", L("مرتجع المشتريات", "Purchase returns"), L("الإشعارات الدائنة من الموردين وضريبتها", "Vendor credit notes and their VAT"), "fa-reply", "in_refund", "vendor"),
+            { key: "tax_return", name: L("تقرير الضريبة", "VAT return"), desc: L("إقرار ضريبة القيمة المضافة بنفس جدول بوابة هيئة الزكاة والضريبة والجمارك (البنود 1–16)", "VAT return in the same table as the ZATCA portal (lines 1–16)"), icon: "fa-university", kind: "zatca", period: "last_quarter" },
+        ],
+    },
+    {
+        key: "sales", icon: "fa-line-chart", color: "#2B8A3E", name: L("المبيعات", "Sales"), requires: ["sale.order"],
+        reports: [
+            saleDocs("quotations", L("عروض الأسعار", "Quotations"), L("عروض الأسعار التي لم تتحول إلى أوامر بيع", "Quotations not confirmed yet"), "fa-file-o", [["state", "in", ["draft", "sent"]]], [{ field: "validity_date", label: L("صالح حتى", "Valid until"), type: "date" }, { field: "state", label: L("الحالة", "Status"), type: "sel" }]),
+            saleDocs("sale_orders", L("أوامر البيع", "Sales orders"), L("أوامر البيع المؤكدة مع حالة التسليم والفوترة", "Confirmed sales orders with delivery and invoicing status"), "fa-shopping-cart", [["state", "=", "sale"]], [{ field: "delivery_status", label: L("التسليم", "Delivery"), type: "sel", optional: true }, { field: "invoice_status", label: L("الفوترة", "Invoicing"), type: "sel" }]),
+            saleDocs("sale_to_invoice", L("أوامر بيع بانتظار الفوترة", "Orders to invoice"), L("أوامر البيع التي فيها كميات لم تُفوتر", "Sales orders with quantities to invoice"), "fa-hourglass-half", [["state", "=", "sale"], ["invoice_status", "=", "to invoice"]]),
+            saleDocs("sale_to_deliver", L("أوامر بيع لم تُسلّم بالكامل", "Orders not fully delivered"), L("أوامر البيع التي لم تُسلّم كل كمياتها", "Sales orders not fully delivered"), "fa-truck", [["state", "=", "sale"], ["delivery_status", "in", ["pending", "partial", false]]], [{ field: "delivery_status", label: L("التسليم", "Delivery"), type: "sel" }], ["delivery_status"]),
+            saleAnalysis("sales_by_customer", L("المبيعات حسب العميل", "Sales by customer"), L("كميات ومبالغ أوامر البيع لكل عميل", "Quantities and amounts of sales orders per customer"), "fa-users", "partner_id"),
+            saleAnalysis("sales_by_product", L("المبيعات حسب المنتج", "Sales by product"), L("الكميات المطلوبة والمسلّمة والمفوترة لكل منتج", "Ordered, delivered and invoiced quantities per product"), "fa-cube", "product_id"),
+            saleAnalysis("sales_by_category", L("المبيعات حسب فئة المنتج", "Sales by product category"), L("المبيعات مجمّعة حسب فئات المنتجات", "Sales grouped by product category"), "fa-sitemap", "categ_id"),
+            saleAnalysis("sales_by_salesperson", L("المبيعات حسب المندوب", "Sales by salesperson"), L("أداء كل مندوب في أوامر البيع", "Sales orders per salesperson"), "fa-user", "user_id"),
+            saleAnalysis("sales_by_month", L("المبيعات الشهرية", "Monthly sales"), L("المبيعات شهراً بشهر", "Sales month by month"), "fa-calendar", "date:month"),
+        ],
+    },
+    {
+        key: "purchases", icon: "fa-shopping-bag", color: "#E8590C", name: L("المشتريات", "Purchases"), requires: ["purchase.order"],
+        reports: [
+            purchaseDocs("rfqs", L("طلبات عروض الأسعار", "Requests for quotation"), L("طلبات الشراء التي لم تتأكد", "Purchase requests not confirmed yet"), "fa-file-o", [["state", "in", ["draft", "sent", "to approve"]]], [{ field: "state", label: L("الحالة", "Status"), type: "sel" }]),
+            purchaseDocs("purchase_orders", L("أوامر الشراء", "Purchase orders"), L("أوامر الشراء المؤكدة مع حالة الاستلام والفوترة", "Confirmed purchase orders with receipt and billing status"), "fa-shopping-bag", [["state", "in", ["purchase", "done"]]], [{ field: "receipt_status", label: L("الاستلام", "Receipt"), type: "sel", optional: true }, { field: "invoice_status", label: L("الفوترة", "Billing"), type: "sel" }]),
+            purchaseDocs("po_to_bill", L("أوامر شراء بانتظار الفاتورة", "Orders to bill"), L("أوامر الشراء التي لم تصل فواتيرها", "Purchase orders waiting for bills"), "fa-hourglass-half", [["state", "in", ["purchase", "done"]], ["invoice_status", "=", "to invoice"]]),
+            purchaseDocs("po_to_receive", L("أوامر شراء لم تُستلم بالكامل", "Orders not fully received"), L("أوامر الشراء التي لم تُستلم كل كمياتها", "Purchase orders not fully received"), "fa-truck", [["state", "in", ["purchase", "done"]], ["receipt_status", "in", ["pending", "partial", false]]], [{ field: "receipt_status", label: L("الاستلام", "Receipt"), type: "sel" }], ["receipt_status"]),
+            purchaseAnalysis("purchases_by_vendor", L("المشتريات حسب المورد", "Purchases by vendor"), L("كميات ومبالغ أوامر الشراء لكل مورد", "Quantities and amounts of purchase orders per vendor"), "fa-building", "partner_id"),
+            purchaseAnalysis("purchases_by_product", L("المشتريات حسب المنتج", "Purchases by product"), L("الكميات المطلوبة والمستلمة والمفوترة لكل منتج", "Ordered, received and billed quantities per product"), "fa-cube", "product_id"),
+            purchaseAnalysis("purchases_by_category", L("المشتريات حسب فئة المنتج", "Purchases by product category"), L("المشتريات مجمّعة حسب فئات المنتجات", "Purchases grouped by product category"), "fa-sitemap", "category_id"),
+            purchaseAnalysis("purchases_by_month", L("المشتريات الشهرية", "Monthly purchases"), L("المشتريات شهراً بشهر", "Purchases month by month"), "fa-calendar", "date_order:month"),
+        ],
+    },
+    {
+        key: "pos", icon: "fa-desktop", color: "#0C8599", name: L("نقاط البيع", "Point of sale"), requires: ["pos.order"],
+        reports: [
+            posDocs("pos_orders", L("طلبات نقاط البيع", "Point of sale orders"), L("كل الطلبات المدفوعة بالفرع والكاشير والعميل والمبلغ", "All paid orders with branch, cashier, customer and amount"), "fa-shopping-cart", POS_DONE),
+            posDocs("pos_refunds", L("مرتجعات نقاط البيع", "Point of sale returns"), L("الطلبات المرتجعة من الكاشير", "Orders returned at the register"), "fa-undo", [["state", "in", ["paid", "done"]], ["is_refund", "=", true]]),
+            { key: "pos_sessions", name: L("جلسات الكاشير", "Register sessions"), desc: L("كل جلسة: الفرع والكاشير ووقت الفتح والإغلاق والحالة", "Each session: branch, cashier, opening and closing time, status"), icon: "fa-clock-o", kind: "docs", model: "pos.session", requires: ["pos.order"], dateField: "start_at", datetime: true, domain: [], columns: [{ field: "name", label: L("الجلسة", "Session"), type: "text" }, { field: "config_id", label: L("نقطة البيع", "Point of sale"), type: "m2o" }, { field: "user_id", label: L("الكاشير", "Cashier"), type: "m2o" }, { field: "start_at", label: L("الفتح", "Opened"), type: "date" }, { field: "stop_at", label: L("الإغلاق", "Closed"), type: "date" }, { field: "state", label: L("الحالة", "Status"), type: "sel" }], groupbys: [G.posConfig, G.cashier, G.month("start_at")], order: "start_at desc, id desc" },
+            { key: "pos_by_payment", name: L("المبيعات حسب طريقة الدفع", "Sales by payment method"), desc: L("المبالغ المقبوضة نقداً وبالشبكة وغيرها لكل فرع", "Amounts received in cash, by card and others, per branch"), icon: "fa-credit-card", kind: "analysis", model: "pos.payment", requires: ["pos.order"], dateField: "payment_date", datetime: true, domain: [["pos_order_id.state", "in", ["paid", "done"]]], measures: [{ field: "amount", label: L("المبلغ", "Amount"), type: "num" }], groupbys: [G.payMethod, G.posSession, G.day("payment_date"), G.month("payment_date")], groupby: "payment_method_id" },
+            posAnalysis("pos_daily", L("المبيعات اليومية", "Daily sales"), L("مبيعات كل يوم: الكميات والمبالغ والخصومات والهامش", "Sales of each day: quantities, amounts, discounts and margin"), "fa-calendar", "date:day"),
+            posAnalysis("pos_by_product", L("المبيعات حسب المنتج", "Sales by product"), L("الكميات والمبالغ والهامش لكل منتج", "Quantities, amounts and margin per product"), "fa-cube", "product_id"),
+            posAnalysis("pos_by_category", L("المبيعات حسب فئة المنتج", "Sales by product category"), L("المبيعات مجمّعة حسب فئات المنتجات", "Sales grouped by product category"), "fa-sitemap", "product_categ_id"),
+            posAnalysis("pos_by_config", L("المبيعات حسب الفرع", "Sales by branch"), L("مبيعات كل نقطة بيع", "Sales of each point of sale"), "fa-building", "config_id"),
+            posAnalysis("pos_by_cashier", L("المبيعات حسب الكاشير", "Sales by cashier"), L("مبيعات وخصومات كل كاشير", "Sales and discounts of each cashier"), "fa-user", "user_id"),
+            posAnalysis("pos_discounts", L("الخصومات", "Discounts"), L("الخصومات اللي اتعطت في الكاشير حسب الكاشير والمنتج", "Discounts given at the register, by cashier and product"), "fa-percent", "user_id", { domain: [["state", "in", ["paid", "done"]], ["total_discount", "!=", 0]] }),
+        ],
+    },
+    {
+        key: "sales_invoices", icon: "fa-file-text-o", color: "#1971C2", name: L("فواتير المبيعات", "Sales invoices"),
+        reports: [
+            invoiceDocs("sales_invoices", L("تقرير فواتير المبيعات", "Sales invoices report"), L("كل فواتير المبيعات المرحّلة بالمبالغ والمتبقي وحالة السداد", "All posted sales invoices with amounts, amount due and payment status"), "fa-file-text-o", "out_invoice", "customer"),
+            invoiceDocs("sales_refunds", L("مرتجعات المبيعات", "Sales returns"), L("الإشعارات الدائنة للعملاء", "Customer credit notes"), "fa-undo", "out_refund", "customer"),
+            invoiceDocs("sales_unpaid", L("فواتير غير مسددة", "Unpaid invoices"), L("فواتير المبيعات غير المسددة أو المسددة جزئياً", "Sales invoices not paid or partially paid"), "fa-exclamation-circle", "out_invoice", "customer", { domain: [["move_type", "=", "out_invoice"], ["state", "=", "posted"], ["payment_state", "in", ["not_paid", "partial"]]], dateMode: "upto", period: "today" }),
+            invoiceDocs("sales_overdue", L("فواتير متأخرة السداد", "Overdue invoices"), L("فواتير المبيعات التي تجاوزت تاريخ استحقاقها ولم تُسدد", "Sales invoices past their due date and not paid"), "fa-clock-o", "out_invoice", "customer", { domain: [["move_type", "=", "out_invoice"], ["state", "=", "posted"], ["payment_state", "in", ["not_paid", "partial"]]], overdue: true, dateMode: "upto", period: "today", order: "invoice_date_due, name" }),
+            AGED_RECEIVABLE,
+            invoiceAnalysis("sinv_by_customer", L("فواتير المبيعات حسب العميل", "Sales invoices by customer"), L("صافي المبيعات المفوترة (بعد المرتجعات) لكل عميل", "Net invoiced sales (after returns) per customer"), "fa-users", ["out_invoice", "out_refund"], "customer", "partner_id"),
+            invoiceAnalysis("sinv_by_product", L("فواتير المبيعات حسب المنتج", "Sales invoices by product"), L("الكميات والمبالغ المفوترة والهامش لكل منتج", "Invoiced quantities, amounts and margin per product"), "fa-cube", ["out_invoice", "out_refund"], "customer", "product_id"),
+            invoiceAnalysis("sinv_by_category", L("فواتير المبيعات حسب فئة المنتج", "Sales invoices by product category"), L("المبيعات المفوترة حسب فئات المنتجات", "Invoiced sales per product category"), "fa-sitemap", ["out_invoice", "out_refund"], "customer", "product_categ_id"),
+            invoiceAnalysis("sinv_by_salesperson", L("فواتير المبيعات حسب المندوب", "Sales invoices by salesperson"), L("المبيعات المفوترة لكل مندوب", "Invoiced sales per salesperson"), "fa-user", ["out_invoice", "out_refund"], "customer", "invoice_user_id"),
+            invoiceAnalysis("sinv_by_month", L("فواتير المبيعات الشهرية", "Monthly sales invoices"), L("المبيعات المفوترة شهراً بشهر", "Invoiced sales month by month"), "fa-calendar", ["out_invoice", "out_refund"], "customer", "invoice_date:month"),
+        ],
+    },
+    {
+        key: "purchase_invoices", icon: "fa-file-text", color: "#C2255C", name: L("فواتير المشتريات", "Purchase invoices"),
+        reports: [
+            invoiceDocs("purchase_invoices", L("تقرير فواتير المشتريات", "Purchase invoices report"), L("كل فواتير الموردين المرحّلة بالمبالغ والمتبقي وحالة السداد", "All posted vendor bills with amounts, amount due and payment status"), "fa-file-text", "in_invoice", "vendor"),
+            invoiceDocs("purchase_refunds", L("مرتجعات المشتريات", "Purchase returns"), L("الإشعارات الدائنة من الموردين", "Vendor credit notes"), "fa-reply", "in_refund", "vendor"),
+            invoiceDocs("purchase_unpaid", L("فواتير موردين غير مسددة", "Unpaid bills"), L("فواتير الموردين غير المسددة أو المسددة جزئياً", "Vendor bills not paid or partially paid"), "fa-exclamation-circle", "in_invoice", "vendor", { domain: [["move_type", "=", "in_invoice"], ["state", "=", "posted"], ["payment_state", "in", ["not_paid", "partial"]]], dateMode: "upto", period: "today" }),
+            invoiceDocs("purchase_overdue", L("فواتير موردين متأخرة", "Overdue bills"), L("فواتير الموردين التي تجاوزت تاريخ استحقاقها ولم تُسدد", "Vendor bills past their due date and not paid"), "fa-clock-o", "in_invoice", "vendor", { domain: [["move_type", "=", "in_invoice"], ["state", "=", "posted"], ["payment_state", "in", ["not_paid", "partial"]]], overdue: true, dateMode: "upto", period: "today", order: "invoice_date_due, name" }),
+            AGED_PAYABLE,
+            invoiceAnalysis("pinv_by_vendor", L("فواتير المشتريات حسب المورد", "Purchase invoices by vendor"), L("صافي المشتريات المفوترة (بعد المرتجعات) لكل مورد", "Net billed purchases (after returns) per vendor"), "fa-building", ["in_invoice", "in_refund"], "vendor", "partner_id", -1),
+            invoiceAnalysis("pinv_by_product", L("فواتير المشتريات حسب المنتج", "Purchase invoices by product"), L("الكميات والمبالغ المفوترة لكل منتج", "Billed quantities and amounts per product"), "fa-cube", ["in_invoice", "in_refund"], "vendor", "product_id", -1),
+            invoiceAnalysis("pinv_by_category", L("فواتير المشتريات حسب فئة المنتج", "Purchase invoices by product category"), L("المشتريات المفوترة حسب فئات المنتجات", "Billed purchases per product category"), "fa-sitemap", ["in_invoice", "in_refund"], "vendor", "product_categ_id", -1),
+            invoiceAnalysis("pinv_by_month", L("فواتير المشتريات الشهرية", "Monthly purchase invoices"), L("المشتريات المفوترة شهراً بشهر", "Billed purchases month by month"), "fa-calendar", ["in_invoice", "in_refund"], "vendor", "invoice_date:month", -1),
+        ],
+    },
+    {
+        key: "finance", icon: "fa-money", color: "#5F3DC4", name: L("التقارير المالية", "Financial reports"),
+        reports: [
+            { key: "customer_statement", name: L("كشف حساب عميل", "Customer statement"), desc: L("رصيد أول المدة وحركات الفترة والرصيد بعد كل حركة؛ وبلا عميل: أرصدة كل العملاء", "Opening balance, movements and running balance; without a customer: balances of all customers"), icon: "fa-user", kind: "statement", accountType: "asset_receivable", partner: "partner_id", partnerLabel: L("العميل", "Customer") },
+            { key: "vendor_statement", name: L("كشف حساب مورد", "Vendor statement"), desc: L("رصيد أول المدة وحركات الفترة والرصيد بعد كل حركة؛ وبلا مورد: أرصدة كل الموردين", "Opening balance, movements and running balance; without a vendor: balances of all vendors"), icon: "fa-building", kind: "statement", accountType: "liability_payable", partner: "partner_id", partnerLabel: L("المورد", "Vendor") },
+            paymentDocs("customer_payments", L("التحصيلات عن فترة (سندات القبض)", "Receipts for a period"), L("المبالغ المقبوضة من العملاء حسب الخزينة أو البنك", "Amounts received from customers, by cash or bank"), "fa-arrow-down", "inbound", "customer"),
+            paymentDocs("vendor_payments", L("المدفوعات عن فترة (سندات الصرف)", "Payments for a period"), L("المبالغ المدفوعة للموردين حسب الخزينة أو البنك", "Amounts paid to vendors, by cash or bank"), "fa-arrow-up", "outbound", "supplier"),
+            { key: "collections", name: L("تحصيلات المناديب", "Collections by salesperson"), desc: L("ما حُصِّل من فواتير المبيعات في الفترة لكل مندوب (مندوب الفاتورة)", "Amounts collected on sales invoices in the period, per salesperson (of the invoice)"), icon: "fa-handshake-o", kind: "collections", partner: "partner_id", partnerLabel: L("العميل", "Customer") },
+            AGED_RECEIVABLE,
+            AGED_PAYABLE,
+            { key: "customer_balances", name: L("أرصدة العملاء", "Customer balances"), desc: L("رصيد أول المدة والمدين والدائن والرصيد الختامي لكل عميل", "Opening balance, debit, credit and closing balance per customer"), icon: "fa-list-ol", kind: "ledger", groupField: "partner_id", accountTypes: ["asset_receivable"], partner: "partner_id" },
+            { key: "vendor_balances", name: L("أرصدة الموردين", "Vendor balances"), desc: L("رصيد أول المدة والمدين والدائن والرصيد الختامي لكل مورد", "Opening balance, debit, credit and closing balance per vendor"), icon: "fa-list-ol", kind: "ledger", groupField: "partner_id", accountTypes: ["liability_payable"], partner: "partner_id", invert: true },
+        ],
+    },
+    {
+        key: "stock", icon: "fa-cubes", color: "#9C36B5", name: L("المخازن", "Inventory"), requires: ["stock.quant"],
+        reports: [
+            { key: "stock_on_hand", name: L("المخزون الحالي", "Stock on hand"), desc: L("الكميات المتاحة والمحجوزة في المواقع الداخلية الآن", "Available and reserved quantities in internal locations now"), icon: "fa-cubes", kind: "analysis", model: "stock.quant", dateMode: "none", domain: [["location_id.usage", "=", "internal"]], measures: [{ field: "quantity", label: L("الكمية المتاحة", "On hand"), type: "qty" }, { field: "reserved_quantity", label: L("الكمية المحجوزة", "Reserved"), type: "qty" }], groupbys: [G.product, G.location, G.lot], groupby: "product_id", product: "product_id" },
+            { key: "stock_by_location", name: L("المخزون حسب الموقع", "Stock by location"), desc: L("الكميات في كل مستودع وموقع", "Quantities in each warehouse location"), icon: "fa-map-marker", kind: "analysis", model: "stock.quant", dateMode: "none", domain: [["location_id.usage", "=", "internal"]], measures: [{ field: "quantity", label: L("الكمية المتاحة", "On hand"), type: "qty" }, { field: "reserved_quantity", label: L("الكمية المحجوزة", "Reserved"), type: "qty" }], groupbys: [G.location, G.product, G.lot], groupby: "location_id", product: "product_id" },
+            { key: "stock_valuation", name: L("تقييم المخزون", "Stock valuation"), desc: L("كمية المخزون وقيمته حتى تاريخ معيّن لكل منتج", "Stock quantity and value up to a date, per product"), icon: "fa-money", kind: "analysis", model: "stock.valuation.layer", requires: ["stock.valuation.layer"], dateField: "create_date", datetime: true, dateMode: "upto", period: "today", measures: [{ field: "quantity", label: L("الكمية", "Quantity"), type: "qty" }, { field: "value", label: L("القيمة", "Value"), type: "num" }], groupbys: [G.product, G.categ("categ_id")], groupby: "product_id", product: "product_id" },
+            { key: "product_movement", name: L("حركة صنف", "Product movement"), desc: L("رصيد أول المدة والوارد والصادر والرصيد بعد كل حركة؛ وبلا منتج: ملخص كل المنتجات", "Opening quantity, in, out and running balance; without a product: summary of all products"), icon: "fa-exchange", kind: "movement", product: "product_id" },
+            { key: "stock_moves", name: L("سجل حركات المخزون", "Stock moves history"), desc: L("كل الحركات المنفّذة: من، إلى، الكمية", "All done moves: from, to, quantity"), icon: "fa-history", kind: "docs", model: "stock.move.line", dateField: "date", datetime: true, domain: [["state", "=", "done"]], product: "product_id", columns: [{ field: "date", label: L("التاريخ", "Date"), type: "date" }, { field: "reference", label: L("المرجع", "Reference"), type: "text" }, { field: "product_id", label: L("المنتج", "Product"), type: "m2o" }, { field: "lot_id", label: L("التشغيلة / التسلسل", "Lot / serial"), type: "m2o" }, { field: "location_id", label: L("من", "From"), type: "m2o" }, { field: "location_dest_id", label: L("إلى", "To"), type: "m2o" }, { field: "quantity", label: L("الكمية", "Quantity"), type: "qty" }, { field: "product_uom_id", label: L("الوحدة", "Unit"), type: "m2o" }], groupbys: [G.product, G.location, G.destination, G.month("date")], order: "date desc, id desc" },
+            { key: "moves_analysis", name: L("تحليل الحركات", "Moves analysis"), desc: L("الكميات المنفّذة حسب المنتج ونوع العملية والشهر", "Done quantities by product, operation type and month"), icon: "fa-bar-chart", kind: "analysis", model: "stock.move", dateField: "date", datetime: true, domain: [["state", "=", "done"]], measures: [{ field: "product_qty", label: L("الكمية", "Quantity"), type: "qty" }], groupbys: [G.pickingType, G.product, G.destination, G.month("date")], groupby: "picking_type_id", product: "product_id", partner: "partner_id" },
+            pickingDocs("receipts", L("الاستلامات", "Receipts"), L("عمليات استلام البضاعة من الموردين", "Goods received from vendors"), "fa-download", "incoming"),
+            pickingDocs("deliveries", L("التسليمات", "Deliveries"), L("عمليات تسليم البضاعة للعملاء", "Goods delivered to customers"), "fa-upload", "outgoing"),
+            pickingDocs("internal_transfers", L("التحويلات الداخلية", "Internal transfers"), L("التحويلات بين المواقع والمستودعات", "Transfers between locations and warehouses"), "fa-random", "internal"),
+            { key: "negative_stock", name: L("أصناف بالسالب", "Negative stock"), desc: L("المنتجات التي رصيدها سالب في أي موقع داخلي", "Products with a negative quantity in an internal location"), icon: "fa-minus-circle", kind: "docs", model: "stock.quant", dateMode: "none", domain: [["location_id.usage", "=", "internal"], ["quantity", "<", 0]], product: "product_id", columns: [{ field: "product_id", label: L("المنتج", "Product"), type: "m2o" }, { field: "location_id", label: L("الموقع", "Location"), type: "m2o" }, { field: "lot_id", label: L("التشغيلة / التسلسل", "Lot / serial"), type: "m2o" }, { field: "quantity", label: L("الكمية", "Quantity"), type: "qty" }], groupbys: [G.location], order: "quantity" },
+        ],
+    },
+    {
+        key: "accounting", icon: "fa-book", color: "#495057", name: L("الحسابات", "Accounting"),
+        reports: [
+            { key: "pnl", name: L("قائمة الدخل (الأرباح والخسائر)", "Profit and loss"), desc: L("الإيرادات والتكاليف والمصروفات ومجمل الربح وصافي الربح", "Income, costs, expenses, gross profit and net profit"), icon: "fa-line-chart", kind: "pnl", period: "this_year" },
+            { key: "balance_sheet", name: L("الميزانية العمومية", "Balance sheet"), desc: L("الأصول والالتزامات وحقوق الملكية في تاريخ معيّن", "Assets, liabilities and equity at a date"), icon: "fa-balance-scale", kind: "balance", dateMode: "upto", period: "today" },
+            { key: "trial_balance", name: L("ميزان المراجعة", "Trial balance"), desc: L("رصيد أول المدة وحركة الفترة ورصيد آخر المدة لكل حساب، مدين ودائن", "Opening, period and closing balances per account, debit and credit"), icon: "fa-th-list", kind: "trial", period: "this_year" },
+            { key: "general_ledger", name: L("الأستاذ العام", "General ledger"), desc: L("أرصدة الحسابات، وكل حساب يُفتح على قيوده بالرصيد بعد كل قيد", "Account balances; each account opens on its journal items with a running balance"), icon: "fa-book", kind: "ledger", groupField: "account_id", period: "this_year", partner: "partner_id" },
+            { key: "cash_book", name: L("دفتر النقدية والبنوك", "Cash and bank book"), desc: L("حركة الخزائن والبنوك وأرصدتها", "Movements and balances of cash and bank accounts"), icon: "fa-university", kind: "ledger", groupField: "account_id", partner: "partner_id",
+                // cash and bank accounts, and the outstanding receipts / payments accounts of the cash and bank journals
+                amlDomain: ["|", ["account_id.account_type", "=", "asset_cash"], "&", ["journal_id.type", "in", ["bank", "cash"]], ["account_id.account_type", "not in", ["asset_receivable", "liability_payable"]]] },
+            { key: "partner_ledger", name: L("دفتر أستاذ الشركاء", "Partner ledger"), desc: L("حركة العملاء والموردين على حسابات الذمم", "Customers' and vendors' movements on receivable and payable accounts"), icon: "fa-address-book-o", kind: "ledger", groupField: "partner_id", accountTypes: ["asset_receivable", "liability_payable"], partner: "partner_id" },
+            { key: "journal_audit", name: L("دفتر اليومية", "Journal audit"), desc: L("القيود المرحّلة بأسطرها: الحساب والمدين والدائن", "Posted journal entries with their lines: account, debit and credit"), icon: "fa-list-alt", kind: "docs", model: "account.move.line", dateField: "date", domain: [["parent_state", "=", "posted"], ["display_type", "not in", ["line_section", "line_note"]]], partner: "partner_id", columns: [{ field: "date", label: L("التاريخ", "Date"), type: "date" }, { field: "move_name", label: L("القيد", "Entry"), type: "text" }, { field: "account_id", label: L("الحساب", "Account"), type: "m2o" }, { field: "partner_id", label: L("الشريك", "Partner"), type: "m2o" }, { field: "name", label: L("البيان", "Label"), type: "text" }, { field: "debit", label: L("مدين", "Debit"), type: "num" }, { field: "credit", label: L("دائن", "Credit"), type: "num" }], groupbys: [G.move, G.journal, G.account, G.month("date")], groupby: "move_id", order: "date desc, move_name desc, id", openField: "move_id" },
+            { key: "account_analysis", name: L("تحليل الحسابات", "Accounts analysis"), desc: L("المدين والدائن والرصيد حسب الحساب أو دفتر اليومية أو الشريك أو الشهر", "Debit, credit and balance by account, journal, partner or month"), icon: "fa-pie-chart", kind: "analysis", model: "account.move.line", dateField: "date", domain: [["parent_state", "=", "posted"]], measures: [{ field: "debit", label: L("مدين", "Debit"), type: "num" }, { field: "credit", label: L("دائن", "Credit"), type: "num" }, { field: "balance", label: L("الرصيد", "Balance"), type: "num" }], groupbys: [G.account, G.journal, G.partner, G.month("date")], groupby: "account_id", partner: "partner_id", noSort: true },
+        ],
+    },
+];

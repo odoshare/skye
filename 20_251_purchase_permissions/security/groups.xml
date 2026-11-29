@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_pur_access" model="res.groups">
+        <field name="name">201 - Purchases: Access the Purchases section (RFQs and purchase orders)</field>
+    </record>
+    <record id="g_pur_create" model="res.groups">
+        <field name="name">202 - Purchases: Create RFQs</field>
+    </record>
+    <record id="g_pur_edit" model="res.groups">
+        <field name="name">203 - Purchases: Edit RFQs</field>
+    </record>
+    <record id="g_pur_confirm" model="res.groups">
+        <field name="name">204 - Purchases: Confirm an RFQ (turn it into a purchase order)</field>
+    </record>
+    <record id="g_pur_send" model="res.groups">
+        <field name="name">205 - Purchases: Send the RFQ / purchase order by e-mail</field>
+    </record>
+    <record id="g_pur_bill" model="res.groups">
+        <field name="name">206 - Purchases: Create the vendor bill from the purchase order</field>
+    </record>
+    <record id="g_pur_approve" model="res.groups">
+        <field name="name">207 - Purchases: Approve purchase orders waiting for approval</field>
+    </record>
+    <record id="g_pur_cancel" model="res.groups">
+        <field name="name">208 - Purchases: Cancel RFQs and purchase orders</field>
+    </record>
+    <record id="g_pur_delete" model="res.groups">
+        <field name="name">209 - Purchases: Delete RFQs</field>
+    </record>
+    <record id="g_pur_all_docs" model="res.groups">
+        <field name="name">210 - Purchases: See the documents of other users (without it: only his own)</field>
+    </record>
+    <record id="g_pur_edit_confirmed" model="res.groups">
+        <field name="name">211 - Purchases: Edit a purchase order after confirmation</field>
+    </record>
+    <record id="g_pur_draft" model="res.groups">
+        <field name="name">212 - Purchases: Set a cancelled order back to RFQ</field>
+    </record>
+    <record id="g_pur_unlock" model="res.groups">
+        <field name="name">213 - Purchases: Unlock a locked purchase order</field>
+    </record>
+    <record id="g_pur_price" model="res.groups">
+        <field name="name">214 - Purchases: Change the purchase price on the lines (without it: the vendor price / cost is fixed)</field>
+    </record>
+    <record id="g_pur_discount" model="res.groups">
+        <field name="name">215 - Purchases: Give a discount on the lines</field>
+    </record>
+    <record id="g_pur_tax" model="res.groups">
+        <field name="name">216 - Purchases: Change the taxes on the lines (add, remove or replace)</field>
+    </record>
+    <record id="g_pur_seller_create" model="res.groups">
+        <field name="name">217 - Purchases: Add a new vendor price to a product</field>
+    </record>
+    <record id="g_pur_seller_edit" model="res.groups">
+        <field name="name">218 - Purchases: Edit existing vendor prices</field>
+    </record>
+    <record id="g_pur_seller_delete" model="res.groups">
+        <field name="name">219 - Purchases: Delete vendor prices</field>
+    </record>
+    <record id="g_pur_note_first" model="res.groups">
+        <field name="name">220 - Purchases: Add a note before the first product line (without it: &quot;Add a note&quot; shows once a product line is added)</field>
+    </record>
+    <record id="g_pur_list_gear" model="res.groups">
+        <field name="name">221 - Purchases: Settings gear in the purchases list (print and more)</field>
+    </record>
+    <record id="g_pur_list_export" model="res.groups">
+        <field name="name">222 - Purchases: Export from the purchases list (PDF / Excel / CSV)</field>
+    </record>
+    <record id="g_pur_list_import" model="res.groups">
+        <field name="name">223 - Purchases: Import in the purchases list (upload files / import records)</field>
+    </record>
+</odoo>

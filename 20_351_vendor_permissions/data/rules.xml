@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Server-side checks on the vendors (supplier_rank > 0) -->
+    <record id="rule_p_create" model="base.automation">
+        <field name="name">Permissions: add vendors</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_p_create" model="ir.actions.server">
+        <field name="name">Permissions: add vendors</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="base_automation_id" ref="rule_p_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_351_vendor_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('vend_create'):
+    for rec in records:
+        if rec.supplier_rank > 0 or env.context.get('res_partner_search_mode') == 'supplier':
+            deny('vend_create')
+]]></field>
+    </record>
+    <record id="rule_p_edit" model="base.automation">
+        <field name="name">Permissions: edit vendors</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('base.field_res_partner__name'), ref('base.field_res_partner__vat'), ref('base.field_res_partner__street'), ref('base.field_res_partner__street2'), ref('base.field_res_partner__city'), ref('base.field_res_partner__state_id'), ref('base.field_res_partner__zip'), ref('base.field_res_partner__country_id'), ref('base.field_res_partner__phone'), ref('base.field_res_partner__email'), ref('base.field_res_partner__website'), ref('base.field_res_partner__category_id'), ref('base.field_res_partner__parent_id'), ref('base.field_res_partner__comment'), ref('base.field_res_partner__is_company')])]"/>
+    </record>
+    <record id="action_p_edit" model="ir.actions.server">
+        <field name="name">Permissions: edit vendors</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="base_automation_id" ref="rule_p_edit"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_351_vendor_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('vend_edit'):
+    for rec in records:
+        if rec.supplier_rank > 0 and not (rec.create_date == rec.write_date and ok('vend_create')):
+            deny('vend_edit', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_p_archive" model="base.automation">
+        <field name="name">Permissions: archive vendors</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('base.field_res_partner__active')])]"/>
+    </record>
+    <record id="action_p_archive" model="ir.actions.server">
+        <field name="name">Permissions: archive vendors</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="base_automation_id" ref="rule_p_archive"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_351_vendor_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('vend_archive'):
+    for rec in records:
+        if rec.supplier_rank > 0:
+            deny('vend_archive', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_p_unlink" model="base.automation">
+        <field name="name">Permissions: delete vendors</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="trigger">on_unlink</field>
+    </record>
+    <record id="action_p_unlink" model="ir.actions.server">
+        <field name="name">Permissions: delete vendors</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="base_automation_id" ref="rule_p_unlink"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_351_vendor_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('vend_delete'):
+    for rec in records:
+        if rec.supplier_rank > 0:
+            deny('vend_delete', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_p_terms" model="base.automation">
+        <field name="name">Permissions: payment terms of vendors</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_res_partner__property_supplier_payment_term_id')])]"/>
+    </record>
+    <record id="action_p_terms" model="ir.actions.server">
+        <field name="name">Permissions: payment terms of vendors</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="base_automation_id" ref="rule_p_terms"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_351_vendor_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('vend_terms'):
+    for rec in records:
+        if rec.supplier_rank > 0 and not (rec.create_date == rec.write_date and ok('vend_create')):
+            deny('vend_terms', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+    <record id="rule_p_accounts" model="base.automation">
+        <field name="name">Permissions: accounting account of vendors</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="trigger">on_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_res_partner__property_account_payable_id')])]"/>
+    </record>
+    <record id="action_p_accounts" model="ir.actions.server">
+        <field name="name">Permissions: accounting account of vendors</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="base_automation_id" ref="rule_p_accounts"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_351_vendor_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+if not ok('vend_accounts'):
+    for rec in records:
+        if rec.supplier_rank > 0 and not (rec.create_date == rec.write_date and ok('vend_create')):
+            deny('vend_accounts', ' (%s)' % rec.display_name)
+]]></field>
+    </record>
+</odoo>

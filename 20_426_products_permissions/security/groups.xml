@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_prod_access" model="res.groups">
+        <field name="name">501 - Products: Open the products screens (menus)</field>
+    </record>
+    <record id="g_prod_create" model="res.groups">
+        <field name="name">502 - Products: Create new products</field>
+    </record>
+    <record id="g_prod_edit" model="res.groups">
+        <field name="name">503 - Products: Edit product data (name, type, category, unit, description)</field>
+    </record>
+    <record id="g_prod_sale_price" model="res.groups">
+        <field name="name">504 - Products: Edit the sales price</field>
+    </record>
+    <record id="g_prod_cost_view" model="res.groups">
+        <field name="name">505 - Products: See the cost</field>
+    </record>
+    <record id="g_prod_cost" model="res.groups">
+        <field name="name">506 - Products: Edit the cost (on the screen)</field>
+    </record>
+    <record id="g_prod_tax" model="res.groups">
+        <field name="name">507 - Products: Edit the sales and purchase taxes of the product</field>
+    </record>
+    <record id="g_prod_code" model="res.groups">
+        <field name="name">508 - Products: Edit the internal reference and the barcode</field>
+    </record>
+    <record id="g_prod_archive" model="res.groups">
+        <field name="name">509 - Products: Archive and unarchive products</field>
+    </record>
+    <record id="g_prod_delete" model="res.groups">
+        <field name="name">510 - Products: Delete products</field>
+    </record>
+    <record id="g_prod_categ_create" model="res.groups">
+        <field name="name">511 - Products: Create a new product category</field>
+    </record>
+    <record id="g_prod_categ_edit" model="res.groups">
+        <field name="name">512 - Products: Edit existing product categories</field>
+    </record>
+    <record id="g_prod_categ_delete" model="res.groups">
+        <field name="name">513 - Products: Delete product categories</field>
+    </record>
+</odoo>

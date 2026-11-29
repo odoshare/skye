@@ -1,0 +1,74 @@
+// Skye row numbers (20_126_row_numbers): number of the row in the page, as a coloured badge, in the selection
+// column of the lists (CSS counter; 10 colours repeated)
+// ---------------- Row numbers in lists: coloured badges, 10 colours repeated ----------------
+// Shown in the selection column of the list views (number of the row in the page).
+$odo20-row-colors: (
+    (#1971C2, #E7F1FB),
+    (#0C8599, #E3F6F8),
+    (#2B8A3E, #E6F4EA),
+    (#E67700, #FFF2DB),
+    (#C92A2A, #FDE8E8),
+    (#A61E4D, #FBE6EE),
+    (#7048E8, #EFEAFD),
+    (#4263EB, #E8ECFD),
+    (#5C940D, #EEF6DF),
+    (#D9480F, #FDECE3)
+);
+.o_list_renderer .o_list_table {
+    counter-reset: odo20-row;
+    tbody tr.o_data_row {
+        counter-increment: odo20-row;
+        > td.o_list_record_selector {
+            white-space: nowrap;
+            &::before {
+                content: counter(odo20-row);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 24px;
+                height: 22px;
+                padding: 0 6px;
+                margin-inline-end: 8px;
+                border-radius: 7px;
+                font-size: 0.75rem;
+                font-weight: 700;
+                vertical-align: middle;
+                color: var(--odo20-row-c, #1971C2);
+                background: var(--odo20-row-bg, #E7F1FB);
+            }
+            > .o-checkbox {
+                display: inline-block;
+                vertical-align: middle;
+            }
+        }
+    }
+    thead th.o_list_record_selector {
+        padding-inline-start: 40px;
+    }
+}
+// Another module may add its own plain serial-number column ("Sl No") before the selection column:
+// hidden, the coloured numbers above replace it.
+.o_list_renderer .o_list_table {
+    thead tr > th:has(+ th.o_list_record_selector),
+    tbody tr.o_data_row > td:has(+ td.o_list_record_selector) {
+        display: none !important;
+    }
+}
+// its cell in the totals row (Odoo's first footer cell has no class): the first cell is hidden only when the extra
+// column exists AND the totals row has as many cells as the header (the module added a totals cell too).
+// A module that adds no totals cell keeps all the cells, so the totals stay under their columns.
+@for $n from 2 through 60 {
+    .o_list_renderer .o_list_table:has(> thead th.o_list_record_selector:not(:first-child)):has(> thead > tr > th:last-child:nth-child(#{$n})):has(> tfoot > tr > td:last-child:nth-child(#{$n})) > tfoot > tr > td:first-child {
+        display: none !important;
+    }
+}
+@for $i from 1 through 10 {
+    $pair: nth($odo20-row-colors, $i);
+    .o_list_renderer .o_list_table tbody tr.o_data_row:nth-child(10n + #{if($i == 10, 0, $i)}) {
+        --odo20-row-c: #{nth($pair, 1)};
+        --odo20-row-bg: #{nth($pair, 2)};
+    }
+}
+
+
+

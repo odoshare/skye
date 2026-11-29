@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_x_odo20_design_form" model="ir.ui.view">
+        <field name="name">x_odo20_design.form</field>
+        <field name="model">x_odo20_design</field>
+        <field name="arch" type="xml">
+            <form string="Design">
+                <header>
+                    <button name="%(20_100_print_design.report_design_preview)d" type="action" string="PDF preview" icon="picture_as_pdf" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Design of the printed documents</h1>
+                        <div class="text-muted">Header and footer used by the printed documents (invoices, quotations, statements, ...). Each print module chooses the image or the text.</div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="x_company_id" readonly="1" groups="base.group_multi_company"/>
+                            <field name="x_header_mode" widget="radio" options="{'horizontal': true}"/>
+                            <field name="x_footer_mode" widget="radio" options="{'horizontal': true}"/>
+                            <field name="x_header_area" placeholder="Automatic"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Text header" name="text_header">
+                            <group>
+                                <group string="Content">
+                                    <field name="x_name_ar" placeholder="اسم الشركة بالعربية"/>
+                                    <field name="x_name_en" placeholder="Company name in English"/>
+                                    <field name="x_details" placeholder="Activity, VAT number, commercial registration, phones, ... (one line each, small text)"/>
+                                    <field name="x_show_logo" widget="boolean_toggle"/>
+                                </group>
+                                <group string="Format">
+                                    <field name="x_text_layout" widget="radio"/>
+                                    <field name="x_font_en"/>
+                                    <field name="x_name_size"/>
+                                    <field name="x_name_en_size" placeholder="Proportional"/>
+                                    <field name="x_details_size"/>
+                                    <field name="x_logo_height" placeholder="18" invisible="not x_show_logo"/>
+                                    <field name="x_name_ar_color" widget="color"/>
+                                    <field name="x_name_en_color" widget="color"/>
+                                    <field name="x_details_color" widget="color"/>
+                                    <field name="x_show_line" widget="boolean_toggle"/>
+                                    <field name="x_text_shift"/>
+                                    <div class="text-muted" colspan="2">Shift: millimetres to the right (positive) or to the left (negative).</div>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Header image" name="image_header">
+                            <group>
+                                <group>
+                                    <field name="x_header_image" widget="image" options="{'size': [0, 90]}"/>
+                                    <div class="text-muted" colspan="2">Suggested size: 2000 × 240 px (PNG or JPG).</div>
+                                </group>
+                                <group>
+                                    <field name="x_header_img_align" widget="radio"/>
+                                    <field name="x_header_img_height" invisible="x_header_img_align == 'full'"/>
+                                    <field name="x_header_img_shift"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Text footer" name="text_footer">
+                            <group>
+                                <group string="Content">
+                                    <field name="x_footer_text" placeholder="Address, phones, e-mail, website, ... (one line each)"/>
+                                </group>
+                                <group string="Format">
+                                    <field name="x_footer_align" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="x_footer_size"/>
+                                    <field name="x_footer_line" widget="boolean_toggle"/>
+                                    <field name="x_footer_shift"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Footer image" name="image_footer">
+                            <group>
+                                <group>
+                                    <field name="x_footer_image" widget="image" options="{'size': [0, 70]}"/>
+                                    <div class="text-muted" colspan="2">Suggested size: 2000 × 160 px (PNG or JPG).</div>
+                                </group>
+                                <group>
+                                    <field name="x_footer_img_align" widget="radio"/>
+                                    <field name="x_footer_img_height" invisible="x_footer_img_align == 'full'"/>
+                                    <field name="x_footer_img_shift"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                    <separator string="Live preview"/>
+                    <field name="x_preview" nolabel="1" readonly="1" class="o_odo20_design_preview"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="menu_design" name="Design" parent="base.menu_administration" action="action_open_design" sequence="2" groups="base.group_system"/>
+</odoo>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Flags for the views: may the CURRENT user ...? (computed, not stored) -->
+    <record id="field_account_payment__x_odo20_can_pay_edit" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="name">x_odo20_can_pay_edit</field>
+        <field name="field_description">Can pay_edit</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_376_voucher_permissions.g_pay_edit')
+for rec in self:
+    rec['x_odo20_can_pay_edit'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_payment__x_odo20_can_pay_post" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="name">x_odo20_can_pay_post</field>
+        <field name="field_description">Can pay_post</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_376_voucher_permissions.g_pay_post')
+for rec in self:
+    rec['x_odo20_can_pay_post'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_payment__x_odo20_can_pay_send" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="name">x_odo20_can_pay_send</field>
+        <field name="field_description">Can pay_send</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_376_voucher_permissions.g_pay_send')
+for rec in self:
+    rec['x_odo20_can_pay_send'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_payment__x_odo20_can_pay_cancel" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="name">x_odo20_can_pay_cancel</field>
+        <field name="field_description">Can pay_cancel</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_376_voucher_permissions.g_pay_cancel')
+for rec in self:
+    rec['x_odo20_can_pay_cancel'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_payment__x_odo20_can_pay_draft" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="name">x_odo20_can_pay_draft</field>
+        <field name="field_description">Can pay_draft</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_376_voucher_permissions.g_pay_draft')
+for rec in self:
+    rec['x_odo20_can_pay_draft'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_payment__x_odo20_can_pay_date" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="name">x_odo20_can_pay_date</field>
+        <field name="field_description">Can pay_date</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_376_voucher_permissions.g_pay_date')
+for rec in self:
+    rec['x_odo20_can_pay_date'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
+</odoo>

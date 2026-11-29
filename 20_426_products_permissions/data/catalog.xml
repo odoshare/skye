@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The permissions of this section: created / refreshed on every install or update -->
+    <record id="action_catalog" model="ir.actions.server">
+        <field name="name">Permissions: 20_426_products_permissions definitions</field>
+        <field name="model_id" ref="20_002_permissions.model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (501, 'prod_access', 'product', 'general', 'الدخول لشاشة المنتجات (القوائم)', 'Open the products screens (menus)', 'product.template:read'),
+    (502, 'prod_create', 'product', 'general', 'إنشاء منتجات جديدة', 'Create new products', 'product.template:create'),
+    (503, 'prod_edit', 'product', 'general', 'تعديل بيانات المنتجات (الاسم والنوع والفئة والوحدة والوصف)', 'Edit product data (name, type, category, unit, description)', 'product.template:write'),
+    (504, 'prod_sale_price', 'product', 'general', 'تعديل سعر البيع', 'Edit the sales price', 'product.template:write'),
+    (505, 'prod_cost_view', 'product', 'custom', 'مشاهدة التكلفة', 'See the cost', 'product.template:read'),
+    (506, 'prod_cost', 'product', 'custom', 'تعديل التكلفة (في الشاشة)', 'Edit the cost (on the screen)', 'product.template:write'),
+    (507, 'prod_tax', 'product', 'custom', 'تعديل ضرائب البيع والشراء للمنتج', 'Edit the sales and purchase taxes of the product', 'product.template:write'),
+    (508, 'prod_code', 'product', 'custom', 'تعديل الكود الداخلي والباركود', 'Edit the internal reference and the barcode', 'product.template:write'),
+    (509, 'prod_archive', 'product', 'custom', 'أرشفة المنتجات وإلغاء أرشفتها', 'Archive and unarchive products', 'product.template:write'),
+    (510, 'prod_delete', 'product', 'custom', 'حذف المنتجات', 'Delete products', 'product.template:unlink'),
+    (511, 'prod_categ_create', 'product', 'custom', 'إنشاء فئة منتجات جديدة', 'Create a new product category', 'product.category:create'),
+    (512, 'prod_categ_edit', 'product', 'custom', 'تعديل فئات المنتجات الموجودة', 'Edit existing product categories', 'product.category:write'),
+    (513, 'prod_categ_delete', 'product', 'custom', 'حذف فئات المنتجات', 'Delete product categories', 'product.category:unlink')
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_426_products_permissions', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog')]"/>
+</odoo>

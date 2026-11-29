@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="20_076_subscription.Notice">
+        <t t-if="this.state.sub">
+            <!-- Expired or unset, non-administrator: full-screen block -->
+            <div t-if="this.isBlocked" class="o_odo20_sub_block" t-att-dir="this.dir" role="alertdialog" aria-modal="true">
+                <div class="o_odo20_sub_card">
+                    <div class="o_odo20_sub_icon"><i class="oi" data-icon="lock"/></div>
+                    <h2 t-out="this.blockTitle"/>
+                    <p class="o_odo20_sub_text" t-out="this.blockText"/>
+                    <p t-if="this.state.sub.x_contact" class="o_odo20_sub_contact" t-out="this.state.sub.x_contact"/>
+                    <button class="btn btn-secondary" t-on-click="this.logout" t-out="this.tx.logout"/>
+                </div>
+            </div>
+
+            <!-- Warning, non-administrator: daily dialog -->
+            <div t-elif="this.showWarningDialog" class="o_odo20_sub_backdrop" t-att-dir="this.dir" role="dialog">
+                <div class="o_odo20_sub_card o_odo20_sub_warning">
+                    <div class="o_odo20_sub_icon"><i class="oi" data-icon="warning"/></div>
+                    <h2 t-out="this.tx.warningTitle"/>
+                    <p class="o_odo20_sub_text" t-out="this.warningText"/>
+                    <p t-if="this.state.sub.x_contact" class="o_odo20_sub_contact" t-out="this.state.sub.x_contact"/>
+                    <button class="btn btn-primary" t-on-click="this.closeFor24h" t-out="this.tx.close"/>
+                </div>
+            </div>
+
+            <!-- Administrators: side notice -->
+            <div t-if="this.showAdminNotice" t-attf-class="o_odo20_sub_side {{ ['expired', 'unset'].includes(this.status) ? 'o_odo20_expired' : '' }}" t-att-dir="this.dir" role="status">
+                <button class="btn-close" t-att-title="this.tx.hide24" t-on-click="this.closeFor24h"/>
+                <strong><i class="oi me-1" data-icon="notifications"/><t t-out="this.tx.title"/></strong>
+                <div t-out="this.adminText"/>
+            </div>
+        </t>
+    </t>
+
+    <!-- Top-bar badge: end date + days left in a small circle (lowest priority in the top bar) -->
+    <t t-name="20_076_subscription.Badge">
+        <div t-ref="this.root" t-attf-class="o_odo20_sub_badge d-none d-md-flex align-items-center {{ ((!this.visible and !this.supportLink) or this.ui.hidden) ? 'o_odo20_badge_hidden' : '' }} {{ this.visible ? 'o_odo20_badge_' + this.state.sub.x_status : '' }} {{ this.lastMonth ? 'o_odo20_badge_last_month' : '' }}" >
+            <a t-if="this.supportLink" class="o_odo20_support" t-att-href="this.supportLink" target="_blank" rel="noopener noreferrer" t-att-title="this.tx.supportTitle">
+                <i class="oi" data-icon="forum"/><span t-out="this.tx.support"/>
+            </a>
+            <t t-if="this.visible">
+                <span t-if="this.supportLink" class="o_odo20_support_sep"/>
+                <span class="o_odo20_badge_label" t-out="this.label" t-att-title="this.title"/>
+                <span class="o_odo20_badge_date" t-out="this.dateText" t-att-title="this.title"/>
+                <span class="o_odo20_badge_days" t-out="this.days" t-att-title="this.title"/>
+            </t>
+        </div>
+    </t>
+</templates>

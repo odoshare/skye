@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reports page (client action, static/src/reports.js) -->
+    <record id="action_reports" model="ir.actions.client">
+        <field name="name">Reports</field>
+        <field name="tag">20_500_reports_dashboard</field>
+    </record>
+
+    <!-- Invoicing / Accounting > Reporting > Quarterly VAT Returns -->
+    <menuitem id="menu_reports_vat"
+              name="Quarterly VAT Returns"
+              parent="account.menu_finance_reports"
+              action="action_reports"
+              sequence="1"
+              groups="account.group_account_invoice,account.group_account_readonly"/>
+</odoo>
