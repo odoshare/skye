@@ -31,7 +31,7 @@
 13. `20_058_lang_switcher` — 058 · Language Switcher (20.0.1.0.1)
 14. `20_059_branding` — 059 · Branding (20.0.1.0.1)
 15. `20_075_admin_access` — 075 · Admin Access (20.0.1.0.2)
-16. `20_076_subscription` — 076 · System Subscription (20.0.1.0.2)
+16. `20_076_subscription` — 076 · System Subscription (20.0.1.1.0)
 17. `20_077_activity_log` — 077 · Document Activity Log (20.0.1.0.1)
 
 ## الجزء 2: الطباعة وأخرى (100–135) + كشف الحساب 327 (`SKYE20_2_print_others.zip`)

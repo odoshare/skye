@@ -14,12 +14,13 @@ The provider sets the subscription period (monthly, 6 months, yearly or a specif
 - While no start date is set: non-administrator users are fully blocked with a
   "subscription not set" message (so the provider never forgets to set it).
 - Administrators (Settings) see a small notice on the side and keep working normally.
+  For subscription managers a click on the notice opens the subscription page.
 Only members of the hidden group "Subscription Manager" (the user who installed the module) can renew,
 grant that group, or uninstall the module. Status is computed from the server date.
 
 Data-only module (no Python): can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.0.2',
+    'version': '20.0.1.1.0',
     'category': 'Skye/Protection',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

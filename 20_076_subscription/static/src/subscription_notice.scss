@@ -77,6 +77,19 @@
         background: #fdecea;
         border-color: #c0392b;
     }
+    /* subscription managers: the whole notice opens the subscription page */
+    &.o_odo20_sub_link {
+        cursor: pointer;
+        &:hover {
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+        }
+    }
+    .o_odo20_sub_open {
+        margin-top: 6px;
+        font-weight: 700;
+        text-decoration: underline;
+        color: #0E5A6B;
+    }
 }
 
 /* Top-bar badge: small, lowest priority */

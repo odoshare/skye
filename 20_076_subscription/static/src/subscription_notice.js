@@ -58,6 +58,7 @@ const TEXTS = {
         support: "الدعم الفني",
         supportTitle: "التواصل مع الدعم الفني عبر واتساب",
         badgeTitle: (date, days) => `ينتهي اشتراك النظام بتاريخ ${date}، والمتبقي ${days}`,
+        openSettings: "اضغط هنا لضبط الاشتراك",
     },
     en: {
         logout: "Log out",
@@ -75,6 +76,7 @@ const TEXTS = {
         support: "Technical support",
         supportTitle: "Contact technical support on WhatsApp",
         badgeTitle: (date, days) => `The system subscription ends on ${date} (${days} left)`,
+        openSettings: "Click here to set the subscription",
     },
 };
 
@@ -116,6 +118,9 @@ export class Odo20SubscriptionNotice extends Component {
         this.state = this.subscription.state;
         this.local = proxy({ closedAt: this.readClosedAt() });
         this.isSystem = !!this.user.isSystem;
+        // subscription managers (the provider) can open the subscription page from the side notice
+        this.action = useService("action");
+        this.access = proxy({ canManage: false });
         this.isArabic = isArabicLang(this.user.lang);
         this.tx = TEXTS[this.isArabic ? "ar" : "en"];
         this.dir = this.isArabic ? "rtl" : "ltr";
@@ -125,7 +130,12 @@ export class Odo20SubscriptionNotice extends Component {
                 ev.preventDefault();
             }
         };
-        onWillStart(() => this.subscription.ready);
+        onWillStart(async () => {
+            await this.subscription.ready;
+            if (this.isSystem) {
+                this.access.canManage = await this.user.hasGroup("20_076_subscription.group_subscription_manager");
+            }
+        });
         browser.addEventListener("keydown", this.blockKeys, true);
         onWillDestroy(() => browser.removeEventListener("keydown", this.blockKeys, true));
     }
@@ -199,6 +209,14 @@ export class Odo20SubscriptionNotice extends Component {
         }
         this.local.closedAt = now;
         this.state.now = now;
+    }
+
+    /** side notice clicked (not its close button): open the subscription page */
+    openSubscription(ev) {
+        if (!this.access.canManage || (ev.target && ev.target.closest && ev.target.closest(".btn-close"))) {
+            return;
+        }
+        this.action.doAction("20_076_subscription.action_subscription");
     }
 
     logout() {

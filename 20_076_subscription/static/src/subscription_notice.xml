@@ -25,10 +25,11 @@
             </div>
 
             <!-- Administrators: side notice -->
-            <div t-if="this.showAdminNotice" t-attf-class="o_odo20_sub_side {{ ['expired', 'unset'].includes(this.status) ? 'o_odo20_expired' : '' }}" t-att-dir="this.dir" role="status">
+            <div t-if="this.showAdminNotice" t-attf-class="o_odo20_sub_side {{ ['expired', 'unset'].includes(this.status) ? 'o_odo20_expired' : '' }} {{ this.access.canManage ? 'o_odo20_sub_link' : '' }}" t-att-dir="this.dir" role="status" t-on-click="this.openSubscription">
                 <button class="btn-close" t-att-title="this.tx.hide24" t-on-click="this.closeFor24h"/>
                 <strong><i class="oi me-1" data-icon="notifications"/><t t-out="this.tx.title"/></strong>
                 <div t-out="this.adminText"/>
+                <div t-if="this.access.canManage" class="o_odo20_sub_open"><i class="oi me-1" data-icon="settings"/><t t-out="this.tx.openSettings"/></div>
             </div>
         </t>
     </t>
