@@ -1,0 +1,758 @@
+// 250 · Purchase Dashboard: the RFQ / purchase order screen with the same look as the bill screen. Copy of
+// 20_134_invoice_form/static/src/invoice_form.scss (the sheet class o_odo20_invform; the sections module is
+// self-contained, so the styles are copied; identical rules when both are installed).
+// Invoice screen (views/move_views.xml): sheet class o_odo20_invform; also the quotation / sales order screen
+// (odo20_sale_form: same class; its lines order_line styled as the invoice lines invoice_line_ids)
+
+// ---------------- inset fields ----------------
+// A field looks carved into the page: light grey ground, thin border, inner shadow. Editable fields of the invoice
+// and of the other documents (forms with o_odo20_doc, from "Document Buttons"); read-only values in the grid of
+// the invoice get the same box, lighter.
+$ig-ground: #F1F4F7;
+$ig-line: #D9E1E8;
+$ig-inset: inset 0 1.5px 3px rgba(16, 24, 40, 0.09);
+
+@mixin ig-box {
+    background-color: $ig-ground;
+    border: 1px solid $ig-line;
+    border-radius: 9px;
+    box-shadow: $ig-inset;
+}
+
+html body.o_web_client .o_form_view :is(.o_odo20_invform, .o_odo20_doc .o_form_sheet) {
+    .o_field_widget:not(.o_field_boolean):not(.o_field_radio):not(.o_field_badge):not(.o_field_statusbar):not(.o_field_many2many_tags):not(.o_field_html) .o_input,
+    .o_field_widget select.o_input,
+    .o_field_many2many_tags .o_field_many2many_selection .o_input {
+        @include ig-box;
+        min-height: 34px;
+        padding: 4px 10px;
+        &:focus,
+        &:focus-within {
+            background-color: #FFFFFF;
+            border-color: var(--odo20-doc-c, #1971C2);
+            box-shadow: $ig-inset, 0 0 0 3px color-mix(in srgb, var(--odo20-doc-c, #1971C2) 16%, transparent);
+        }
+    }
+    // not inside the lines tables
+    .o_list_renderer .o_input {
+        background-color: transparent !important;
+        border: 0 !important;
+        border-bottom: 1px solid $ig-line !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+    }
+}
+
+// ---------------- top line: number | Total, Amount Due ----------------
+.o_odo20_invform .o_odo20_ig_top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    > .oe_title {
+        order: -1;
+        flex: 1 1 320px;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+}
+.o_odo20_invform .o_odo20_ig_totals {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+// room for the "Paid" ribbon in the corner
+.o_odo20_invform:has(.ribbon) .o_odo20_ig_totals {
+    margin-inline-end: 96px;
+}
+.o_odo20_invform .o_odo20_ig_total {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    .o_odo20_ig_tlabel {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #6B7785;
+    }
+    .o_field_widget {
+        font-size: 1.1rem;
+        font-weight: 800;
+        // in the colour of the document (sales green, purchases blue...); the label stays as it is
+        color: var(--odo20-doc-c, #2B8A3E);
+        font-variant-numeric: tabular-nums;
+    }
+}
+.o_odo20_invform .o_odo20_ig_totals {
+    gap: 22px !important;
+    align-items: baseline;
+}
+
+// ---------------- the fields: each at a natural width, as many per line as fit ----------------
+.o_odo20_invform .o_odo20_ig {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    // the row of fields in the middle of the page (same space on both sides)
+    justify-content: center !important;
+    gap: 12px 16px;
+    margin: 14px 0 18px;
+    > .o_odo20_ig_cell {
+        flex: 0 1 160px;
+    }
+    > .o_odo20_ig_wide {
+        flex: 0 1 375px;
+    }
+    // dates: the width of a date, a little more
+    > [name="odo20_ig_invoice_date"],
+    > [name="odo20_ig_delivery_date"],
+    > [name="odo20_ig_date"],
+    > [name="odo20_ig_due"] {
+        flex-basis: 112px;
+    }
+    > [name="odo20_ig_terms"] {
+        flex-basis: 225px;
+    }
+    > [name="odo20_ig_user"] {
+        flex-basis: 165px;
+    }
+    // the width of its label ("Reference / PO number"), a little more
+    > [name="odo20_ig_ref"],
+    > [name="odo20_ig_origin"] {
+        flex-basis: 175px;
+    }
+}
+@media (max-width: 575.98px) {
+    .o_odo20_invform .o_odo20_ig > .o_odo20_ig_cell {
+        flex: 1 1 100%;
+    }
+}
+.o_odo20_invform .o_odo20_ig_cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    > .o_form_label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #5B6B7C;
+        margin: 0;
+        // the label in the middle, above its box
+        align-self: center;
+        text-align: center;
+        width: 100%;
+    }
+    // dates: centred in a box a little wider than the date
+    .o_field_date input.o_input,
+    .o_field_date.o_readonly_modifier,
+    .o_field_date .o_input {
+        text-align: center !important;
+        padding-inline: 6px !important;
+    }
+    > .o_field_date.o_readonly_modifier {
+        align-items: center;
+        padding-inline: 6px;
+    }
+    > .o_field_widget,
+    > .o_col > .o_field_widget {
+        width: 100%;
+        margin: 0;
+    }
+    // read-only values: the same box, lighter
+    > .o_field_widget.o_readonly_modifier,
+    > .o_col > .o_field_widget.o_readonly_modifier {
+        min-height: 34px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 5px 12px;
+        background-color: #F7F9FB;
+        border: 1px solid #E3E9EF;
+        border-radius: 9px;
+        box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.05);
+        color: #3D4A57;
+    }
+}
+
+// ---------------- product list of the lines: wide enough for the whole name ----------------
+.o_odo20_invform .o_field_one2many .o_list_renderer .o-autocomplete--dropdown-menu {
+    min-width: 420px !important;
+    width: max-content !important;
+    max-width: 80vw !important;
+    .o-autocomplete--dropdown-item > a,
+    .dropdown-item {
+        white-space: nowrap;
+        overflow: visible;
+        text-overflow: clip;
+    }
+}
+
+// ---------------- as the approved design ----------------
+// the invoice uses the whole width: the messages / activities go below it (not beside it)
+html body.o_web_client .o_form_view .o_form_renderer:has(.o_odo20_invform) {
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    overflow: auto;
+    > .o_form_sheet_bg {
+        flex: 0 0 auto !important;
+        overflow: visible !important;
+        max-width: none !important;
+    }
+    > .o-mail-Form-chatter.o-aside {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        max-width: none !important;
+        overflow: visible !important;
+        border: 0 !important;
+        margin-top: 0;
+    }
+}
+// payment state: a chip beside the number, no ribbon in the corner
+.o_odo20_invform {
+    .o_widget_web_ribbon,
+    .ribbon {
+        display: none !important;
+    }
+    .oe_title h1 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .oe_title h1 > .o_field_widget {
+        width: auto !important;
+        flex: 0 1 auto;
+        margin: 0;
+    }
+    .o_odo20_ig_chip[name="edi_state"] .badge {
+        background-color: #E6F6F4 !important;
+        color: #0C8599 !important;
+    }
+    .o_odo20_ig_chip .badge {
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 20px;
+    }
+}
+.o_odo20_invform:has(.ribbon) .o_odo20_ig_totals {
+    margin-inline-end: 0;
+}
+// lines: each editable cell is an inset box (product, description, quantity, price, discount)
+.o_odo20_invform :is(.o_field_widget[name="invoice_line_ids"], .o_field_widget[name="order_line"]) .o_list_table {
+    border-collapse: separate !important;
+    border-spacing: 0 6px;
+    thead th {
+        border: 0 !important;
+        background: transparent !important;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #5B6B7C;
+    }
+    tbody tr.o_data_row > td {
+        border: 0 !important;
+        background-clip: padding-box;
+    }
+    tbody tr.o_data_row > td.o_data_cell:is([name="product_id"], [name="product_template_id"], [name="name"], [name="account_id"], [name="quantity"], [name="product_uom_qty"], [name="product_qty"], [name="price_unit"], [name="discount"]) {
+        background-color: #F1F4F7;
+        box-shadow: inset 0 1.5px 3px rgba(16, 24, 40, 0.09), inset 0 0 0 1px #D9E1E8;
+        border-radius: 9px;
+        padding: 7px 10px !important;
+        border-inline: 4px solid #FFFFFF !important;
+    }
+    tbody tr.o_data_row > td.o_data_cell[name="price_subtotal"] {
+        font-weight: 700;
+    }
+}
+// terms and notes: an inset box; totals: a card
+.o_odo20_invform :is(.oe_invoice_lines_tab, [name="note_group"]) {
+    align-items: flex-start;
+    .o_field_widget:is([name="narration"], [name="note"]) {
+        min-height: 84px;
+        padding: 8px 12px;
+        background-color: #F1F4F7;
+        border: 1px solid #D9E1E8;
+        border-radius: 9px;
+        box-shadow: inset 0 1.5px 3px rgba(16, 24, 40, 0.09);
+    }
+    .oe_subtotal_footer {
+        border: 1px solid #E1EAF3;
+        border-radius: 12px;
+        padding: 10px 14px;
+        background: #FFFFFF;
+    }
+}
+
+// customer / vendor address: one line under (or beside) the name, so the grid rows keep their height
+.o_odo20_invform [name="odo20_ig_partner"] {
+    .o_field_many2one_extra,
+    .o_form_uri {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        br {
+            display: none;
+        }
+    }
+    .o_field_many2one_extra {
+        margin-top: 3px;
+        font-size: 0.8rem;
+        color: #7A8795;
+        > br + span::before {
+            content: "، ";
+        }
+    }
+    .o_form_uri {
+        > br + span {
+            font-size: 0.8rem;
+            color: #7A8795;
+        }
+        > br + span::before {
+            content: "، ";
+        }
+        > span:first-child + br + span::before {
+            content: "  ·  ";
+            white-space: pre;
+        }
+    }
+}
+
+// date picker: smaller (Odoo's cells are 3rem)
+.o_datetime_picker {
+    --DateTimePicker__Cell-size-md: 1.75rem;
+    --DateTimePicker__Cell-size-lg: 2.6rem;
+    font-size: 0.74rem;
+    // no week numbers column (its header "#" is the first cell of the grid): 7 columns
+    .o_date_picker {
+        grid-template-columns: repeat(7, 1fr) !important;
+        > .o_week_number_cell,
+        > .o_day_of_week_cell:first-child {
+            display: none !important;
+        }
+    }
+    .o_date_item_cell,
+    .o_datetime_button {
+        padding: 0.2rem !important;
+    }
+}
+
+// lines: "Add a line" (green, bold) a little apart from "Add a note"
+// both in the colour of the document (--odo20-doc-c of odo20_invoice_buttons: sales green, purchases blue...)
+html body.o_web_client .o_odo20_invform :is(.o_field_widget[name="invoice_line_ids"], .o_field_widget[name="order_line"]) .o_field_x2many_list_row_add {
+    a {
+        margin-inline-end: 28px;
+        color: var(--odo20-doc-c, #2B8A3E) !important;
+        &:hover {
+            color: color-mix(in srgb, var(--odo20-doc-c, #2B8A3E) 80%, #000) !important;
+        }
+    }
+    a:first-child {
+        font-weight: 700;
+    }
+}
+
+// "More" menu: right after "More Actions" (order 5 of odo20_invoice_buttons), before the Print buttons (7)
+html body.o_web_client .o_form_view .o_form_statusbar .o_statusbar_buttons > .o_widget_odo20_invoice_more {
+    order: 6 !important;
+}
+.o_odo20_more_caret {
+    font-size: 0.75em;
+    opacity: 0.6;
+}
+.o_odo20_more_menu {
+    min-width: 190px;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid #E3E8EE;
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.1);
+    .dropdown-item {
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        .fa {
+            width: 16px;
+            text-align: center;
+            color: #868E96;
+        }
+    }
+}
+// the tabs moved into "More": hidden from the tabs, shown only while open
+.o_form_view:has(.o_widget_odo20_invoice_more) .o_notebook .nav-item:has(> .nav-link:is([name="aml_tab"], [name="other_info"]):not(.active)) {
+    display: none !important;
+}
+
+// lines: Product and Description of the same (large) width; the other columns share the rest
+.o_odo20_invform :is(.o_field_widget[name="invoice_line_ids"], .o_field_widget[name="order_line"]) .o_list_table {
+    thead th:is([data-name="product_id"], [data-name="product_template_id"], [data-name="name"], [data-name="product_and_description"]) {
+        width: 24% !important;
+        min-width: 200px;
+    }
+    tbody td.o_data_cell[name="name"] {
+        white-space: normal;
+    }
+}
+
+// top of the invoice: no type label above the number (the type is before "New"), and less space above
+.o_odo20_invform:has(.o_odo20_ig) {
+    padding-top: 14px !important;
+    .o_odo20_ig_top > .oe_title {
+        > .o_form_label,
+        > span.o_form_label {
+            display: none !important;
+        }
+        h1 {
+            margin: 0 !important;
+            min-height: 0;
+        }
+    }
+    .o_odo20_ig_top {
+        align-items: center;
+    }
+    .o_odo20_ig {
+        margin-top: 10px;
+    }
+}
+
+// ======================= Receipt / payment voucher (o_odo20_payform) =======================
+// the voucher uses the whole width: messages below
+html body.o_web_client .o_form_view .o_form_renderer:has(.o_odo20_payform) {
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    overflow: auto;
+    > .o_form_sheet_bg {
+        flex: 0 0 auto !important;
+        overflow: visible !important;
+        max-width: none !important;
+    }
+    > .o-mail-Form-chatter.o-aside {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        max-width: none !important;
+        overflow: visible !important;
+        border: 0 !important;
+    }
+}
+.o_odo20_payform {
+    padding-top: 14px !important;
+    .o_odo20_ig_top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+        > .oe_title {
+            order: -1;
+            flex: 1 1 320px;
+            margin-bottom: 0;
+            h1 {
+                margin: 0 !important;
+            }
+        }
+    }
+    .o_odo20_ig_totals {
+        display: flex;
+        gap: 10px;
+    }
+    .o_odo20_ig_total {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        .o_odo20_ig_tlabel {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #6B7785;
+        }
+        .o_field_widget {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--odo20-doc-c, #2B8A3E);
+            font-variant-numeric: tabular-nums;
+        }
+    }
+}
+// the fields (Odoo 20: our cells .o_odo20_pf_cell, made by the view): two lines of boxes in the middle of the page,
+// label above in the middle, the content in the middle of its box
+html body.o_web_client .o_form_view .o_odo20_payform .o_odo20_pf {
+    margin: 14px 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    .o_odo20_pf_line {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 12px 20px;
+    }
+    .o_odo20_pf_cell {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        flex: 0 1 200px;
+        min-width: 0;
+        > .o_form_label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #5B6B7C;
+            margin: 0;
+            text-align: center;
+        }
+        > .o_field_widget,
+        > .o_row {
+            width: 100% !important;
+            margin: 0 !important;
+        }
+        input.o_input,
+        textarea.o_input,
+        select.o_input {
+            text-align: center !important;
+        }
+        // read-only values: a lighter box (amount and currency: one box)
+        > .o_field_widget.o_readonly_modifier:not(.o_field_radio),
+        > .o_row:has(> .o_readonly_modifier) {
+            min-height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 5px 12px;
+            background-color: #F7F9FB;
+            border: 1px solid #E3E9EF;
+            border-radius: 9px;
+            box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.05);
+            color: #3D4A57;
+            text-align: center;
+            > .o_field_widget {
+                width: auto !important;
+                flex: 0 0 auto !important;
+                margin: 0 !important;
+            }
+        }
+        > .o_row {
+            justify-content: center;
+        }
+    }
+    .o_odo20_pf_cell > .o_field_widget:not(.o_readonly_modifier):not(.o_field_radio) .o_input {
+        background-color: #F1F4F7;
+        border: 1px solid #D9E1E8 !important;
+        border-radius: 9px;
+        box-shadow: inset 0 1.5px 3px rgba(16, 24, 40, 0.09);
+        min-height: 34px;
+    }
+    .o_odo20_pf_partner {
+        flex-basis: 340px;
+    }
+    .o_odo20_pf_date {
+        flex-basis: 150px;
+    }
+    // the journal and the bank account: 288px, Odoo's "open" arrow over the end of the box
+    .o_odo20_pf_journal,
+    .o_odo20_pf_bank {
+        flex: 0 0 288px;
+        .o_field_many2one_selection,
+        .o_many2one {
+            position: relative;
+            > .o_input_dropdown {
+                flex: 1 1 auto;
+                width: 100% !important;
+            }
+            > .o_external_button {
+                position: absolute;
+                inset-inline-end: 4px;
+                top: 50%;
+                transform: translateY(-50%);
+                z-index: 2;
+            }
+        }
+    }
+    .o_odo20_pf_memo_cell {
+        flex: 0 0 calc(50% - 8px);
+        textarea.o_input {
+            min-height: 34px;
+            line-height: 1.5;
+            padding-top: 6px !important;
+            padding-bottom: 6px !important;
+            overflow: hidden;
+            resize: none;
+        }
+        .o_field_widget.o_readonly_modifier {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+    }
+    .o_odo20_pf_type {
+        flex-basis: 170px;
+        .o_horizontal {
+            justify-content: center;
+        }
+    }
+    @media (max-width: 575.98px) {
+        .o_odo20_pf_cell {
+            flex: 1 1 100% !important;
+        }
+    }
+}
+// inset input boxes on the voucher, over the theme's white boxes
+html body.o_web_client .o_form_view .o_odo20_payform .o_odo20_pf .o_field_widget:not(.o_field_boolean):not(.o_field_radio):not(.o_readonly_modifier) {
+    input.o_input,
+    select.o_input,
+    textarea.o_input {
+        background-color: #F1F4F7 !important;
+        border: 1px solid #D9E1E8 !important;
+        border-radius: 9px !important;
+        box-shadow: inset 0 1.5px 3px rgba(16, 24, 40, 0.09) !important;
+        &:focus {
+            background-color: #FFFFFF !important;
+            border-color: var(--odo20-doc-c, #1971C2) !important;
+            box-shadow: inset 0 1.5px 3px rgba(16, 24, 40, 0.09), 0 0 0 3px color-mix(in srgb, var(--odo20-doc-c, #1971C2) 16%, transparent) !important;
+        }
+    }
+}
+
+// invoices (sales and purchases): totals table (as the printed invoice): Arabic label | amount | English label
+.o_odo20_invform .o_odo20_tt {
+    width: 100%;
+    .o_odo20_tt_table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1px solid #DCE3EA;
+        border-radius: 10px;
+        overflow: hidden;
+        td {
+            padding: 9px 12px;
+            border-bottom: 1px solid #E6ECF2;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        .o_odo20_tt_ar {
+            text-align: start;
+            color: #3D4A57;
+        }
+        .o_odo20_tt_en {
+            text-align: end;
+            direction: ltr;
+            color: #3D4A57;
+            font-size: 0.85rem;
+        }
+        .o_odo20_tt_v {
+            text-align: center;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            .o_field_widget {
+                display: inline-flex;
+                align-items: center;
+                width: auto;
+                margin: 0;
+                vertical-align: middle;
+            }
+        }
+        tr:last-child td {
+            border-bottom: 0;
+        }
+        tr.o_odo20_tt_total td {
+            background: #0E5A66;
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+    }
+}
+// sales invoices: the totals card holds the table, no inner padding
+.o_odo20_invform :is(.oe_invoice_lines_tab, [name="note_group"]) .oe_subtotal_footer:has(.o_odo20_tt) {
+    border: 0;
+    padding: 0;
+}
+
+// purchases: the total row in blue
+.o_odo20_invform .oe_subtotal_footer:has(.o_odo20_tt_purchase_mark) .o_odo20_tt_table tr.o_odo20_tt_total td {
+    background: #1864AB;
+}
+.o_odo20_tt_purchase_mark {
+    display: none !important;
+}
+
+// invoice lines: the titles "Product" and "Description" add a product line (lines_add.js), as "Add a product"
+.o_odo20_invform :is(.o_field_widget[name="invoice_line_ids"], .o_field_widget[name="order_line"]):has(.o_field_x2many_list_row_add) thead th:is([data-name="product_id"], [data-name="product_template_id"], [data-name="name"]) {
+    cursor: pointer;
+    &:hover {
+        color: var(--odo20-doc-c, #2B8A3E) !important;
+    }
+    // no sorting arrow on these two titles
+    i.fa-angle-down,
+    i.fa-angle-up {
+        display: none !important;
+    }
+}
+
+// invoice lines: the column titles in the middle of their columns (over the boxes)
+html body.o_web_client .o_odo20_invform :is(.o_field_widget[name="invoice_line_ids"], .o_field_widget[name="order_line"]) thead th {
+    text-align: center !important;
+    > .d-flex {
+        justify-content: center;
+        > span {
+            flex-grow: 0 !important;
+            text-align: center !important;
+        }
+    }
+}
+
+// ---------------- purchase order ----------------
+// the Total in the colour of the section
+html body.o_web_client .o_odo20_s250_sheet .o_odo20_ig_total :is(.o_field_widget, .o_field_monetary, span, .o_odo20_ig_tlabel) {
+    color: var(--odo20-new, #5F3DC4) !important;
+}
+// the date of the order with Odoo's "reset to today" button next to it, in the same box line
+html body.o_web_client .o_odo20_s250_sheet .o_odo20_ig_cell[name="s250_date"] .o_row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    > .o_field_widget {
+        flex: 1 1 auto;
+        width: auto !important;
+    }
+}
+// "Deliver To" without purchase_stock: no field in the cell, no cell
+html body.o_web_client .o_odo20_s250_sheet .o_odo20_ig_cell[name="s250_picking"]:not(:has(.o_field_widget)) {
+    display: none !important;
+}
+// the row of fields on one line (7 boxes, like the bill screen)
+html body.o_web_client .o_odo20_s250_sheet .o_odo20_ig {
+    flex-wrap: nowrap !important;
+    > .o_odo20_ig_cell {
+        flex: 1 1 130px !important;
+        min-width: 0;
+    }
+    > .o_odo20_ig_wide {
+        flex: 2 1 260px !important;
+    }
+}
+// totals table: the total row in the colour of the section
+html body.o_web_client .o_odo20_s250_sheet .o_odo20_tt_table tr.o_odo20_tt_total td {
+    background: var(--odo20-new, #5F3DC4) !important;
+}
+// terms in an inset box (as the bill), totals table without a frame around it
+html body.o_web_client .o_odo20_s250_sheet .o_odo20_s250_notes {
+    align-items: flex-start;
+    .o_field_widget[name="note"] {
+        display: block;
+        width: 100%;
+        min-height: 84px;
+        padding: 8px 12px;
+        background-color: #F1F4F7;
+        border: 1px solid #D9E1E8;
+        border-radius: 9px;
+        box-shadow: inset 0 1.5px 3px rgba(16, 24, 40, 0.09);
+    }
+    .oe_subtotal_footer {
+        border: 0;
+        padding: 0;
+    }
+}

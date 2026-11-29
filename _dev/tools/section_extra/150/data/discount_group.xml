@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- discount (%) on the lines of the quotations / sales orders for every internal user (Sales settings
+         "Discounts"), as on the invoices and the purchase orders -->
+    <record id="base.group_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('sale.group_discount_per_so_line'))]"/>
+    </record>
+</odoo>

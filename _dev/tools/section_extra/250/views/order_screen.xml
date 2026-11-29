@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- RFQ / purchase order screen with the same look as the bill screen: the number and the Total on one line; the
+         fields in one row, label above each (Vendor Name, Order Date, Expected Arrival, Payment Terms, Vendor
+         Reference, Deliver To, Currency); lines: Product and Description in their own columns, then Quantity, Price,
+         Disc.%, Taxes, Amount; "Add a product" and "Add a note".
+         Deliver To (purchase_stock) is optional: the hidden anchor odo20_s250_anchor is used when it is missing. -->
+    <record id="view_purchase_form_s250_screen" model="ir.ui.view">
+        <field name="name">purchase.order.form.20_250_purchase_dashboard.screen</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="attributes">
+                <attribute name="class" add="o_odo20_invform o_odo20_s250_sheet" separator=" "/>
+            </xpath>
+
+            <!-- the number on one side, the Total on the other -->
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
+                <div class="o_odo20_ig_top" name="odo20_s250_top">
+                    <!-- before Odoo's fields in the document, so that [last()] picks Deliver To when it exists -->
+                    <span name="odo20_s250_anchor" invisible="1"/>
+                    <div class="o_odo20_ig_totals">
+                        <div class="o_odo20_ig_total">
+                            <div class="o_odo20_ig_tlabel">Total</div>
+                            <field name="amount_total" readonly="1"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='odo20_s250_top']" position="inside">
+                <xpath expr="//div[hasclass('oe_title')]" position="move"/>
+            </xpath>
+
+            <!-- Odoo's two columns of fields: hidden (their fields go into the row below) -->
+            <xpath expr="//sheet/group[.//field[@name='partner_ref']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- the row of fields, label above each -->
+            <xpath expr="//sheet/group[.//field[@name='partner_ref']]" position="after">
+                <div class="o_odo20_ig" name="odo20_s250_grid">
+                    <div name="s250_partner" class="o_odo20_ig_cell o_odo20_ig_wide">
+                        <label for="partner_id" string="Vendor Name"/>
+                    </div>
+                    <div name="s250_date" class="o_odo20_ig_cell">
+                        <label for="date_order" string="Order Date" invisible="state in ('purchase', 'cancel')"/>
+                        <label for="date_approve" string="Confirmation Date" invisible="state not in ('purchase', 'cancel')"/>
+                        <field name="date_approve" readonly="1" invisible="state not in ('purchase', 'cancel')"/>
+                    </div>
+                    <div name="s250_planned" class="o_odo20_ig_cell">
+                        <label for="date_planned" string="Expected Arrival"/>
+                    </div>
+                    <div name="s250_terms" class="o_odo20_ig_cell">
+                        <label for="payment_term_id" string="Payment Terms"/>
+                    </div>
+                    <div name="s250_ref" class="o_odo20_ig_cell">
+                        <label for="partner_ref" string="Vendor Reference"/>
+                    </div>
+                    <div name="s250_picking" class="o_odo20_ig_cell">
+                        <div class="o_form_label">Deliver To</div>
+                    </div>
+                    <div name="s250_currency" class="o_odo20_ig_cell" groups="base.group_multi_currency">
+                        <label for="currency_id" string="Currency"/>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='s250_partner']" position="inside">
+                <xpath expr="//sheet/group/group/field[@name='partner_id']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='s250_date']" position="inside">
+                <xpath expr="//sheet/group/group/div[field[@name='date_order']]" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='s250_planned']" position="inside">
+                <xpath expr="//div[@name='date_planned_div']/field[@name='date_planned']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='s250_terms']" position="inside">
+                <xpath expr="//sheet/group/group/field[@name='payment_term_id']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='s250_ref']" position="inside">
+                <xpath expr="//sheet/group/group/field[@name='partner_ref']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='s250_currency']" position="inside">
+                <xpath expr="//sheet/group/group/field[@name='currency_id'][@groups='base.group_multi_currency']" position="move"/>
+            </xpath>
+            <!-- Deliver To: only with purchase_stock (otherwise the anchor is moved, and the cell stays empty / hidden) -->
+            <xpath expr="//div[@name='s250_picking']" position="inside">
+                <xpath expr="(//span[@name='odo20_s250_anchor'] | //sheet/group/group/field[@name='picking_type_id'])[last()]" position="move"/>
+            </xpath>
+
+            <!-- lines: the product in its own column, the description column "Description" (البيان) -->
+            <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']" position="before">
+                <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']/field[@name='product_id']" position="move"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="attributes">
+                <attribute name="string">Product</attribute>
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']" position="attributes">
+                <attribute name="string">Description</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']/field[@name='name']" position="attributes">
+                <attribute name="placeholder">Enter a description</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_qty']" position="attributes">
+                <attribute name="string">Quantity</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="attributes">
+                <attribute name="string">Price</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='discount']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/control/create[@name='add_product_control']" position="attributes">
+                <attribute name="string">Add a product</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/control/create[@name='add_note_control']" position="attributes">
+                <attribute name="string">Add a note</attribute>
+            </xpath>
+
+            <!-- smart buttons "Bill Matching" and "Price Comparison": not shown (the bar of the form stays on one line) -->
+            <xpath expr="//div[@name='button_box']/button[@name='action_bill_matching']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='button_box']/button[@name='action_purchase_comparison']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!-- "Acknowledge" (إقرار) is called "Confirm" (تأكيد) -->
+            <xpath expr="//header/button[@name='action_acknowledge']" position="attributes">
+                <attribute name="string">Confirm</attribute>
+            </xpath>
+
+            <!-- terms and totals as on the bill: terms in an inset box, totals as a table (amount before discount, discount,
+                 amount after discount, VAT, total incl. VAT), Arabic and English labels, in place of Odoo's totals widget -->
+            <xpath expr="//page[@name='products']/group[.//field[@name='tax_totals']]" position="attributes">
+                <attribute name="name">note_group</attribute>
+                <attribute name="class">o_odo20_s250_notes</attribute>
+                <attribute name="col">12</attribute>
+            </xpath>
+            <xpath expr="//page[@name='products']//field[@name='tax_totals']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='products']//field[@name='tax_totals']" position="before">
+                <div class="o_odo20_tt" colspan="2">
+                    <table class="o_odo20_tt_table">
+                        <tr>
+                            <td class="o_odo20_tt_ar">المبلغ قبل الخصم</td>
+                            <td class="o_odo20_tt_v"><field name="x_odo20_amount_before_discount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">Amount Before Discount</td>
+                        </tr>
+                        <tr>
+                            <td class="o_odo20_tt_ar">مبلغ الخصم</td>
+                            <td class="o_odo20_tt_v"><field name="x_odo20_amount_discount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">Discount</td>
+                        </tr>
+                        <tr>
+                            <td class="o_odo20_tt_ar">المبلغ بعد الخصم</td>
+                            <td class="o_odo20_tt_v"><field name="amount_untaxed" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">Amount After Discount</td>
+                        </tr>
+                        <tr>
+                            <td class="o_odo20_tt_ar">مبلغ الضريبة</td>
+                            <td class="o_odo20_tt_v"><field name="amount_tax" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">VAT Amount</td>
+                        </tr>
+                        <tr class="o_odo20_tt_total">
+                            <td class="o_odo20_tt_ar">الإجمالي مع الضريبة</td>
+                            <td class="o_odo20_tt_v"><field name="amount_total" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">Total (Incl. VAT)</td>
+                        </tr>
+                    </table>
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='products']/group[@name='note_group']/group[1]" position="attributes">
+                <attribute name="colspan">7</attribute>
+            </xpath>
+            <xpath expr="//page[@name='products']/group[@name='note_group']/group[2]" position="attributes">
+                <attribute name="colspan">5</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

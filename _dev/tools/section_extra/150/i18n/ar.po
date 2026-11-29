@@ -1,0 +1,68 @@
+# Arabic translation of 20_150_sales_dashboard
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+
+#. module: 20_150_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: 20_150_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Customer Name"
+msgstr "اسم العميل"
+
+#. module: 20_150_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Expiration Date"
+msgstr "تاريخ الانتهاء"
+
+#. module: 20_150_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Quotation Date"
+msgstr "تاريخ عرض السعر"
+
+#. module: 20_150_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Order Date"
+msgstr "تاريخ الأمر"
+
+#. module: 20_150_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Payment Terms"
+msgstr "شروط السداد"
+
+#. module: 20_150_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Customer Reference"
+msgstr "رقم العميل المرجعي"
+
+#. module: 20_150_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Salesperson"
+msgstr "مندوب المبيعات"
+
+#. module: 20_150_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Product"
+msgstr "المنتج"
+
+#. module: 20_150_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Description"
+msgstr "البيان"
+
+#. module: 20_150_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Add a product"
+msgstr "إضافة منتج"
+
+#. module: 20_150_sales_dashboard
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Add a note"
+msgstr "إضافة ملاحظة"

@@ -1,0 +1,13 @@
+# Arabic translation of 20_275_bill_dashboard
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+
+#. module: 20_275_bill_dashboard
+#: model_terms:ir.ui.view,arch_db:20_275_bill_dashboard.view_in_invoice_bill_tree_s275
+msgid "Vendor Bill"
+msgstr "فاتورة المورد"

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Quotation / sales order screen as in Skye 17 (same look as the invoice screen): the number and the Total on
+         one line; the fields in one row, label above each (Customer Name, Expiration Date, Quotation Date, Payment
+         Terms, Customer Reference, Salesperson); lines: Product and Description in their own columns, "Add a product"
+         and "Add a note"; no "Download" button (the prints are in "More Actions") -->
+    <record id="view_order_form_s150_screen" model="ir.ui.view">
+        <field name="name">sale.order.form.20_150_sales_dashboard.screen</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="attributes">
+                <attribute name="class" add="o_odo20_invform o_odo20_s150_sheet" separator=" "/>
+            </xpath>
+
+            <!-- the number on one side, the Total on the other -->
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
+                <div class="o_odo20_ig_top" name="odo20_s150_top">
+                    <div class="o_odo20_ig_totals">
+                        <div class="o_odo20_ig_total">
+                            <div class="o_odo20_ig_tlabel">Total</div>
+                            <field name="amount_total" readonly="1"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='odo20_s150_top']" position="inside">
+                <xpath expr="//div[hasclass('oe_title')]" position="move"/>
+            </xpath>
+
+            <!-- Odoo's two columns of fields: hidden (their fields go into the row below) -->
+            <xpath expr="//group[@name='sale_header']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- the row of fields, label above each -->
+            <xpath expr="//group[@name='sale_header']" position="after">
+                <div class="o_odo20_ig" name="odo20_s150_grid">
+                    <div name="s150_partner" class="o_odo20_ig_cell o_odo20_ig_wide">
+                        <label for="partner_id" string="Customer Name"/>
+                    </div>
+                    <div name="s150_validity" class="o_odo20_ig_cell" invisible="state == 'sale'">
+                        <label for="validity_date" string="Expiration Date"/>
+                    </div>
+                    <div name="s150_date" class="o_odo20_ig_cell">
+                        <label for="date_order" string="Quotation Date" invisible="state in ['sale', 'cancel']"/>
+                        <label for="date_order" string="Order Date" invisible="state not in ['sale', 'cancel']"/>
+                        <field name="date_order" readonly="state in ['cancel', 'sale']"/>
+                    </div>
+                    <div name="s150_terms" class="o_odo20_ig_cell">
+                        <label for="payment_term_id" string="Payment Terms"/>
+                    </div>
+                    <div name="s150_ref" class="o_odo20_ig_cell">
+                        <label for="client_order_ref" string="Customer Reference"/>
+                    </div>
+                    <div name="s150_user" class="o_odo20_ig_cell">
+                        <label for="user_id" string="Salesperson"/>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='s150_partner']" position="inside">
+                <xpath expr="//group[@name='partner_details']/field[@name='partner_id']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='s150_validity']" position="inside">
+                <xpath expr="//group[@name='order_details']/field[@name='validity_date']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='s150_terms']" position="inside">
+                <xpath expr="//group[@name='order_details']/field[@name='payment_term_id']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='s150_ref']" position="inside">
+                <xpath expr="//field[@name='client_order_ref']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='s150_user']" position="inside">
+                <xpath expr="//group[@name='sales_person']/field[@name='user_id']" position="move"/>
+            </xpath>
+
+            <!-- lines: the product in its own column, the description column "Description" (البيان) -->
+            <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']" position="before">
+                <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']/field[@name='product_template_id']" position="move"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_template_id']" position="attributes">
+                <attribute name="string">Product</attribute>
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']" position="attributes">
+                <attribute name="string">Description</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/control/create[@name='add_product_control']" position="attributes">
+                <attribute name="string">Add a product</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/control/create[@name='add_note_control']" position="attributes">
+                <attribute name="string">Add a note</attribute>
+            </xpath>
+
+            <!-- "Download": the prints are in "More Actions" -->
+            <xpath expr="//header/button[@name='sale.action_report_saleorder']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

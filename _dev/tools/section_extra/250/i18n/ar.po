@@ -1,0 +1,93 @@
+# Arabic translation of 20_250_purchase_dashboard
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Vendor Name"
+msgstr "اسم المورد"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Order Date"
+msgstr "تاريخ الطلب"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Confirmation Date"
+msgstr "تاريخ التأكيد"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Expected Arrival"
+msgstr "الوصول المتوقع"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Payment Terms"
+msgstr "شروط الدفع"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Vendor Reference"
+msgstr "رقم مرجع المورد"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Deliver To"
+msgstr "التوصيل إلى"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Currency"
+msgstr "العملة"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Product"
+msgstr "المنتج"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Description"
+msgstr "البيان"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Price"
+msgstr "السعر"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Add a product"
+msgstr "إضافة منتج"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Add a note"
+msgstr "إضافة ملاحظة"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Enter a description"
+msgstr "أدخل وصفاً"
+
+#. module: 20_250_purchase_dashboard
+#: model_terms:ir.ui.view,arch_db:20_250_purchase_dashboard.view_purchase_form_s250_screen
+msgid "Confirm"
+msgstr "تأكيد"
