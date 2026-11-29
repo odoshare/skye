@@ -10,4 +10,4 @@ cd "$ADDONS"
 git pull --ff-only
 chmod -R a+rX "$ADDONS"
 docker restart "$CONTAINER"
-echo "Done. Now in each database: Settings > تحديث سكاي > تحديث الجديد"
+echo "Done. Now in each database: Settings > Skye Update > Update the new"
