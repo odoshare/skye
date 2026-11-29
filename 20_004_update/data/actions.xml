@@ -46,4 +46,32 @@ if mods:
     action = {'type': 'ir.actions.client', 'tag': 'reload', 'params': {'action': back}}
 ]]></field>
     </record>
+
+    <!-- Install every Skye module (20_*) not yet installed in this database. Odoo installs the dependencies too
+         (its own apps: sales, purchase, invoicing, POS, stock...) in the right order. -->
+    <record id="action_install_all" model="ir.actions.server">
+        <field name="name">Install all</field>
+        <field name="model_id" ref="base.model_ir_module_module"/>
+        <field name="state">code</field>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_system')])]"/>
+        <field name="code"><![CDATA[
+Module = env['ir.module.module'].sudo()
+Module.update_list()
+mods = Module.search([('name', '=like', '20\\_%'), ('state', 'in', ('uninstalled', 'to install'))])
+back = env.ref('20_004_update.action_skye_update').id
+if mods:
+    mods.button_immediate_install()
+    # back to this screen after the install
+    action = {'type': 'ir.actions.client', 'tag': 'reload', 'params': {'action': back}}
+else:
+    action = {
+        'type': 'ir.actions.client', 'tag': 'display_notification',
+        'params': {
+            'title': 'تحديث سكاي / Skye Update',
+            'message': 'كل موديولات سكاي اللي على السيرفر متثبتة في القاعدة دي.',
+            'type': 'info', 'sticky': False,
+        },
+    }
+]]></field>
+    </record>
 </odoo>

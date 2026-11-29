@@ -16,7 +16,7 @@ an administrator presses the button in each database.
 
 Data-only module.
 """,
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.1.0',
     'category': 'Skye/Base',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

@@ -12,6 +12,8 @@
                             confirm="Upgrade the Skye modules that have a newer version on the server?"/>
                     <button name="%(action_update_all)d" type="action" string="Update all" class="btn-secondary" display="always"
                             confirm="Upgrade all the Skye modules of this database?"/>
+                    <button name="%(action_install_all)d" type="action" string="Install all" class="btn-secondary" display="always"
+                            confirm="Install all the Skye modules that are on the server and not installed in this database? It can take a few minutes."/>
                 </header>
                 <field name="icon" string=" " widget="image_url" options="{'size': [28, 28]}" width="44px" nolabel="1"/>
                 <field name="name" string="Module"/>
