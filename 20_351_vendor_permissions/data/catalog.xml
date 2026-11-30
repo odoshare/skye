@@ -15,7 +15,8 @@ SPECS = [
     (706, 'vend_delete', 'vendor', 'custom', 'حذف الموردين', 'Delete vendors', 'res.partner:unlink'),
     (707, 'vend_terms', 'vendor', 'custom', 'تغيير شروط الدفع للمورد', 'Change the payment terms of the vendor', 'res.partner:write'),
     (708, 'vend_accounts', 'vendor', 'custom', 'تغيير الحساب المحاسبي للمورد', 'Change the accounting account of the vendor', 'group:account.group_account_manager'),
-    (709, 'vend_balance', 'vendor', 'custom', 'مشاهدة رصيد المورد ومعاملاته', 'See the balance and the transactions of the vendor', 'account.move:read')
+    (709, 'vend_balance', 'vendor', 'custom', 'مشاهدة رصيد المورد ومعاملاته', 'See the balance and the transactions of the vendor', 'account.move:read'),
+    (710, 'vend_kind_company', 'vendor', 'custom', 'المورد الجديد يبدأ «شركة» (بدونها: يبدأ «فرد»)', 'A new vendor starts as "Company" (without it: "Individual")', 'none:none')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_351_vendor_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

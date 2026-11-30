@@ -90,6 +90,25 @@ for p in records:
         <field name="action_server_ids" eval="[(6, 0, [ref('action_partner_kind')])]"/>
     </record>
 
+    <!-- new customer / vendor of this user: "company" when the permission is ticked (611 customers / 710 vendors, read
+         from the tick, with the Skye permissions enabled); read by static/src/partner_kind.js -->
+    <record id="field_res_users__x_odo20_partner_kind_defaults" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="name">x_odo20_partner_kind_defaults</field>
+        <field name="field_description">New customer / vendor starts as company</field>
+        <field name="ttype">char</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+for u in self:
+    codes = []
+    if ('x_odo20_perm_ids' in u) and ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled:
+        mine = set(u.sudo().x_odo20_perm_ids.mapped('x_code'))
+        codes = [c for c in ('cust_kind_company', 'vend_kind_company') if c in mine]
+    u['x_odo20_partner_kind_defaults'] = ','.join(codes)
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
     <!-- the customers / vendors there before: individual or company as Odoo has them, and their commercial registration
          (once per update, those without a choice) -->
     <record id="action_partner_kind_fill" model="ir.actions.server">

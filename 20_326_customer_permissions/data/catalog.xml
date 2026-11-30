@@ -16,7 +16,8 @@ SPECS = [
     (607, 'cust_terms', 'customer', 'custom', 'تغيير شروط الدفع للعميل', 'Change the payment terms of the customer', 'res.partner:write'),
     (608, 'cust_accounts', 'customer', 'custom', 'تغيير الحساب المحاسبي للعميل', 'Change the accounting account of the customer', 'group:account.group_account_manager'),
     (609, 'cust_balance', 'customer', 'custom', 'مشاهدة رصيد العميل ومعاملاته', 'See the balance and the transactions of the customer', 'account.move:read'),
-    (610, 'cust_pricelist', 'customer', 'custom', 'تغيير قائمة الأسعار للعميل', 'Change the pricelist of the customer', 'product.pricelist:read')
+    (610, 'cust_pricelist', 'customer', 'custom', 'تغيير قائمة الأسعار للعميل', 'Change the pricelist of the customer', 'product.pricelist:read'),
+    (611, 'cust_kind_company', 'customer', 'custom', 'العميل الجديد يبدأ «شركة» (بدونها: يبدأ «فرد»)', 'A new customer starts as "Company" (without it: "Individual")', 'none:none')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_326_customer_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

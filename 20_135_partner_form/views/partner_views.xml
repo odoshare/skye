@@ -105,14 +105,14 @@
             <xpath expr="//sheet/group[1]" position="before">
                 <div class="o_odo20_psec" name="odo20_sec_addr">
                     <div class="o_odo20_psec_title">Address</div>
-                    <!-- row 1: street, district, ZIP, city; row 2: state and country (two wide cells) -->
+                    <!-- row 1: street, district, ZIP, city; row 2: state and country (same width, from the right) -->
                     <div class="o_odo20_psec_grid o_odo20_psec_addr">
                         <div class="o_odo20_pcell" name="odo20_c_street"><label for="street" string="Street"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_street2"><label for="street2" string="District"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_zip"><label for="zip" string="ZIP"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_city"><label for="city" string="City"/></div>
-                        <div class="o_odo20_pcell o_odo20_pcell_wide" name="odo20_c_state"><label for="state_id" string="State"/></div>
-                        <div class="o_odo20_pcell o_odo20_pcell_wide" name="odo20_c_country"><label for="country_id" string="Country"/></div>
+                        <div class="o_odo20_pcell" name="odo20_c_state"><label for="state_id" string="State"/></div>
+                        <div class="o_odo20_pcell" name="odo20_c_country"><label for="country_id" string="Country"/></div>
                     </div>
                 </div>
                 <div class="o_odo20_psec" name="odo20_sec_contact">
