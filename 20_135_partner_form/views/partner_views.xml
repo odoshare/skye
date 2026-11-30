@@ -151,6 +151,18 @@
                     <div name="odo20_c_banks"/>
                 </div>
             </xpath>
+            <!-- «المبيعات والمشتريات» and «الفوترة»: hidden unless the user has the permission (612/613 customers,
+                 711/712 vendors), also the admin -->
+            <xpath expr="//page[@name='sales_purchases']" position="before">
+                <field name="x_odo20_tab_sales" invisible="1"/>
+                <field name="x_odo20_tab_billing" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']" position="attributes">
+                <attribute name="invisible">not x_odo20_tab_sales</attribute>
+            </xpath>
+            <xpath expr="//page[@name='accounting']" position="attributes">
+                <attribute name="invisible" add="not x_odo20_tab_billing" separator=" or "/>
+            </xpath>
             <xpath expr="//div[@name='odo20_c_banks']" position="inside">
                 <xpath expr="//page[@name='accounting']//field[@name='bank_ids']" position="move"/>
             </xpath>

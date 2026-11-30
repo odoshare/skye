@@ -31,4 +31,10 @@
     <record id="g_vend_kind_company" model="res.groups">
         <field name="name">710 - Vendors: A new vendor starts as "Individual" (without it: "Company")</field>
     </record>
+    <record id="g_vend_tab_sales" model="res.groups">
+        <field name="name">711 - Vendors: Show the "Sales &amp; Purchase" tab on the vendor screen</field>
+    </record>
+    <record id="g_vend_tab_billing" model="res.groups">
+        <field name="name">712 - Vendors: Show the "Invoicing" tab on the vendor screen</field>
+    </record>
 </odoo>

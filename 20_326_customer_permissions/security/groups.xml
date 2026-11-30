@@ -34,4 +34,10 @@
     <record id="g_cust_kind_company" model="res.groups">
         <field name="name">611 - Customers: A new customer starts as "Individual" (without it: "Company")</field>
     </record>
+    <record id="g_cust_tab_sales" model="res.groups">
+        <field name="name">612 - Customers: Show the "Sales &amp; Purchase" tab on the customer screen</field>
+    </record>
+    <record id="g_cust_tab_billing" model="res.groups">
+        <field name="name">613 - Customers: Show the "Invoicing" tab on the customer screen</field>
+    </record>
 </odoo>

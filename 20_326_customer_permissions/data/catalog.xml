@@ -17,7 +17,9 @@ SPECS = [
     (608, 'cust_accounts', 'customer', 'custom', 'تغيير الحساب المحاسبي للعميل', 'Change the accounting account of the customer', 'group:account.group_account_manager'),
     (609, 'cust_balance', 'customer', 'custom', 'مشاهدة رصيد العميل ومعاملاته', 'See the balance and the transactions of the customer', 'account.move:read'),
     (610, 'cust_pricelist', 'customer', 'custom', 'تغيير قائمة الأسعار للعميل', 'Change the pricelist of the customer', 'product.pricelist:read'),
-    (611, 'cust_kind_company', 'customer', 'custom', 'العميل الجديد يبدأ «فرد» (بدونها: يبدأ «شركة»)', 'A new customer starts as "Individual" (without it: "Company")', 'none:none')
+    (611, 'cust_kind_company', 'customer', 'custom', 'العميل الجديد يبدأ «فرد» (بدونها: يبدأ «شركة»)', 'A new customer starts as "Individual" (without it: "Company")', 'none:none'),
+    (612, 'cust_tab_sales', 'customer', 'custom', 'إظهار تبويب «المبيعات والمشتريات» في شاشة العميل', 'Show the "Sales & Purchase" tab on the customer screen', 'none:none'),
+    (613, 'cust_tab_billing', 'customer', 'custom', 'إظهار تبويب «الفوترة» في شاشة العميل', 'Show the "Invoicing" tab on the customer screen', 'none:none')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_326_customer_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

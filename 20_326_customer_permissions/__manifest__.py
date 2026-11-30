@@ -8,7 +8,7 @@
     'support': 'info@odoshare.com',
     'license': 'LGPL-3',
     'category': 'Skye/Sections',
-    'version': '20.0.1.1.1',
+    'version': '20.0.1.2.0',
     'depends': ['20_001_base', '20_002_permissions', 'account', 'product'],
     'data': [
         'security/groups.xml',

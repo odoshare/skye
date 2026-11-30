@@ -110,6 +110,45 @@ for u in self:
         <field name="state">manual</field>
     </record>
 
+    <!-- the tabs «المبيعات والمشتريات» / «الفوترة»: shown only with the permission, from everyone (the admin too).
+         The screen (customers / vendors) comes from the context, otherwise from the partner itself. -->
+    <record id="field_res_partner__x_odo20_tab_sales" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_tab_sales</field>
+        <field name="field_description">Show the Sales &amp; Purchase tab</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+mine = set()
+if ('x_odo20_perm_ids' in u) and ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled:
+    mine = set(u.sudo().x_odo20_perm_ids.mapped('x_code'))
+mode = self.env.context.get('res_partner_search_mode')
+for rec in self:
+    m = mode or ('supplier' if (rec.supplier_rank and not rec.customer_rank) else 'customer')
+    rec['x_odo20_tab_sales'] = ('vend_tab_sales' if m == 'supplier' else 'cust_tab_sales') in mine
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_res_partner__x_odo20_tab_billing" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_tab_billing</field>
+        <field name="field_description">Show the Invoicing tab</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+mine = set()
+if ('x_odo20_perm_ids' in u) and ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled:
+    mine = set(u.sudo().x_odo20_perm_ids.mapped('x_code'))
+mode = self.env.context.get('res_partner_search_mode')
+for rec in self:
+    m = mode or ('supplier' if (rec.supplier_rank and not rec.customer_rank) else 'customer')
+    rec['x_odo20_tab_billing'] = ('vend_tab_billing' if m == 'supplier' else 'cust_tab_billing') in mine
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
     <!-- bank accounts of the customer / vendor: the IBAN beside the account number (Odoo 20 has one number field) -->
     <record id="field_res_partner_bank__x_odo20_iban" model="ir.model.fields">
         <field name="model_id" ref="base.model_res_partner_bank"/>

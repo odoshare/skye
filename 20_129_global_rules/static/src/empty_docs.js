@@ -101,7 +101,8 @@ export function isUntouchedNewRecord(record) {
     for (const f of fields) {
         const v = (record.data || {})[f];
         if (v && typeof v === "object" && "records" in v) {
-            if (v.records.length) {
+            // untouched placeholder lines (e.g. the empty bank row) do not count
+            if (v.records.some((r) => !r.canBeAbandoned)) {
                 return false;
             }
             continue;
