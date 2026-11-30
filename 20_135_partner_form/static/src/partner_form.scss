@@ -414,3 +414,11 @@ html body.o_web_client.o_rtl .o_form_view .o_odo20_partform .o_odo20_banks_list 
         color: #fff !important;
     }
 }
+
+// the picture of a customer / vendor without a photo (partner_avatar.js): a square in the colour of the screen
+img.o_odo20_avatar_ph {
+    background-color: var(--odo20-new, #364FC7) !important;
+    border-radius: 14px !important;
+    border: 0 !important;
+    opacity: 1 !important;
+}
