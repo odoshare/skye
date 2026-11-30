@@ -108,6 +108,10 @@ html body.o_web_client .o_form_view .o_odo20_partform {
     :is(.o_odo20_pgrid, .o_odo20_psec) .o_input:not([name="vat"] .o_input)::placeholder {
         color: transparent;
     }
+    // except in the bank lines: there the hint is the only label inside the box
+    .o_odo20_banks_list .o_input::placeholder {
+        color: #9AA4B2 !important;
+    }
 
     // ---------------------------------------------------------------- top: the name in a box, the company below it
     // (the e-mail / phone lines of the top are empty: their fields are in the grid)
@@ -186,6 +190,39 @@ html body.o_web_client .o_form_view .o_odo20_partform {
         .o_list_record_remove,
         th.o_list_record_remove_header { width: 40px !important; }
     }
+    // every cell of a bank line looks like a box (as the other fields), an empty one with its hint inside
+    .o_odo20_banks_list .o_data_row td.o_data_cell:not(.o_handle_cell):not(.o_list_record_remove) {
+        position: relative;
+        isolation: isolate;
+        padding: 10px 16px !important;
+        vertical-align: middle;
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 4px 6px;
+            background-color: $pf-ground;
+            border: 1px solid $pf-line;
+            border-radius: 9px;
+            box-shadow: $pf-inset;
+            pointer-events: none;
+            z-index: -1;
+        }
+    }
+    // the line being edited: the inputs are already boxes
+    .o_odo20_banks_list .o_data_row.o_selected_row td.o_data_cell::after {
+        display: none;
+    }
+    .o_odo20_banks_list .o_data_row:not(.o_selected_row) {
+        td[name="bank_name"]:empty::before,
+        td[name="account_number"] .o_field_CopyClipboardChar > div > span:empty::before,
+        td[name="x_odo20_iban"] .o_field_CopyClipboardChar > div > span:empty::before {
+            color: #9AA4B2;
+        }
+        td[name="bank_name"]:empty::before { content: "Bank Name"; }
+        td[name="account_number"] .o_field_CopyClipboardChar > div > span:empty::before { content: "Account Number"; }
+        td[name="x_odo20_iban"] .o_field_CopyClipboardChar > div > span:empty::before { content: "IBAN"; }
+    }
+
     // the copy icons (name, account number, IBAN): small, in the colour of the screen, beside the value
     .o_field_CopyClipboardChar {
         align-items: center;
@@ -342,4 +379,11 @@ html body.o_web_client .o_form_view .o_odo20_partform {
             grid-template-columns: minmax(0, 1fr);
         }
     }
+}
+
+// the hints of the empty bank line in Arabic
+html body.o_web_client.o_rtl .o_form_view .o_odo20_partform .o_odo20_banks_list .o_data_row:not(.o_selected_row) {
+    td[name="bank_name"]:empty::before { content: "اسم البنك"; }
+    td[name="account_number"] .o_field_CopyClipboardChar > div > span:empty::before { content: "رقم الحساب"; }
+    td[name="x_odo20_iban"] .o_field_CopyClipboardChar > div > span:empty::before { content: "الآيبان"; }
 }

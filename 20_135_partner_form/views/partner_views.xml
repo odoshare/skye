@@ -189,9 +189,9 @@
                     </control>
                     <field name="sequence" widget="handle"/>
                     <field name="country_id" string="Bank Country" options="{'no_create': True, 'no_open': True}"/>
-                    <field name="bank_name" string="Bank Name"/>
-                    <field name="account_number" string="Account Number" widget="CopyClipboardChar"/>
-                    <field name="x_odo20_iban" string="IBAN" widget="CopyClipboardChar"/>
+                    <field name="bank_name" string="Bank Name" placeholder="Bank Name"/>
+                    <field name="account_number" string="Account Number" widget="CopyClipboardChar" placeholder="Account Number"/>
+                    <field name="x_odo20_iban" string="IBAN" widget="CopyClipboardChar" placeholder="IBAN"/>
                 </list>
             </xpath>
             <xpath expr="//div[@name='odo20_c_street']" position="inside">
