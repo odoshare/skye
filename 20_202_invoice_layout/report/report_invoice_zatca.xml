@@ -523,6 +523,8 @@
                                     <!-- discount on the total (20_153_sales_discount): taken off the total with VAT, the invoice
                                          itself is not changed; net due = total with VAT - discount on the total -->
                                     <t t-set="tdisc" t-value="o.x_odo20_tdisc_amount if 'x_odo20_tdisc_amount' in o else 0"/>
+                                    <!-- return of an invoice with a discount on the total: the part of the discount given back -->
+                                    <t t-set="tdisc" t-value="tdisc or (o.x_odo20_rtdisc_amount if 'x_odo20_rtdisc_amount' in o else 0)"/>
                                     <tr t-if="not tdisc" class="grand" t-attf-style="background: #{color};">
                                         <td class="t-en b">Total (Incl. VAT)</td>
                                         <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="o.amount_total" amount_currency="cur" amount_white="True"/></td>
@@ -557,7 +559,7 @@
                                             <td class="t-ar">الإجمالي بالعملة المحلية</td>
                                         </tr>
                                     </t>
-                                    <tr t-if="o.state == 'posted' and o.payment_state in ('partial', 'in_payment', 'paid') and o.move_type == 'out_invoice' and not (tdisc and o.currency_id.is_zero(o.amount_residual - (o.amount_total - tdisc)))">
+                                    <tr t-if="o.state == 'posted' and o.payment_state in ('partial', 'in_payment', 'paid') and o.move_type in ('out_invoice', 'out_refund') and not (tdisc and o.currency_id.is_zero(o.amount_residual - (o.amount_total - tdisc)))">
                                         <td class="t-en">Amount Due</td>
                                         <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="o.amount_residual" amount_currency="cur" amount_white="False"/></td>
                                         <td class="t-ar">المبلغ المتبقي</td>

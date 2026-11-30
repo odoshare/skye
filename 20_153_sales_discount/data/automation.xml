@@ -123,6 +123,10 @@ for move in records:
     if move.state == 'draft' and move.x_odo20_tdisc_value and not move.x_odo20_tdisc_mode and move.x_odo20_td_allowed:
         move.write({'x_odo20_tdisc_mode': move.x_odo20_td_allowed})
     entry = move.x_odo20_tdisc_move_id
+    # a link copied from another invoice (duplicate made before 20.0.1.1.2): not the entry of this invoice
+    if entry and move.name and move.name not in (entry.ref or ''):
+        entry = env['account.move']
+        move.write({'x_odo20_tdisc_move_id': False})
     if move.state != 'posted':
         if entry:
             entry = entry.sudo()
@@ -172,6 +176,67 @@ for move in records:
         <field name="trigger">on_create_or_write</field>
         <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move__state'), ref('account.field_account_move__invoice_line_ids'), ref('field_account_move__x_odo20_tdisc_value')])]"/>
         <field name="action_server_ids" eval="[(6, 0, [ref('action_account_move_total_discount')])]"/>
+    </record>
+    <!-- returns (sales and purchases): the return reverses the discount on the total of its invoice, in proportion -->
+    <record id="action_account_move_return_discount" model="ir.actions.server">
+        <field name="name">Skye: discount on the total (return)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[# Skye: return of an invoice with a discount on the total
+# The original invoice has a discount entry (sales: debit discount allowed / credit receivable; purchases: debit payable /
+# credit discount received). When the return is posted, an entry reverses the part of that discount returned (total with
+# VAT of the return / of the invoice), with the same accounts and journal, and it is reconciled with the return: the
+# return gives back the net. Reset to draft / cancel: the entry is removed.
+for move in records:
+    if move.move_type not in ('out_refund', 'in_refund'):
+        continue
+    entry = move.x_odo20_rtdisc_move_id
+    if move.state != 'posted':
+        if entry:
+            entry = entry.sudo()
+            entry.line_ids.remove_move_reconcile()
+            if entry.state == 'posted':
+                entry.button_draft()
+            entry.unlink()
+            move.write({'x_odo20_rtdisc_move_id': False})
+        continue
+    amount = move.x_odo20_rtdisc_amount
+    origin_entry = move.reversed_entry_id.x_odo20_tdisc_move_id
+    if entry or not amount or not origin_entry:
+        continue
+    kind = 'asset_receivable' if move.move_type == 'out_refund' else 'liability_payable'
+    opens = move.line_ids.filtered(lambda l: l.account_id.account_type == kind and not l.reconciled)
+    if not opens:
+        continue
+    company = move.company_id
+    date = move.invoice_date or move.date
+    balance = move.currency_id._convert(amount, company.currency_id, company, date)
+    label = 'عكس خصم على الإجمالي / Total Discount Reversal — %s' % move.name
+    partner = move.commercial_partner_id
+    lines = []
+    for oline in origin_entry.line_ids:
+        sign = -1.0 if oline.amount_currency > 0 else 1.0
+        lines.append((0, 0, {'account_id': oline.account_id.id, 'partner_id': partner.id, 'name': label,
+                             'currency_id': move.currency_id.id, 'amount_currency': sign * amount, 'balance': sign * balance}))
+    entry = env['account.move'].sudo().create({
+        'move_type': 'entry',
+        'journal_id': origin_entry.journal_id.id,
+        'date': date,
+        'ref': label,
+        'company_id': company.id,
+        'line_ids': lines,
+    })
+    entry.action_post()
+    pay_account = opens[0].account_id
+    (opens + entry.line_ids.filtered(lambda l: l.account_id == pay_account)).reconcile()
+    move.write({'x_odo20_rtdisc_move_id': entry.id})]]></field>
+    </record>
+    <record id="automation_account_move_return_discount" model="base.automation">
+        <field name="name">Skye: discount on the total (return)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move__state')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_account_move_return_discount')])]"/>
     </record>
     <!-- sale_order: the discount on the total typed in the screen takes the way of the section (percent / amount) -->
     <record id="action_sale_order_tdisc_mode" model="ir.actions.server">

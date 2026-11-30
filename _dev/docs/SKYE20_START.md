@@ -5,7 +5,7 @@
 > 1. `add_repo` owner `odoshare`, repo `skye`, access **push**, then clone it.
 > 2. Read `_dev/docs/SKYE20_START.md` (this file) and the top of `_dev/docs/SKYE20_HANDOFF.md` (sections «فروق أودو 20», «الأسماء الجديدة», «سجل التسليم»).
 > 3. Rebuild the test environment (§4).
-> Last batch = **82** (2026-11-30).
+> Last batch = **83** (2026-11-30).
 
 ## 1. Who / what
 - User: **Wael** (Egyptian developer). **Always reply in Egyptian Arabic.** Product: **Skye (سكاي)**, accounting software on **Odoo 20 Community** (pure, no third-party modules), ported from the Odoo 17 version.
@@ -26,7 +26,7 @@
 - `20_004_update` = the «تحديث سكاي» screen (admins). Buttons: Update the new, Update all, Install all. A new DB: activate Arabic, Update Apps List, install `20_004_update`, then press «تثبيت الكل».
 - Never edit files directly inside the server folder: `git pull --ff-only` would stop.
 - **Naming (done in batch 74):** module `20_<NNN>_<english>` (number also in the display name «NNN · Name», category `Skye/...`). Plan of numbers in `SKYE20_HANDOFF.md` «خطة الترقيم». 25 numbers per section: 1st screen, 2nd permissions, 3rd print layout; reports 500–649; new sections from 650. Internal names stay `x_odo20_*` fields, `o_odo20_*` CSS, `--odo20-*` vars, `odo20_*` JS registry keys.
-- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **82**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
+- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **83**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
 - UI bilingual AR/EN by user language; Latin digits; Saudi riyal symbol U+20C1.
 - xpath: no `@string`; optional targets: hidden-anchor union `(//span[@name='anchor'] | target)[last()]` with the anchor earlier in the document. Labels in `div`, not `span` (translation terms). SCSS: avoid `min()`.
 
@@ -107,7 +107,8 @@ Key ones found while porting: `ir.access` (operation "crud" + domain) replaces i
 - **81:** purchase discount `20_253_purchase_discount` (PO + vendor bill, same as 153; bill total discount entry: debit payable / credit discount received, reconciled), permissions 224–227 / 421–424, gear «الخصم» tab in 250/275, 153 account.move fields per `move_type`, 277 print. Generator `_dev/tools/build_purchase_discount.py`. `build_section.py` synced with batch 75 (`__init__.py`, float fields).
 
 ## 6f. Batch 82
-- **82:** totals row colour = `var(--odo20-new)` (colour of the open tile) in 134/150/250; returns have no total discount (153 computes 0 outside out_invoice/in_invoice) and no discount column on purchase returns. Open question: return of an invoice with a total discount refunds the gross.
+- **82:** totals row colour = `var(--odo20-new)` (colour of the open tile) in 134/150/250; returns have no total discount (153 computes 0 outside out_invoice/in_invoice) and no discount column on purchase returns.
+- **83:** a posted return reverses the returned share of its invoice total discount (153: entry with the accounts / journal of the invoice discount entry, reconciled; sales and purchases); discount-entry links not copied on duplicate.
 
 ## 7. Pending / backlog
 - **Open question to Wael:** backup button module (`20_005_backup`, small Python controller, downloads only the current DB as a zip, admins only, no restore) and/or a daily server backup script for all DBs. He hasn't chosen yet.

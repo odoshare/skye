@@ -444,8 +444,10 @@
                                     </tr>
                                     <!-- discount on the total (20_253_purchase_discount): taken off the total with VAT, the bill
                                          itself is not changed; net due = total with VAT - discount on the total. Not on the
-                                         purchase returns. -->
+                                         purchase returns (there: the part of the bill discount given back). -->
                                     <t t-set="tdisc" t-value="o.x_odo20_tdisc_amount if ('x_odo20_tdisc_amount' in o and o.move_type == 'in_invoice') else 0"/>
+                                    <!-- return of a bill with a discount on the total: the part of the discount given back -->
+                                    <t t-set="tdisc" t-value="tdisc or (o.x_odo20_rtdisc_amount if 'x_odo20_rtdisc_amount' in o else 0)"/>
                                     <tr t-if="not tdisc" class="grand" t-attf-style="background: #{color};">
                                         <td class="t-en b">Total (Incl. VAT)</td>
                                         <td class="t-v"><t t-call="20_277_bill_layout.purchase_amount" amount="o.amount_total" amount_currency="cur" amount_white="True"/></td>
@@ -480,7 +482,7 @@
                                             <td class="t-ar">الإجمالي بالعملة المحلية</td>
                                         </tr>
                                     </t>
-                                    <tr t-if="o.state == 'posted' and o.payment_state in ('partial', 'in_payment', 'paid') and o.move_type == 'in_invoice' and not (tdisc and o.currency_id.is_zero(o.amount_residual - (o.amount_total - tdisc)))">
+                                    <tr t-if="o.state == 'posted' and o.payment_state in ('partial', 'in_payment', 'paid') and o.move_type in ('in_invoice', 'in_refund') and not (tdisc and o.currency_id.is_zero(o.amount_residual - (o.amount_total - tdisc)))">
                                         <td class="t-en">Amount Due</td>
                                         <td class="t-v"><t t-call="20_277_bill_layout.purchase_amount" amount="o.amount_residual" amount_currency="cur" amount_white="False"/></td>
                                         <td class="t-ar">المبلغ المتبقي</td>

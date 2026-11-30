@@ -6,7 +6,7 @@ import os, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MOD = '20_253_purchase_discount'
 D = os.path.join(ROOT, MOD)
-VERSION = '20.0.1.0.0'
+VERSION = '20.0.1.0.1'
 ICON = os.path.join(ROOT, '20_050_theme/static/description/icon.png')
 
 MANIFEST = '''# -*- coding: utf-8 -*-
@@ -191,6 +191,10 @@ for move in records:
     if move.state == 'draft' and move.x_odo20_tdisc_value and not move.x_odo20_tdisc_mode and move.x_odo20_td_allowed:
         move.write({'x_odo20_tdisc_mode': move.x_odo20_td_allowed})
     entry = move.x_odo20_tdisc_move_id
+    # a link copied from another bill (duplicate made before 20_153 20.0.1.1.2): not the entry of this bill
+    if entry and move.name and move.name not in (entry.ref or ''):
+        entry = env['account.move']
+        move.write({'x_odo20_tdisc_move_id': False})
     if move.state != 'posted':
         if entry:
             entry = entry.sudo()

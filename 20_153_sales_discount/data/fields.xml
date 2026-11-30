@@ -449,6 +449,7 @@
         <field name="ttype">many2one</field>
         <field name="relation">account.move</field>
         <field name="on_delete">set null</field>
+        <field name="copied" eval="False"/>
         <field name="store" eval="True"/>
         <field name="state">manual</field>
     </record>
@@ -458,6 +459,7 @@
         <field name="name">x_odo20_tdisc_adopted</field>
         <field name="field_description">Total Discount Taken Over</field>
         <field name="ttype">boolean</field>
+        <field name="copied" eval="False"/>
         <field name="store" eval="True"/>
         <field name="state">manual</field>
     </record>
@@ -605,6 +607,60 @@ for doc in self:
     line['x_odo20_ld_cfg'] = line.move_id.x_odo20_ld_allowed or '']]></field>
         <field name="readonly" eval="True"/>
         <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <!-- returns: the part of the discount on the total of the original invoice that the return reverses (in proportion
+         to its total with VAT), and the entry that reverses it (not copied) -->
+    <record id="field_account_move__x_odo20_rtdisc_amount" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_rtdisc_amount</field>
+        <field name="field_description">Discount of the original invoice (return)</field>
+        <field name="ttype">float</field>
+        <field name="depends">move_type,reversed_entry_id,amount_total,currency_id</field>
+        <field name="compute"><![CDATA[for doc in self:
+    amount = 0.0
+    origin = doc.reversed_entry_id
+    if doc.move_type in ('out_refund', 'in_refund') and origin and origin.move_type in ('out_invoice', 'in_invoice'):
+        entry = origin.x_odo20_tdisc_move_id
+        base = origin.x_odo20_tdisc_amount if entry else 0.0
+        if base and origin.amount_total:
+            amount = base * min(1.0, (doc.amount_total or 0.0) / origin.amount_total)
+            amount = doc.currency_id.round(amount) if doc.currency_id else amount
+    doc['x_odo20_rtdisc_amount'] = amount]]></field>
+        <field name="readonly" eval="True"/>
+        <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_rtnet" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_rtnet</field>
+        <field name="field_description">Net of the return</field>
+        <field name="ttype">float</field>
+        <field name="depends">move_type,reversed_entry_id,amount_total,currency_id</field>
+        <field name="compute"><![CDATA[# computed again here (a manual field cannot depend on another manual computed field on the server addons path)
+for doc in self:
+    amount = 0.0
+    origin = doc.reversed_entry_id
+    if doc.move_type in ('out_refund', 'in_refund') and origin and origin.move_type in ('out_invoice', 'in_invoice'):
+        entry = origin.x_odo20_tdisc_move_id
+        base = origin.x_odo20_tdisc_amount if entry else 0.0
+        if base and origin.amount_total:
+            amount = base * min(1.0, (doc.amount_total or 0.0) / origin.amount_total)
+            amount = doc.currency_id.round(amount) if doc.currency_id else amount
+    doc['x_odo20_rtnet'] = (doc.amount_total or 0.0) - amount]]></field>
+        <field name="readonly" eval="True"/>
+        <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_rtdisc_move_id" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_rtdisc_move_id</field>
+        <field name="field_description">Reverse Discount Entry</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.move</field>
+        <field name="on_delete">set null</field>
+        <field name="copied" eval="False"/>
+        <field name="store" eval="True"/>
         <field name="state">manual</field>
     </record>
 </odoo>

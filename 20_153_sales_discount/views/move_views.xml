@@ -48,12 +48,12 @@
                 <td class="o_odo20_tt_en">Line Discounts</td>
             </xpath>
             <xpath expr="//table[hasclass('o_odo20_tt_table')]//tr[hasclass('o_odo20_tt_total')]" position="replace">
-                        <tr class="o_odo20_tt_total" invisible="(move_type in ('out_invoice', 'in_invoice') and x_odo20_td_allowed) or x_odo20_tdisc_amount">
+                        <tr class="o_odo20_tt_total" invisible="(move_type in ('out_invoice', 'in_invoice') and x_odo20_td_allowed) or x_odo20_tdisc_amount or x_odo20_rtdisc_amount">
                             <td class="o_odo20_tt_ar">الإجمالي مع الضريبة</td>
                             <td class="o_odo20_tt_v"><field name="x_odo20_gross" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
                             <td class="o_odo20_tt_en">Total (Incl. VAT)</td>
                         </tr>
-                        <tr invisible="not ((move_type in ('out_invoice', 'in_invoice') and x_odo20_td_allowed) or x_odo20_tdisc_amount)">
+                        <tr invisible="not ((move_type in ('out_invoice', 'in_invoice') and x_odo20_td_allowed) or x_odo20_tdisc_amount or x_odo20_rtdisc_amount)">
                             <td class="o_odo20_tt_ar">الإجمالي مع الضريبة</td>
                             <td class="o_odo20_tt_v"><field name="x_odo20_gross" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
                             <td class="o_odo20_tt_en">Total (Incl. VAT)</td>
@@ -76,19 +76,39 @@
                             <td class="o_odo20_tt_v"><field name="x_odo20_net" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
                             <td class="o_odo20_tt_en">Net Due</td>
                         </tr>
+                        <!-- returns: the part of the discount of the original invoice given back, and the net -->
+                        <tr class="o_odo20_tt_tdisc" invisible="not x_odo20_rtdisc_amount">
+                            <td class="o_odo20_tt_ar">خصم الفاتورة الأصلية</td>
+                            <td class="o_odo20_tt_v">
+                                <div class="o_odo20_tdisc_in">
+                                    <span class="o_odo20_tdisc_amt">−<field name="x_odo20_rtdisc_amount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></span>
+                                </div>
+                            </td>
+                            <td class="o_odo20_tt_en">Invoice Discount</td>
+                        </tr>
+                        <tr class="o_odo20_tt_total" invisible="not x_odo20_rtdisc_amount">
+                            <td class="o_odo20_tt_ar">الصافي</td>
+                            <td class="o_odo20_tt_v"><field name="x_odo20_rtnet" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
+                            <td class="o_odo20_tt_en">Net</td>
+                        </tr>
             </xpath>
 
             <!-- "Amount Due" under the totals: before posting, the discount entry is not made yet, so the net due of a
                  sales invoice with a discount on the total is shown in its place (after posting, Odoo's amount due is
                  already the net) -->
             <xpath expr="//div[label[@for='amount_residual']]" position="attributes">
-                <attribute name="invisible">move_type in ('out_invoice', 'in_invoice') and state == 'draft' and x_odo20_tdisc_amount</attribute>
+                <attribute name="invisible">state == 'draft' and ((move_type in ('out_invoice', 'in_invoice') and x_odo20_tdisc_amount) or x_odo20_rtdisc_amount)</attribute>
             </xpath>
             <xpath expr="//div[label[@for='amount_residual']]" position="after">
                 <div class="d-flex justify-content-end gap-3" colspan="2"
                      invisible="not (move_type in ('out_invoice', 'in_invoice') and state == 'draft' and x_odo20_tdisc_amount)">
                     <label for="x_odo20_net" string="Amount Due"/>
                     <field name="x_odo20_net" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1" class="oe_subtotal_footer_separator w-auto"/>
+                </div>
+                <div class="d-flex justify-content-end gap-3" colspan="2"
+                     invisible="not (state == 'draft' and x_odo20_rtdisc_amount)">
+                    <label for="x_odo20_rtnet" string="Amount Due"/>
+                    <field name="x_odo20_rtnet" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1" class="oe_subtotal_footer_separator w-auto"/>
                 </div>
             </xpath>
         </field>
