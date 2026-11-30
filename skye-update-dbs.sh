@@ -13,7 +13,8 @@ log() { echo "$(date '+%F %T') $*" | tee -a "$LOG"; }
 read -r -d '' FINDDB <<'PY'
 import os, configparser, psycopg2
 rc = os.environ.get('ODOO_RC', '/etc/odoo/odoo.conf')
-cp = configparser.ConfigParser()
+# no interpolation: a password may contain "%"
+cp = configparser.RawConfigParser()
 cp.read(rc)
 o = dict(cp['options']) if cp.has_section('options') else {}
 def val(env, key):
@@ -21,7 +22,9 @@ def val(env, key):
     return None if v in (None, '', 'False', 'false') else v
 args = {'host': val('HOST', 'db_host'), 'port': val('PORT', 'db_port'), 'user': val('USER', 'db_user'),
         'password': val('PASSWORD', 'db_password')}
-print('ARGS ' + ' '.join('--db_%s=%s' % (k, v) for k, v in args.items() if v) + ' -c ' + rc)
+# odoo shell reads the config file itself (-c); only the values given by the environment are passed on
+env_args = {'host': 'HOST', 'port': 'PORT', 'user': 'USER', 'password': 'PASSWORD'}
+print('ARGS -c ' + rc + ''.join(' --db_%s=%s' % (k, os.environ[e]) for k, e in env_args.items() if os.environ.get(e)))
 conn = psycopg2.connect(dbname='postgres', **{k: v for k, v in args.items() if v})
 cur = conn.cursor()
 cur.execute("select datname from pg_database where not datistemplate and datname not in ('postgres') order by 1")
