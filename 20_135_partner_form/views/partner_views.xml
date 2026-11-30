@@ -91,6 +91,13 @@
             <xpath expr="//div[@name='odo20_c_name']" position="inside">
                 <xpath expr="//sheet//h1/field[@name='name']" position="move"/>
             </xpath>
+            <!-- a copy icon inside the name box. The name itself gets partner_autocomplete's widget from the server
+                 (_get_view sets it on every "name" field), so the icon copies complete_name (the same text, kept in
+                 step by Odoo's onchange) -->
+            <xpath expr="//div[@name='odo20_c_name']/field[@name='name']" position="after">
+                <field name="complete_name" widget="CopyClipboardButton" options="{'btn_class': 'link'}"
+                       class="o_odo20_copy_name" invisible="not name"/>
+            </xpath>
             <xpath expr="//div[@name='odo20_c_vat']" position="inside">
                 <xpath expr="//div[@name='identifiers']//field[@name='vat']" position="move"/>
             </xpath>
@@ -183,8 +190,8 @@
                     <field name="sequence" widget="handle"/>
                     <field name="country_id" string="Bank Country" options="{'no_create': True, 'no_open': True}"/>
                     <field name="bank_name" string="Bank Name"/>
-                    <field name="account_number" string="Account Number"/>
-                    <field name="x_odo20_iban" string="IBAN"/>
+                    <field name="account_number" string="Account Number" widget="CopyClipboardChar"/>
+                    <field name="x_odo20_iban" string="IBAN" widget="CopyClipboardChar"/>
                 </list>
             </xpath>
             <xpath expr="//div[@name='odo20_c_street']" position="inside">

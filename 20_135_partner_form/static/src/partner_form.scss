@@ -172,6 +172,34 @@ html body.o_web_client .o_form_view .o_odo20_partform {
         grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 0.5fr);
     }
 
+    // bank accounts (Wael 2026-11-30): country half as wide as before, bank name as it was, account number 20% narrower,
+    // IBAN 20% wider (before: 671 / 279 / 326 / 241 px; the same ratios spread over the whole width)
+    .o_odo20_banks_list {
+        table {
+            table-layout: fixed;
+        }
+        th[data-name="sequence"] { width: 40px !important; }
+        th[data-name="country_id"] { width: 28.8% !important; }
+        th[data-name="bank_name"] { width: 24% !important; }
+        th[data-name="account_number"] { width: 22.4% !important; }
+        th[data-name="x_odo20_iban"] { width: 24.8% !important; }
+        .o_list_record_remove,
+        th.o_list_record_remove_header { width: 40px !important; }
+    }
+    // the copy icons (name, account number, IBAN): small, in the colour of the screen, beside the value
+    .o_field_CopyClipboardChar {
+        align-items: center;
+        .o_clipboard_button {
+            flex: 0 0 auto;
+            padding: 0 4px;
+            color: #{$pf-c};
+            opacity: 0.75;
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+
     // part 1 next to the picture: individual / company, name (wider), VAT number, commercial registration
     .o_odo20_psec_main {
         flex: 1 1 auto;
@@ -180,6 +208,32 @@ html body.o_web_client .o_form_view .o_odo20_partform {
         .o_odo20_psec_grid {
             // VAT number and commercial registration 35% narrower, the name wider by the same width
             grid-template-columns: minmax(170px, 0.8fr) minmax(0, 2.3fr) minmax(0, 0.65fr) minmax(0, 0.65fr);
+        }
+    }
+    // the copy icon inside the name box, at its far end
+    .o_odo20_pcell_name {
+        position: relative;
+        .o_odo20_copy_name {
+            position: absolute;
+            right: 6px; // rtlcss flips it: the far (left) end in Arabic
+            left: auto;
+            bottom: 1px;
+            width: max-content !important;
+            z-index: 1;
+            .o_clipboard_button {
+                padding: 2px 4px;
+                color: #{$pf-c};
+                opacity: 0.75;
+                > span:not(.oi) {
+                    display: none;
+                }
+                &:hover {
+                    opacity: 1;
+                }
+            }
+        }
+        .o_field_widget[name="name"] input {
+            padding-right: 34px;
         }
     }
     .o_odo20_pcell_name .o_field_widget[name="name"] {
