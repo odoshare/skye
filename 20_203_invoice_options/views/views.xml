@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- the two settings forms (tabs of the settings page of the sales invoices) -->
+    <record id="view_si_opt_fields" model="ir.ui.view">
+        <field name="name">x_odo20_si_opt.fields</field>
+        <field name="model">x_odo20_si_opt</field>
+        <field name="arch" type="xml">
+            <form string="Shown boxes" create="0" delete="0" class="o_odo20_si_opt">
+                <sheet>
+                    <div class="o_odo20_so_box">
+                        <div class="o_odo20_so_title">الحقول الظاهرة في فاتورة المبيعات <span>Boxes shown on the sales invoice</span></div>
+                        <div class="o_odo20_so_row"><field name="x_show_due" widget="boolean_toggle"/><label for="x_show_due" string="تاريخ الاستحقاق"/></div>
+                        <div class="o_odo20_so_row"><field name="x_show_user" widget="boolean_toggle"/><label for="x_show_user" string="مندوب المبيعات"/></div>
+                        <div class="o_odo20_so_row"><field name="x_show_ref" widget="boolean_toggle"/><label for="x_show_ref" string="المرجع / رقم أمر الشراء"/></div>
+                        <div class="o_odo20_so_hint">الحقل المخفي لا يظهر في فاتورة المبيعات لأي مستخدم، وتبقى قيمته محفوظة.</div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_si_opt_defaults" model="ir.ui.view">
+        <field name="name">x_odo20_si_opt.defaults</field>
+        <field name="model">x_odo20_si_opt</field>
+        <field name="arch" type="xml">
+            <form string="Default values" create="0" delete="0" class="o_odo20_si_opt">
+                <sheet>
+                    <div class="o_odo20_so_box">
+                        <div class="o_odo20_so_title">القيم الافتراضية <span>Default values</span></div>
+                        <div class="o_odo20_so_grid">
+                            <label for="x_term_id" string="شروط الدفع"/>
+                            <field name="x_term_id" options="{'no_create': True, 'no_open': True}" placeholder="شروط الدفع الخاصة بالعميل"/>
+                            <div class="o_odo20_so_lock"><field name="x_term_lock" widget="boolean_toggle"/><label for="x_term_lock" string="لا يمكن تغييرها"/></div>
+                            <label for="x_user_id" string="مندوب المبيعات"/>
+                            <field name="x_user_id" options="{'no_create': True, 'no_open': True}" domain="[('share', '=', False)]" placeholder="المستخدم الذي ينشئ الفاتورة"/>
+                            <div class="o_odo20_so_lock"><field name="x_user_lock" widget="boolean_toggle"/><label for="x_user_lock" string="لا يمكن تغييره"/></div>
+                        </div>
+                    </div>
+                    <div class="o_odo20_so_box">
+                        <div class="o_odo20_so_title">بنود الفاتورة <span>Invoice lines</span></div>
+                        <div class="o_odo20_so_row"><field name="x_tax_lock" widget="boolean_toggle"/><label for="x_tax_lock" string="لا يمكن تغيير الضرائب (تبقى ضرائب المنتج)"/></div>
+                        <div class="o_odo20_so_row"><field name="x_price_lock" widget="boolean_toggle"/><label for="x_price_lock" string="لا يمكن تغيير السعر (يبقى سعر المنتج)"/></div>
+                    </div>
+                    <div class="o_odo20_so_hint">
+                        شروط الدفع الافتراضية تُطبَّق عند اختيار عميل ليس له شروط دفع خاصة، وتُطبَّق على كل العملاء عند قفلها.
+                        والمستخدم يغيّر أي قيمة فقط إذا كانت غير مقفلة هنا وكان يملك صلاحيتها في قسم الصلاحيات
+                        (329 شروط الدفع، 330 مندوب المبيعات، 316 الضرائب، 314 السعر).
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_si_opt_fields" model="ir.actions.act_window">
+        <field name="name">الحقول الظاهرة — فواتير المبيعات</field>
+        <field name="res_model">x_odo20_si_opt</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="si_opt"/>
+        <field name="view_id" ref="view_si_opt_fields"/>
+    </record>
+    <record id="action_si_opt_defaults" model="ir.actions.act_window">
+        <field name="name">القيم الافتراضية — فواتير المبيعات</field>
+        <field name="res_model">x_odo20_si_opt</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="si_opt"/>
+        <field name="view_id" ref="view_si_opt_defaults"/>
+    </record>
+
+    <!-- the sales invoice: hidden boxes, locked payment terms / salesperson / price / taxes -->
+    <record id="view_move_form_si_options" model="ir.ui.view">
+        <field name="name">account.move.form.20_203_invoice_options</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="20_134_invoice_form.view_move_form_invoice_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='odo20_ig_partner']" position="before">
+                <field name="x_odo20_si_hide_due" invisible="1"/>
+                <field name="x_odo20_si_hide_user" invisible="1"/>
+                <field name="x_odo20_si_hide_ref" invisible="1"/>
+                <field name="x_odo20_si_term_ro" invisible="1"/>
+                <field name="x_odo20_si_user_ro" invisible="1"/>
+                <field name="x_odo20_si_price_lock" invisible="1"/>
+                <field name="x_odo20_si_tax_lock" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_ig_due']" position="attributes">
+                <attribute name="invisible" add="x_odo20_si_hide_due" separator=" or "/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_ig_user']" position="attributes">
+                <attribute name="invisible" add="x_odo20_si_hide_user" separator=" or "/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_ig_ref']" position="attributes">
+                <attribute name="invisible" add="x_odo20_si_hide_ref" separator=" or "/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_ig_terms']//field[@name='invoice_payment_term_id']" position="attributes">
+                <attribute name="readonly" add="x_odo20_si_term_ro" separator=" or "/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_ig_user']//field[@name='invoice_user_id']" position="attributes">
+                <attribute name="readonly" add="x_odo20_si_user_ro" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='price_unit']" position="attributes">
+                <attribute name="readonly" add="parent.x_odo20_si_price_lock" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='tax_ids']" position="attributes">
+                <attribute name="readonly" add="parent.x_odo20_si_tax_lock" separator=" or "/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

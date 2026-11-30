@@ -61,8 +61,8 @@
 37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.1.2)
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)
 39. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.0.2)
-40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.3)
-41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.8.0)
+40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.4)
+41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.9.0)
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.3)
 43. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.6)
 44. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.3)
@@ -98,3 +98,4 @@
 - `20_327_statement_layout` (كشف الحساب) متحطوط في الجزء 2 عشان `20_135_partner_form` محتاجه، فلازم يترفع قبله.
 - `odo20_voucher_layout` القديم مش موجود، لأن `20_377_voucher_layout` بيغني عنه.
 - الأسامي الجديدة لقاعدة جديدة بس. ماترفعهاش على قاعدة فيها موديولات `odo20_*`.
+69. `20_203_invoice_options` — 203 · Sales Invoice Options (20.0.1.0.0) — after 134 and 201

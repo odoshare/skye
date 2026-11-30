@@ -85,4 +85,10 @@
     <record id="g_si_currency" model="res.groups">
         <field name="name">328 - Sales Invoices: Use several currencies on sales invoices and returns (without it: the currency stays the company currency)</field>
     </record>
+    <record id="g_si_terms" model="res.groups">
+        <field name="name">329 - Sales Invoices: Change the payment terms on the sales invoice</field>
+    </record>
+    <record id="g_si_user" model="res.groups">
+        <field name="name">330 - Sales Invoices: Change the salesperson on the sales invoice</field>
+    </record>
 </odoo>

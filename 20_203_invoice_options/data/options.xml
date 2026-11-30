@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Options of the sales invoice (one record), edited in the settings page of the section (gear of the list >
+         tabs «الحقول الظاهرة» / «القيم الافتراضية»):
+         - shown boxes: due date, salesperson, reference / PO number;
+         - default payment terms / salesperson, each one with «لا يمكن تغييره»;
+         - taxes / price of the lines: «لا يمكن تغييرها».
+         A user changes something only with his permission (329 terms, 330 salesperson, 316 taxes, 314 price) AND when
+         it is not locked here. -->
+    <record id="model_x_odo20_si_opt" model="ir.model">
+        <field name="name">Skye Sales Invoice Options</field>
+        <field name="model">x_odo20_si_opt</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_si_opt__x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_si_opt"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Name</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_si_opt__x_show_due" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_si_opt"/>
+        <field name="name">x_show_due</field>
+        <field name="field_description">Show the due date</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_si_opt__x_show_user" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_si_opt"/>
+        <field name="name">x_show_user</field>
+        <field name="field_description">Show the salesperson</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_si_opt__x_show_ref" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_si_opt"/>
+        <field name="name">x_show_ref</field>
+        <field name="field_description">Show the reference / PO number</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_si_opt__x_term_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_si_opt"/>
+        <field name="name">x_term_id</field>
+        <field name="field_description">Default payment terms</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.payment.term</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_si_opt__x_term_lock" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_si_opt"/>
+        <field name="name">x_term_lock</field>
+        <field name="field_description">Payment terms cannot be changed</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_si_opt__x_user_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_si_opt"/>
+        <field name="name">x_user_id</field>
+        <field name="field_description">Default salesperson</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.users</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_si_opt__x_user_lock" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_si_opt"/>
+        <field name="name">x_user_lock</field>
+        <field name="field_description">Salesperson cannot be changed</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_si_opt__x_tax_lock" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_si_opt"/>
+        <field name="name">x_tax_lock</field>
+        <field name="field_description">Taxes cannot be changed</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_si_opt__x_price_lock" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_si_opt"/>
+        <field name="name">x_price_lock</field>
+        <field name="field_description">Price cannot be changed</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- read by every user (the invoices), written from the settings page (opened with the gear permission 318) -->
+    <record id="access_x_odo20_si_opt_user" model="ir.access">
+        <field name="name">x_odo20_si_opt user</field>
+        <field name="model_id" ref="model_x_odo20_si_opt"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">ru</field>
+    </record>
+    <!-- the record: everything shown, nothing locked, no default -->
+    <record id="si_opt" model="x_odo20_si_opt" forcecreate="True">
+        <field name="x_name">فواتير المبيعات / Sales Invoices</field>
+        <field name="x_show_due" eval="True"/>
+        <field name="x_show_user" eval="True"/>
+        <field name="x_show_ref" eval="True"/>
+    </record>
+    <function model="ir.model.data" name="write">
+        <value model="ir.model.data" search="[('module', '=', '20_203_invoice_options'), ('name', '=', 'si_opt')]"/>
+        <value eval="{'noupdate': True}"/>
+    </function>
+
+    <!-- what the current user sees / may change on THIS sales invoice -->
+
+    <record id="field_account_move__x_odo20_si_hide_due" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_si_hide_due</field>
+        <field name="field_description">Due date hidden</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+ADMIN = u.has_group('base.group_system')
+cfg = self.env['x_odo20_si_opt'].sudo().search([], limit=1)
+for rec in self:
+    si = rec.move_type == 'out_invoice'
+    rec['x_odo20_si_hide_due'] = bool(si and (not cfg.x_show_due))
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_account_move__x_odo20_si_hide_user" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_si_hide_user</field>
+        <field name="field_description">Salesperson hidden</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+ADMIN = u.has_group('base.group_system')
+cfg = self.env['x_odo20_si_opt'].sudo().search([], limit=1)
+for rec in self:
+    si = rec.move_type == 'out_invoice'
+    rec['x_odo20_si_hide_user'] = bool(si and (not cfg.x_show_user))
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_account_move__x_odo20_si_hide_ref" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_si_hide_ref</field>
+        <field name="field_description">Reference hidden</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+ADMIN = u.has_group('base.group_system')
+cfg = self.env['x_odo20_si_opt'].sudo().search([], limit=1)
+for rec in self:
+    si = rec.move_type == 'out_invoice'
+    rec['x_odo20_si_hide_ref'] = bool(si and (not cfg.x_show_ref))
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_account_move__x_odo20_si_term_ro" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_si_term_ro</field>
+        <field name="field_description">Payment terms locked</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+ADMIN = u.has_group('base.group_system')
+cfg = self.env['x_odo20_si_opt'].sudo().search([], limit=1)
+for rec in self:
+    si = rec.move_type == 'out_invoice'
+    rec['x_odo20_si_term_ro'] = bool(si and (cfg.x_term_lock or not (ADMIN or u.has_group('20_201_invoice_permissions.g_si_terms'))))
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_account_move__x_odo20_si_user_ro" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_si_user_ro</field>
+        <field name="field_description">Salesperson locked</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+ADMIN = u.has_group('base.group_system')
+cfg = self.env['x_odo20_si_opt'].sudo().search([], limit=1)
+for rec in self:
+    si = rec.move_type == 'out_invoice'
+    rec['x_odo20_si_user_ro'] = bool(si and (cfg.x_user_lock or not (ADMIN or u.has_group('20_201_invoice_permissions.g_si_user'))))
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_account_move__x_odo20_si_price_lock" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_si_price_lock</field>
+        <field name="field_description">Price locked</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+ADMIN = u.has_group('base.group_system')
+cfg = self.env['x_odo20_si_opt'].sudo().search([], limit=1)
+for rec in self:
+    si = rec.move_type == 'out_invoice'
+    rec['x_odo20_si_price_lock'] = bool(si and (cfg.x_price_lock))
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_account_move__x_odo20_si_tax_lock" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_si_tax_lock</field>
+        <field name="field_description">Taxes locked</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+ADMIN = u.has_group('base.group_system')
+cfg = self.env['x_odo20_si_opt'].sudo().search([], limit=1)
+for rec in self:
+    si = rec.move_type == 'out_invoice'
+    rec['x_odo20_si_tax_lock'] = bool(si and (cfg.x_tax_lock))
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+
+    <!-- a customer chosen on a sales invoice: the default payment terms (when the customer has none of his own, or
+         always when locked) and the default salesperson -->
+    <record id="action_si_defaults_onchange" model="ir.actions.server">
+        <field name="name">Sales invoice options: defaults</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+cfg = env['x_odo20_si_opt'].sudo().search([], limit=1)
+if record.move_type == 'out_invoice' and record.state == 'draft' and cfg:
+    if cfg.x_term_id and (cfg.x_term_lock or not record.partner_id.property_payment_term_id):
+        record['invoice_payment_term_id'] = cfg.x_term_id
+    if cfg.x_user_id:
+        record['invoice_user_id'] = cfg.x_user_id
+]]></field>
+    </record>
+    <record id="automation_si_defaults_onchange" model="base.automation">
+        <field name="name">Sales invoice options: defaults (on the customer)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_change</field>
+        <field name="on_change_field_ids" eval="[(6, 0, [ref('account.field_account_move__partner_id')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_si_defaults_onchange')])]"/>
+    </record>
+    <!-- on save: a locked payment terms / salesperson with a default is that default, whatever the way in -->
+    <record id="action_si_defaults_enforce" model="ir.actions.server">
+        <field name="name">Sales invoice options: locked values</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+cfg = env['x_odo20_si_opt'].sudo().search([], limit=1)
+for rec in records:
+    if rec.move_type != 'out_invoice' or rec.state != 'draft' or not cfg:
+        continue
+    vals = {}
+    if cfg.x_term_lock and cfg.x_term_id and rec.invoice_payment_term_id != cfg.x_term_id:
+        vals['invoice_payment_term_id'] = cfg.x_term_id.id
+    if cfg.x_user_lock and cfg.x_user_id and rec.invoice_user_id != cfg.x_user_id:
+        vals['invoice_user_id'] = cfg.x_user_id.id
+    if vals:
+        rec.write(vals)
+]]></field>
+    </record>
+    <record id="automation_si_defaults_enforce" model="base.automation">
+        <field name="name">Sales invoice options: locked values (on save)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move__invoice_payment_term_id'), ref('account.field_account_move__invoice_user_id'), ref('account.field_account_move__partner_id')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_si_defaults_enforce')])]"/>
+    </record>
+    <!-- locked price / taxes: the lines of a sales invoice keep what Odoo gives them (product price, product taxes) -->
+    <record id="action_si_lines_lock" model="ir.actions.server">
+        <field name="name">Sales invoice options: locked price / taxes</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+cfg = env['x_odo20_si_opt'].sudo().search([], limit=1)
+if cfg and (cfg.x_price_lock or cfg.x_tax_lock):
+    AR = (env.user.lang or '').startswith('ar')
+    for line in records:
+        move = line.move_id
+        if move.move_type != 'out_invoice' or line.display_type != 'product' or not line.product_id or line.sale_line_ids:
+            continue
+        ref = env['account.move.line'].new({
+            'move_id': move.id, 'display_type': 'product', 'product_id': line.product_id.id,
+            'quantity': line.quantity, 'product_uom_id': line.product_uom_id.id, 'company_id': move.company_id.id,
+        })
+        name = line.product_id.display_name
+        if cfg.x_price_lock and move.currency_id.compare_amounts(line.price_unit, ref.price_unit) != 0:
+            raise UserError(('لا يمكن تغيير السعر في فواتير المبيعات (مقفل في إعدادات فواتير المبيعات): %s' if AR else 'The price cannot be changed on sales invoices (locked in the sales invoice settings): %s') % name)
+        if cfg.x_tax_lock and set(line.tax_ids.ids) != set(ref.tax_ids.ids):
+            raise UserError(('لا يمكن تغيير الضرائب في فواتير المبيعات (مقفلة في إعدادات فواتير المبيعات): %s' if AR else 'The taxes cannot be changed on sales invoices (locked in the sales invoice settings): %s') % name)
+]]></field>
+    </record>
+    <record id="automation_si_lines_lock" model="base.automation">
+        <field name="name">Sales invoice options: locked price / taxes</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move_line__price_unit'), ref('account.field_account_move_line__tax_ids'), ref('account.field_account_move_line__product_id')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_si_lines_lock')])]"/>
+    </record>
+</odoo>
