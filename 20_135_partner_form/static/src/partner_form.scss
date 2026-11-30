@@ -164,6 +164,11 @@ html body.o_web_client .o_form_view .o_odo20_partform {
     .o_odo20_psec_grid3 {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+    // address: the ZIP (4th column) half as wide; contact: the tags (4th column) half as wide
+    .o_odo20_psec_addr,
+    .o_odo20_psec_grid4 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.5fr);
+    }
 
     // part 1 next to the picture: individual / company, name (wider), VAT number, commercial registration
     .o_odo20_psec_main {

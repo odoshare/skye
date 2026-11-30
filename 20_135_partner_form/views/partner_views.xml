@@ -64,7 +64,7 @@
             <!-- Three parts (Wael 2026-11-30), the fields moved from Odoo's form (position="move"):
                  1 main details, next to the picture: individual / company (ZATCA), name, VAT number, commercial
                    registration (the last two for a company only, one of them required)
-                 2 address: street, district, ZIP, city | state, country
+                 2 address: street, district, city, ZIP | state, country
                  3 contact and sales: phone, e-mail, website, tags, salesperson, payment terms, payment method (those of
                    the customer on the customers screen, of the vendor on the vendors screen, both elsewhere)
                  Odoo's top group (name, parent company, e-mail, phone) and its group (address, identifiers, job position,
@@ -105,12 +105,12 @@
             <xpath expr="//sheet/group[1]" position="before">
                 <div class="o_odo20_psec" name="odo20_sec_addr">
                     <div class="o_odo20_psec_title">Address</div>
-                    <!-- row 1: street, district, ZIP, city; row 2: state and country (same width, from the right) -->
+                    <!-- row 1: street, district, city, ZIP (half width); row 2: state and country (same width, from the right) -->
                     <div class="o_odo20_psec_grid o_odo20_psec_addr">
                         <div class="o_odo20_pcell" name="odo20_c_street"><label for="street" string="Street"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_street2"><label for="street2" string="District"/></div>
-                        <div class="o_odo20_pcell" name="odo20_c_zip"><label for="zip" string="ZIP"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_city"><label for="city" string="City"/></div>
+                        <div class="o_odo20_pcell" name="odo20_c_zip"><label for="zip" string="ZIP"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_state"><label for="state_id" string="State"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_country"><label for="country_id" string="Country"/></div>
                     </div>
