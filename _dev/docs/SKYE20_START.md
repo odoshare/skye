@@ -5,7 +5,7 @@
 > 1. `add_repo` owner `odoshare`, repo `skye`, access **push**, then clone it.
 > 2. Read `_dev/docs/SKYE20_START.md` (this file) and the top of `_dev/docs/SKYE20_HANDOFF.md` (sections «فروق أودو 20», «الأسماء الجديدة», «سجل التسليم»).
 > 3. Rebuild the test environment (§4).
-> Last batch = **97** (2026-11-30).
+> Last batch = **98** (2026-11-30).
 
 ## 1. Who / what
 - User: **Wael** (Egyptian developer). **Always reply in Egyptian Arabic.** Product: **Skye (سكاي)**, accounting software on **Odoo 20 Community** (pure, no third-party modules), ported from the Odoo 17 version.
@@ -26,7 +26,7 @@
 - `20_004_update` = the «تحديث سكاي» screen (admins). Buttons: Update the new, Update all, Install all. A new DB: activate Arabic, Update Apps List, install `20_004_update`, then press «تثبيت الكل».
 - Never edit files directly inside the server folder: `git pull --ff-only` would stop.
 - **Naming (done in batch 74):** module `20_<NNN>_<english>` (number also in the display name «NNN · Name», category `Skye/...`). Plan of numbers in `SKYE20_HANDOFF.md` «خطة الترقيم». 25 numbers per section: 1st screen, 2nd permissions, 3rd print layout; reports 500–649; new sections from 650. Internal names stay `x_odo20_*` fields, `o_odo20_*` CSS, `--odo20-*` vars, `odo20_*` JS registry keys.
-- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **97**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
+- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **98**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
 - UI bilingual AR/EN by user language; Latin digits; Saudi riyal symbol U+20C1.
 - xpath: no `@string`; optional targets: hidden-anchor union `(//span[@name='anchor'] | target)[last()]` with the anchor earlier in the document. Labels in `div`, not `span` (translation terms). SCSS: avoid `min()`.
 
