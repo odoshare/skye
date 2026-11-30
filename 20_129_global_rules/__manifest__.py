@@ -15,7 +15,7 @@ For every screen of the program (also apps installed later):
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.4.0',
+    'version': '20.0.1.4.1',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

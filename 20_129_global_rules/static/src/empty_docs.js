@@ -11,7 +11,9 @@
  *   Save / Discard / Back (stay on the document).
  * - Closing or reloading the browser: an incomplete new document is dropped; otherwise the browser asks before
  *   leaving (nothing is saved without asking).
- * Other screens keep Odoo's behaviour (saved when leaving).
+ * Every other screen (customer, vendor, product...): a NEW record in which nothing was entered (its values are still
+ * the initial ones, even if a field was clicked or emptied) is dropped when leaving, without any message; once
+ * something is entered, Odoo's behaviour (saved when leaving).
  */
 import { Dialog } from "@web/core/dialog/dialog";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
@@ -86,6 +88,43 @@ export function isCompleteDocument(record) {
     return !!(d.partner_id && hasProduct);
 }
 
+function isEmptyValue(v) {
+    return v === false || v === null || v === undefined || v === "" || (Array.isArray(v) && !v.length);
+}
+/** a new record (any model) in which nothing was entered: its values are still the initial ones */
+export function isUntouchedNewRecord(record) {
+    if (!record || !record.isNew || record.resModel === "res.config.settings") {
+        return false;
+    }
+    const initial = record._values || {};
+    const fields = new Set([...(record._userChangedFields || []), ...Object.keys(record._changes || {})]);
+    for (const f of fields) {
+        const v = (record.data || {})[f];
+        if (v && typeof v === "object" && "records" in v) {
+            if (v.records.length) {
+                return false;
+            }
+            continue;
+        }
+        const i = initial[f];
+        if (isEmptyValue(v) && isEmptyValue(i)) {
+            continue;
+        }
+        let same = v === i;
+        if (!same) {
+            try {
+                same = JSON.stringify(v) === JSON.stringify(i);
+            } catch {
+                same = false;
+            }
+        }
+        if (!same) {
+            return false;
+        }
+    }
+    return true;
+}
+
 /** a new document that is not complete: never saved, dropped when leaving */
 export function isIncompleteNewDocument(record) {
     return !!(record && record.isNew && isDocument(record) && !isCompleteDocument(record));
@@ -131,7 +170,15 @@ export class Odo20LeaveDialog extends ConfirmationDialog {
 patch(FormController.prototype, {
     async beforeLeave(options = {}) {
         const root = this.model && this.model.root;
-        if (options.forceLeave || this.skipSaveOnLeave || !isDocument(root)) {
+        if (options.forceLeave || this.skipSaveOnLeave) {
+            return super.beforeLeave(...arguments);
+        }
+        // any screen: a new record in which nothing was entered is dropped, no message
+        if (isUntouchedNewRecord(root)) {
+            await root.discard();
+            return true;
+        }
+        if (!isDocument(root)) {
             return super.beforeLeave(...arguments);
         }
         // incomplete new document: dropped, nothing asked
@@ -178,6 +225,9 @@ patch(FormController.prototype, {
     },
     beforeUnload(ev) {
         const root = this.model && this.model.root;
+        if (isUntouchedNewRecord(root)) {
+            return;
+        }
         if (!isDocument(root)) {
             return super.beforeUnload(...arguments);
         }

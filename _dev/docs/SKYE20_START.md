@@ -5,7 +5,7 @@
 > 1. `add_repo` owner `odoshare`, repo `skye`, access **push**, then clone it.
 > 2. Read `_dev/docs/SKYE20_START.md` (this file) and the top of `_dev/docs/SKYE20_HANDOFF.md` (sections «فروق أودو 20», «الأسماء الجديدة», «سجل التسليم»).
 > 3. Rebuild the test environment (§4).
-> Last batch = **90** (2026-11-30).
+> Last batch = **91** (2026-11-30).
 
 ## 1. Who / what
 - User: **Wael** (Egyptian developer). **Always reply in Egyptian Arabic.** Product: **Skye (سكاي)**, accounting software on **Odoo 20 Community** (pure, no third-party modules), ported from the Odoo 17 version.
@@ -26,7 +26,7 @@
 - `20_004_update` = the «تحديث سكاي» screen (admins). Buttons: Update the new, Update all, Install all. A new DB: activate Arabic, Update Apps List, install `20_004_update`, then press «تثبيت الكل».
 - Never edit files directly inside the server folder: `git pull --ff-only` would stop.
 - **Naming (done in batch 74):** module `20_<NNN>_<english>` (number also in the display name «NNN · Name», category `Skye/...`). Plan of numbers in `SKYE20_HANDOFF.md` «خطة الترقيم». 25 numbers per section: 1st screen, 2nd permissions, 3rd print layout; reports 500–649; new sections from 650. Internal names stay `x_odo20_*` fields, `o_odo20_*` CSS, `--odo20-*` vars, `odo20_*` JS registry keys.
-- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **90**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
+- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **91**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
 - UI bilingual AR/EN by user language; Latin digits; Saudi riyal symbol U+20C1.
 - xpath: no `@string`; optional targets: hidden-anchor union `(//span[@name='anchor'] | target)[last()]` with the anchor earlier in the document. Labels in `div`, not `span` (translation terms). SCSS: avoid `min()`.
 
@@ -121,7 +121,7 @@ Key ones found while porting: `ir.access` (operation "crud" + domain) replaces i
 ## 7. Key Skye design decisions to keep (from the 17 work)
 - Colours per document: sales invoice green `#2B8A3E`, purchases blue `#1C7ED6`, quotations/orders orange `#E8590C`, sales return red `#C92A2A`, purchase return `#A61E4D`, receipt `#0C8599` (print: green), payment voucher orange/red, transfer purple `#7048E8`, journal entry `#495057`, customer `#364FC7`, vendor `#0B7285`, product `#D6336C`.
 - Fields as inset boxes, labels beside / centered as on each screen; big readable prints for weak eyesight; no amount in words anywhere; voucher number large black on white in the print.
-- Leave a document: not complete (partner + product) → leave without asking, not saved; complete or edited → dialog «مستند غير محفوظ» (حفظ / تجاهل / عودة) (batch 84).
+- Leave a document: not complete (partner + product) → leave without asking, not saved; complete or edited → dialog «مستند غير محفوظ» (حفظ / تجاهل / عودة) (batch 84). Any other screen: a new record with nothing entered → dropped silently (batch 91).
 - Vouchers: «جهة القبض» / «جهة الصرف» = journal, «البـيــــــــان» memo centered, «ترحيل» instead of «تأكيد» (quotation keeps «تأكيد»), no «قيد اليومية» smart button, Print button always visible.
 - Default user avatar: man in a suit picture (in `odo17_backend_theme/static/img/user_default.png`).
 
