@@ -6,12 +6,12 @@
  * - A NEW document that is not complete is never saved and nothing is asked: it is dropped when leaving, and "Save"
  *   (or a button that saves first: print, confirm...) only shows a message.
  *   Complete = invoices, returns, orders: the customer / vendor AND a line with a product; vouchers: the partner AND an
- *   amount; journal entries: a line with an account and an amount.
+ *   amount; journal entries: a line with an account and an amount; customers / vendors (res.partner): the name.
  * - A complete new document, or a saved document with changes: the dialog «مستند غير محفوظ» asks
  *   Save / Discard / Back (stay on the document).
  * - Closing or reloading the browser: an incomplete new document is dropped; otherwise the browser asks before
  *   leaving (nothing is saved without asking).
- * Every other screen (customer, vendor, product...): a NEW record in which nothing was entered (its values are still
+ * Every other screen (product...): a NEW record in which nothing was entered (its values are still
  * the initial ones, even if a field was clicked or emptied) is dropped when leaving, without any message; once
  * something is entered, Odoo's behaviour (saved when leaving).
  */
@@ -33,6 +33,7 @@ const TEXT = {
         notSaved: "المستند مش مكتمل، فمش هيتحفظ. اختار العميل أو المورد، وبند فيه منتج.",
         notSavedPay: "السند مش مكتمل، فمش هيتحفظ. اختار الجهة واكتب المبلغ.",
         notSavedEntry: "القيد مش مكتمل، فمش هيتحفظ. أدخل بند فيه حساب ومبلغ.",
+        notSavedPartner: "مش هيتحفظ من غير الاسم. اكتب الاسم الأول.",
         title: "مستند غير محفوظ",
         body: "فيه تعديلات على المستند لسه ما اتحفظتش. تحب تعمل إيه؟",
         save: "حفظ",
@@ -43,6 +44,7 @@ const TEXT = {
         notSaved: "The document is not complete, so it is not saved. Choose the customer / vendor and a line with a product.",
         notSavedPay: "The voucher is not complete, so it is not saved. Choose the partner and enter the amount.",
         notSavedEntry: "The entry is not complete, so it is not saved. Enter a line with an account and an amount.",
+        notSavedPartner: "It is not saved without the name. Enter the name first.",
         title: "Unsaved document",
         body: "The document has changes that are not saved. What do you want to do?",
         save: "Save",
@@ -54,12 +56,19 @@ const tx = () => TEXT[(user.lang || "").startsWith("ar") ? "ar" : "en"];
 
 /** the record is a document handled here (invoice, order, voucher, journal entry) */
 export function isDocument(record) {
-    return !!(record && record.resModel && (record.resModel === "account.payment" || LINES[record.resModel]));
+    return !!(
+        record &&
+        record.resModel &&
+        (record.resModel === "account.payment" || record.resModel === "res.partner" || LINES[record.resModel])
+    );
 }
 
 function kindOf(record) {
     if (record.resModel === "account.payment") {
         return "payment";
+    }
+    if (record.resModel === "res.partner") {
+        return "partner";
     }
     if (record.resModel === "account.move" && (record.data || {}).move_type === "entry") {
         return "entry";
@@ -73,6 +82,9 @@ export function isCompleteDocument(record) {
     const kind = kindOf(record);
     if (kind === "payment") {
         return !!(d.partner_id && d.amount);
+    }
+    if (kind === "partner") {
+        return !!String(d.name || "").trim();
     }
     const lines = [];
     for (const f of LINES[record.resModel] || []) {
@@ -136,6 +148,9 @@ export const isEmptyNewDocument = isIncompleteNewDocument;
 function notSavedMessage(record) {
     const t = tx();
     const kind = kindOf(record);
+    if (kind === "partner") {
+        return t.notSavedPartner;
+    }
     return kind === "payment" ? t.notSavedPay : kind === "entry" ? t.notSavedEntry : t.notSaved;
 }
 
