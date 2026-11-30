@@ -20,7 +20,7 @@ SPECS = [
     (1111, 'rep_export_xlsx', 'report', 'general', 'تصدير التقارير إلى Excel', 'Export the reports to Excel', 'account.move:read'),
     (1112, 'rep_export_pdf', 'report', 'general', 'تصدير وطباعة التقارير PDF', 'Export and print the reports as PDF', 'account.move:read'),
     (1113, 'rep_margin', 'report', 'custom', 'مشاهدة الهامش وقيمة المخزون (بدونها: أعمدة الهامش وتقرير تقييم المخزون مخفية)', 'See the margin and the stock value (without it: margin columns and the stock valuation report are hidden)', 'account.move:read'),
-    (1114, 'rep_all_users', 'report', 'custom', 'تقارير كل المستخدمين (بدونها: مستنداته فقط، وتختفي التقارير اللي مفيهاش مستخدم)', 'Reports of all users (without it: his own documents only; reports without a user are hidden)', 'account.move:read'),
+    (1114, 'rep_all_users', 'report', 'custom', 'تقارير كل المستخدمين (بدونها: مستنداته فقط، وتختفي التقارير التي لا تتضمن مستخدماً)', 'Reports of all users (without it: his own documents only; reports without a user are hidden)', 'account.move:read'),
     (1115, 'rep_open_docs', 'report', 'custom', 'فتح المستندات والقيود من التقرير (الضغط على رقم أو صف)', 'Open the documents and journal items from a report (click on an amount or a line)', 'account.move:read'),
     (1121, 'rep_r_tax_sales', 'report', 'custom', 'تقرير الضريبة ← فواتير المبيعات', 'VAT report > Sales invoices', 'account.move:read'),
     (1122, 'rep_r_tax_sales_refunds', 'report', 'custom', 'تقرير الضريبة ← مرتجع المبيعات', 'VAT report > Sales returns', 'account.move:read'),

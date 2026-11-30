@@ -358,8 +358,8 @@ SETTINGS = '''<?xml version="1.0" encoding="utf-8"?>
                 <div class="o_odo20_dc_box o_odo20_dc_acc" invisible="x_section != '275'">
                     <div class="o_odo20_dc_title">قيد الخصم على الإجمالي <span>Total discount entry</span></div>
                     <div class="o_odo20_dc_hint">
-                        فاتورة المشتريات نفسها مابتتغيرش. لما تترحّل، بيتعمل قيد خصم ويتسوّى معاها، فالشركة يبقى عليها للمورد الصافي.
-                        لو الخانات فاضية بيتاخد حساب «أرباح الخصم النقدي» بتاع الشركة، وأول دفتر عمليات متنوعة.
+                        لا تتغير فاتورة المشتريات نفسها. عند ترحيلها يُنشأ قيد خصم ويُسوّى معها، فيصبح المستحق للمورد هو الصافي.
+                        إذا تُركت الخانات فارغة، يُستخدم حساب «أرباح الخصم النقدي» الخاص بالشركة، وأول دفتر عمليات متنوعة.
                     </div>
                     <div class="o_odo20_dc_fields">
                         <div><label for="x_account_id" string="حساب الخصم المكتسب"/><field name="x_account_id" domain="[('account_type', 'in', ('income', 'income_other'))]" options="{'no_create': True}"/></div>

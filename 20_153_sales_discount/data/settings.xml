@@ -94,19 +94,19 @@
                         <div class="o_odo20_dc_box">
                             <div class="o_odo20_dc_title">الخصم على البند <span>Discount on the line</span></div>
                             <field name="x_line_mode" widget="radio" required="1"/>
-                            <div class="o_odo20_dc_hint">بيظهر في خانة «الخصم» في كل بند.</div>
+                            <div class="o_odo20_dc_hint">يظهر في خانة «الخصم» في كل بند.</div>
                         </div>
                         <div class="o_odo20_dc_box">
                             <div class="o_odo20_dc_title">الخصم على الإجمالي <span>Discount on the total</span></div>
                             <field name="x_total_mode" widget="radio" required="1"/>
-                            <div class="o_odo20_dc_hint">بيظهر في جدول تجميع المبالغ، وبيتخصم من الإجمالي مع الضريبة.</div>
+                            <div class="o_odo20_dc_hint">يظهر في جدول تجميع المبالغ، ويُخصم من الإجمالي مع الضريبة.</div>
                         </div>
                     </div>
                     <div class="o_odo20_dc_box o_odo20_dc_acc" invisible="x_section != '200'">
                         <div class="o_odo20_dc_title">قيد الخصم على الإجمالي <span>Total discount entry</span></div>
                         <div class="o_odo20_dc_hint">
-                            الفاتورة نفسها مابتتغيرش. لما تترحّل، بيتعمل قيد خصم ويتسوّى معاها، فالعميل يبقى عليه الصافي.
-                            لو الخانات فاضية بيتاخد حساب «خسائر الخصم النقدي» بتاع الشركة، وأول دفتر عمليات متنوعة.
+                            لا تتغير الفاتورة نفسها. عند ترحيلها يُنشأ قيد خصم ويُسوّى معها، فيصبح المستحق على العميل هو الصافي.
+                            إذا تُركت الخانات فارغة، يُستخدم حساب «خسائر الخصم النقدي» الخاص بالشركة، وأول دفتر عمليات متنوعة.
                         </div>
                         <div class="o_odo20_dc_fields">
                             <div><label for="x_account_id" string="حساب الخصم المسموح به"/><field name="x_account_id" domain="[('account_type', 'in', ('expense', 'expense_direct_cost'))]" options="{'no_create': True}"/></div>
@@ -114,7 +114,7 @@
                         </div>
                     </div>
                     <div class="o_odo20_dc_note">
-                        بيظهر في المستند نوع واحد بس لكل خصم (نسبة أو قيمة)، وللمستخدم اللي عنده صلاحيته في قسم الصلاحيات.
+                        يظهر في المستند نوع واحد فقط لكل خصم (نسبة أو قيمة)، وللمستخدم الذي يملك صلاحيته في قسم الصلاحيات.
                     </div>
                 </sheet>
             </form>

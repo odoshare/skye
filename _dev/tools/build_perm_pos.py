@@ -30,7 +30,7 @@ w(D + '/security/groups.xml', groups_xml(MOD, 'Point of Sale', SPECS))
 w(D + '/data/catalog.xml', catalog_xml(MOD, SPECS))
 w(D + '/i18n/ar.po', po_file(MOD, 'Point of Sale', 'نقاط البيع', [
     ('Assigned points of sale', 'نقاط البيع المخصصة له', 'view_users_form_' + MOD),
-    ('Used by 1009 (when it is not ticked) and 1010: the register opened at login is the first of them.', 'بتتستخدم مع 1009 (لما تكون مش متعلّمة) ومع 1010: الكاشير اللي بيفتح عند الدخول هو أول واحدة فيهم.', 'view_users_form_' + MOD)]))
+    ('Used by 1009 (when it is not ticked) and 1010: the register opened at login is the first of them.', 'تُستخدم مع 1009 (عندما تكون غير مفعّلة) ومع 1010: الكاشير الذي يُفتح عند الدخول هو أولها.', 'view_users_form_' + MOD)]))
 
 # the user's assigned points of sale (1009 / 1010)
 w(D + '/data/fields.xml', HEAD + '''    <!-- The points of sale assigned to the user: 1009 (only these) and 1010 (the register opened at login) -->

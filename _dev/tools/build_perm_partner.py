@@ -14,7 +14,7 @@ if K == 'cust':
     AR, ARS, EN, ENS = 'العملاء', 'العميل', 'customers', 'customer'
     TERMS, ACC = 'property_payment_term_id', 'property_account_receivable_id'
     OWN = "['|', '|', ('customer_rank', '=', 0), ('user_id', '=', user.id), ('create_uid', '=', user.id)]"
-    OWN_AR, OWN_EN = 'مشاهدة كل العملاء (بدونها: عملاؤه فقط، اللي هو مندوبهم أو اللي أنشأهم)', 'See all customers (without it: only his own, where he is the salesperson or the creator)'
+    OWN_AR, OWN_EN = 'مشاهدة كل العملاء (بدونها: عملاؤه فقط، الذين هو مندوبهم أو الذين أنشأهم)', 'See all customers (without it: only his own, where he is the salesperson or the creator)'
     MENUS = ['sale.res_partner_menu', 'account.menu_account_customer']
     EXTRA = [(N0 + 10, P + 'pricelist', 'custom', 'تغيير قائمة الأسعار للعميل', 'Change the pricelist of the customer', 'product.pricelist:read', 'property_product_pricelist', 'product.field_res_partner__property_product_pricelist')]
 else:
@@ -23,7 +23,7 @@ else:
     AR, ARS, EN, ENS = 'الموردين', 'المورد', 'vendors', 'vendor'
     TERMS, ACC = 'property_supplier_payment_term_id', 'property_account_payable_id'
     OWN = "['|', ('supplier_rank', '=', 0), ('create_uid', '=', user.id)]"
-    OWN_AR, OWN_EN = 'مشاهدة كل الموردين (بدونها: الموردين اللي أنشأهم فقط)', 'See all vendors (without it: only those he created)'
+    OWN_AR, OWN_EN = 'مشاهدة كل الموردين (بدونها: الموردون الذين أنشأهم فقط)', 'See all vendors (without it: only those he created)'
     MENUS = ['account.menu_account_supplier', 'purchase.menu_procurement_management_supplier_name']
     EXTRA = []
 SPECS = [

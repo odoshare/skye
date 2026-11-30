@@ -10,7 +10,7 @@ SPECS = [
     (701, 'vend_access', 'vendor', 'general', 'الدخول لشاشة الموردين (القوائم)', 'Open the vendors screens (menus)', 'res.partner:read'),
     (702, 'vend_create', 'vendor', 'general', 'إضافة المورد جديد', 'Add a new vendor', 'res.partner:create'),
     (703, 'vend_edit', 'vendor', 'general', 'تعديل بيانات الموردين (الاسم والعنوان والرقم الضريبي والتواصل)', 'Edit vendor data (name, address, VAT, contact)', 'res.partner:write'),
-    (704, 'vend_all', 'vendor', 'custom', 'مشاهدة كل الموردين (بدونها: الموردين اللي أنشأهم فقط)', 'See all vendors (without it: only those he created)', 'res.partner:read'),
+    (704, 'vend_all', 'vendor', 'custom', 'مشاهدة كل الموردين (بدونها: الموردون الذين أنشأهم فقط)', 'See all vendors (without it: only those he created)', 'res.partner:read'),
     (705, 'vend_archive', 'vendor', 'custom', 'أرشفة الموردين وإلغاء أرشفتهم', 'Archive and unarchive vendors', 'res.partner:write'),
     (706, 'vend_delete', 'vendor', 'custom', 'حذف الموردين', 'Delete vendors', 'res.partner:unlink'),
     (707, 'vend_terms', 'vendor', 'custom', 'تغيير شروط الدفع للمورد', 'Change the payment terms of the vendor', 'res.partner:write'),

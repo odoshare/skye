@@ -16,7 +16,7 @@ Quotations / sales orders and sales invoices:
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.1.2',
+    'version': '20.0.1.1.3',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

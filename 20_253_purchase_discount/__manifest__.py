@@ -16,7 +16,7 @@ RFQs / purchase orders and purchase invoices, like the sales discount (20_153_sa
 
 Data-only module.
 """,
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.0.2',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

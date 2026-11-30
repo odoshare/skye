@@ -29,12 +29,12 @@ msgstr "تحديث سكاي"
 #. module: 20_004_update
 #: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
 msgid "Upgrade the Skye modules that have a newer version on the server?"
-msgstr "تحديث موديولات سكاي اللي ليها نسخة أحدث على السيرفر؟"
+msgstr "تحديث وحدات سكاي التي توجد لها نسخة أحدث على الخادم؟"
 
 #. module: 20_004_update
 #: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
 msgid "Upgrade all the Skye modules of this database?"
-msgstr "تحديث كل موديولات سكاي في القاعدة دي؟"
+msgstr "تحديث جميع وحدات سكاي في قاعدة البيانات هذه؟"
 
 #. module: 20_004_update
 #: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
@@ -59,7 +59,7 @@ msgstr "النسخة على السيرفر"
 #. module: 20_004_update
 #: model_terms:ir.actions.act_window,help:20_004_update.action_skye_update
 msgid "No Skye module (20_*) is installed in this database."
-msgstr "مفيش موديولات سكاي (20_*) متثبتة في القاعدة دي."
+msgstr "لا توجد وحدات سكاي (20_*) مثبتة في قاعدة البيانات هذه."
 
 #. module: 20_004_update
 #: model:ir.actions.server,name:20_004_update.action_install_all
@@ -70,4 +70,4 @@ msgstr "تثبيت الكل"
 #. module: 20_004_update
 #: model_terms:ir.ui.view,arch_db:20_004_update.view_module_list_skye_update
 msgid "Install all the Skye modules that are on the server and not installed in this database? It can take a few minutes."
-msgstr "تثبيت كل موديولات سكاي اللي على السيرفر ومش متثبتة في القاعدة دي؟ ممكن ياخد كام دقيقة."
+msgstr "تثبيت جميع وحدات سكاي الموجودة على الخادم وغير المثبتة في قاعدة البيانات هذه؟ قد يستغرق ذلك بضع دقائق."

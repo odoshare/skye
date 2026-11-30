@@ -28,4 +28,4 @@ msgstr "كل تقرير لوحده"
 #. module: 20_501_reports_permissions
 #: model_terms:ir.ui.view,arch_db:20_501_reports_permissions.view_users_form_odo20_perm_reports
 msgid "A report is shown when its section (1102-1110) and its own permission are both ticked."
-msgstr "التقرير بيظهر لما يكون القسم بتاعه (1102-1110) والصلاحية بتاعته هو الاتنين متعلّمين."
+msgstr "يظهر التقرير عندما يكون قسمه (1102-1110) وصلاحيته الخاصة مفعّلين معاً."

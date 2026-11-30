@@ -186,7 +186,7 @@ const SETTINGS_TABS = [
             "label": "الطباعة",
             "title": "إعدادات الطباعة",
             "note": "نفس الإعدادات بتطبق على سند الصرف.",
-            "missing": "ثبّت موديول تصميم الطباعة 20_377_voucher_layout عشان تظهر إعداداته هنا."
+            "missing": "ثبّت وحدة تصميم الطباعة 20_377_voucher_layout لتظهر إعداداتها هنا."
         },
         "en": {
             "label": "Print",
@@ -200,7 +200,7 @@ const GEAR_TEXT = {
     ar: {
         settings: "الإعدادات", title: "إعدادات سند القبض", back: "رجوع", save: "حفظ", saved: "تم الحفظ",
         print: "الطباعة", printTitle: "إعدادات الطباعة", printNote: "نفس الإعدادات بتطبق على سند الصرف.",
-        missing: "ثبّت موديول تصميم الطباعة 20_377_voucher_layout عشان تظهر إعداداته هنا.",
+        missing: "ثبّت وحدة تصميم الطباعة 20_377_voucher_layout لتظهر إعداداتها هنا.",
     },
     en: {
         settings: "Settings", title: "Receipt Settings", back: "Back", save: "Save", saved: "Saved",

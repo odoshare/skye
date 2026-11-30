@@ -16,7 +16,7 @@ SPECS = [
     (307, 'si_refund_create', 'si', 'general', 'إنشاء المرتجعات (الإشعارات الدائنة)', 'Create sales returns (credit notes)', 'account.move:create'),
     (308, 'si_refund_edit', 'si', 'custom', 'تعديل المرتجعات (الإشعارات الدائنة) (المسودة)', 'Edit sales returns (credit notes) (draft)', 'account.move:write'),
     (309, 'si_refund_post', 'si', 'custom', 'اعتماد (ترحيل) المرتجعات (الإشعارات الدائنة)', 'Post sales returns (credit notes)', 'account.move:write'),
-    (310, 'si_draft', 'si', 'custom', 'إعادة الفاتورة المعتمدة إلى مسودة (بدونها: زر «إعادة التعيين كمسودة» مش ظاهر لحد، حتى الأدمن)', 'Reset a posted invoice to draft (without it: the "Reset to Draft" button is not shown to anyone, also the admin)', 'none:none'),
+    (310, 'si_draft', 'si', 'custom', 'إعادة الفاتورة المعتمدة إلى مسودة (بدونها: لا يظهر زر «إعادة التعيين كمسودة» لأي مستخدم، حتى المسؤول)', 'Reset a posted invoice to draft (without it: the "Reset to Draft" button is not shown to anyone, also the admin)', 'none:none'),
     (311, 'si_cancel', 'si', 'custom', 'إلغاء الفواتير', 'Cancel invoices', 'account.move:write'),
     (312, 'si_delete', 'si', 'custom', 'حذف المسودات', 'Delete drafts', 'account.move:unlink'),
     (313, 'si_all_docs', 'si', 'custom', 'مشاهدة مستندات المستخدمين الآخرين (بدونها: مستنداته فقط)', 'See the documents of other users (without it: only his own)', 'account.move:read'),
@@ -33,7 +33,7 @@ SPECS = [
     (324, 'si_disc_total_amt', 'si', 'custom', 'خصم بالقيمة على الإجمالي في فواتير المبيعات', 'Discount by amount on the total in the sales invoices', 'none:none'),
     (325, 'si_refund_direct', 'si', 'custom', 'إنشاء مرتجع مبيعات مباشر (من غير فاتورة مبيعات)', 'Create a sales return directly (not from a sales invoice)', 'none:none'),
     (326, 'si_refund_price', 'si', 'custom', 'تغيير السعر في مرتجع المبيعات (بدونها: سعر فاتورة المبيعات الأصلية)', 'Change the price in a sales return (without it: the price of the original sales invoice)', 'none:none'),
-    (327, 'si_refund_lines', 'si', 'custom', 'تعديل بنود مرتجع المبيعات: المنتج والوصف والضرائب (بدونها: زي الفاتورة الأصلية، والكمية بس اللي بتتغير)', 'Edit the lines of a sales return: product, description, taxes (without it: as the original invoice, only the quantity changes)', 'none:none')
+    (327, 'si_refund_lines', 'si', 'custom', 'تعديل بنود مرتجع المبيعات: المنتج والوصف والضرائب (بدونها: كما في الفاتورة الأصلية، وتُعدَّل الكمية فقط)', 'Edit the lines of a sales return: product, description, taxes (without it: as the original invoice, only the quantity changes)', 'none:none')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_201_invoice_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

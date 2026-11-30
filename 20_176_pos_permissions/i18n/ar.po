@@ -28,4 +28,4 @@ msgstr "نقاط البيع المخصصة له"
 #. module: 20_176_pos_permissions
 #: model_terms:ir.ui.view,arch_db:20_176_pos_permissions.view_users_form_odo20_perm_pos
 msgid "Used by 1009 (when it is not ticked) and 1010: the register opened at login is the first of them."
-msgstr "بتتستخدم مع 1009 (لما تكون مش متعلّمة) ومع 1010: الكاشير اللي بيفتح عند الدخول هو أول واحدة فيهم."
+msgstr "تُستخدم مع 1009 (عندما تكون غير مفعّلة) ومع 1010: الكاشير الذي يُفتح عند الدخول هو أولها."

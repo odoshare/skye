@@ -35,7 +35,7 @@ SPECS += [
     (1111, 'rep_export_xlsx', SEC, 'general', 'تصدير التقارير إلى Excel', 'Export the reports to Excel', AM),
     (1112, 'rep_export_pdf', SEC, 'general', 'تصدير وطباعة التقارير PDF', 'Export and print the reports as PDF', AM),
     (1113, 'rep_margin', SEC, 'custom', 'مشاهدة الهامش وقيمة المخزون (بدونها: أعمدة الهامش وتقرير تقييم المخزون مخفية)', 'See the margin and the stock value (without it: margin columns and the stock valuation report are hidden)', AM),
-    (1114, 'rep_all_users', SEC, 'custom', 'تقارير كل المستخدمين (بدونها: مستنداته فقط، وتختفي التقارير اللي مفيهاش مستخدم)', 'Reports of all users (without it: his own documents only; reports without a user are hidden)', AM),
+    (1114, 'rep_all_users', SEC, 'custom', 'تقارير كل المستخدمين (بدونها: مستنداته فقط، وتختفي التقارير التي لا تتضمن مستخدماً)', 'Reports of all users (without it: his own documents only; reports without a user are hidden)', AM),
     (1115, 'rep_open_docs', SEC, 'custom', 'فتح المستندات والقيود من التقرير (الضغط على رقم أو صف)', 'Open the documents and journal items from a report (click on an amount or a line)', AM),
 ]
 # one permission per report (a report shown in two sections = one permission)
@@ -63,7 +63,7 @@ w(D + '/data/catalog.xml', catalog_xml(MOD, SPECS))
 w(D + '/i18n/ar.po', po_file(MOD, 'Reports', 'التقارير', [
     ('Each report', 'كل تقرير لوحده', 'view_users_form_' + MOD),
     ('A report is shown when its section (1102-1110) and its own permission are both ticked.',
-     'التقرير بيظهر لما يكون القسم بتاعه (1102-1110) والصلاحية بتاعته هو الاتنين متعلّمين.', 'view_users_form_' + MOD)]))
+     'يظهر التقرير عندما يكون قسمه (1102-1110) وصلاحيته الخاصة مفعّلين معاً.', 'view_users_form_' + MOD)]))
 
 
 # the section "report" of x_odo20_perm.x_section: added by 20_002_permissions 20.0.1.2.0; added here too when the

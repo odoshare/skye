@@ -268,7 +268,7 @@ export const SECTIONS = [
             posAnalysis("pos_by_category", L("المبيعات حسب فئة المنتج", "Sales by product category"), L("المبيعات مجمّعة حسب فئات المنتجات", "Sales grouped by product category"), "fa-sitemap", "product_categ_id"),
             posAnalysis("pos_by_config", L("المبيعات حسب الفرع", "Sales by branch"), L("مبيعات كل نقطة بيع", "Sales of each point of sale"), "fa-building", "config_id"),
             posAnalysis("pos_by_cashier", L("المبيعات حسب الكاشير", "Sales by cashier"), L("مبيعات وخصومات كل كاشير", "Sales and discounts of each cashier"), "fa-user", "user_id"),
-            posAnalysis("pos_discounts", L("الخصومات", "Discounts"), L("الخصومات اللي اتعطت في الكاشير حسب الكاشير والمنتج", "Discounts given at the register, by cashier and product"), "fa-percent", "user_id", { domain: [["state", "in", ["paid", "done"]], ["total_discount", "!=", 0]] }),
+            posAnalysis("pos_discounts", L("الخصومات", "Discounts"), L("الخصومات الممنوحة في نقاط البيع حسب الكاشير والمنتج", "Discounts given at the register, by cashier and product"), "fa-percent", "user_id", { domain: [["state", "in", ["paid", "done"]], ["total_discount", "!=", 0]] }),
         ],
     },
     {

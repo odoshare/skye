@@ -43,7 +43,7 @@ for rec in records:
     if not direct_ok and 'pos.config' in env and env['pos.config'].sudo().search_count([('journal_id', '=', rec.journal_id.id)]):
         direct_ok = True
     if rec.move_type == 'out_refund' and not rec.reversed_entry_id and not direct_ok:
-        deny('si_refund_direct', ' — ' + ('اعمل المرتجع من فاتورة المبيعات (زر «إشعار دائن»).' if AR else 'Make the return from the sales invoice ("Credit Note" button).'))
+        deny('si_refund_direct', ' — ' + ('أنشئ المرتجع من فاتورة المبيعات (زر «ارتجاع الفاتورة»).' if AR else 'Make the return from the sales invoice ("Credit Note" button).'))
 ]]></field>
     </record>
     <record id="rule_mv_edit" model="base.automation">
@@ -315,7 +315,7 @@ for line in records:
     name = ' (%s)' % line.product_id.display_name
     olines = origin.sudo().invoice_line_ids.filtered(lambda l: l.display_type == 'product' and l.product_id == line.product_id)
     if not olines:
-        raise UserError(('المنتج %s مش موجود في الفاتورة الأصلية %s، فمينفعش يترجع فيها.' if AR else 'The product %s is not in the original invoice %s, so it cannot be returned on it.') % (line.product_id.display_name, origin.name))
+        raise UserError(('المنتج %s غير موجود في الفاتورة الأصلية %s، فلا يمكن إرجاعه عليها.' if AR else 'The product %s is not in the original invoice %s, so it cannot be returned on it.') % (line.product_id.display_name, origin.name))
     # description and taxes of the invoice, without 327 (the product is checked above, for everyone)
     if check_lines and not any((line.name or '') == (ol.name or '') and set(line.tax_ids.ids) == set(ol.tax_ids.ids) for ol in olines):
         deny('si_refund_lines', name)
@@ -333,7 +333,7 @@ for line in records:
         ('move_id.state', '!=', 'cancel'), ('display_type', '=', 'product'), ('product_id', '=', line.product_id.id)])
     returned = sum(rlines.mapped('quantity'))
     if returned - invoiced > 0.00001:
-        raise UserError(('الكمية المرتجعة من %s (%s) أكتر من كميته في الفاتورة %s (%s)، مع كل مرتجعات الفاتورة.' if AR else 'The returned quantity of %s (%s) is more than its quantity on the invoice %s (%s), with all the returns of the invoice.') % (line.product_id.display_name, round(returned, 4), origin.name, round(invoiced, 4)))
+        raise UserError(('الكمية المرتجعة من %s (%s) أكثر من كميته في الفاتورة %s (%s)، مع كل مرتجعات الفاتورة.' if AR else 'The returned quantity of %s (%s) is more than its quantity on the invoice %s (%s), with all the returns of the invoice.') % (line.product_id.display_name, round(returned, 4), origin.name, round(invoiced, 4)))
 ]]></field>
     </record>
     <!-- Sales return made from an invoice: "Source Document" = the invoice (Odoo leaves it empty on a reversal) -->

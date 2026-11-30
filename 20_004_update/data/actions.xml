@@ -23,7 +23,7 @@ else:
         'type': 'ir.actions.client', 'tag': 'display_notification',
         'params': {
             'title': 'تحديث سكاي / Skye Update',
-            'message': 'كل موديولات سكاي محدّثة، مفيش نسخة أحدث على السيرفر. (لو رفعت ملفات جديدة: اعمل Restart للسيرفر الأول.)',
+            'message': 'جميع وحدات سكاي محدّثة، ولا توجد نسخة أحدث على الخادم. (إذا رفعت ملفات جديدة: أعد تشغيل الخادم أولاً.)',
             'type': 'info', 'sticky': False,
         },
     }
@@ -68,7 +68,7 @@ else:
         'type': 'ir.actions.client', 'tag': 'display_notification',
         'params': {
             'title': 'تحديث سكاي / Skye Update',
-            'message': 'كل موديولات سكاي اللي على السيرفر متثبتة في القاعدة دي.',
+            'message': 'جميع وحدات سكاي الموجودة على الخادم مثبتة في قاعدة البيانات هذه.',
             'type': 'info', 'sticky': False,
         },
     }

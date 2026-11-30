@@ -13,7 +13,7 @@ Customers / vendors (not the contact persons inside them), products and accounts
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

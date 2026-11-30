@@ -186,7 +186,7 @@ const SETTINGS_TABS = [
             "label": "الطباعة",
             "title": "إعدادات الطباعة",
             "note": "",
-            "missing": "ثبّت موديول تصميم الطباعة 20_252_purchase_layout عشان تظهر إعداداته هنا."
+            "missing": "ثبّت وحدة تصميم الطباعة 20_252_purchase_layout لتظهر إعداداتها هنا."
         },
         "en": {
             "label": "Print",
@@ -202,8 +202,8 @@ const SETTINGS_TABS = [
         "ar": {
             "label": "الخصم",
             "title": "إعدادات الخصم",
-            "note": "اختار طريقة الخصم اللي هتظهر في المشتريات: نسبة أو قيمة، على البند وعلى الإجمالي. اللي بيظهر للمستخدم هو اللي معاه صلاحيته.",
-            "missing": "ثبّت موديول الخصم 20_253_purchase_discount عشان تظهر إعداداته هنا."
+            "note": "اختر طريقة الخصم التي تظهر في المشتريات: نسبة أو قيمة، على البند وعلى الإجمالي. ويظهر للمستخدم النوع الذي يملك صلاحيته.",
+            "missing": "ثبّت وحدة الخصم 20_253_purchase_discount لتظهر إعداداتها هنا."
         },
         "en": {
             "label": "Discount",
@@ -217,7 +217,7 @@ const GEAR_TEXT = {
     ar: {
         settings: "الإعدادات", title: "إعدادات المشتريات", back: "رجوع", save: "حفظ", saved: "تم الحفظ",
         print: "الطباعة", printTitle: "إعدادات الطباعة", printNote: "",
-        missing: "ثبّت موديول تصميم الطباعة 20_252_purchase_layout عشان تظهر إعداداته هنا.",
+        missing: "ثبّت وحدة تصميم الطباعة 20_252_purchase_layout لتظهر إعداداتها هنا.",
     },
     en: {
         settings: "Settings", title: "Purchase Settings", back: "Back", save: "Save", saved: "Saved",

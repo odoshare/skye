@@ -15,7 +15,7 @@ The payment voucher screen as in Skye 17:
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.0.4',
+    'version': '20.0.1.0.5',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
