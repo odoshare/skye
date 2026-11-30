@@ -8,7 +8,7 @@
     'support': 'info@odoshare.com',
     'license': 'LGPL-3',
     'category': 'Skye/Sections',
-    'version': '20.0.1.4.1',
+    'version': '20.0.1.5.0',
     'depends': ['20_001_base', '20_002_permissions', 'account', 'sale'],
     'data': [
         'security/groups.xml',
@@ -20,6 +20,11 @@
         'data/rules.xml',
         'data/cleanup.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            '20_201_invoice_permissions/static/src/refund_new.js',
+        ],
+    },
     'installable': True,
     'application': False,
 }

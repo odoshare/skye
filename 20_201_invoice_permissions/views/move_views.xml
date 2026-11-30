@@ -17,6 +17,7 @@
                 <field name="x_odo20_can_si_draft" invisible="1"/>
                 <field name="x_odo20_can_si_cancel" invisible="1"/>
                 <field name="x_odo20_can_si_price" invisible="1"/>
+                <field name="x_odo20_can_si_refund_price" invisible="1"/>
                 <field name="x_odo20_can_si_discount" invisible="1"/>
                 <field name="x_odo20_can_si_tax" invisible="1"/>
             </xpath>
@@ -64,6 +65,8 @@
             </xpath>
             <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='price_unit']" position="attributes">
                 <attribute name="readonly" add="not parent.x_odo20_can_si_price" separator=" or "/>
+                <!-- sales return made from an invoice: the price of the invoice (326) -->
+                <attribute name="readonly" add="not parent.x_odo20_can_si_refund_price" separator=" or "/>
             </xpath>
             <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='discount']" position="attributes">
                 <attribute name="readonly" add="not parent.x_odo20_can_si_discount" separator=" or "/>

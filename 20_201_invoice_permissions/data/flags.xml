@@ -157,4 +157,18 @@ for rec in self:
 ]]></field>
         <field name="state">manual</field>
     </record>
+    <!-- sales return made from an invoice: may the current user change its prices? (326) -->
+    <record id="field_account_move__x_odo20_can_si_refund_price" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_si_refund_price</field>
+        <field name="field_description">Can si_refund_price</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_201_invoice_permissions.g_si_refund_price')
+for rec in self:
+    rec['x_odo20_can_si_refund_price'] = v or rec.move_type != 'out_refund' or not rec.reversed_entry_id
+]]></field>
+        <field name="state">manual</field>
+    </record>
 </odoo>

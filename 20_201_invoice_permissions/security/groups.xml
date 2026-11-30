@@ -73,4 +73,10 @@
     <record id="g_si_disc_total_amt" model="res.groups">
         <field name="name">324 - Sales invoices: Discount by amount on the total in the sales invoices</field>
     </record>
+    <record id="g_si_refund_direct" model="res.groups">
+        <field name="name">325 - Sales invoices: Create a sales return directly (not from a sales invoice)</field>
+    </record>
+    <record id="g_si_refund_price" model="res.groups">
+        <field name="name">326 - Sales invoices: Change the price in a sales return (without it: the price of the original sales invoice)</field>
+    </record>
 </odoo>

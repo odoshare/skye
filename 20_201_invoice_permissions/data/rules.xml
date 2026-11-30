@@ -28,6 +28,9 @@ for rec in records:
         deny('si_create')
     if rec.move_type == 'out_refund' and not ok('si_refund_create'):
         deny('si_refund_create')
+    # ZATCA: a sales return is made from its sales invoice (the "Credit Note" button); directly only with 325
+    if rec.move_type == 'out_refund' and not rec.reversed_entry_id and not ok('si_refund_direct'):
+        deny('si_refund_direct', ' — ' + ('اعمل المرتجع من فاتورة المبيعات (زر «إشعار دائن»).' if AR else 'Make the return from the sales invoice ("Credit Note" button).'))
 ]]></field>
     </record>
     <record id="rule_mv_edit" model="base.automation">
@@ -243,6 +246,58 @@ if check_price or check_disc or check_tax:
             deny('si_discount', name)
         if check_tax and set(line.tax_ids.ids) != set(ref.tax_ids.ids):
             deny('si_tax', name)
+]]></field>
+    </record>
+    <!-- Sales return made from an invoice: the price of the invoice (without 326), and for everyone the quantity of a product
+         returned (all the returns of the invoice together) not more than the invoiced quantity -->
+    <record id="rule_refund_lines" model="base.automation">
+        <field name="name">Permissions: lines of a sales return (price / quantity of the invoice)</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move_line__price_unit'), ref('account.field_account_move_line__discount'), ref('account.field_account_move_line__product_id'), ref('account.field_account_move_line__quantity')])]"/>
+    </record>
+    <record id="action_refund_lines" model="ir.actions.server">
+        <field name="name">Permissions: lines of a sales return (price / quantity of the invoice)</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="base_automation_id" ref="rule_refund_lines"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+user = env.user
+AR = (user.lang or '').startswith('ar')
+ADMIN = user.has_group('base.group_system')
+def ok(code):
+    return ADMIN or user.has_group('20_201_invoice_permissions.g_' + code)
+def deny(code, extra=''):
+    p = env['x_odo20_perm'].sudo().with_context(lang=user.lang).search([('x_code', '=', code)], limit=1)
+    head = ('ليس لديك صلاحية رقم %s: %s' if AR else 'You do not have permission No. %s: %s') % (p.x_number, p.x_label)
+    raise UserError(head + extra)
+check_price = not ok('si_refund_price')
+done = set()
+for line in records:
+    move = line.move_id
+    origin = move.reversed_entry_id
+    if move.move_type != 'out_refund' or not origin or line.display_type != 'product' or not line.product_id:
+        continue
+    name = ' (%s)' % line.product_id.display_name
+    olines = origin.sudo().invoice_line_ids.filtered(lambda l: l.display_type == 'product' and l.product_id == line.product_id)
+    if not olines:
+        raise UserError(('المنتج %s مش موجود في الفاتورة الأصلية %s، فمينفعش يترجع فيها.' if AR else 'The product %s is not in the original invoice %s, so it cannot be returned on it.') % (line.product_id.display_name, origin.name))
+    # price (and discount) of the invoice, without 326
+    if check_price and not any(move.currency_id.compare_amounts(line.price_unit, ol.price_unit) == 0 and abs((line.discount or 0.0) - (ol.discount or 0.0)) <= 0.001 for ol in olines):
+        deny('si_refund_price', name)
+    # quantity: for everyone, all the returns of the invoice (not cancelled) together, per product
+    key = (origin.id, line.product_id.id)
+    if key in done:
+        continue
+    done.add(key)
+    invoiced = sum(olines.mapped('quantity'))
+    rlines = env['account.move.line'].sudo().search([
+        ('move_id.reversed_entry_id', '=', origin.id), ('move_id.move_type', '=', 'out_refund'),
+        ('move_id.state', '!=', 'cancel'), ('display_type', '=', 'product'), ('product_id', '=', line.product_id.id)])
+    returned = sum(rlines.mapped('quantity'))
+    if returned - invoiced > 0.00001:
+        raise UserError(('الكمية المرتجعة من %s (%s) أكتر من كميته في الفاتورة %s (%s)، مع كل مرتجعات الفاتورة.' if AR else 'The returned quantity of %s (%s) is more than its quantity on the invoice %s (%s), with all the returns of the invoice.') % (line.product_id.display_name, round(returned, 4), origin.name, round(invoiced, 4)))
 ]]></field>
     </record>
 </odoo>

@@ -30,7 +30,9 @@ SPECS = [
     (321, 'si_disc_line_pct', 'si', 'custom', 'خصم بالنسبة على البند في فواتير المبيعات', 'Discount by percent on the line in the sales invoices', 'none:none'),
     (322, 'si_disc_line_amt', 'si', 'custom', 'خصم بالقيمة على البند في فواتير المبيعات', 'Discount by amount on the line in the sales invoices', 'none:none'),
     (323, 'si_disc_total_pct', 'si', 'custom', 'خصم بالنسبة على الإجمالي في فواتير المبيعات', 'Discount by percent on the total in the sales invoices', 'none:none'),
-    (324, 'si_disc_total_amt', 'si', 'custom', 'خصم بالقيمة على الإجمالي في فواتير المبيعات', 'Discount by amount on the total in the sales invoices', 'none:none')
+    (324, 'si_disc_total_amt', 'si', 'custom', 'خصم بالقيمة على الإجمالي في فواتير المبيعات', 'Discount by amount on the total in the sales invoices', 'none:none'),
+    (325, 'si_refund_direct', 'si', 'custom', 'إنشاء مرتجع مبيعات مباشر (من غير فاتورة مبيعات)', 'Create a sales return directly (not from a sales invoice)', 'none:none'),
+    (326, 'si_refund_price', 'si', 'custom', 'تغيير السعر في مرتجع المبيعات (بدونها: سعر فاتورة المبيعات الأصلية)', 'Change the price in a sales return (without it: the price of the original sales invoice)', 'none:none')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_201_invoice_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>
