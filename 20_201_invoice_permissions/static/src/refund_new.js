@@ -1,10 +1,12 @@
 /** @odoo-module **/
 /*
- * ZATCA: a sales return is made from its sales invoice ("Credit Note" button of the invoice). Without the permission 325
- * (create a sales return directly) the "New" button is not shown in the sales returns (list, cards, form). The server
- * refuses a direct return anyway (rule "create" of this module).
+ * ZATCA: a sales return is made from its sales invoice ("Credit Note" button of the invoice). The "New" button of the
+ * sales returns (list, cards, form) is shown only to a user with the Skye permissions enabled AND the permission 325
+ * (create a sales return directly) — so not to the admin nor to the users without the Skye permissions enabled (they
+ * get every permission). The server refuses a direct return anyway (rule "create" of this module).
  */
 import { onWillStart } from "@odoo/owl";
+import { rpc } from "@web/core/network/rpc";
 import { user } from "@web/core/user";
 import { patch } from "@web/core/utils/patch";
 import { FormController } from "@web/views/form/form_controller";
@@ -17,11 +19,21 @@ function isSalesReturn(ctrl) {
     const ctx = (ctrl.props && ctrl.props.context) || {};
     return ctrl.props && ctrl.props.resModel === "account.move" && ctx.default_move_type === "out_refund";
 }
+let enabledPromise = null;
+function permEnabled() {
+    // the Skye permissions are enabled for this user (x_odo20_perm_enabled of 20_002_permissions), read once
+    if (!enabledPromise) {
+        enabledPromise = rpc("/web/dataset/call_kw/res.users/read", {
+            model: "res.users", method: "read", args: [[user.userId], ["x_odo20_perm_enabled"]], kwargs: {},
+        }).then((res) => !!(res && res[0] && res[0].x_odo20_perm_enabled)).catch(() => false);
+    }
+    return enabledPromise;
+}
 async function noDirect(ctrl) {
-    if (!isSalesReturn(ctrl) || user.isSystem) {
+    if (!isSalesReturn(ctrl)) {
         return false;
     }
-    return !(await user.hasGroup(GROUP));
+    return !((await permEnabled()) && (await user.hasGroup(GROUP)));
 }
 
 patch(ListController.prototype, {

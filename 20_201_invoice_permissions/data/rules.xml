@@ -28,8 +28,11 @@ for rec in records:
         deny('si_create')
     if rec.move_type == 'out_refund' and not ok('si_refund_create'):
         deny('si_refund_create')
-    # ZATCA: a sales return is made from its sales invoice (the "Credit Note" button); directly only with 325
-    if rec.move_type == 'out_refund' and not rec.reversed_entry_id and not ok('si_refund_direct'):
+    # ZATCA: a sales return is made from its sales invoice (the "Credit Note" button). Directly only with 325 ticked
+    # by hand: for everyone, also the admin and the users without the Skye permissions enabled (they get every
+    # permission, so here the permission is required with the Skye permissions enabled)
+    direct_ok = ('x_odo20_perm_enabled' in user) and user.x_odo20_perm_enabled and user.has_group('20_201_invoice_permissions.g_si_refund_direct')
+    if rec.move_type == 'out_refund' and not rec.reversed_entry_id and not direct_ok:
         deny('si_refund_direct', ' — ' + ('اعمل المرتجع من فاتورة المبيعات (زر «إشعار دائن»).' if AR else 'Make the return from the sales invoice ("Credit Note" button).'))
 ]]></field>
     </record>
@@ -300,4 +303,36 @@ for line in records:
         raise UserError(('الكمية المرتجعة من %s (%s) أكتر من كميته في الفاتورة %s (%s)، مع كل مرتجعات الفاتورة.' if AR else 'The returned quantity of %s (%s) is more than its quantity on the invoice %s (%s), with all the returns of the invoice.') % (line.product_id.display_name, round(returned, 4), origin.name, round(invoiced, 4)))
 ]]></field>
     </record>
+    <!-- Sales return made from an invoice: "Source Document" = the invoice (Odoo leaves it empty on a reversal) -->
+    <record id="rule_refund_origin" model="base.automation">
+        <field name="name">Sales return: source document = the invoice</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move__reversed_entry_id'), ref('account.field_account_move__state')])]"/>
+        <field name="filter_domain">[('move_type', '=', 'out_refund'), ('reversed_entry_id', '!=', False)]</field>
+    </record>
+    <record id="action_refund_origin" model="ir.actions.server">
+        <field name="name">Sales return: source document = the invoice</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="base_automation_id" ref="rule_refund_origin"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+for rec in records:
+    name = rec.reversed_entry_id.name
+    if name and rec.invoice_origin != name:
+        rec.sudo().write({'invoice_origin': name})
+]]></field>
+    </record>
+    <!-- the returns made before: their source document too (once per update) -->
+    <record id="action_refund_origin_fill" model="ir.actions.server">
+        <field name="name">Sales returns: fill the source document</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+for rec in env['account.move'].sudo().search([('move_type', '=', 'out_refund'), ('reversed_entry_id', '!=', False), ('invoice_origin', '=', False)]):
+    rec.write({'invoice_origin': rec.reversed_entry_id.name})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_refund_origin_fill')]"/>
 </odoo>
