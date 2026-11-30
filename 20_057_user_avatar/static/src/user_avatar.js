@@ -10,7 +10,7 @@ import { useService } from "@web/core/utils/hooks";
 import { patch } from "@web/core/utils/patch";
 import { UserMenu } from "@web/webclient/user_menu/user_menu";
 
-const DEFAULT_AVATAR = "/20_057_user_avatar/static/img/user_default.png";
+const DEFAULT_AVATAR = "/20_057_user_avatar/static/img/user_default.svg";
 
 patch(UserMenu.prototype, {
     setup() {

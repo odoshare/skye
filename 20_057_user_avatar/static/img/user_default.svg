@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Skye default user picture: a faceless man in blue (Wael 2026-12-01) -->
+  <defs><clipPath id="r"><rect width="120" height="120" rx="26"/></clipPath></defs>
+  <g clip-path="url(#r)">
+    <rect width="120" height="120" fill="#E3EEFB"/>
+    <circle cx="60" cy="46" r="21" fill="#1971C2"/>
+    <path d="M18 124 Q20 76 60 76 Q100 76 102 124 Z" fill="#1971C2"/>
+  </g>
+</svg>

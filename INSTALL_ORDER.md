@@ -28,7 +28,7 @@
 10. `20_054_footer` — 054 · Footer (20.0.1.0.1)
 11. `20_055_form_bar` — 055 · Form Bar (20.0.1.0.1)
 12. `20_056_user_menu` — 056 · User Menu (20.0.1.0.1)
-13. `20_057_user_avatar` — 057 · User Avatar (20.0.1.0.1)
+13. `20_057_user_avatar` — 057 · User Avatar (20.0.1.0.2)
 14. `20_058_lang_switcher` — 058 · Language Switcher (20.0.1.0.1)
 15. `20_059_branding` — 059 · Branding (20.0.1.0.1)
 16. `20_075_admin_access` — 075 · Admin Access (20.0.1.0.2)
