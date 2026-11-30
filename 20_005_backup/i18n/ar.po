@@ -1,0 +1,12 @@
+# Arabic translation of 20_005_backup
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+#. module: 20_005_backup
+#: model:ir.actions.act_url,name:20_005_backup.action_backup_download
+#: model:ir.ui.menu,name:20_005_backup.menu_backup
+#: model_terms:ir.ui.view,arch_db:20_005_backup.view_module_list_skye_update_backup
+msgid "Backup"
+msgstr "نسخة احتياطية"

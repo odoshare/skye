@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- «نسخة احتياطية»: downloads a full copy of this database (zip with the attachments), settings administrators
+         only (the controller checks it too). In Settings, and as a button of «تحديث سكاي». -->
+    <record id="action_backup_download" model="ir.actions.act_url">
+        <field name="name">Backup</field>
+        <field name="url">/odo20/backup</field>
+        <field name="target">download</field>
+    </record>
+
+    <menuitem id="menu_backup" name="Backup" parent="base.menu_administration"
+              action="action_backup_download" groups="base.group_system" sequence="2"/>
+
+    <record id="view_module_list_skye_update_backup" model="ir.ui.view">
+        <field name="name">ir.module.module.list.20_005_backup</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="20_004_update.view_module_list_skye_update"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="%(action_backup_download)d" type="action" string="Backup" class="btn-secondary" display="always"
+                        icon="fa-download" groups="base.group_system"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

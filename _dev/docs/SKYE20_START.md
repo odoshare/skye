@@ -1,11 +1,11 @@
 # SKYE20_START — brief for a new chat (read this first)
 
-> **Source of truth = GitHub repo `odoshare/skye` (private, branch `main`).** Everything is there: the 67 modules at the repo root, and `_dev/docs` (this file + `SKYE20_HANDOFF.md`) plus `_dev/tools` (generators / test scripts).
+> **Source of truth = GitHub repo `odoshare/skye` (private, branch `main`).** Everything is there: the 68 modules at the repo root, and `_dev/docs` (this file + `SKYE20_HANDOFF.md`) plus `_dev/tools` (generators / test scripts).
 > First steps in a new chat:
 > 1. `add_repo` owner `odoshare`, repo `skye`, access **push**, then clone it.
 > 2. Read `_dev/docs/SKYE20_START.md` (this file) and the top of `_dev/docs/SKYE20_HANDOFF.md` (sections «فروق أودو 20», «الأسماء الجديدة», «سجل التسليم»).
 > 3. Rebuild the test environment (§4).
-> Last batch = **124** (2026-11-30).
+> Last batch = **125** (2026-11-30).
 
 ## 1. Who / what
 - User: **Wael** (Egyptian developer). **Always reply in Egyptian Arabic.** Product: **Skye (سكاي)**, accounting software on **Odoo 20 Community** (pure, no third-party modules), ported from the Odoo 17 version.
@@ -27,7 +27,7 @@
 - Never edit files directly inside the server folder: `git pull --ff-only` would stop.
 - **Language inside the program (Wael, 2026-12-01, strict): every Arabic text the user sees — labels, messages, dialogs, hints, permission names, reports, `.po` — is Modern Standard Arabic (الفصحى) only, never Egyptian colloquial.** (Talking to Wael in chat stays Egyptian; READMEs / HANDOFF are developer docs and may stay as they are.) Before delivering, scan new UI strings for colloquial words (مش، مفيش، اللي، ده/دي، عشان، بيـ/هيـ verbs, اختار, لسه, زي, بس, فاضي...).
 - **Naming (done in batch 74):** module `20_<NNN>_<english>` (number also in the display name «NNN · Name», category `Skye/...`). Plan of numbers in `SKYE20_HANDOFF.md` «خطة الترقيم». 25 numbers per section: 1st screen, 2nd permissions, 3rd print layout; reports 500–649; new sections from 650. Internal names stay `x_odo20_*` fields, `o_odo20_*` CSS, `--odo20-*` vars, `odo20_*` JS registry keys.
-- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **124**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
+- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **125**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
 - UI bilingual AR/EN by user language; Latin digits; Saudi riyal symbol U+20C1.
 - xpath: no `@string`; optional targets: hidden-anchor union `(//span[@name='anchor'] | target)[last()]` with the anchor earlier in the document. Labels in `div`, not `span` (translation terms). SCSS: avoid `min()`.
 
@@ -68,8 +68,8 @@ Key ones found while porting: `ir.access` (operation "crud" + domain) replaces i
   - `rename20.py` old→new name map (`MAP`) and text rewriter.
   - `build_perm_*.py`, `po.py`, `build_i18n.py`…
 
-## 5. Modules now (67, all `20_*`) — full list with versions in `INSTALL_ORDER.md` / HANDOFF
-- 001 base · 002 permissions (custom permissions engine) · 004 update («تحديث سكاي») · 025 main_dashboard
+## 5. Modules now (68, all `20_*`) — full list with versions in `INSTALL_ORDER.md` / HANDOFF
+- 001 base · 002 permissions (custom permissions engine) · 004 update («تحديث سكاي») · 005 backup (download of this DB, Python controller) · 025 main_dashboard
 - 050–059 look: theme, tiles, app_menus, company_name, footer, form_bar, user_menu, user_avatar, lang_switcher, branding
 - 075 admin_access · 076 subscription · 077 activity_log
 - 100 print_design · 101 print_layout
@@ -117,7 +117,7 @@ Key ones found while porting: `ir.access` (operation "crud" + domain) replaces i
 - The colour of a document screen = `--odo20-new` on body: set by 20_051_tiles from the open tile, else from the section module of the screen (body.dataset odo20SecAction → that tile's colour, else odo20SecColor = `SECCOLOR` in build_section.py). Never use `--odo20-doc-c` (never ported).
 
 ## 7. Pending / backlog
-- **Open question to Wael:** backup button module (`20_005_backup`, small Python controller, downloads only the current DB as a zip, admins only, no restore) and/or a daily server backup script for all DBs. He hasn't chosen yet.
+- **Backup (decided 2026-12-01):** the button only = `20_005_backup` (done, batch 125). No daily server backup script (not chosen; if ever: demo only first).
 - Small: the RST warning «Unexpected indentation» in `20_076_subscription` manifest description (cosmetic).
 - Wael to say: other contents of the gear settings page («واشياء اخرى هحددها مع بعض»), other discount points («أولاً…»).
 - Earlier backlog: migrate the remaining parts fully into section modules (lines, filters, export…); 003 install_all + categories; vendor-bill import (AI) design awaiting answers; hide tiles per permission; document settings screen (odo17_doc_settings) and print dialog (odo17_print_dialog) not ported; leftover English strings («Add Line», «Description», «Download»); layout settings are writable by managers only (gear page Save fails for normal users); multi-document PDF needs patched wkhtmltopdf on the server.
