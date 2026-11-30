@@ -194,6 +194,13 @@
                 <attribute name="nolabel">1</attribute>
                 <attribute name="mode">list</attribute>
                 <attribute name="context">{'default_partner_id': id, 'default_country_id': %(base.sa)d}</attribute>
+                <attribute name="create">x_odo20_bank_add</attribute>
+                <attribute name="delete">x_odo20_bank_del</attribute>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_banks']" position="before">
+                <field name="x_odo20_bank_add" invisible="1"/>
+                <field name="x_odo20_bank_edit" invisible="1"/>
+                <field name="x_odo20_bank_del" invisible="1"/>
             </xpath>
             <xpath expr="//div[@name='odo20_c_banks']/field[@name='bank_ids']" position="inside">
                 <list editable="bottom" class="o_odo20_banks_list">
@@ -201,10 +208,10 @@
                         <create name="add_bank" string="Add another bank account"/>
                     </control>
                     <field name="sequence" widget="handle"/>
-                    <field name="country_id" string="Bank Country" options="{'no_create': True, 'no_open': True}"/>
-                    <field name="bank_name" string="Bank Name" placeholder="Bank Name"/>
-                    <field name="account_number" string="Account Number" widget="CopyClipboardChar" placeholder="Account Number"/>
-                    <field name="x_odo20_iban" string="IBAN" widget="CopyClipboardChar" placeholder="IBAN"/>
+                    <field name="country_id" string="Bank Country" options="{'no_create': True, 'no_open': True}" readonly="id and not parent.x_odo20_bank_edit"/>
+                    <field name="bank_name" string="Bank Name" placeholder="Bank Name" readonly="id and not parent.x_odo20_bank_edit"/>
+                    <field name="account_number" string="Account Number" widget="CopyClipboardChar" placeholder="Account Number" readonly="id and not parent.x_odo20_bank_edit"/>
+                    <field name="x_odo20_iban" string="IBAN" widget="CopyClipboardChar" placeholder="IBAN" readonly="id and not parent.x_odo20_bank_edit"/>
                 </list>
             </xpath>
             <xpath expr="//div[@name='odo20_c_street']" position="inside">

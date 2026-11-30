@@ -37,4 +37,13 @@
     <record id="g_vend_tab_billing" model="res.groups">
         <field name="name">712 - Vendors: Show the "Invoicing" tab on the vendor screen</field>
     </record>
+    <record id="g_vend_bank_add" model="res.groups">
+        <field name="name">713 - Vendors: Add a bank account on the vendor screen</field>
+    </record>
+    <record id="g_vend_bank_edit" model="res.groups">
+        <field name="name">714 - Vendors: Edit a bank account on the vendor screen</field>
+    </record>
+    <record id="g_vend_bank_del" model="res.groups">
+        <field name="name">715 - Vendors: Delete a bank account on the vendor screen</field>
+    </record>
 </odoo>

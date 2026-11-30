@@ -423,3 +423,17 @@ img.o_odo20_avatar_ph {
     border: 0 !important;
     opacity: 1 !important;
 }
+
+// bank accounts: the delete bin always visible at the end of each line (on the first line it clears it: the empty line
+// comes back), in the red of a delete
+.o_form_view .o_odo20_partform .o_odo20_banks_list td.o_list_record_remove {
+    vertical-align: middle;
+    button,
+    .o_list_record_remove_btn,
+    .fa-trash-o,
+    .fa-trash {
+        opacity: 1 !important;
+        visibility: visible !important;
+        color: #E03131 !important;
+    }
+}

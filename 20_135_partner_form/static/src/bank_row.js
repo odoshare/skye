@@ -3,7 +3,8 @@
  * Customer / vendor screen, «الحسابات البنكية»: one empty row (country, bank, account number, IBAN) is always
  * shown when the partner has no bank account; «إضافة حساب بنكي آخر» adds more.
  * The row is a "manually added, untouched" line: Odoo drops it on save when the account number is empty, and
- * when it gets dropped (clicked then left empty, or on save) it comes back. Adding it does not mark the screen as changed.
+ * when it gets dropped (clicked then left empty, on save, or deleted with the bin: that "clears" the first line) it
+ * comes back. Adding it does not mark the screen as changed.
  */
 import { useEffect } from "@odoo/owl";
 import { makeContext } from "@web/core/context";
@@ -24,7 +25,8 @@ patch(X2ManyField.prototype, {
             await this.props.record.model.mutex.getUnlockedDef();
             const list = this.list;
             const parent = this.props.record;
-            if (list.records.length || pending.has(list) || this.props.readonly || !parent.isInEdition) {
+            // no empty line for a user who may not add a bank account here (permission 614 / 713)
+            if (list.records.length || pending.has(list) || this.props.readonly || !parent.isInEdition || parent.data.x_odo20_bank_add === false) {
                 return;
             }
             pending.add(list);

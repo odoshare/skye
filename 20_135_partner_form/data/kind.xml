@@ -116,6 +116,60 @@ for u in self:
         <field name="state">manual</field>
     </record>
 
+    <!-- bank accounts of the customer / vendor: add / edit / delete with the permission (614-616 customers, 713-715
+         vendors); everything allowed when the Skye permissions are not enabled for the user -->
+    <record id="field_res_partner__x_odo20_bank_add" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_bank_add</field>
+        <field name="field_description">May add a bank account</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+strict = ('x_odo20_perm_ids' in u) and ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled
+mine = set(u.sudo().x_odo20_perm_ids.mapped('x_code')) if strict else set()
+mode = self.env.context.get('res_partner_search_mode')
+for rec in self:
+    m = mode or ('supplier' if (rec.supplier_rank and not rec.customer_rank) else 'customer')
+    rec['x_odo20_bank_add'] = (not strict) or (('vend_bank_add' if m == 'supplier' else 'cust_bank_add') in mine)
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_res_partner__x_odo20_bank_edit" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_bank_edit</field>
+        <field name="field_description">May edit a bank account</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+strict = ('x_odo20_perm_ids' in u) and ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled
+mine = set(u.sudo().x_odo20_perm_ids.mapped('x_code')) if strict else set()
+mode = self.env.context.get('res_partner_search_mode')
+for rec in self:
+    m = mode or ('supplier' if (rec.supplier_rank and not rec.customer_rank) else 'customer')
+    rec['x_odo20_bank_edit'] = (not strict) or (('vend_bank_edit' if m == 'supplier' else 'cust_bank_edit') in mine)
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_res_partner__x_odo20_bank_del" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_bank_del</field>
+        <field name="field_description">May delete a bank account</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+strict = ('x_odo20_perm_ids' in u) and ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled
+mine = set(u.sudo().x_odo20_perm_ids.mapped('x_code')) if strict else set()
+mode = self.env.context.get('res_partner_search_mode')
+for rec in self:
+    m = mode or ('supplier' if (rec.supplier_rank and not rec.customer_rank) else 'customer')
+    rec['x_odo20_bank_del'] = (not strict) or (('vend_bank_del' if m == 'supplier' else 'cust_bank_del') in mine)
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
     <!-- the tabs «المبيعات والمشتريات» / «الفوترة»: shown only with the permission, from everyone (the admin too).
          The screen (customers / vendors) comes from the context, otherwise from the partner itself. -->
     <record id="field_res_partner__x_odo20_tab_sales" model="ir.model.fields">

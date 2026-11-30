@@ -40,4 +40,13 @@
     <record id="g_cust_tab_billing" model="res.groups">
         <field name="name">613 - Customers: Show the "Invoicing" tab on the customer screen</field>
     </record>
+    <record id="g_cust_bank_add" model="res.groups">
+        <field name="name">614 - Customers: Add a bank account on the customer screen</field>
+    </record>
+    <record id="g_cust_bank_edit" model="res.groups">
+        <field name="name">615 - Customers: Edit a bank account on the customer screen</field>
+    </record>
+    <record id="g_cust_bank_del" model="res.groups">
+        <field name="name">616 - Customers: Delete a bank account on the customer screen</field>
+    </record>
 </odoo>
