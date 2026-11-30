@@ -10,7 +10,7 @@ Skye User Avatar
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.0.2',
+    'version': '20.0.1.0.3',
     'category': 'Skye/Look',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
