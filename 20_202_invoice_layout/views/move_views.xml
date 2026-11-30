@@ -24,6 +24,13 @@
                         icon="print" class="btn o_odo20_print_1"
                         invisible="not x_odo20_show_print_1 or not x_odo20_print_1_std or move_type not in ('out_invoice', 'out_refund')"/>
             </xpath>
+            <!-- Odoo's own "Print" (blue) hidden in customer invoices / credit notes while the orange one is shown -->
+            <xpath expr="(//header/button[@name='action_print_pdf'])[1]" position="attributes">
+                <attribute name="invisible" add="(x_odo20_show_print_1 and move_type in ('out_invoice', 'out_refund'))" separator=" or "/>
+            </xpath>
+            <xpath expr="(//header/button[@name='action_print_pdf'])[2]" position="attributes">
+                <attribute name="invisible" add="(x_odo20_show_print_1 and move_type in ('out_invoice', 'out_refund'))" separator=" or "/>
+            </xpath>
         </field>
     </record>
 

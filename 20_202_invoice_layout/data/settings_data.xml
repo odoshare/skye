@@ -10,7 +10,7 @@
         <field name="code"><![CDATA[
 rec = env.ref('20_202_invoice_layout.invoice_settings_default', raise_if_not_found=False)
 if not rec:
-    rec = env['x_odo20_invoice_settings'].sudo().with_context(lang='en_US').create({'x_name': 'Invoice Settings', 'x_color': '#0E5A6B', 'x_direction': 'rtl'})
+    rec = env['x_odo20_invoice_settings'].sudo().with_context(lang='en_US').create({'x_name': 'Invoice Settings', 'x_color': '#0E5A6B', 'x_direction': 'rtl', 'x_show_print_button': True})
     env['ir.model.data'].sudo().create({
         'module': '20_202_invoice_layout',
         'name': 'invoice_settings_default',
@@ -22,6 +22,12 @@ else:
     imd = env['ir.model.data'].sudo().search([('module', '=', '20_202_invoice_layout'), ('name', '=', 'invoice_settings_default')])
     if not imd.noupdate:
         imd.write({'noupdate': True})
+# Default for everyone (Wael 2026-12-01), once per database: the orange Print button shown, printing right to left
+# (Odoo's own Print is then hidden in invoices). Later changes in the settings are kept.
+ICP = env['ir.config_parameter'].sudo()
+if not ICP.search([('key', '=', '20_202_invoice_layout.defaults_orange_rtl')], limit=1):
+    env['x_odo20_invoice_settings'].sudo().search([]).write({'x_show_print_button': True, 'x_direction': 'rtl'})
+    ICP.create({'key': '20_202_invoice_layout.defaults_orange_rtl', 'value': '1'})
 # Record name in English (source) and Arabic (every active Arabic language)
 rec = rec.sudo()
 if rec.with_context(lang='en_US').x_name in (False, '', 'إعدادات الفاتورة'):
