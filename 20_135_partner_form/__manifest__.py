@@ -12,7 +12,7 @@ Customer and Vendor Screen
 
 Data-only module: can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.4.4',
+    'version': '20.0.1.4.5',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

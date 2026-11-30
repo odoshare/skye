@@ -110,8 +110,8 @@
                         <div class="o_odo20_pcell" name="odo20_c_street"><label for="street" string="Street"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_street2"><label for="street2" string="District"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_city"><label for="city" string="City"/></div>
-                        <div class="o_odo20_pcell" name="odo20_c_zip"><label for="zip" string="ZIP"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_state"><label for="state_id" string="State"/></div>
+                        <div class="o_odo20_pcell" name="odo20_c_zip"><label for="zip" string="ZIP"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_country"><label for="country_id" string="Country"/></div>
                     </div>
                 </div>
@@ -121,8 +121,8 @@
                         <div class="o_odo20_pcell" name="odo20_c_phone"><label for="phone" string="Phone"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_email"><label for="email" string="Email"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_website"><label for="website" string="Website"/></div>
-                        <div class="o_odo20_pcell" name="odo20_c_tags"><label for="category_id" string="Tags"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_user"><label for="user_id" string="Salesperson"/></div>
+                        <div class="o_odo20_pcell" name="odo20_c_tags"><label for="category_id" string="Tags"/></div>
                         <div class="o_odo20_pcell" name="odo20_c_pterm" invisible="context.get('res_partner_search_mode') == 'supplier'"
                              groups="account.group_account_invoice,account.group_account_readonly">
                             <label for="property_payment_term_id" string="Payment Terms"/>
