@@ -10,7 +10,7 @@
 ## 1. Who / what
 - User: **Wael** (Egyptian developer). **Always reply in Egyptian Arabic.** Product: **Skye (سكاي)**, accounting software on **Odoo 20 Community** (pure, no third-party modules), ported from the Odoo 17 version.
 - Publisher in every manifest: author/maintainer **OdoShare company**, website **https://odoshare.com**, support **info@odoshare.com**, license LGPL-3.
-- **Demo server:** Contabo, IP 169.58.184.142, Ubuntu, Docker containers `sademo20` (Odoo 20) and `nginx-proxy`. Skye modules live in `/opt/docker/sademo20/odoo-data/addons/20.0`, which is a git checkout of `odoshare/skye` (deploy key «Skye Key», read-only, `/root/.ssh/skye_deploy`, host alias `github-skye` in `/root/.ssh/config`, `safe.directory` set). The container name is saved in `/root/.skye_container`. Cron every 30 s (two lines: `* * * * *` and `* * * * * sleep 30;`; was 5 min until 2026-12-01) runs `skye-autopull.sh`: on a new commit it pulls and restarts the container, and (because `/root/.skye_autoupdate_dbs` exists on the demo) runs `skye-update-dbs.sh` = «تحديث الجديد» + «تثبيت الكل» in every DB via `odoo shell` in the container; log in `/var/log/skye-autopull.log`. **Demo only.** (batch 86)
+- **Demo server:** Contabo, IP 169.58.184.142, Ubuntu, Docker containers `sademo20` (Odoo 20) and `nginx-proxy`. Skye modules live in `/opt/docker/sademo20/odoo-data/addons/20.0`, which is a git checkout of `odoshare/skye` (deploy key «Skye Key», read-only, `/root/.ssh/skye_deploy`, host alias `github-skye` in `/root/.ssh/config`, `safe.directory` set). The container name is saved in `/root/.skye_container`. Cron every 1 min (`* * * * *`; was 5 min until 2026-12-01) runs `skye-autopull.sh`: on a new commit it pulls and restarts the container, and (because `/root/.skye_autoupdate_dbs` exists on the demo) runs `skye-update-dbs.sh` = «تحديث الجديد» + «تثبيت الكل» in every DB via `odoo shell` in the container; log in `/var/log/skye-autopull.log`. **Demo only.** (batch 86)
 - **Client servers (future, about 30 DBs):** NEVER auto-pull or auto-restart. Update manually with `skye-update.sh` only when Wael decides. Idea, not done yet: a `stable` branch for the clients.
 - Wael logs in with `ssh root@169.58.184.142` (Windows PowerShell). He is not a Git user: give him copy-paste commands, one block at a time, and ask for a screenshot.
 
@@ -93,7 +93,7 @@ Key ones found while porting: `ir.access` (operation "crud" + domain) replaces i
 ## 6c. GitHub (since batch 77)
 - Repo: https://github.com/odoshare/skye (private, `main`, flat layout). Local clone: `/home/claude/skye20-repo` (remote `origin`). Push needs `add_repo odoshare/skye access=push` in the session first.
 - Server: Contabo 169.58.184.142, container `sademo20`. The addons folder is a git checkout (deploy key, read-only).
-- Demo server only: cron `skye-autopull.sh` every 30 s (pull + restart on a new commit). Client servers: NEVER auto-pull or auto-restart. Manual `skye-update.sh` only, when Wael decides.
+- Demo server only: cron `skye-autopull.sh` every 1 min (pull + restart on a new commit). Client servers: NEVER auto-pull or auto-restart. Manual `skye-update.sh` only, when Wael decides.
 - Delivery = commit + push to `main`; Wael runs `skye-update.sh`, then «تحديث الجديد» in each DB.
 
 ## 6d. Batches 75–80 (2026-11-29/30)
