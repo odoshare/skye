@@ -387,3 +387,14 @@ html body.o_web_client.o_rtl .o_form_view .o_odo20_partform .o_odo20_banks_list 
     td[name="account_number"] .o_field_CopyClipboardChar > div > span:empty::before { content: "رقم الحساب"; }
     td[name="x_odo20_iban"] .o_field_CopyClipboardChar > div > span:empty::before { content: "الآيبان"; }
 }
+
+// a copy icon with nothing to copy yet: shown, greyed out
+.o_form_view .o_odo20_partform .o_clipboard_button:disabled {
+    opacity: 0.35 !important;
+    border: 0;
+}
+// in the bank lines the copy icon sits at the far end of the box, as in the name
+.o_form_view .o_odo20_partform .o_odo20_banks_list .o_field_CopyClipboardChar > div > :first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+}

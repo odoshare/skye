@@ -96,7 +96,7 @@
                  step by Odoo's onchange) -->
             <xpath expr="//div[@name='odo20_c_name']/field[@name='name']" position="after">
                 <field name="complete_name" widget="CopyClipboardButton" options="{'btn_class': 'link'}"
-                       class="o_odo20_copy_name" invisible="not name"/>
+                       class="o_odo20_copy_name"/>
             </xpath>
             <xpath expr="//div[@name='odo20_c_vat']" position="inside">
                 <xpath expr="//div[@name='identifiers']//field[@name='vat']" position="move"/>

@@ -12,7 +12,7 @@ Customer and Vendor Screen
 
 Data-only module: can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.4.7',
+    'version': '20.0.1.4.8',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -32,6 +32,7 @@ Data-only module: can be uploaded via Apps > Import Module.
             '20_135_partner_form/static/src/partner_kind.js',
             '20_135_partner_form/static/src/bank_row.js',
             '20_135_partner_form/static/src/copy_placeholder.js',
+            '20_135_partner_form/static/src/copy_always.xml',
         ],
     },
     'installable': True,
