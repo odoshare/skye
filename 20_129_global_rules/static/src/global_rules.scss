@@ -91,3 +91,15 @@ html body.o_web_client .o_field_widget.o_field_invalid :is(input, textarea, sele
 html body.o_web_client .o_form_view label.o_field_invalid {
     color: #E03131 !important;
 }
+
+// dates in numbers (numeric_dates.js) read left to right, also in the Arabic screens: 01/12/2026
+.o_field_date input,
+.o_field_datetime input,
+.o_field_daterange input,
+.o_field_date > span,
+.o_field_datetime > span,
+td.o_date_cell,
+td.o_datetime_cell {
+    direction: ltr;
+    unicode-bidi: plaintext;
+}

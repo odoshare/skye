@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dates in numbers, day/month/year (01/12/2026), for every active language: set ONCE per database, so a format
+         changed later in Settings > Languages stays (static/src/numeric_dates.js shows dates in this format) -->
+    <record id="action_date_format" model="ir.actions.server">
+        <field name="name">Skye: dates day/month/year</field>
+        <field name="model_id" ref="base.model_res_lang"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+ICP = env['ir.config_parameter'].sudo()
+if not ICP.search([('key', '=', '20_129_global_rules.date_format_dmy')], limit=1):
+    env['res.lang'].sudo().search([('active', '=', True)]).write({'date_format': '%d/%m/%Y'})
+    ICP.create({'key': '20_129_global_rules.date_format_dmy', 'value': '1'})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_date_format')]"/>
+</odoo>

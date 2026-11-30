@@ -15,7 +15,7 @@ For every screen of the program (also apps installed later):
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.4.6',
+    'version': '20.0.1.4.7',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -23,7 +23,9 @@ Data-only module: Apps > Import Module.
     'support': 'info@odoshare.com',
     'license': 'LGPL-3',
     'depends': ['20_001_base', 'web', 'mail'],
-    'data': [],
+    'data': [
+        'data/date_format.xml',
+    ],
     'assets': {
         'web.assets_backend': [
             '20_129_global_rules/static/src/lines.js',
@@ -34,6 +36,7 @@ Data-only module: Apps > Import Module.
             '20_129_global_rules/static/src/empty_docs.xml',
             '20_129_global_rules/static/src/no_autofill.js',
             '20_129_global_rules/static/src/invalid_fields.js',
+            '20_129_global_rules/static/src/numeric_dates.js',
             '20_129_global_rules/static/src/global_rules.scss',
         ],
     },
