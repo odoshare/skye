@@ -1,0 +1,6 @@
+// Sales invoice screen (section 200): no "Debit Note" button (account_debit_note), the return is made with
+// "Return Invoice" only
+html body.o_web_client.o_odo20_s200 .o_form_view :is(.o_form_statusbar, .o_control_panel, .o-dropdown--menu) button[name="action_debit_note"],
+html body.o_web_client.o_odo20_s200 .o-dropdown--menu [name="action_debit_note"] {
+    display: none !important;
+}

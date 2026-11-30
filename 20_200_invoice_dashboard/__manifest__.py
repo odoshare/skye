@@ -16,7 +16,7 @@ The sales invoice screen as in Skye 17:
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.1.1',
+    'version': '20.0.1.2.0',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -27,12 +27,14 @@ Data-only module: Apps > Import Module.
     'data': [
         'data/action.xml',
         'views/form_views.xml',
+        'views/return_buttons.xml',
     ],
     'assets': {
         'web.assets_backend': [
             '20_200_invoice_dashboard/static/src/section.js',
             '20_200_invoice_dashboard/static/src/section.xml',
             '20_200_invoice_dashboard/static/src/section.scss',
+            '20_200_invoice_dashboard/static/src/return_buttons.scss',
         ],
     },
     'installable': True,
