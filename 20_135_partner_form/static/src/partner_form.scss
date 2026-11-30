@@ -204,6 +204,35 @@ html body.o_web_client .o_form_view .o_odo20_partform {
             border-color: $pf-c;
         }
     }
+    // bank accounts: one line each, the boxes as the other fields; "Add another bank account" in the colour of the screen
+    .o_odo20_psec_banks {
+        .o_list_renderer {
+            border: 0;
+            .o_list_table thead th {
+                font-size: 0.8rem;
+                font-weight: 700;
+                color: #5B6B7C;
+                text-align: center;
+                border: 0;
+            }
+            .o_data_row td {
+                border: 0;
+                padding: 4px 8px;
+            }
+            .o_data_row .o_field_widget:not(.o_field_handle) .o_input {
+                @include pf-box;
+                &:focus,
+                &:focus-within {
+                    @include pf-focus;
+                }
+            }
+            .o_field_x2many_list_row_add a,
+            .o_field_x2many_list_row_add button {
+                color: $pf-c !important;
+                font-weight: 700;
+            }
+        }
+    }
     // the cells of the hidden parts of Odoo (the picture stays at the side of part 1)
     > .d-flex:has(> .o_odo20_psec_main) {
         align-items: stretch !important;

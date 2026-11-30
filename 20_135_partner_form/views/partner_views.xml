@@ -142,6 +142,39 @@
                     </div>
                 </div>
             </xpath>
+            <!-- 4 bank accounts: country (Saudi Arabia by default: the country of the customer or of the company), bank name
+                 (free text), account number, IBAN, one line each, and "Add another bank account" below -->
+            <xpath expr="//div[@name='odo20_sec_contact']" position="after">
+                <div class="o_odo20_psec o_odo20_psec_banks" name="odo20_sec_banks"
+                     groups="account.group_account_invoice,account.group_account_readonly">
+                    <div class="o_odo20_psec_title">Bank Accounts</div>
+                    <div name="odo20_c_banks"/>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_banks']" position="inside">
+                <xpath expr="//page[@name='accounting']//field[@name='bank_ids']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_banks']/field[@name='bank_ids']" position="attributes">
+                <attribute name="widget"/>
+                <attribute name="options"/>
+                <attribute name="domain"/>
+                <attribute name="readonly"/>
+                <attribute name="nolabel">1</attribute>
+                <attribute name="mode">list</attribute>
+                <attribute name="context">{'default_partner_id': id, 'default_country_id': %(base.sa)d}</attribute>
+            </xpath>
+            <xpath expr="//div[@name='odo20_c_banks']/field[@name='bank_ids']" position="inside">
+                <list editable="bottom" class="o_odo20_banks_list">
+                    <control>
+                        <create name="add_bank" string="Add another bank account"/>
+                    </control>
+                    <field name="sequence" widget="handle"/>
+                    <field name="country_id" string="Bank Country" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="bank_name" string="Bank Name"/>
+                    <field name="account_number" string="Account Number"/>
+                    <field name="x_odo20_iban" string="IBAN"/>
+                </list>
+            </xpath>
             <xpath expr="//div[@name='odo20_c_street']" position="inside">
                 <xpath expr="//div[hasclass('o_address_format')]/field[@name='street']" position="move"/>
             </xpath>

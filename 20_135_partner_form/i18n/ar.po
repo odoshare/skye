@@ -20,11 +20,13 @@ msgstr "العميل / المورد: سندات الصرف"
 
 #. module: 20_135_partner_form
 #: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner__x_odo20_quote_count
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
 msgid "Quotations"
 msgstr "عروض الأسعار"
 
 #. module: 20_135_partner_form
 #: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner__x_odo20_invoice_count
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
 msgid "Invoices"
 msgstr "الفواتير"
 
@@ -42,16 +44,6 @@ msgstr "سندات الصرف"
 #: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
 msgid "Statement of Account"
 msgstr "كشف الحساب"
-
-#. module: 20_135_partner_form
-#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
-msgid "Quotations"
-msgstr "عروض الأسعار"
-
-#. module: 20_135_partner_form
-#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
-msgid "Invoices"
-msgstr "الفواتير"
 
 #. module: 20_135_partner_form
 #: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
@@ -130,6 +122,7 @@ msgstr "التواصل والبيع"
 
 #. module: 20_135_partner_form
 #: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+#: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner__x_odo20_partner_kind
 msgid "Individual / Company"
 msgstr "فرد / شركة"
 
@@ -140,6 +133,7 @@ msgstr "الاسم"
 
 #. module: 20_135_partner_form
 #: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+#: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner__x_odo20_crn
 msgid "Commercial Registration"
 msgstr "السجل التجاري"
 
@@ -199,11 +193,32 @@ msgid "Company"
 msgstr "شركة"
 
 #. module: 20_135_partner_form
-#: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner__x_odo20_partner_kind
-msgid "Individual / Company"
-msgstr "فرد / شركة"
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Bank Accounts"
+msgstr "الحسابات البنكية"
 
 #. module: 20_135_partner_form
-#: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner__x_odo20_crn
-msgid "Commercial Registration"
-msgstr "السجل التجاري"
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Bank Name"
+msgstr "اسم البنك"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Account Number"
+msgstr "رقم الحساب"
+
+#. module: 20_135_partner_form
+#: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner_bank__x_odo20_iban
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "IBAN"
+msgstr "الآيبان"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Add another bank account"
+msgstr "إضافة حساب بنكي آخر"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Bank Country"
+msgstr "البلد"

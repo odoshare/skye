@@ -109,6 +109,16 @@ for u in self:
         <field name="state">manual</field>
     </record>
 
+    <!-- bank accounts of the customer / vendor: the IBAN beside the account number (Odoo 20 has one number field) -->
+    <record id="field_res_partner_bank__x_odo20_iban" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner_bank"/>
+        <field name="name">x_odo20_iban</field>
+        <field name="field_description">IBAN</field>
+        <field name="ttype">char</field>
+        <field name="store" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+
     <!-- the customers / vendors there before: individual or company as Odoo has them, and their commercial registration
          (once per update, those without a choice) -->
     <record id="action_partner_kind_fill" model="ir.actions.server">
