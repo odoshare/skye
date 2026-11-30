@@ -1,0 +1,12 @@
+// RFQ / purchase orders: the blue "Print" button (Purchase Order R)
+html body.o_web_client .o_form_view .o_form_statusbar .btn.o_odo20_print_p {
+    background-color: #1C7ED6 !important;
+    border-color: #1C7ED6 !important;
+    color: #FFFFFF !important;
+    &:hover,
+    &:focus {
+        background-color: #1971C2 !important;
+        border-color: #1971C2 !important;
+        color: #FFFFFF !important;
+    }
+}

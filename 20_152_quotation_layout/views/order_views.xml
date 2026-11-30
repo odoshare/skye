@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Quotations / sales orders: an orange "Print" button printing this design right to left (Quotation R), for
+         everyone (Wael 2026-12-01). The L version stays in the Print menu. Odoo has no Print button in this header. -->
+    <record id="view_order_form_print_q" model="ir.ui.view">
+        <field name="name">sale.order.form.odo20_print_q</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="%(20_152_quotation_layout.action_report_quotation_r)d" type="action" string="Print"
+                        icon="print" class="btn o_odo20_print_q"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

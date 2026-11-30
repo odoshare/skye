@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- RFQ / purchase orders: a blue "Print" button printing this design right to left (Purchase Order R), and Odoo's
+         own "Print" buttons (RFQ / order) hidden, for everyone (Wael 2026-12-01). The L version stays in the Print menu. -->
+    <record id="view_purchase_order_form_print_p" model="ir.ui.view">
+        <field name="name">purchase.order.form.odo20_print_p</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="(//header/button[@data-hotkey='k'][@type='action'])[1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="(//header/button[@data-hotkey='k'][@type='action'])[2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="%(20_252_purchase_layout.action_report_purchase_r)d" type="action" string="Print"
+                        icon="print" class="btn o_odo20_print_p"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

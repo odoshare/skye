@@ -19,7 +19,7 @@ Adds "Voucher 1 R" (right to left) and "Voucher 1 L" (left to right) to the paym
 
 Data-only module: can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.0.2',
+    'version': '20.0.1.0.3',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

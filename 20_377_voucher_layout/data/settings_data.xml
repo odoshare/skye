@@ -26,6 +26,12 @@ if not env.ref('20_377_voucher_layout.voucher_settings_default', raise_if_not_fo
     langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
     if langs:
         rec.update_field_translations('x_name', dict((code, 'إعدادات السندات') for code in langs))
+# Default for everyone (Wael 2026-12-01), once per database: the designed Print button shown, printing right to left.
+# Later changes in the settings are kept.
+ICP = env['ir.config_parameter'].sudo()
+if not ICP.search([('key', '=', '20_377_voucher_layout.defaults_print_rtl')], limit=1):
+    env['x_odo20_voucher_settings'].sudo().search([]).write({'x_show_print_button': True, 'x_direction': 'rtl'})
+    ICP.create({'key': '20_377_voucher_layout.defaults_print_rtl', 'value': '1'})
 ]]></field>
     </record>
     <function model="ir.actions.server" name="run" eval="[ref('action_ensure_settings')]"/>

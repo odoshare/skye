@@ -238,3 +238,8 @@ msgstr "عرض سعر R / L"
 #: model:ir.module.module,summary:base.module_20_152_quotation_layout
 msgid "Bilingual (Arabic / English) quotation print matching Tax Invoice A"
 msgstr "طباعة عرض سعر ثنائية اللغة (عربي وإنجليزي) بتصميم الفاتورة الضريبية A"
+
+#. module: 20_152_quotation_layout
+#: model_terms:ir.ui.view,arch_db:20_152_quotation_layout.view_order_form_print_q
+msgid "Print"
+msgstr "طباعة"

@@ -20,7 +20,7 @@ Adds two print options to requests for quotation and purchase orders:
 
 Data-only module: can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.0.2',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -35,9 +35,15 @@ Data-only module: can be uploaded via Apps > Import Module.
         'report/paperformat.xml',
         'report/report_purchase.xml',
         'report/report_actions.xml',
+        'views/order_views.xml',
         'data/design_sync.xml',
         'data/i18n_selections.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            '20_252_purchase_layout/static/src/print_button.scss',
+        ],
+    },
     'installable': True,
     'application': False,
 }

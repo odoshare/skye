@@ -238,3 +238,8 @@ msgstr "أمر شراء R / L"
 #: model:ir.module.module,summary:base.module_20_252_purchase_layout
 msgid "Bilingual (Arabic / English) request for quotation / purchase order print matching Tax Invoice A"
 msgstr "طباعة أمر شراء ثنائية اللغة (عربي وإنجليزي) بتصميم الفاتورة الضريبية A"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_purchase_order_form_print_p
+msgid "Print"
+msgstr "طباعة"

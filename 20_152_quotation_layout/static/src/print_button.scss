@@ -1,0 +1,12 @@
+// Quotations / sales orders: the orange "Print" button (Quotation R)
+html body.o_web_client .o_form_view .o_form_statusbar .btn.o_odo20_print_q {
+    background-color: #F76707 !important;
+    border-color: #F76707 !important;
+    color: #FFFFFF !important;
+    &:hover,
+    &:focus {
+        background-color: #E8590C !important;
+        border-color: #E8590C !important;
+        color: #FFFFFF !important;
+    }
+}

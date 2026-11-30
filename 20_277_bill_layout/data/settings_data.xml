@@ -19,6 +19,12 @@ if not rec:
         'res_id': rec.id,
         'noupdate': True,
     })
+# Default for everyone (Wael 2026-12-01), once per database: the designed Print button shown, printing right to left.
+# Later changes in the settings are kept.
+ICP = env['ir.config_parameter'].sudo()
+if not ICP.search([('key', '=', '20_277_bill_layout.defaults_print_rtl')], limit=1):
+    env['x_20_277_bill_layout_settings'].sudo().search([]).write({'x_show_print_button': True, 'x_direction': 'rtl'})
+    ICP.create({'key': '20_277_bill_layout.defaults_print_rtl', 'value': '1'})
 rec = rec.sudo()
 langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
 if langs:
