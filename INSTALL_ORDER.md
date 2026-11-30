@@ -42,14 +42,14 @@
 21. `20_126_row_numbers` — 126 · Row Numbers (20.0.1.0.1)
 22. `20_127_columns_menu` — 127 · Columns Menu (20.0.1.0.2)
 23. `20_128_hide_title` — 128 · Lists Without Title (20.0.1.0.1)
-24. `20_129_global_rules` — 129 · Global Rules (20.0.1.4.1)
+24. `20_129_global_rules` — 129 · Global Rules (20.0.1.4.2)
 25. `20_130_list_dates` — 130 · List Dates (20.0.1.0.1)
 26. `20_131_doc_columns` — 131 · Document Columns (20.0.1.0.2)
 27. `20_132_list_export` — 132 · List Export (20.0.1.1.1)
 28. `20_133_list_filters` — 133 · List Filters (20.0.1.1.1)
 29. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.5)
 30. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.0.1)
-31. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.4.2)
+31. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.4.3)
 
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 
