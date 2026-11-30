@@ -272,6 +272,9 @@
     else:
         tdisc = gross * value / 100.0
     tdisc = doc.currency_id.round(max(0.0, min(tdisc, gross))) if doc.currency_id else max(0.0, min(tdisc, gross))
+    if doc.move_type not in ('out_invoice', 'in_invoice'):
+        # returns (and other moves): no discount on the total, even when copied from the invoice by the reversal
+        tdisc = 0.0
     values = {'x_odo20_gross': gross, 'x_odo20_untaxed_net': untaxed, 'x_odo20_before_ldisc': before, 'x_odo20_ldisc': before - untaxed, 'x_odo20_tdisc_amount': tdisc, 'x_odo20_net': gross - tdisc}
     doc['x_odo20_gross'] = values['x_odo20_gross']]]></field>
         <field name="readonly" eval="True"/>
@@ -301,6 +304,9 @@
     else:
         tdisc = gross * value / 100.0
     tdisc = doc.currency_id.round(max(0.0, min(tdisc, gross))) if doc.currency_id else max(0.0, min(tdisc, gross))
+    if doc.move_type not in ('out_invoice', 'in_invoice'):
+        # returns (and other moves): no discount on the total, even when copied from the invoice by the reversal
+        tdisc = 0.0
     values = {'x_odo20_gross': gross, 'x_odo20_untaxed_net': untaxed, 'x_odo20_before_ldisc': before, 'x_odo20_ldisc': before - untaxed, 'x_odo20_tdisc_amount': tdisc, 'x_odo20_net': gross - tdisc}
     doc['x_odo20_untaxed_net'] = values['x_odo20_untaxed_net']]]></field>
         <field name="readonly" eval="True"/>
@@ -330,6 +336,9 @@
     else:
         tdisc = gross * value / 100.0
     tdisc = doc.currency_id.round(max(0.0, min(tdisc, gross))) if doc.currency_id else max(0.0, min(tdisc, gross))
+    if doc.move_type not in ('out_invoice', 'in_invoice'):
+        # returns (and other moves): no discount on the total, even when copied from the invoice by the reversal
+        tdisc = 0.0
     values = {'x_odo20_gross': gross, 'x_odo20_untaxed_net': untaxed, 'x_odo20_before_ldisc': before, 'x_odo20_ldisc': before - untaxed, 'x_odo20_tdisc_amount': tdisc, 'x_odo20_net': gross - tdisc}
     doc['x_odo20_before_ldisc'] = values['x_odo20_before_ldisc']]]></field>
         <field name="readonly" eval="True"/>
@@ -359,6 +368,9 @@
     else:
         tdisc = gross * value / 100.0
     tdisc = doc.currency_id.round(max(0.0, min(tdisc, gross))) if doc.currency_id else max(0.0, min(tdisc, gross))
+    if doc.move_type not in ('out_invoice', 'in_invoice'):
+        # returns (and other moves): no discount on the total, even when copied from the invoice by the reversal
+        tdisc = 0.0
     values = {'x_odo20_gross': gross, 'x_odo20_untaxed_net': untaxed, 'x_odo20_before_ldisc': before, 'x_odo20_ldisc': before - untaxed, 'x_odo20_tdisc_amount': tdisc, 'x_odo20_net': gross - tdisc}
     doc['x_odo20_ldisc'] = values['x_odo20_ldisc']]]></field>
         <field name="readonly" eval="True"/>
@@ -388,6 +400,9 @@
     else:
         tdisc = gross * value / 100.0
     tdisc = doc.currency_id.round(max(0.0, min(tdisc, gross))) if doc.currency_id else max(0.0, min(tdisc, gross))
+    if doc.move_type not in ('out_invoice', 'in_invoice'):
+        # returns (and other moves): no discount on the total, even when copied from the invoice by the reversal
+        tdisc = 0.0
     values = {'x_odo20_gross': gross, 'x_odo20_untaxed_net': untaxed, 'x_odo20_before_ldisc': before, 'x_odo20_ldisc': before - untaxed, 'x_odo20_tdisc_amount': tdisc, 'x_odo20_net': gross - tdisc}
     doc['x_odo20_tdisc_amount'] = values['x_odo20_tdisc_amount']]]></field>
         <field name="readonly" eval="True"/>
@@ -417,6 +432,9 @@
     else:
         tdisc = gross * value / 100.0
     tdisc = doc.currency_id.round(max(0.0, min(tdisc, gross))) if doc.currency_id else max(0.0, min(tdisc, gross))
+    if doc.move_type not in ('out_invoice', 'in_invoice'):
+        # returns (and other moves): no discount on the total, even when copied from the invoice by the reversal
+        tdisc = 0.0
     values = {'x_odo20_gross': gross, 'x_odo20_untaxed_net': untaxed, 'x_odo20_before_ldisc': before, 'x_odo20_ldisc': before - untaxed, 'x_odo20_tdisc_amount': tdisc, 'x_odo20_net': gross - tdisc}
     doc['x_odo20_net'] = values['x_odo20_net']]]></field>
         <field name="readonly" eval="True"/>
@@ -516,8 +534,9 @@ for doc in self:
     sec = SECTIONS.get(doc.move_type)
     cfg = self.env.ref(sec[0], raise_if_not_found=False) if sec else False
     if not cfg:
-        # no discount settings for this kind of document: Odoo's discount (%) on the lines of the purchase invoices and returns
-        doc['x_odo20_ld_allowed'] = 'percent' if doc.move_type in ('in_invoice', 'in_refund') else ''
+        # no discount settings for this kind of document: Odoo's discount (%) on the lines of the purchase invoices (none
+        # on the returns: the column is hidden, a discount copied from the invoice stays applied)
+        doc['x_odo20_ld_allowed'] = 'percent' if doc.move_type == 'in_invoice' else ''
         continue
     module, prefix = sec[1], sec[2]
     mode = cfg.x_line_mode or 'fixed'

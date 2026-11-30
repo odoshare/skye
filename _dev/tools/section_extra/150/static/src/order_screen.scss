@@ -656,8 +656,10 @@ html body.o_web_client .o_form_view .o_odo20_payform .o_odo20_pf .o_field_widget
         tr:last-child td {
             border-bottom: 0;
         }
+        // in the colour of the open screen (--odo20-new of 20_051_tiles: sales invoice green, purchase return
+        // burgundy, quotation orange...)
         tr.o_odo20_tt_total td {
-            background: #0E5A66;
+            background: var(--odo20-new, #0E5A66);
             color: #FFFFFF;
             font-weight: 800;
             font-size: 1rem;
@@ -670,9 +672,9 @@ html body.o_web_client .o_form_view .o_odo20_payform .o_odo20_pf .o_field_widget
     padding: 0;
 }
 
-// purchases: the total row in blue
+// purchases: the total row in the colour of the open screen too (was a fixed blue)
 .o_odo20_invform .oe_subtotal_footer:has(.o_odo20_tt_purchase_mark) .o_odo20_tt_table tr.o_odo20_tt_total td {
-    background: #1864AB;
+    background: var(--odo20-new, #1864AB);
 }
 .o_odo20_tt_purchase_mark {
     display: none !important;
