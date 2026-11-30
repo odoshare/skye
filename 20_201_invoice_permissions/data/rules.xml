@@ -257,7 +257,7 @@ if check_price or check_disc or check_tax:
         <field name="name">Permissions: lines of a sales return (price / quantity of the invoice)</field>
         <field name="model_id" ref="account.model_account_move_line"/>
         <field name="trigger">on_create_or_write</field>
-        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move_line__price_unit'), ref('account.field_account_move_line__discount'), ref('account.field_account_move_line__product_id'), ref('account.field_account_move_line__quantity')])]"/>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_move_line__price_unit'), ref('account.field_account_move_line__discount'), ref('account.field_account_move_line__product_id'), ref('account.field_account_move_line__quantity'), ref('account.field_account_move_line__name'), ref('account.field_account_move_line__tax_ids')])]"/>
     </record>
     <record id="action_refund_lines" model="ir.actions.server">
         <field name="name">Permissions: lines of a sales return (price / quantity of the invoice)</field>
@@ -278,6 +278,7 @@ def deny(code, extra=''):
 # 326 is required from everyone (also the admin and the users without the Skye permissions enabled, who get every
 # permission): the Skye permissions enabled and 326 ticked
 check_price = not (('x_odo20_perm_enabled' in user) and user.x_odo20_perm_enabled and user.has_group('20_201_invoice_permissions.g_si_refund_price'))
+check_lines = not (('x_odo20_perm_enabled' in user) and user.x_odo20_perm_enabled and user.has_group('20_201_invoice_permissions.g_si_refund_lines'))
 done = set()
 for line in records:
     move = line.move_id
@@ -288,6 +289,9 @@ for line in records:
     olines = origin.sudo().invoice_line_ids.filtered(lambda l: l.display_type == 'product' and l.product_id == line.product_id)
     if not olines:
         raise UserError(('المنتج %s مش موجود في الفاتورة الأصلية %s، فمينفعش يترجع فيها.' if AR else 'The product %s is not in the original invoice %s, so it cannot be returned on it.') % (line.product_id.display_name, origin.name))
+    # description and taxes of the invoice, without 327 (the product is checked above, for everyone)
+    if check_lines and not any((line.name or '') == (ol.name or '') and set(line.tax_ids.ids) == set(ol.tax_ids.ids) for ol in olines):
+        deny('si_refund_lines', name)
     # price (and discount) of the invoice, without 326
     if check_price and not any(move.currency_id.compare_amounts(line.price_unit, ol.price_unit) == 0 and abs((line.discount or 0.0) - (ol.discount or 0.0)) <= 0.001 for ol in olines):
         deny('si_refund_price', name)

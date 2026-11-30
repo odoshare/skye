@@ -173,4 +173,20 @@ for rec in self:
 ]]></field>
         <field name="state">manual</field>
     </record>
+    <!-- sales return made from an invoice: may the current user change its products / descriptions / taxes? (327) -->
+    <record id="field_account_move__x_odo20_can_si_refund_lines" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_can_si_refund_lines</field>
+        <field name="field_description">Can si_refund_lines</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+# required from everyone, also the admin: the Skye permissions enabled and 327 ticked
+v = ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled and u.has_group('20_201_invoice_permissions.g_si_refund_lines')
+for rec in self:
+    rec['x_odo20_can_si_refund_lines'] = v or rec.move_type != 'out_refund' or not rec.reversed_entry_id
+]]></field>
+        <field name="state">manual</field>
+    </record>
 </odoo>

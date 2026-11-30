@@ -18,6 +18,7 @@
                 <field name="x_odo20_can_si_cancel" invisible="1"/>
                 <field name="x_odo20_can_si_price" invisible="1"/>
                 <field name="x_odo20_can_si_refund_price" invisible="1"/>
+                <field name="x_odo20_can_si_refund_lines" invisible="1"/>
                 <field name="x_odo20_can_si_discount" invisible="1"/>
                 <field name="x_odo20_can_si_tax" invisible="1"/>
             </xpath>
@@ -73,6 +74,19 @@
             </xpath>
             <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='tax_ids']" position="attributes">
                 <attribute name="readonly" add="not parent.x_odo20_can_si_tax" separator=" or "/>
+                <!-- sales return made from an invoice: the taxes of the invoice (327) -->
+                <attribute name="readonly" add="not parent.x_odo20_can_si_refund_lines" separator=" or "/>
+            </xpath>
+            <!-- sales return made from an invoice: the product and the description of the invoice (327); only the quantity
+                 changes, notes can be added, "Add a product" is not shown -->
+            <xpath expr="(//field[@name='invoice_line_ids']//list//field[@name='product_id'])[1]" position="attributes">
+                <attribute name="readonly" add="not parent.x_odo20_can_si_refund_lines" separator=" or "/>
+            </xpath>
+            <xpath expr="(//field[@name='invoice_line_ids']//list//field[@name='name'])[1]" position="attributes">
+                <attribute name="readonly" add="(display_type == 'product' and not parent.x_odo20_can_si_refund_lines)" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']//create[@name='add_line_control']" position="attributes">
+                <attribute name="invisible" add="not parent.x_odo20_can_si_refund_lines" separator=" or "/>
             </xpath>
         </field>
     </record>
