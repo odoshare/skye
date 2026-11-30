@@ -76,4 +76,7 @@
     <record id="g_pb_currency" model="res.groups">
         <field name="name">425 - Purchase Invoices: Use several currencies on vendor bills and returns (without it: the currency stays the company currency)</field>
     </record>
+    <record id="g_pb_terms" model="res.groups">
+        <field name="name">426 - Purchase Invoices: Change the payment terms on the vendor bill</field>
+    </record>
 </odoo>

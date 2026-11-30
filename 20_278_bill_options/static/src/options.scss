@@ -1,0 +1,38 @@
+// the settings forms of the vendor bill options (tabs «الحقول الظاهرة» / «القيم الافتراضية»)
+.o_odo20_pb_opt {
+    .o_odo20_so_box {
+        border: 1px solid #E9ECEF;
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 14px;
+        background: #FFFFFF;
+    }
+    .o_odo20_so_title {
+        font-weight: 700;
+        font-size: 15px;
+        margin-bottom: 12px;
+        span { color: #6B7785; font-weight: 400; font-size: 13px; margin-inline-start: 8px; }
+    }
+    .o_odo20_so_row,
+    .o_odo20_so_lock {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 6px 0;
+        .o_field_widget { width: auto; flex: 0 0 auto; }
+        label { margin: 0; font-weight: 500; }
+    }
+    .o_odo20_so_grid {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 320px) max-content;
+        align-items: center;
+        gap: 10px 16px;
+        > label { font-weight: 500; margin: 0; }
+    }
+    .o_odo20_so_hint {
+        color: #6B7785;
+        font-size: 13px;
+        margin-top: 6px;
+        line-height: 1.7;
+    }
+}

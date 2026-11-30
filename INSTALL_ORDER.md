@@ -69,8 +69,8 @@
 45. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.5.0)
 46. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.2)
 47. `20_253_purchase_discount` — 253 · Purchase Discount (20.0.1.0.2) **جديد**
-48. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.2)
-49. `20_276_bill_permissions` — 276 · Permissions: Purchase invoices (20.0.1.5.0)
+48. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.3)
+49. `20_276_bill_permissions` — 276 · Permissions: Purchase invoices (20.0.1.6.0)
 50. `20_277_bill_layout` — 277 · Bill Layout (Purchase Invoice 1) (20.0.1.0.5)
 51. `20_300_rbill_dashboard` — 300 · Purchase Return Dashboard (20.0.1.0.6)
 52. `20_325_customer_dashboard` — 325 · Customer Dashboard (20.0.1.0.2)
@@ -99,3 +99,4 @@
 - `odo20_voucher_layout` القديم مش موجود، لأن `20_377_voucher_layout` بيغني عنه.
 - الأسامي الجديدة لقاعدة جديدة بس. ماترفعهاش على قاعدة فيها موديولات `odo20_*`.
 69. `20_203_invoice_options` — 203 · Sales Invoice Options (20.0.1.0.0) — after 134 and 201
+70. `20_278_bill_options` — 278 · Vendor Bill Options (20.0.1.0.0) — after 134 and 276

@@ -211,6 +211,40 @@ const SETTINGS_TABS = [
             "note": "Choose the way of the discount shown in the documents: percent or amount, on the line and on the total.",
             "missing": "Install the module 20_253_purchase_discount to see its settings here."
         }
+    },
+    {
+        "key": "fields",
+        "icon": "visibility",
+        "action": "20_278_bill_options.action_pb_opt_fields",
+        "ar": {
+            "label": "الحقول الظاهرة",
+            "title": "الحقول الظاهرة في فاتورة المشتريات",
+            "note": "اختر الحقول التي تظهر في فاتورة المشتريات.",
+            "missing": "ثبّت وحدة خيارات فاتورة المشتريات 20_278_bill_options لتظهر إعداداتها هنا."
+        },
+        "en": {
+            "label": "Shown boxes",
+            "title": "Boxes shown on the vendor bill",
+            "note": "Choose the boxes shown on the vendor bill.",
+            "missing": "Install the module 20_278_bill_options to see its settings here."
+        }
+    },
+    {
+        "key": "defaults",
+        "icon": "tune",
+        "action": "20_278_bill_options.action_pb_opt_defaults",
+        "ar": {
+            "label": "القيم الافتراضية",
+            "title": "القيم الافتراضية في فاتورة المشتريات",
+            "note": "القيم الافتراضية وما لا يمكن تغييره في فاتورة المشتريات. ولا يغيّر المستخدم أي قيمة إلا إذا كانت غير مقفلة هنا وكان يملك صلاحيتها.",
+            "missing": "ثبّت وحدة خيارات فاتورة المشتريات 20_278_bill_options لتظهر إعداداتها هنا."
+        },
+        "en": {
+            "label": "Default values",
+            "title": "Default values of the vendor bill",
+            "note": "Default values and what cannot be changed on the vendor bill. A user changes a value only when it is not locked here and he has its permission.",
+            "missing": "Install the module 20_278_bill_options to see its settings here."
+        }
     }
 ];
 const GEAR_TEXT = {

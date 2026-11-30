@@ -16,7 +16,7 @@ The purchase invoice screen as in Skye 17:
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.2.2',
+    'version': '20.0.1.2.3',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

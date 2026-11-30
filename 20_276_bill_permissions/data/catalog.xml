@@ -31,7 +31,8 @@ SPECS = [
     (422, 'pb_disc_line_amt', 'pb', 'custom', 'خصم بالقيمة على البند في فواتير المشتريات', 'Discount by amount on the line in the purchase invoices', 'none:none'),
     (423, 'pb_disc_total_pct', 'pb', 'custom', 'خصم بالنسبة على الإجمالي في فواتير المشتريات', 'Discount by percent on the total in the purchase invoices', 'none:none'),
     (424, 'pb_disc_total_amt', 'pb', 'custom', 'خصم بالقيمة على الإجمالي في فواتير المشتريات', 'Discount by amount on the total in the purchase invoices', 'none:none'),
-    (425, 'pb_currency', 'pb', 'custom', 'استخدام عملات متعددة في فواتير المشتريات ومرتجعاتها (بدونها: العملة ثابتة على عملة الشركة)', 'Use several currencies on vendor bills and returns (without it: the currency stays the company currency)', 'none:none')
+    (425, 'pb_currency', 'pb', 'custom', 'استخدام عملات متعددة في فواتير المشتريات ومرتجعاتها (بدونها: العملة ثابتة على عملة الشركة)', 'Use several currencies on vendor bills and returns (without it: the currency stays the company currency)', 'none:none'),
+    (426, 'pb_terms', 'pb', 'general', 'تغيير شروط الدفع في فاتورة المشتريات', 'Change the payment terms on the vendor bill', 'account.move:write')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_276_bill_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>
