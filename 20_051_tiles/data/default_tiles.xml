@@ -23,7 +23,7 @@ DEFAULTS = [
     ('account.product_product_action_sellable', 'Products', 'المنتجات', 'Products, services and their prices', 'المنتجات والخدمات وأسعارها', 'deployed_code', '#D6336C', False),
     ('account.action_account_form', 'Accounts', 'الحسابات', 'Chart of accounts', 'دليل الحسابات', 'account_tree', '#8B5A2B', True),
     ('stock.stock_picking_type_action', 'Inventory', 'المخزون', 'Receipts, deliveries, stock and inventory reports', 'الاستلام والتسليم والأرصدة وتقارير المخزون', 'inventory_2', '#F08C00', True),
-    ('account.action_account_invoice_report_all', 'Reports', 'تقارير', 'Invoice and sales analysis', 'تحليل الفواتير والمبيعات', 'bar_chart', '#0C8599', False),
+    ('account.action_account_invoice_report_all', 'Reports', 'التقارير', 'Invoice and sales analysis', 'تحليل الفواتير والمبيعات', 'bar_chart', '#0C8599', False),
 ]
 ar_langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
 Tile = env['x_odo20_tile'].sudo().with_context(lang='en_US', active_test=False)
@@ -73,6 +73,8 @@ for tile in Tile.search([('x_icon', 'in', list(FA_TO_OI))]):
 # Bilingual default texts: English source + Arabic for every active Arabic language, written explicitly for each
 # language (also when English is not active). Tiles whose text is still a default one (in every language) get both;
 # texts edited by the user are kept.
+# older default texts, replaced by the new ones (20.0.1.2.3: "تقارير" -> "التقارير")
+OLD = {('account.action_account_invoice_report_all', 'x_name'): {'تقارير'}}
 for xmlid, en, ar, en_sub, ar_sub, icon, color, menus in DEFAULTS:
     act = env.ref(xmlid, raise_if_not_found=False)
     if not act:
@@ -80,7 +82,7 @@ for xmlid, en, ar, en_sub, ar_sub, icon, color, menus in DEFAULTS:
     for tile in Tile.search([('x_action_id', '=', act.id)]):
         for field, e_txt, a_txt in (('x_name', en, ar), ('x_subtitle', en_sub, ar_sub)):
             values = set(tile.with_context(lang=code)[field] for code in ['en_US'] + ar_langs)
-            if values <= {e_txt, a_txt, False, ''}:
+            if values <= {e_txt, a_txt, False, ''} | OLD.get((xmlid, field), set()):
                 translations = {'en_US': e_txt}
                 translations.update((code, a_txt) for code in ar_langs)
                 tile.update_field_translations(field, translations)

@@ -21,7 +21,7 @@
 3. `20_004_update` — 004 · Skye Update (20.0.1.1.0) **جديد**
 4. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.0.1)
 5. `20_050_theme` — 050 · Theme (20.0.1.3.4)
-6. `20_051_tiles` — 051 · Tiles (20.0.1.2.2)
+6. `20_051_tiles` — 051 · Tiles (20.0.1.2.3)
 7. `20_052_app_menus` — 052 · App Menus (20.0.1.0.1)
 8. `20_053_company_name` — 053 · Company Name (20.0.1.0.1)
 9. `20_054_footer` — 054 · Footer (20.0.1.0.1)
