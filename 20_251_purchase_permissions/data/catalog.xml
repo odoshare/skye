@@ -29,7 +29,11 @@ SPECS = [
     (220, 'pur_note_first', 'purchase', 'custom', 'إضافة ملاحظة قبل أول بند منتج (بدونها: «إضافة ملاحظة» تظهر بعد إضافة أول منتج)', 'Add a note before the first product line (without it: "Add a note" shows once a product line is added)', 'none:none'),
     (221, 'pur_list_gear', 'purchase', 'custom', 'ترس الإعدادات في قائمة المشتريات (الطباعة وغيرها)', 'Settings gear in the purchases list (print and more)', 'purchase.order:read'),
     (222, 'pur_list_export', 'purchase', 'custom', 'التصدير من قائمة المشتريات (PDF / Excel / CSV)', 'Export from the purchases list (PDF / Excel / CSV)', 'purchase.order:read'),
-    (223, 'pur_list_import', 'purchase', 'custom', 'الاستيراد في قائمة المشتريات (رفع ملفات / استيراد سجلات)', 'Import in the purchases list (upload files / import records)', 'none:none')
+    (223, 'pur_list_import', 'purchase', 'custom', 'الاستيراد في قائمة المشتريات (رفع ملفات / استيراد سجلات)', 'Import in the purchases list (upload files / import records)', 'none:none'),
+    (224, 'pur_disc_line_pct', 'purchase', 'custom', 'خصم بالنسبة على البند في أوامر الشراء', 'Discount by percent on the line in the purchase orders', 'none:none'),
+    (225, 'pur_disc_line_amt', 'purchase', 'custom', 'خصم بالقيمة على البند في أوامر الشراء', 'Discount by amount on the line in the purchase orders', 'none:none'),
+    (226, 'pur_disc_total_pct', 'purchase', 'custom', 'خصم بالنسبة على الإجمالي في أوامر الشراء', 'Discount by percent on the total in the purchase orders', 'none:none'),
+    (227, 'pur_disc_total_amt', 'purchase', 'custom', 'خصم بالقيمة على الإجمالي في أوامر الشراء', 'Discount by amount on the total in the purchase orders', 'none:none')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_251_purchase_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

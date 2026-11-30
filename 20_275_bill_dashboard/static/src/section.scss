@@ -122,7 +122,7 @@ html body.o_web_client .o_control_panel .o_odo20_gear .o_odo20_gear_btn {
 // ---------------- settings page of the section ----------------
 html body.o_web_client .o_odo20_secset {
     height: 100%;
-    overflow: auto;
+    overflow-y: auto !important;
     padding: 14px 18px 24px;
     background: #F6F7F9;
     .o_odo20_secset_head {

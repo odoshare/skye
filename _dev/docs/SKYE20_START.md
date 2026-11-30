@@ -1,11 +1,11 @@
 # SKYE20_START — brief for a new chat (read this first)
 
-> **Source of truth = GitHub repo `odoshare/skye` (private, branch `main`).** Everything is there: the 63 modules at the repo root, and `_dev/docs` (this file + `SKYE20_HANDOFF.md`) plus `_dev/tools` (generators / test scripts).
+> **Source of truth = GitHub repo `odoshare/skye` (private, branch `main`).** Everything is there: the 64 modules at the repo root, and `_dev/docs` (this file + `SKYE20_HANDOFF.md`) plus `_dev/tools` (generators / test scripts).
 > First steps in a new chat:
 > 1. `add_repo` owner `odoshare`, repo `skye`, access **push**, then clone it.
 > 2. Read `_dev/docs/SKYE20_START.md` (this file) and the top of `_dev/docs/SKYE20_HANDOFF.md` (sections «فروق أودو 20», «الأسماء الجديدة», «سجل التسليم»).
 > 3. Rebuild the test environment (§4).
-> Last batch = **80** (2026-11-30).
+> Last batch = **81** (2026-11-30).
 
 ## 1. Who / what
 - User: **Wael** (Egyptian developer). **Always reply in Egyptian Arabic.** Product: **Skye (سكاي)**, accounting software on **Odoo 20 Community** (pure, no third-party modules), ported from the Odoo 17 version.
@@ -26,7 +26,7 @@
 - `20_004_update` = the «تحديث سكاي» screen (admins). Buttons: Update the new, Update all, Install all. A new DB: activate Arabic, Update Apps List, install `20_004_update`, then press «تثبيت الكل».
 - Never edit files directly inside the server folder: `git pull --ff-only` would stop.
 - **Naming (done in batch 74):** module `20_<NNN>_<english>` (number also in the display name «NNN · Name», category `Skye/...`). Plan of numbers in `SKYE20_HANDOFF.md` «خطة الترقيم». 25 numbers per section: 1st screen, 2nd permissions, 3rd print layout; reports 500–649; new sections from 650. Internal names stay `x_odo20_*` fields, `o_odo20_*` CSS, `--odo20-*` vars, `odo20_*` JS registry keys.
-- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **80**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
+- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **81**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
 - UI bilingual AR/EN by user language; Latin digits; Saudi riyal symbol U+20C1.
 - xpath: no `@string`; optional targets: hidden-anchor union `(//span[@name='anchor'] | target)[last()]` with the anchor earlier in the document. Labels in `div`, not `span` (translation terms). SCSS: avoid `min()`.
 
@@ -67,13 +67,13 @@ Key ones found while porting: `ir.access` (operation "crud" + domain) replaces i
   - `rename20.py` old→new name map (`MAP`) and text rewriter.
   - `build_perm_*.py`, `po.py`, `build_i18n.py`…
 
-## 5. Modules now (63, all `20_*`) — full list with versions in `INSTALL_ORDER.md` / HANDOFF
+## 5. Modules now (64, all `20_*`) — full list with versions in `INSTALL_ORDER.md` / HANDOFF
 - 001 base · 002 permissions (custom permissions engine) · 004 update («تحديث سكاي») · 025 main_dashboard
 - 050–059 look: theme, tiles, app_menus, company_name, footer, form_bar, user_menu, user_avatar, lang_switcher, branding
 - 075 admin_access · 076 subscription · 077 activity_log
 - 100 print_design · 101 print_layout
 - 125–135 others: hide_chatter, row_numbers, columns_menu, hide_title, global_rules, list_dates, doc_columns, list_export, list_filters, 134 invoice_form (shared document screen), 135 partner_form
-- Sections: 150 sales_dashboard / 151 sales_permissions / 152 quotation_layout / 153 sales_discount; 176 pos_permissions; 200 invoice_dashboard / 201 invoice_permissions / 202 invoice_layout; 225 rinvoice_dashboard; 250 purchase_dashboard / 251 purchase_permissions / 252 purchase_layout; 275 bill_dashboard / 276 bill_permissions / 277 bill_layout; 300 rbill_dashboard; 325 customer_dashboard / 326 customer_permissions / 327 statement_layout; 350 vendor_dashboard / 351 vendor_permissions; 375 receipt_dashboard / 376 voucher_permissions / 377 voucher_layout; 400 payment_dashboard; 425 products_dashboard / 426 products_permissions; 450 accounting_dashboard / 451 accounting_permissions / 452 journal_entry_layout / 453 accounting_menus
+- Sections: 150 sales_dashboard / 151 sales_permissions / 152 quotation_layout / 153 sales_discount; 176 pos_permissions; 200 invoice_dashboard / 201 invoice_permissions / 202 invoice_layout; 225 rinvoice_dashboard; 250 purchase_dashboard / 251 purchase_permissions / 252 purchase_layout / 253 purchase_discount; 275 bill_dashboard / 276 bill_permissions / 277 bill_layout; 300 rbill_dashboard; 325 customer_dashboard / 326 customer_permissions / 327 statement_layout; 350 vendor_dashboard / 351 vendor_permissions; 375 receipt_dashboard / 376 voucher_permissions / 377 voucher_layout; 400 payment_dashboard; 425 products_dashboard / 426 products_permissions; 450 accounting_dashboard / 451 accounting_permissions / 452 journal_entry_layout / 453 accounting_menus
 - 500 reports_dashboard · 501 reports_permissions
 
 ## 6. Latest features (batches 58–74) — details in HANDOFF
@@ -103,11 +103,14 @@ Key ones found while porting: `ir.access` (operation "crud" + domain) replaces i
 - **79:** `20_076_subscription` 20.0.1.1.0, the admin side notice opens the subscription page (subscription managers only).
 - **80:** demo auto-pull cron.
 
+## 6e. Batch 81 (2026-11-30)
+- **81:** purchase discount `20_253_purchase_discount` (PO + vendor bill, same as 153; bill total discount entry: debit payable / credit discount received, reconciled), permissions 224–227 / 421–424, gear «الخصم» tab in 250/275, 153 account.move fields per `move_type`, 277 print. Generator `_dev/tools/build_purchase_discount.py`. `build_section.py` synced with batch 75 (`__init__.py`, float fields).
+
 ## 7. Pending / backlog
 - **Open question to Wael:** backup button module (`20_005_backup`, small Python controller, downloads only the current DB as a zip, admins only, no restore) and/or a daily server backup script for all DBs. He hasn't chosen yet.
 - Small: the RST warning «Unexpected indentation» in `20_076_subscription` manifest description (cosmetic).
 - Wael to say: other contents of the gear settings page («واشياء اخرى هحددها مع بعض»), other discount points («أولاً…»).
-- Earlier backlog: migrate the remaining parts fully into section modules (lines, filters, export…); 003 install_all + categories; vendor-bill import (AI) design awaiting answers; hide tiles per permission; document settings screen (odo17_doc_settings) and print dialog (odo17_print_dialog) not ported; leftover English strings («Add Line», «Description», «Download»); layout settings are writable by managers only (gear page Save fails for normal users); purchase discount design not done; multi-document PDF needs patched wkhtmltopdf on the server.
+- Earlier backlog: migrate the remaining parts fully into section modules (lines, filters, export…); 003 install_all + categories; vendor-bill import (AI) design awaiting answers; hide tiles per permission; document settings screen (odo17_doc_settings) and print dialog (odo17_print_dialog) not ported; leftover English strings («Add Line», «Description», «Download»); layout settings are writable by managers only (gear page Save fails for normal users); multi-document PDF needs patched wkhtmltopdf on the server.
 
 ## 7. Key Skye design decisions to keep (from the 17 work)
 - Colours per document: sales invoice green `#2B8A3E`, purchases blue `#1C7ED6`, quotations/orders orange `#E8590C`, sales return red `#C92A2A`, purchase return `#A61E4D`, receipt `#0C8599` (print: green), payment voucher orange/red, transfer purple `#7048E8`, journal entry `#495057`, customer `#364FC7`, vendor `#0B7285`, product `#D6336C`.

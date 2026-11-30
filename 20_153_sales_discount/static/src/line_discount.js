@@ -1,6 +1,7 @@
 /** @odoo-module **/
 /*
- * Skye Sales Discount: discount cell of the document lines (quotations / sales orders, invoices).
+ * Skye Sales Discount: discount cell of the document lines (quotations / sales orders, invoices, and the purchase
+ * orders with 20_253_purchase_discount).
  * The way of the discount (percent % or amount on the line total, one of them) comes from the settings of the section
  * (gear of the list > Settings > Discount) and the permissions of the user: x_odo20_ld_cfg of the line. The value goes
  * to x_odo20_disc_value / x_odo20_disc_mode, and Odoo's discount (%) is set from it (here at once, and again by the
@@ -41,7 +42,9 @@ export class Odo20LineDiscount extends Component {
         return this.cfgMode;
     }
     get base() {
-        const qty = "product_uom_qty" in this.data ? this.data.product_uom_qty : this.data.quantity;
+        // quantity of the line: sales order line, purchase order line (20_253_purchase_discount), invoice line
+        const d = this.data;
+        const qty = "product_uom_qty" in d ? d.product_uom_qty : "product_qty" in d ? d.product_qty : d.quantity;
         return (qty || 0) * (this.data.price_unit || 0);
     }
     get value() {

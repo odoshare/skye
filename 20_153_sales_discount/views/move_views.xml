@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- Invoice screen (20_134_invoice_form): discount of the lines by percent or fixed amount (all invoices), and
-         on the sales invoices the discount on the total in the totals table -->
+         on the sales invoices (and the purchase invoices with 20_253_purchase_discount) the discount on the total in
+         the totals table -->
     <record id="view_move_form_sales_discount" model="ir.ui.view">
         <field name="name">account.move.form.20_153_sales_discount</field>
         <field name="model">account.move</field>
@@ -47,22 +48,22 @@
                 <td class="o_odo20_tt_en">Line Discounts</td>
             </xpath>
             <xpath expr="//table[hasclass('o_odo20_tt_table')]//tr[hasclass('o_odo20_tt_total')]" position="replace">
-                        <tr class="o_odo20_tt_total" invisible="(move_type == 'out_invoice' and x_odo20_td_allowed) or x_odo20_tdisc_amount">
+                        <tr class="o_odo20_tt_total" invisible="(move_type in ('out_invoice', 'in_invoice') and x_odo20_td_allowed) or x_odo20_tdisc_amount">
                             <td class="o_odo20_tt_ar">الإجمالي مع الضريبة</td>
                             <td class="o_odo20_tt_v"><field name="x_odo20_gross" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
                             <td class="o_odo20_tt_en">Total (Incl. VAT)</td>
                         </tr>
-                        <tr invisible="not ((move_type == 'out_invoice' and x_odo20_td_allowed) or x_odo20_tdisc_amount)">
+                        <tr invisible="not ((move_type in ('out_invoice', 'in_invoice') and x_odo20_td_allowed) or x_odo20_tdisc_amount)">
                             <td class="o_odo20_tt_ar">الإجمالي مع الضريبة</td>
                             <td class="o_odo20_tt_v"><field name="x_odo20_gross" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
                             <td class="o_odo20_tt_en">Total (Incl. VAT)</td>
                         </tr>
-                        <tr class="o_odo20_tt_tdisc" invisible="not ((move_type == 'out_invoice' and x_odo20_td_allowed) or x_odo20_tdisc_amount)">
+                        <tr class="o_odo20_tt_tdisc" invisible="not ((move_type in ('out_invoice', 'in_invoice') and x_odo20_td_allowed) or x_odo20_tdisc_amount)">
                             <td class="o_odo20_tt_ar">خصم على الإجمالي</td>
                             <td class="o_odo20_tt_v">
                                 <div class="o_odo20_tdisc_in">
                                     <field name="x_odo20_tdisc_mode" invisible="1"/>
-                                    <field name="x_odo20_tdisc_value" readonly="state != 'draft' or move_type != 'out_invoice' or not x_odo20_td_allowed"/>
+                                    <field name="x_odo20_tdisc_value" readonly="state != 'draft' or move_type not in ('out_invoice', 'in_invoice') or not x_odo20_td_allowed"/>
                                     <span class="o_odo20_tdisc_way" invisible="not ((x_odo20_tdisc_value and x_odo20_tdisc_mode == 'percent') or (not x_odo20_tdisc_value and x_odo20_td_allowed == 'percent'))">%</span>
                                     <span class="o_odo20_tdisc_way fixed" invisible="(x_odo20_tdisc_value and x_odo20_tdisc_mode == 'percent') or (not x_odo20_tdisc_value and x_odo20_td_allowed == 'percent')">قيمة</span>
                                     <span class="o_odo20_tdisc_amt">−<field name="x_odo20_tdisc_amount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></span>
@@ -70,7 +71,7 @@
                             </td>
                             <td class="o_odo20_tt_en">Total Discount</td>
                         </tr>
-                        <tr class="o_odo20_tt_total" invisible="not ((move_type == 'out_invoice' and x_odo20_td_allowed) or x_odo20_tdisc_amount)">
+                        <tr class="o_odo20_tt_total" invisible="not ((move_type in ('out_invoice', 'in_invoice') and x_odo20_td_allowed) or x_odo20_tdisc_amount)">
                             <td class="o_odo20_tt_ar">الصافي المستحق</td>
                             <td class="o_odo20_tt_v"><field name="x_odo20_net" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/></td>
                             <td class="o_odo20_tt_en">Net Due</td>
@@ -81,11 +82,11 @@
                  sales invoice with a discount on the total is shown in its place (after posting, Odoo's amount due is
                  already the net) -->
             <xpath expr="//div[label[@for='amount_residual']]" position="attributes">
-                <attribute name="invisible">move_type == 'out_invoice' and state == 'draft' and x_odo20_tdisc_amount</attribute>
+                <attribute name="invisible">move_type in ('out_invoice', 'in_invoice') and state == 'draft' and x_odo20_tdisc_amount</attribute>
             </xpath>
             <xpath expr="//div[label[@for='amount_residual']]" position="after">
                 <div class="d-flex justify-content-end gap-3" colspan="2"
-                     invisible="not (move_type == 'out_invoice' and state == 'draft' and x_odo20_tdisc_amount)">
+                     invisible="not (move_type in ('out_invoice', 'in_invoice') and state == 'draft' and x_odo20_tdisc_amount)">
                     <label for="x_odo20_net" string="Amount Due"/>
                     <field name="x_odo20_net" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1" class="oe_subtotal_footer_separator w-auto"/>
                 </div>

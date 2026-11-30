@@ -151,6 +151,43 @@ registry.category("view_widgets").add("odo20_s275_more_actions", { component: Od
 // Shown to the users with the permission GEAR_GROUP (section permissions). In the colour of the document.
 const GEAR_GROUP = "20_276_bill_permissions.g_pb_list_gear";
 const SETTINGS_TAG = "odo20_s275_settings";
+// tabs of the settings page: each one is the settings form of an action (another module), inside the page
+const SETTINGS_TABS = [
+    {
+        "key": "print",
+        "icon": "print",
+        "action": "20_277_bill_layout.action_x_20_277_bill_layout_settings",
+        "ar": {
+            "label": "الطباعة",
+            "title": "إعدادات الطباعة",
+            "note": "نفس الإعدادات بتطبق على مرتجع المشتريات.",
+            "missing": "ثبّت موديول تصميم الطباعة 20_277_bill_layout عشان تظهر إعداداته هنا."
+        },
+        "en": {
+            "label": "Print",
+            "title": "Print settings",
+            "note": "The same settings apply to the purchase return.",
+            "missing": "Install the print layout module 20_277_bill_layout to see its settings here."
+        }
+    },
+    {
+        "key": "discount",
+        "icon": "percent",
+        "action": "20_253_purchase_discount.action_disc_cfg_275",
+        "ar": {
+            "label": "الخصم",
+            "title": "إعدادات الخصم",
+            "note": "اختار طريقة الخصم اللي هتظهر في فاتورة المشتريات: نسبة أو قيمة، على البند وعلى الإجمالي. اللي بيظهر للمستخدم هو اللي معاه صلاحيته.",
+            "missing": "ثبّت موديول الخصم 20_253_purchase_discount عشان تظهر إعداداته هنا."
+        },
+        "en": {
+            "label": "Discount",
+            "title": "Discount settings",
+            "note": "Choose the way of the discount shown in the documents: percent or amount, on the line and on the total.",
+            "missing": "Install the module 20_253_purchase_discount to see its settings here."
+        }
+    }
+];
 const GEAR_TEXT = {
     ar: {
         settings: "الإعدادات", title: "إعدادات فاتورة المشتريات", back: "رجوع", save: "حفظ", saved: "تم الحفظ",
@@ -233,30 +270,42 @@ export class Odo20S275Settings extends Component {
         this.text = gtx();
         this.host = { form: null };
         useSubEnv({ odo20S275Host: this.host });
-        this.state = proxy({ tab: "print", ready: false, allowed: true, print: null });
+        this.tabsDef = SETTINGS_TABS;
+        this.state = proxy({ tab: SETTINGS_TABS[0].key, ready: false, allowed: true, forms: {} });
         onWillStart(async () => {
             this.state.allowed = await loadGearAllowed(this.orm);
-            try {
-                const act = await this.action.loadAction("20_277_bill_layout.action_x_20_277_bill_layout_settings");
-                const views = act.views || [];
-                const form = views.find((v) => v[1] === "form");
-                this.state.print = {
-                    resModel: act.res_model,
-                    resId: act.res_id || false,
-                    viewId: form ? form[0] : false,
-                    context: act.context || {},
-                };
-            } catch {
-                this.state.print = null;
+            for (const tab of SETTINGS_TABS) {
+                try {
+                    const act = await this.action.loadAction(tab.action);
+                    const views = act.views || [];
+                    const form = views.find((v) => v[1] === "form");
+                    this.state.forms[tab.key] = {
+                        resModel: act.res_model,
+                        resId: act.res_id || false,
+                        viewId: form ? form[0] : false,
+                        context: act.context || {},
+                    };
+                } catch {
+                    this.state.forms[tab.key] = null;
+                }
             }
             this.state.ready = true;
         });
     }
+    get lang() {
+        return (user.lang || "").startsWith("ar") ? "ar" : "en";
+    }
     get tabs() {
-        return [{ key: "print", label: this.text.print, icon: "print" }];
+        return this.tabsDef.map((t) => ({ key: t.key, icon: t.icon, ...t[this.lang] }));
+    }
+    get current() {
+        return this.tabs.find((t) => t.key === this.state.tab) || this.tabs[0];
+    }
+    get currentForm() {
+        return this.state.forms[this.state.tab] || null;
     }
     get viewProps() {
-        const p = this.state.print;
+        const p = this.currentForm;
         return {
             type: "form",
             resModel: p.resModel,
@@ -267,6 +316,16 @@ export class Odo20S275Settings extends Component {
             __beforeLeave__: this.env.__beforeLeave__,
             className: "o_odo20_secset_form",
         };
+    }
+    async selectTab(key) {
+        // the form of the tab left is saved first
+        const form = this.host.form;
+        const root = form && form.model && form.model.root;
+        if (root && root.isDirty) {
+            await root.save();
+        }
+        this.host.form = null;
+        this.state.tab = key;
     }
     async save() {
         const form = this.host.form;

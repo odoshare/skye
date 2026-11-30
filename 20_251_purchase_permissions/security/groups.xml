@@ -70,4 +70,16 @@
     <record id="g_pur_list_import" model="res.groups">
         <field name="name">223 - Purchases: Import in the purchases list (upload files / import records)</field>
     </record>
+    <record id="g_pur_disc_line_pct" model="res.groups">
+        <field name="name">224 - Purchases: Discount by percent on the line in the purchase orders</field>
+    </record>
+    <record id="g_pur_disc_line_amt" model="res.groups">
+        <field name="name">225 - Purchases: Discount by amount on the line in the purchase orders</field>
+    </record>
+    <record id="g_pur_disc_total_pct" model="res.groups">
+        <field name="name">226 - Purchases: Discount by percent on the total in the purchase orders</field>
+    </record>
+    <record id="g_pur_disc_total_amt" model="res.groups">
+        <field name="name">227 - Purchases: Discount by amount on the total in the purchase orders</field>
+    </record>
 </odoo>

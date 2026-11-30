@@ -61,4 +61,16 @@
     <record id="g_pb_list_import" model="res.groups">
         <field name="name">420 - Purchase invoices: Import in the bills and purchase returns lists (upload files / import records)</field>
     </record>
+    <record id="g_pb_disc_line_pct" model="res.groups">
+        <field name="name">421 - Purchase invoices: Discount by percent on the line in the purchase invoices</field>
+    </record>
+    <record id="g_pb_disc_line_amt" model="res.groups">
+        <field name="name">422 - Purchase invoices: Discount by amount on the line in the purchase invoices</field>
+    </record>
+    <record id="g_pb_disc_total_pct" model="res.groups">
+        <field name="name">423 - Purchase invoices: Discount by percent on the total in the purchase invoices</field>
+    </record>
+    <record id="g_pb_disc_total_amt" model="res.groups">
+        <field name="name">424 - Purchase invoices: Discount by amount on the total in the purchase invoices</field>
+    </record>
 </odoo>

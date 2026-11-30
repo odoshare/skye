@@ -507,14 +507,20 @@ for doc in self:
         <field name="compute"><![CDATA[# Skye: way of the discount on the line shown to this user (settings of the section + permission)
 user = self.env.user
 enabled = ('x_odo20_perm_enabled' in user) and user.x_odo20_perm_enabled
-module, prefix = ('20_201_invoice_permissions', 'si')
+# the sections: sales invoices 200 (this module), purchase invoices 275 (20_253_purchase_discount, when installed)
+SECTIONS = {
+    'out_invoice': ('20_153_sales_discount.disc_cfg_200', '20_201_invoice_permissions', 'si'),
+    'in_invoice': ('20_253_purchase_discount.disc_cfg_275', '20_276_bill_permissions', 'pb'),
+}
 for doc in self:
-    sec = '200' if doc.move_type == 'out_invoice' else ''
-    if not sec:
+    sec = SECTIONS.get(doc.move_type)
+    cfg = self.env.ref(sec[0], raise_if_not_found=False) if sec else False
+    if not cfg:
+        # no discount settings for this kind of document: Odoo's discount (%) on the lines of the purchase invoices and returns
         doc['x_odo20_ld_allowed'] = 'percent' if doc.move_type in ('in_invoice', 'in_refund') else ''
         continue
-    cfg = self.env.ref('20_153_sales_discount.disc_cfg_' + sec, raise_if_not_found=False)
-    mode = (cfg.x_line_mode if cfg else False) or 'fixed'
+    module, prefix = sec[1], sec[2]
+    mode = cfg.x_line_mode or 'fixed'
     if enabled:
         xmlid = '%s.g_%s_disc_line_%s' % (module, prefix, 'pct' if mode == 'percent' else 'amt')
         group = self.env.ref(xmlid, raise_if_not_found=False)
@@ -534,14 +540,20 @@ for doc in self:
         <field name="compute"><![CDATA[# Skye: way of the discount on the total shown to this user (settings of the section + permission)
 user = self.env.user
 enabled = ('x_odo20_perm_enabled' in user) and user.x_odo20_perm_enabled
-module, prefix = ('20_201_invoice_permissions', 'si')
+# the sections: sales invoices 200 (this module), purchase invoices 275 (20_253_purchase_discount, when installed)
+SECTIONS = {
+    'out_invoice': ('20_153_sales_discount.disc_cfg_200', '20_201_invoice_permissions', 'si'),
+    'in_invoice': ('20_253_purchase_discount.disc_cfg_275', '20_276_bill_permissions', 'pb'),
+}
 for doc in self:
-    sec = '200' if doc.move_type == 'out_invoice' else ''
-    if not sec:
+    sec = SECTIONS.get(doc.move_type)
+    cfg = self.env.ref(sec[0], raise_if_not_found=False) if sec else False
+    if not cfg:
+        # no discount settings for this kind of document: no discount on the total
         doc['x_odo20_td_allowed'] = ''
         continue
-    cfg = self.env.ref('20_153_sales_discount.disc_cfg_' + sec, raise_if_not_found=False)
-    mode = (cfg.x_total_mode if cfg else False) or 'fixed'
+    module, prefix = sec[1], sec[2]
+    mode = cfg.x_total_mode or 'fixed'
     if enabled:
         xmlid = '%s.g_%s_disc_total_%s' % (module, prefix, 'pct' if mode == 'percent' else 'amt')
         group = self.env.ref(xmlid, raise_if_not_found=False)
