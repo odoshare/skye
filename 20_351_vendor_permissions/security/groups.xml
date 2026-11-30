@@ -29,6 +29,6 @@
         <field name="name">709 - Vendors: See the balance and the transactions of the vendor</field>
     </record>
     <record id="g_vend_kind_company" model="res.groups">
-        <field name="name">710 - Vendors: A new vendor starts as "Company" (without it: "Individual")</field>
+        <field name="name">710 - Vendors: A new vendor starts as "Individual" (without it: "Company")</field>
     </record>
 </odoo>

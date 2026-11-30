@@ -49,7 +49,7 @@
 28. `20_133_list_filters` — 133 · List Filters (20.0.1.1.1)
 29. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.5)
 30. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.0.1)
-31. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.4.0)
+31. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.4.1)
 
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 
@@ -71,9 +71,9 @@
 47. `20_277_bill_layout` — 277 · Bill Layout (Purchase Invoice 1) (20.0.1.0.4)
 48. `20_300_rbill_dashboard` — 300 · Purchase Return Dashboard (20.0.1.0.5)
 49. `20_325_customer_dashboard` — 325 · Customer Dashboard (20.0.1.0.2)
-50. `20_326_customer_permissions` — 326 · Permissions: Customers (20.0.1.1.0)
+50. `20_326_customer_permissions` — 326 · Permissions: Customers (20.0.1.1.1)
 51. `20_350_vendor_dashboard` — 350 · Vendor Dashboard (20.0.1.0.2)
-52. `20_351_vendor_permissions` — 351 · Permissions: Vendors (20.0.1.1.0)
+52. `20_351_vendor_permissions` — 351 · Permissions: Vendors (20.0.1.1.1)
 53. `20_375_receipt_dashboard` — 375 · Receipt Dashboard (20.0.1.0.4)
 54. `20_376_voucher_permissions` — 376 · Permissions: Payments (20.0.1.2.1)
 55. `20_377_voucher_layout` — 377 · Voucher Layout (Voucher 1) (20.0.1.0.2)

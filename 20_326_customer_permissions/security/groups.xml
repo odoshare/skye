@@ -32,6 +32,6 @@
         <field name="name">610 - Customers: Change the pricelist of the customer</field>
     </record>
     <record id="g_cust_kind_company" model="res.groups">
-        <field name="name">611 - Customers: A new customer starts as "Company" (without it: "Individual")</field>
+        <field name="name">611 - Customers: A new customer starts as "Individual" (without it: "Company")</field>
     </record>
 </odoo>

@@ -1,7 +1,8 @@
 /** @odoo-module **/
 /*
- * New customer / vendor: "Individual" or "Company" at the start, per user (permission 611 for the customers screen, 710
- * for the vendors screen: "starts as Company"; without it "Individual"). The choice is given to Odoo as a default in
+ * New customer / vendor: "Company" at the start, or "Individual" per user (permission 611 for the customers screen, 710
+ * for the vendors screen: "starts as Individual"; their codes cust_kind_company / vend_kind_company are kept from
+ * 20.0.1.3.0, when the meaning was the opposite). The choice is given to Odoo as a default in
  * the context before the new record is loaded, so it is an initial value (a new record left untouched is still dropped
  * without a message, 20_129_global_rules).
  */
@@ -26,8 +27,8 @@ patch(RelationalModel.prototype, {
         if (config.resModel === "res.partner" && !ctx.default_x_odo20_partner_kind && !ctx.default_parent_id) {
             const mode = ctx.res_partner_search_mode || (ctx.default_supplier_rank ? "supplier" : "customer");
             const codes = await kindCodes();
-            const company = codes.includes(mode === "supplier" ? "vend_kind_company" : "cust_kind_company");
-            config = { ...config, context: { ...ctx, default_x_odo20_partner_kind: company ? "company" : "person" } };
+            const person = codes.includes(mode === "supplier" ? "vend_kind_company" : "cust_kind_company");
+            config = { ...config, context: { ...ctx, default_x_odo20_partner_kind: person ? "person" : "company" } };
         }
         return super._loadNewRecord(config, params);
     },

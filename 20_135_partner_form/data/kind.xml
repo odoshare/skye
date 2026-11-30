@@ -42,7 +42,7 @@ for sel in env['ir.model.fields.selection'].sudo().search([('field_id', '=', fie
     <function model="ir.actions.server" name="run" eval="[ref('action_partner_kind_labels')]"/>
     <record id="default_partner_kind" model="ir.default">
         <field name="field_id" ref="field_res_partner__x_odo20_partner_kind"/>
-        <field name="json_value">"person"</field>
+        <field name="json_value">"company"</field>
     </record>
 
     <record id="action_partner_kind" model="ir.actions.server">
@@ -90,12 +90,13 @@ for p in records:
         <field name="action_server_ids" eval="[(6, 0, [ref('action_partner_kind')])]"/>
     </record>
 
-    <!-- new customer / vendor of this user: "company" when the permission is ticked (611 customers / 710 vendors, read
-         from the tick, with the Skye permissions enabled); read by static/src/partner_kind.js -->
+    <!-- new customer / vendor of this user: "Company" by default, "Individual" when the permission is ticked (611
+         customers / 710 vendors "starts as Individual"; their codes kept from 20.0.1.3.0: cust_kind_company /
+         vend_kind_company), read from the tick, with the Skye permissions enabled; read by static/src/partner_kind.js -->
     <record id="field_res_users__x_odo20_partner_kind_defaults" model="ir.model.fields">
         <field name="model_id" ref="base.model_res_users"/>
         <field name="name">x_odo20_partner_kind_defaults</field>
-        <field name="field_description">New customer / vendor starts as company</field>
+        <field name="field_description">New customer / vendor starts as individual</field>
         <field name="ttype">char</field>
         <field name="store" eval="False"/>
         <field name="compute"><![CDATA[
