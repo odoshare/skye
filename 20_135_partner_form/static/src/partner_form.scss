@@ -398,3 +398,19 @@ html body.o_web_client.o_rtl .o_form_view .o_odo20_partform .o_odo20_banks_list 
     flex: 1 1 auto;
     min-width: 0;
 }
+
+// the dialog of a contact of the customer / vendor
+.o_field_widget.o_odo20_child_type .o_selection_badge:not([value='"contact"']) {
+    display: none !important;
+}
+.modal-content.o_odo20_child_form,
+.modal-content:has(.o_odo20_child_form) {
+    .o_form_button_save_new {
+        display: none !important;
+    }
+    .o_form_button_save {
+        background-color: var(--odo20-new, #364FC7) !important;
+        border-color: var(--odo20-new, #364FC7) !important;
+        color: #fff !important;
+    }
+}

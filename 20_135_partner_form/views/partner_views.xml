@@ -158,6 +158,20 @@
                     <div name="odo20_c_banks"/>
                 </div>
             </xpath>
+            <!-- the dialog of a contact (tab «جهات الاتصال»): only «جهة الاتصال» kept as type, the name box says «الاسم»,
+                 no «حفظ وجديد», the save button in the colour of the screen (partner_form.scss), title «إنشاء جهة اتصال» -->
+            <xpath expr="//field[@name='child_ids']" position="attributes">
+                <attribute name="string">Contact</attribute>
+            </xpath>
+            <xpath expr="//field[@name='child_ids']/form" position="attributes">
+                <attribute name="class" add="o_odo20_child_form" separator=" "/>
+            </xpath>
+            <xpath expr="//field[@name='child_ids']/form//field[@name='type']" position="attributes">
+                <attribute name="class" add="o_odo20_child_type" separator=" "/>
+            </xpath>
+            <xpath expr="//field[@name='child_ids']/form//field[@name='name']" position="attributes">
+                <attribute name="placeholder">Name</attribute>
+            </xpath>
             <!-- «المبيعات والمشتريات» and «الفوترة»: hidden unless the user has the permission (612/613 customers,
                  711/712 vendors), also the admin -->
             <xpath expr="//page[@name='sales_purchases']" position="before">

@@ -222,3 +222,8 @@ msgstr "إضافة حساب بنكي آخر"
 #: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
 msgid "Bank Country"
 msgstr "البلد"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Contact"
+msgstr "جهة اتصال"
