@@ -49,7 +49,7 @@
 28. `20_133_list_filters` — 133 · List Filters (20.0.1.1.1)
 29. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.5)
 30. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.0.1)
-31. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.4.1)
+31. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.4.2)
 
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 
