@@ -1,12 +1,20 @@
 /** @odoo-module **/
 /*
- * Empty documents are never saved: a new invoice / credit note / bill / journal entry, quotation / sales order,
- * request for quotation / purchase order or voucher (payment) in which nothing was entered is dropped, whatever the
- * way out: leaving it (list button, breadcrumb, a tile, another menu), closing or reloading the browser, a button
- * that saves first (print, preview, More Actions...) or "Save". On "Save" a message says why nothing happened.
- * "Empty": no customer / vendor and no line with a product, a description or a price (payments: no partner and no
- * amount). Other screens keep Odoo's behaviour.
+ * Leaving a document (invoice / credit note / bill / receipt, journal entry, quotation / sales order, request for
+ * quotation / purchase order, voucher), whatever the way out: list button, breadcrumb, a tile, another menu, the pager.
+ *
+ * - A NEW document that is not complete is never saved and nothing is asked: it is dropped when leaving, and "Save"
+ *   (or a button that saves first: print, confirm...) only shows a message.
+ *   Complete = invoices, returns, orders: the customer / vendor AND a line with a product; vouchers: the partner AND an
+ *   amount; journal entries: a line with an account and an amount.
+ * - A complete new document, or a saved document with changes: the dialog «مستند غير محفوظ» asks
+ *   Save / Discard / Back (stay on the document).
+ * - Closing or reloading the browser: an incomplete new document is dropped; otherwise the browser asks before
+ *   leaving (nothing is saved without asking).
+ * Other screens keep Odoo's behaviour (saved when leaving).
  */
+import { Dialog } from "@web/core/dialog/dialog";
+import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { user } from "@web/core/user";
 import { patch } from "@web/core/utils/patch";
 import { Record } from "@web/model/relational_model/record";
@@ -18,82 +26,169 @@ const LINES = {
     "purchase.order": ["order_line"],
 };
 
-function filledLine(line) {
-    const d = line.data || {};
-    return !!(
-        d.product_id ||
-        d.product_template_id ||
-        (d.name && String(d.name).trim()) ||
-        d.price_unit ||
-        d.debit ||
-        d.credit ||
-        d.account_id && (d.debit || d.credit)
-    );
+const TEXT = {
+    ar: {
+        notSaved: "المستند مش مكتمل، فمش هيتحفظ. اختار العميل أو المورد، وبند فيه منتج.",
+        notSavedPay: "السند مش مكتمل، فمش هيتحفظ. اختار الجهة واكتب المبلغ.",
+        notSavedEntry: "القيد مش مكتمل، فمش هيتحفظ. أدخل بند فيه حساب ومبلغ.",
+        title: "مستند غير محفوظ",
+        body: "فيه تعديلات على المستند لسه ما اتحفظتش. تحب تعمل إيه؟",
+        save: "حفظ",
+        discard: "تجاهل",
+        back: "عودة",
+    },
+    en: {
+        notSaved: "The document is not complete, so it is not saved. Choose the customer / vendor and a line with a product.",
+        notSavedPay: "The voucher is not complete, so it is not saved. Choose the partner and enter the amount.",
+        notSavedEntry: "The entry is not complete, so it is not saved. Enter a line with an account and an amount.",
+        title: "Unsaved document",
+        body: "The document has changes that are not saved. What do you want to do?",
+        save: "Save",
+        discard: "Discard",
+        back: "Back",
+    },
+};
+const tx = () => TEXT[(user.lang || "").startsWith("ar") ? "ar" : "en"];
+
+/** the record is a document handled here (invoice, order, voucher, journal entry) */
+export function isDocument(record) {
+    return !!(record && record.resModel && (record.resModel === "account.payment" || LINES[record.resModel]));
 }
 
-/** the record is a new document of a known kind with nothing entered */
-export function isEmptyNewDocument(record) {
-    if (!record || !record.isNew || !record.resModel) {
-        return false;
-    }
-    const d = record.data || {};
+function kindOf(record) {
     if (record.resModel === "account.payment") {
-        return !d.partner_id && !d.amount;
+        return "payment";
     }
-    const lineFields = LINES[record.resModel];
-    if (!lineFields) {
-        return false;
+    if (record.resModel === "account.move" && (record.data || {}).move_type === "entry") {
+        return "entry";
     }
-    if (d.partner_id) {
-        return false;
+    return "doc";
+}
+
+/** the document has what it needs to be saved */
+export function isCompleteDocument(record) {
+    const d = record.data || {};
+    const kind = kindOf(record);
+    if (kind === "payment") {
+        return !!(d.partner_id && d.amount);
     }
-    for (const f of lineFields) {
+    const lines = [];
+    for (const f of LINES[record.resModel] || []) {
         const list = d[f];
-        if (list && list.records && list.records.some(filledLine)) {
-            return false;
+        if (list && list.records) {
+            lines.push(...list.records);
         }
     }
-    return true;
+    if (kind === "entry") {
+        return lines.some((l) => (l.data || {}).account_id && ((l.data || {}).debit || (l.data || {}).credit));
+    }
+    const hasProduct = lines.some((l) => (l.data || {}).product_id || (l.data || {}).product_template_id);
+    return !!(d.partner_id && hasProduct);
 }
 
-const MSG = () =>
-    (user.lang || "").startsWith("ar")
-        ? "المستند فارغ، فلن يُحفظ. أدخل العميل أو المورد أو بنداً أولاً."
-        : "The document is empty, so it is not saved. Enter the partner or a line first.";
+/** a new document that is not complete: never saved, dropped when leaving */
+export function isIncompleteNewDocument(record) {
+    return !!(record && record.isNew && isDocument(record) && !isCompleteDocument(record));
+}
+// name kept for other modules that import it
+export const isEmptyNewDocument = isIncompleteNewDocument;
 
-// a new empty document is never written (every caller: Save, autosave on leave, buttons that save first...)
+function notSavedMessage(record) {
+    const t = tx();
+    const kind = kindOf(record);
+    return kind === "payment" ? t.notSavedPay : kind === "entry" ? t.notSavedEntry : t.notSaved;
+}
+
+// an incomplete new document is never written (every caller: Save, buttons that save first...)
 patch(Record.prototype, {
     async save(options) {
-        if (this.model && this.model.root === this && isEmptyNewDocument(this)) {
+        if (this.model && this.model.root === this && isIncompleteNewDocument(this)) {
             if (!this.model._urgentSave && this.model.notification) {
-                this.model.notification.add(MSG(), { type: "warning" });
+                this.model.notification.add(notSavedMessage(this), { type: "warning" });
             }
             return false;
         }
         return super.save(...arguments);
     },
     async urgentSave() {
-        if (this.model && this.model.root === this && isEmptyNewDocument(this)) {
+        if (this.model && this.model.root === this && isIncompleteNewDocument(this)) {
             return true;
         }
         return super.urgentSave(...arguments);
     },
 });
 
-// leaving an empty new document: dropped (no save, no "unsaved changes" question)
+/** the dialog «مستند غير محفوظ»: Save / Discard / Back */
+export class Odo20LeaveDialog extends ConfirmationDialog {
+    static template = "20_129_global_rules.LeaveDialog";
+    static components = { Dialog };
+    setup() {
+        super.setup();
+        this.text = tx();
+    }
+}
+
 patch(FormController.prototype, {
-    async beforeLeave(options) {
+    async beforeLeave(options = {}) {
         const root = this.model && this.model.root;
-        if (isEmptyNewDocument(root)) {
+        if (options.forceLeave || this.skipSaveOnLeave || !isDocument(root)) {
+            return super.beforeLeave(...arguments);
+        }
+        // incomplete new document: dropped, nothing asked
+        if (isIncompleteNewDocument(root)) {
             await root.discard();
             return true;
         }
-        return super.beforeLeave(...arguments);
+        if (!(await root.isDirty())) {
+            return true;
+        }
+        // complete new document or saved document with changes: ask
+        return new Promise((resolve) => {
+            let done = false;
+            const finish = (value) => {
+                if (!done) {
+                    done = true;
+                    resolve(value);
+                }
+            };
+            const t = tx();
+            this.dialogService.add(
+                Odo20LeaveDialog,
+                {
+                    title: t.title,
+                    body: t.body,
+                    confirmLabel: t.save,
+                    cancelLabel: t.discard,
+                    confirm: async () => {
+                        const saved = await this.save({
+                            reload: false,
+                            onError: (error, opts) => this.onSaveError(error, opts, true),
+                        });
+                        finish(!!saved);
+                    },
+                    cancel: async () => {
+                        await root.discard();
+                        finish(true);
+                    },
+                    dismiss: () => finish(false),
+                },
+                { onClose: () => finish(false) }
+            );
+        });
     },
-    async beforeUnload(ev) {
-        if (isEmptyNewDocument(this.model && this.model.root)) {
+    beforeUnload(ev) {
+        const root = this.model && this.model.root;
+        if (!isDocument(root)) {
+            return super.beforeUnload(...arguments);
+        }
+        if (isIncompleteNewDocument(root)) {
             return;
         }
-        return super.beforeUnload(...arguments);
+        // synchronous: the browser only waits for the handler itself
+        if (root.dirty || root.isNew) {
+            // the browser asks before leaving: nothing is saved without asking
+            ev.preventDefault();
+            ev.returnValue = "Unsaved changes";
+        }
     },
 });

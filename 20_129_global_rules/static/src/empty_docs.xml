@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- the dialog «مستند غير محفوظ»: Save / Discard / Back (stay on the document) -->
+    <t t-name="20_129_global_rules.LeaveDialog">
+        <Dialog size="'md'" title="this.props.title" modalRef="this.modalRef">
+            <p t-out="this.props.body" class="text-prewrap mb-0"/>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary o_odo20_leave_save" t-on-click="this._confirm" t-out="this.text.save" data-hotkey="q"/>
+                <button class="btn btn-danger o_odo20_leave_discard" t-on-click="this._cancel" t-out="this.text.discard" data-hotkey="x"/>
+                <button class="btn btn-secondary o_odo20_leave_back" t-on-click="this._dismiss" t-out="this.text.back" data-hotkey="z"/>
+            </t>
+        </Dialog>
+    </t>
+</templates>
