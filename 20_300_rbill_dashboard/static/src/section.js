@@ -31,6 +31,7 @@ const TEXT = {
     en: { list: "Purchase Returns List", save: "Save", discard: "Discard", more: "More Actions", preview: "Preview", duplicate: "Duplicate", prints: "Prints" },
 };
 const tx = () => TEXT[(user.lang || "").startsWith("ar") ? "ar" : "en"];
+const SEC_COLOR = "#A61E4D";
 
 function isSection(controller) {
     const root = controller.model && controller.model.root;
@@ -50,8 +51,32 @@ registry.category("services").add("odo20_s300_section", {
             const a = (c && c.action) || {};
             const form = document.querySelector(".o_action_manager .o_odo20_s300_form");
             const page = document.querySelector(".o_action_manager .o_odo20_s300_settings");
-            document.body.classList.toggle("o_odo20_s300", ACTIONS.includes(a.xml_id) || !!form || !!page);
+            const on = ACTIONS.includes(a.xml_id) || !!form || !!page;
+            document.body.classList.toggle("o_odo20_s300", on);
+            // colour of the screen for the theme (20_051_tiles): the colour of this section's tile, also when the
+            // screen is opened without its tile (a smart button, a link...); SEC_COLOR when no tile opens it
+            const d = document.body.dataset;
+            if (on && d.odo20SecNum !== "300") {
+                d.odo20SecNum = "300";
+                d.odo20SecColor = SEC_COLOR;
+                d.odo20SecAction = tileActionId;
+                env.bus.trigger("ODO20:SECTION-COLOR");
+            } else if (!on && d.odo20SecNum === "300") {
+                delete d.odo20SecNum;
+                delete d.odo20SecColor;
+                delete d.odo20SecAction;
+                env.bus.trigger("ODO20:SECTION-COLOR");
+            }
         };
+        // id of the action of this section's tile (its colour as set in "Interface Shortcuts")
+        let tileActionId = "";
+        action.loadAction(ACTIONS[0]).then((act) => {
+            tileActionId = String((act && act.id) || "");
+            if (document.body.dataset.odo20SecNum === "300") {
+                document.body.dataset.odo20SecAction = tileActionId;
+                env.bus.trigger("ODO20:SECTION-COLOR");
+            }
+        }).catch(() => {});
         env.bus.addEventListener("ACTION_MANAGER:UI-UPDATED", update);
     },
 });
@@ -151,6 +176,26 @@ registry.category("view_widgets").add("odo20_s300_more_actions", { component: Od
 // Shown to the users with the permission GEAR_GROUP (section permissions). In the colour of the document.
 const GEAR_GROUP = "20_276_bill_permissions.g_pb_list_gear";
 const SETTINGS_TAG = "odo20_s300_settings";
+// tabs of the settings page: each one is the settings form of an action (another module), inside the page
+const SETTINGS_TABS = [
+    {
+        "key": "print",
+        "icon": "print",
+        "action": "20_277_bill_layout.action_x_20_277_bill_layout_settings",
+        "ar": {
+            "label": "الطباعة",
+            "title": "إعدادات الطباعة",
+            "note": "نفس إعدادات طباعة فاتورة المشتريات.",
+            "missing": "ثبّت موديول تصميم الطباعة 20_277_bill_layout عشان تظهر إعداداته هنا."
+        },
+        "en": {
+            "label": "Print",
+            "title": "Print settings",
+            "note": "The same print settings as the purchase invoice.",
+            "missing": "Install the print layout module 20_277_bill_layout to see its settings here."
+        }
+    }
+];
 const GEAR_TEXT = {
     ar: {
         settings: "الإعدادات", title: "إعدادات مرتجع المشتريات", back: "رجوع", save: "حفظ", saved: "تم الحفظ",
@@ -233,30 +278,42 @@ export class Odo20S300Settings extends Component {
         this.text = gtx();
         this.host = { form: null };
         useSubEnv({ odo20S300Host: this.host });
-        this.state = proxy({ tab: "print", ready: false, allowed: true, print: null });
+        this.tabsDef = SETTINGS_TABS;
+        this.state = proxy({ tab: SETTINGS_TABS[0].key, ready: false, allowed: true, forms: {} });
         onWillStart(async () => {
             this.state.allowed = await loadGearAllowed(this.orm);
-            try {
-                const act = await this.action.loadAction("20_277_bill_layout.action_x_20_277_bill_layout_settings");
-                const views = act.views || [];
-                const form = views.find((v) => v[1] === "form");
-                this.state.print = {
-                    resModel: act.res_model,
-                    resId: act.res_id || false,
-                    viewId: form ? form[0] : false,
-                    context: act.context || {},
-                };
-            } catch {
-                this.state.print = null;
+            for (const tab of SETTINGS_TABS) {
+                try {
+                    const act = await this.action.loadAction(tab.action);
+                    const views = act.views || [];
+                    const form = views.find((v) => v[1] === "form");
+                    this.state.forms[tab.key] = {
+                        resModel: act.res_model,
+                        resId: act.res_id || false,
+                        viewId: form ? form[0] : false,
+                        context: act.context || {},
+                    };
+                } catch {
+                    this.state.forms[tab.key] = null;
+                }
             }
             this.state.ready = true;
         });
     }
+    get lang() {
+        return (user.lang || "").startsWith("ar") ? "ar" : "en";
+    }
     get tabs() {
-        return [{ key: "print", label: this.text.print, icon: "print" }];
+        return this.tabsDef.map((t) => ({ key: t.key, icon: t.icon, ...t[this.lang] }));
+    }
+    get current() {
+        return this.tabs.find((t) => t.key === this.state.tab) || this.tabs[0];
+    }
+    get currentForm() {
+        return this.state.forms[this.state.tab] || null;
     }
     get viewProps() {
-        const p = this.state.print;
+        const p = this.currentForm;
         return {
             type: "form",
             resModel: p.resModel,
@@ -267,6 +324,16 @@ export class Odo20S300Settings extends Component {
             __beforeLeave__: this.env.__beforeLeave__,
             className: "o_odo20_secset_form",
         };
+    }
+    async selectTab(key) {
+        // the form of the tab left is saved first
+        const form = this.host.form;
+        const root = form && form.model && form.model.root;
+        if (root && root.isDirty) {
+            await root.save();
+        }
+        this.host.form = null;
+        this.state.tab = key;
     }
     async save() {
         const form = this.host.form;

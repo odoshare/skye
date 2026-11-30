@@ -31,6 +31,7 @@ const TEXT = {
     en: { list: "Bills List", save: "Save", discard: "Discard", more: "More Actions", preview: "Preview", duplicate: "Duplicate", prints: "Prints" },
 };
 const tx = () => TEXT[(user.lang || "").startsWith("ar") ? "ar" : "en"];
+const SEC_COLOR = "#1C7ED6";
 
 function isSection(controller) {
     const root = controller.model && controller.model.root;
@@ -50,8 +51,32 @@ registry.category("services").add("odo20_s275_section", {
             const a = (c && c.action) || {};
             const form = document.querySelector(".o_action_manager .o_odo20_s275_form");
             const page = document.querySelector(".o_action_manager .o_odo20_s275_settings");
-            document.body.classList.toggle("o_odo20_s275", ACTIONS.includes(a.xml_id) || !!form || !!page);
+            const on = ACTIONS.includes(a.xml_id) || !!form || !!page;
+            document.body.classList.toggle("o_odo20_s275", on);
+            // colour of the screen for the theme (20_051_tiles): the colour of this section's tile, also when the
+            // screen is opened without its tile (a smart button, a link...); SEC_COLOR when no tile opens it
+            const d = document.body.dataset;
+            if (on && d.odo20SecNum !== "275") {
+                d.odo20SecNum = "275";
+                d.odo20SecColor = SEC_COLOR;
+                d.odo20SecAction = tileActionId;
+                env.bus.trigger("ODO20:SECTION-COLOR");
+            } else if (!on && d.odo20SecNum === "275") {
+                delete d.odo20SecNum;
+                delete d.odo20SecColor;
+                delete d.odo20SecAction;
+                env.bus.trigger("ODO20:SECTION-COLOR");
+            }
         };
+        // id of the action of this section's tile (its colour as set in "Interface Shortcuts")
+        let tileActionId = "";
+        action.loadAction(ACTIONS[0]).then((act) => {
+            tileActionId = String((act && act.id) || "");
+            if (document.body.dataset.odo20SecNum === "275") {
+                document.body.dataset.odo20SecAction = tileActionId;
+                env.bus.trigger("ODO20:SECTION-COLOR");
+            }
+        }).catch(() => {});
         env.bus.addEventListener("ACTION_MANAGER:UI-UPDATED", update);
     },
 });

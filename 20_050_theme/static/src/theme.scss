@@ -433,8 +433,8 @@ html body.o_web_client .o_form_view {
         &:focus,
         &:focus-within {
             background-color: #FFFFFF !important;
-            border-color: var(--odo20-doc-c, #{$odo20-f-c}) !important;
-            box-shadow: $odo20-f-inset, 0 0 0 3px color-mix(in srgb, var(--odo20-doc-c, #{$odo20-f-c}) 16%, transparent) !important;
+            border-color: var(--odo20-new, #{$odo20-f-c}) !important;
+            box-shadow: $odo20-f-inset, 0 0 0 3px color-mix(in srgb, var(--odo20-new, #{$odo20-f-c}) 16%, transparent) !important;
         }
     }
     // the tags field: the box is the whole field, the typing input inside it has no box of its own

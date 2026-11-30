@@ -71,27 +71,27 @@
                 <div class="o_odo20_secset_title">
                     <i class="oi" data-icon="settings"/> <span t-out="this.text.title"/>
                 </div>
-                <button class="btn o_odo20_secset_save" t-if="this.state.allowed and this.state.print"
+                <button class="btn o_odo20_secset_save" t-if="this.state.allowed and this.currentForm"
                         t-on-click="() => this.save()" t-out="this.text.save"/>
             </div>
             <div class="o_odo20_secset_body" t-if="this.state.ready and this.state.allowed">
                 <div class="o_odo20_secset_tabs">
                     <t t-foreach="this.tabs" t-as="tab" t-key="tab.key">
                         <button class="btn o_odo20_secset_tab" t-att-class="{ active: this.state.tab === tab.key }"
-                                t-on-click="() => this.state.tab = tab.key">
+                                t-on-click="() => this.selectTab(tab.key)">
                             <i class="oi" t-att-data-icon="tab.icon"/> <span t-out="tab.label"/>
                         </button>
                     </t>
                 </div>
                 <div class="o_odo20_secset_content">
-                    <t t-if="this.state.tab === 'print'">
+                    <t t-foreach="[this.current]" t-as="cur" t-key="cur.key">
                         <div class="o_odo20_secset_card">
-                            <div class="o_odo20_secset_card_title" t-out="this.text.printTitle"/>
-                            <div class="o_odo20_secset_note" t-if="this.text.printNote" t-out="this.text.printNote"/>
-                            <t t-if="this.state.print">
+                            <div class="o_odo20_secset_card_title" t-out="cur.title"/>
+                            <div class="o_odo20_secset_note" t-if="cur.note" t-out="cur.note"/>
+                            <t t-if="this.currentForm">
                                 <View t-props="this.viewProps"/>
                             </t>
-                            <div class="o_odo20_secset_missing" t-else="" t-out="this.text.missing"/>
+                            <div class="o_odo20_secset_missing" t-else="" t-out="cur.missing"/>
                         </div>
                     </t>
                 </div>

@@ -71,6 +71,8 @@ export class Odo20TilesBar extends Component {
             }
         });
         useBus(this.env.bus, "ACTION_MANAGER:UI-UPDATED", () => this.updateActive());
+        // a section screen tells its colour (section modules)
+        useBus(this.env.bus, "ODO20:SECTION-COLOR", () => this.applyTileColor());
         // Re-rendered when the current app changes (app menus row of 20_052_app_menus) (Odoo may also set the app from the URL
         // after the screen is loaded, e.g. browser back: check again)
         useBus(this.env.bus, "MENUS:APP-CHANGED", () => {
@@ -180,7 +182,17 @@ export class Odo20TilesBar extends Component {
     // Colour of the open tile: "New" button, totals row, tinted control panel (20_050_theme reads --odo20-new)
     applyTileColor() {
         const tile = this.activeTile;
-        const color = tile && tile.x_color;
+        let color = tile && tile.x_color;
+        if (!color) {
+            // a section screen opened without its tile (smart button, link...): the colour of that section's tile,
+            // else the section's default colour (data set on body by the section modules 20_150... 20_425)
+            const d = document.body.dataset;
+            if (d.odo20SecAction) {
+                const own = this.state.tiles.find((t) => t.x_action_id && String(t.x_action_id[0]) === d.odo20SecAction);
+                color = own && own.x_color;
+            }
+            color = color || d.odo20SecColor || false;
+        }
         if (color) {
             document.body.style.setProperty("--odo20-new", color);
         } else {
