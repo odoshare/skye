@@ -13,27 +13,26 @@ import { FormController } from "@web/views/form/form_controller";
 import { KanbanController } from "@web/views/kanban/kanban_controller";
 import { ListController } from "@web/views/list/list_controller";
 
-const GROUP = "20_201_invoice_permissions.g_si_refund_direct";
 
 function isSalesReturn(ctrl) {
     const ctx = (ctrl.props && ctrl.props.context) || {};
     return ctrl.props && ctrl.props.resModel === "account.move" && ctx.default_move_type === "out_refund";
 }
-let enabledPromise = null;
-function permEnabled() {
-    // the Skye permissions are enabled for this user (x_odo20_perm_enabled of 20_002_permissions), read once
-    if (!enabledPromise) {
-        enabledPromise = rpc("/web/dataset/call_kw/res.users/read", {
-            model: "res.users", method: "read", args: [[user.userId], ["x_odo20_perm_enabled"]], kwargs: {},
-        }).then((res) => !!(res && res[0] && res[0].x_odo20_perm_enabled)).catch(() => false);
+let strictPromise = null;
+function strictCodes() {
+    // strict permissions the user may use (x_odo20_si_strict: the Skye permissions enabled and ticked), read once
+    if (!strictPromise) {
+        strictPromise = rpc("/web/dataset/call_kw/res.users/read", {
+            model: "res.users", method: "read", args: [[user.userId], ["x_odo20_si_strict"]], kwargs: {},
+        }).then((res) => String((res && res[0] && res[0].x_odo20_si_strict) || "").split(",")).catch(() => []);
     }
-    return enabledPromise;
+    return strictPromise;
 }
 async function noDirect(ctrl) {
     if (!isSalesReturn(ctrl)) {
         return false;
     }
-    return !((await permEnabled()) && (await user.hasGroup(GROUP)));
+    return !(await strictCodes()).includes("si_refund_direct");
 }
 
 patch(ListController.prototype, {

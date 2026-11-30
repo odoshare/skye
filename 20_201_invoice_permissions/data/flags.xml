@@ -99,7 +99,10 @@ for rec in self:
         <field name="ttype">boolean</field>
         <field name="store" eval="False"/>
         <field name="compute"><![CDATA[
-v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_201_invoice_permissions.g_si_draft')
+u = self.env.user
+# required from everyone, also the admin: the Skye permissions enabled and 310 ticked
+perm = self.env['x_odo20_perm'].sudo().search([('x_code', '=', 'si_draft')], limit=1)
+v = ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled and bool(perm) and perm in u.sudo().x_odo20_perm_ids
 for rec in self:
     rec['x_odo20_can_si_draft'] = v or rec.move_type not in ('out_invoice', 'out_refund', 'out_receipt')
 ]]></field>
@@ -167,7 +170,8 @@ for rec in self:
         <field name="compute"><![CDATA[
 u = self.env.user
 # required from everyone, also the admin: the Skye permissions enabled and 326 ticked
-v = ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled and u.has_group('20_201_invoice_permissions.g_si_refund_price')
+perm = self.env['x_odo20_perm'].sudo().search([('x_code', '=', 'si_refund_price')], limit=1)
+v = ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled and bool(perm) and perm in u.sudo().x_odo20_perm_ids
 for rec in self:
     rec['x_odo20_can_si_refund_price'] = v or rec.move_type != 'out_refund' or not rec.reversed_entry_id
 ]]></field>
@@ -183,9 +187,27 @@ for rec in self:
         <field name="compute"><![CDATA[
 u = self.env.user
 # required from everyone, also the admin: the Skye permissions enabled and 327 ticked
-v = ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled and u.has_group('20_201_invoice_permissions.g_si_refund_lines')
+perm = self.env['x_odo20_perm'].sudo().search([('x_code', '=', 'si_refund_lines')], limit=1)
+v = ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled and bool(perm) and perm in u.sudo().x_odo20_perm_ids
 for rec in self:
     rec['x_odo20_can_si_refund_lines'] = v or rec.move_type != 'out_refund' or not rec.reversed_entry_id
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <!-- the strict permissions (310, 325, 326, 327) the current user may use: the Skye permissions enabled and ticked
+         (read by the "New" button of the sales returns, refund_new.js) -->
+    <record id="field_res_users__x_odo20_si_strict" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="name">x_odo20_si_strict</field>
+        <field name="field_description">Strict sales invoice permissions</field>
+        <field name="ttype">char</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+codes = ['si_draft', 'si_refund_direct', 'si_refund_price', 'si_refund_lines']
+for u in self:
+    on = ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled
+    mine = set(u.sudo().x_odo20_perm_ids.mapped('x_code')) if on else set()
+    u['x_odo20_si_strict'] = ','.join(c for c in codes if c in mine)
 ]]></field>
         <field name="state">manual</field>
     </record>

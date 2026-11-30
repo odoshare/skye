@@ -16,7 +16,7 @@ SPECS = [
     (307, 'si_refund_create', 'si', 'general', 'إنشاء المرتجعات (الإشعارات الدائنة)', 'Create sales returns (credit notes)', 'account.move:create'),
     (308, 'si_refund_edit', 'si', 'custom', 'تعديل المرتجعات (الإشعارات الدائنة) (المسودة)', 'Edit sales returns (credit notes) (draft)', 'account.move:write'),
     (309, 'si_refund_post', 'si', 'custom', 'اعتماد (ترحيل) المرتجعات (الإشعارات الدائنة)', 'Post sales returns (credit notes)', 'account.move:write'),
-    (310, 'si_draft', 'si', 'custom', 'إعادة الفاتورة المعتمدة إلى مسودة', 'Reset a posted invoice to draft', 'account.move:write'),
+    (310, 'si_draft', 'si', 'custom', 'إعادة الفاتورة المعتمدة إلى مسودة (بدونها: زر «إعادة التعيين كمسودة» مش ظاهر لحد، حتى الأدمن)', 'Reset a posted invoice to draft (without it: the "Reset to Draft" button is not shown to anyone, also the admin)', 'none:none'),
     (311, 'si_cancel', 'si', 'custom', 'إلغاء الفواتير', 'Cancel invoices', 'account.move:write'),
     (312, 'si_delete', 'si', 'custom', 'حذف المسودات', 'Delete drafts', 'account.move:unlink'),
     (313, 'si_all_docs', 'si', 'custom', 'مشاهدة مستندات المستخدمين الآخرين (بدونها: مستنداته فقط)', 'See the documents of other users (without it: only his own)', 'account.move:read'),
