@@ -1,10 +1,10 @@
-# ترتيب تثبيت موديولات سكاي 20 (64 موديول)
+# ترتيب تثبيت موديولات سكاي 20 (65 موديول)
 
 ## الأسرع: زر «تثبيت الكل»
-في القاعدة الجديدة: فعّل العربي، وبعدين التطبيقات ← تحديث قائمة التطبيقات ← ثبّت **`20_004_update`** بس. بعدها الإعدادات ← **تحديث سكاي** ← **«تثبيت الكل»**، وده بيثبّت الـ 64 موديول وتطبيقات أودو اللي محتاجاها مرة واحدة (بياخد كام دقيقة).
+في القاعدة الجديدة: فعّل العربي، وبعدين التطبيقات ← تحديث قائمة التطبيقات ← ثبّت **`20_004_update`** بس. بعدها الإعدادات ← **تحديث سكاي** ← **«تثبيت الكل»**، وده بيثبّت الـ 65 موديول وتطبيقات أودو اللي محتاجاها مرة واحدة (بياخد كام دقيقة).
 
 ## الطريقة الأولى (المناسبة لعدد كبير من القواعد): فولدر الموديولات على السيرفر
-1. فك `SKYE20_addons_folder.zip` وارفع الـ 64 فولدر جوه فولدر الموديولات على السيرفر (عندك: `/opt/docker/sademo20/odoo-data/addons/20.0`). **امسح الفولدرات اللي رفعتها قبل كده الأول**، لأنها كانت ناقصة ملف `__init__.py` وأودو بيتجاهلها.
+1. فك `SKYE20_addons_folder.zip` وارفع الـ 65 فولدر جوه فولدر الموديولات على السيرفر (عندك: `/opt/docker/sademo20/odoo-data/addons/20.0`). **امسح الفولدرات اللي رفعتها قبل كده الأول**، لأنها كانت ناقصة ملف `__init__.py` وأودو بيتجاهلها.
 2. اعمل **Restart للكونتينر**.
 3. في كل قاعدة جديدة: ثبّت تطبيقات أودو الأول (المبيعات، والمشتريات، والفوترة / المحاسبة، ونقاط البيع، والمخزون، والمحاسبة السعودية `l10n_sa`)، وفعّل العربي. بعدها التطبيقات ← **تحديث قائمة التطبيقات**، وثبّت الموديولات بالترتيب اللي تحت.
 4. **التحديث بعد كده:** ارفع الفولدرات الجديدة فوق القديمة، واعمل Restart، وبعدين في كل قاعدة: الإعدادات ← **تحديث سكاي** ← «تحديث الجديد».
@@ -50,45 +50,46 @@
 29. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.5)
 30. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.0.1)
 31. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.4.7)
+32. `20_136_bilingual_search` — 136 · Bilingual Search (20.0.1.0.0)
 
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 
-32. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.2.3)
-33. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.4.1)
-34. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.1.1)
-35. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.2)
-36. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.0.1)
-37. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.2)
-38. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.7.0)
-39. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.2)
-40. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.5)
-41. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.2)
-42. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.4.0)
-43. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.1)
-44. `20_253_purchase_discount` — 253 · Purchase Discount (20.0.1.0.1) **جديد**
-45. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.1)
-46. `20_276_bill_permissions` — 276 · Permissions: Purchase invoices (20.0.1.4.0)
-47. `20_277_bill_layout` — 277 · Bill Layout (Purchase Invoice 1) (20.0.1.0.4)
-48. `20_300_rbill_dashboard` — 300 · Purchase Return Dashboard (20.0.1.0.5)
-49. `20_325_customer_dashboard` — 325 · Customer Dashboard (20.0.1.0.2)
-50. `20_326_customer_permissions` — 326 · Permissions: Customers (20.0.1.2.0)
-51. `20_350_vendor_dashboard` — 350 · Vendor Dashboard (20.0.1.0.2)
-52. `20_351_vendor_permissions` — 351 · Permissions: Vendors (20.0.1.2.0)
-53. `20_375_receipt_dashboard` — 375 · Receipt Dashboard (20.0.1.0.4)
-54. `20_376_voucher_permissions` — 376 · Permissions: Payments (20.0.1.2.1)
-55. `20_377_voucher_layout` — 377 · Voucher Layout (Voucher 1) (20.0.1.0.2)
-56. `20_400_payment_dashboard` — 400 · Payment Dashboard (20.0.1.0.4)
-57. `20_425_products_dashboard` — 425 · Products Dashboard (20.0.1.0.2)
-58. `20_426_products_permissions` — 426 · Permissions: Products (20.0.1.0.1)
-59. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.0.1)
-60. `20_451_accounting_permissions` — 451 · Permissions: Accounts (20.0.1.0.1)
-61. `20_452_journal_entry_layout` — 452 · Journal Entry Print (20.0.1.0.1)
-62. `20_453_accounting_menus` — 453 · Accounting Menus (20.0.1.0.1)
+33. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.2.3)
+34. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.4.1)
+35. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.1.1)
+36. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.2)
+37. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.0.1)
+38. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.2)
+39. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.7.0)
+40. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.2)
+41. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.5)
+42. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.2)
+43. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.4.0)
+44. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.1)
+45. `20_253_purchase_discount` — 253 · Purchase Discount (20.0.1.0.1) **جديد**
+46. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.1)
+47. `20_276_bill_permissions` — 276 · Permissions: Purchase invoices (20.0.1.4.0)
+48. `20_277_bill_layout` — 277 · Bill Layout (Purchase Invoice 1) (20.0.1.0.4)
+49. `20_300_rbill_dashboard` — 300 · Purchase Return Dashboard (20.0.1.0.5)
+50. `20_325_customer_dashboard` — 325 · Customer Dashboard (20.0.1.0.2)
+51. `20_326_customer_permissions` — 326 · Permissions: Customers (20.0.1.2.0)
+52. `20_350_vendor_dashboard` — 350 · Vendor Dashboard (20.0.1.0.2)
+53. `20_351_vendor_permissions` — 351 · Permissions: Vendors (20.0.1.2.0)
+54. `20_375_receipt_dashboard` — 375 · Receipt Dashboard (20.0.1.0.4)
+55. `20_376_voucher_permissions` — 376 · Permissions: Payments (20.0.1.2.1)
+56. `20_377_voucher_layout` — 377 · Voucher Layout (Voucher 1) (20.0.1.0.2)
+57. `20_400_payment_dashboard` — 400 · Payment Dashboard (20.0.1.0.4)
+58. `20_425_products_dashboard` — 425 · Products Dashboard (20.0.1.0.2)
+59. `20_426_products_permissions` — 426 · Permissions: Products (20.0.1.0.1)
+60. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.0.1)
+61. `20_451_accounting_permissions` — 451 · Permissions: Accounts (20.0.1.0.1)
+62. `20_452_journal_entry_layout` — 452 · Journal Entry Print (20.0.1.0.1)
+63. `20_453_accounting_menus` — 453 · Accounting Menus (20.0.1.0.1)
 
 ## الجزء 4: التقارير (500–501) (`SKYE20_4_reports.zip`)
 
-63. `20_500_reports_dashboard` — 500 · Reports (20.0.1.1.2)
-64. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.0.2)
+64. `20_500_reports_dashboard` — 500 · Reports (20.0.1.1.2)
+65. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.0.2)
 
 **ملاحظات:**
 - `20_327_statement_layout` (كشف الحساب) متحطوط في الجزء 2 عشان `20_135_partner_form` محتاجه، فلازم يترفع قبله.

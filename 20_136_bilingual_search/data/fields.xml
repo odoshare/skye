@@ -1,0 +1,603 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The search key of each main model: every translation of the name, then the "skeleton" of each word (Arabic and
+         Latin letters mapped to the same consonant classes), e.g. «محمد» and "Mohammed" both give |mhmd|.
+         static/src/bilingual_search.js adds it to the searches. -->
+    <record id="field_res_partner__x_odo20_skey" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_skey</field>
+        <field name="field_description">Search key (Arabic / English)</field>
+        <field name="ttype">text</field>
+        <field name="store" eval="True"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="depends">name</field>
+        <field name="compute"><![CDATA[# ---- the same rules as static/src/bilingual_search.js (keep both in step) ----
+DIAC = 'ًٌٍَُِّْـ'
+NORM = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و',
+        '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'}
+CLS = {'ب': 'b', 'ت': 't', 'ط': 't', 'ث': 's', 'س': 's', 'ص': 's', 'ش': 'x', 'ج': 'j', 'غ': 'j', 'ح': 'h', 'ه': 'h',
+       'ة': 'h', 'خ': 'k', 'ك': 'k', 'ق': 'k', 'د': 'd', 'ذ': 'd', 'ض': 'd', 'ظ': 'd', 'ز': 'd', 'ر': 'r', 'ف': 'f',
+       'ل': 'l', 'م': 'm', 'ن': 'n',
+       'b': 'b', 'p': 'b', 't': 't', 's': 's', 'x': 'x', 'j': 'j', 'g': 'j', 'h': 'h', 'k': 'k', 'q': 'k', 'c': 'k',
+       'd': 'd', 'z': 'd', 'r': 'r', 'f': 'f', 'v': 'f', 'l': 'l', 'm': 'm', 'n': 'n',
+       '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9'}
+DIGRAPHS = (('sh', 'x'), ('ch', 'x'), ('th', 's'), ('kh', 'k'), ('gh', 'j'), ('dh', 'd'), ('ph', 'f'))
+def odo20_words(text, DIAC=DIAC, NORM=NORM):
+    out = []
+    cur = ''
+    for ch in (text or '').lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        if ch.isalnum():
+            cur += ch
+        else:
+            if cur:
+                out.append(cur)
+            cur = ''
+    if cur:
+        out.append(cur)
+    return out
+def odo20_skel(w, CLS=CLS, DIGRAPHS=DIGRAPHS):
+    if len(w) > 3 and w[:2] == 'ال':
+        w = w[2:]
+    if w in ('al', 'el', 'ال'):
+        return ''
+    w = w.replace('x', 'k')
+    for a, b in DIGRAPHS:
+        w = w.replace(a, b)
+    s = ''
+    for ch in w:
+        c = CLS.get(ch, '')
+        if c and s[-1:] != c:
+            s += c
+    if len(s) > 1 and s[-1] == 'h':
+        s = s[:-1]
+    return s
+def odo20_flat(text, DIAC=DIAC, NORM=NORM):
+    # the spelling that does not matter: hamza on the alef, ta marbuta / ha, alef maqsura / ya, diacritics
+    out = ''
+    for ch in (text or '').strip().lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        out += 'ه' if ch == 'ة' else ch
+    return out
+def odo20_key(names, odo20_words=odo20_words, odo20_skel=odo20_skel, odo20_flat=odo20_flat):
+    raw = []
+    sk = []
+    for n in names:
+        n = odo20_flat(n)
+        if n and n not in raw:
+            raw.append(n)
+        for w in odo20_words(n):
+            k = odo20_skel(w)
+            if k and k not in sk:
+                sk.append(k)
+    return ' ~ '.join(raw) + ' |' + '|'.join(sk) + '|'
+
+langs = ['en_US'] + [l for l in self.env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in self:
+    rec['x_odo20_skey'] = odo20_key([rec.with_context(lang=l).name for l in langs])
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_product_template__x_odo20_skey" model="ir.model.fields">
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="name">x_odo20_skey</field>
+        <field name="field_description">Search key (Arabic / English)</field>
+        <field name="ttype">text</field>
+        <field name="store" eval="True"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="depends">name</field>
+        <field name="compute"><![CDATA[# ---- the same rules as static/src/bilingual_search.js (keep both in step) ----
+DIAC = 'ًٌٍَُِّْـ'
+NORM = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و',
+        '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'}
+CLS = {'ب': 'b', 'ت': 't', 'ط': 't', 'ث': 's', 'س': 's', 'ص': 's', 'ش': 'x', 'ج': 'j', 'غ': 'j', 'ح': 'h', 'ه': 'h',
+       'ة': 'h', 'خ': 'k', 'ك': 'k', 'ق': 'k', 'د': 'd', 'ذ': 'd', 'ض': 'd', 'ظ': 'd', 'ز': 'd', 'ر': 'r', 'ف': 'f',
+       'ل': 'l', 'م': 'm', 'ن': 'n',
+       'b': 'b', 'p': 'b', 't': 't', 's': 's', 'x': 'x', 'j': 'j', 'g': 'j', 'h': 'h', 'k': 'k', 'q': 'k', 'c': 'k',
+       'd': 'd', 'z': 'd', 'r': 'r', 'f': 'f', 'v': 'f', 'l': 'l', 'm': 'm', 'n': 'n',
+       '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9'}
+DIGRAPHS = (('sh', 'x'), ('ch', 'x'), ('th', 's'), ('kh', 'k'), ('gh', 'j'), ('dh', 'd'), ('ph', 'f'))
+def odo20_words(text, DIAC=DIAC, NORM=NORM):
+    out = []
+    cur = ''
+    for ch in (text or '').lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        if ch.isalnum():
+            cur += ch
+        else:
+            if cur:
+                out.append(cur)
+            cur = ''
+    if cur:
+        out.append(cur)
+    return out
+def odo20_skel(w, CLS=CLS, DIGRAPHS=DIGRAPHS):
+    if len(w) > 3 and w[:2] == 'ال':
+        w = w[2:]
+    if w in ('al', 'el', 'ال'):
+        return ''
+    w = w.replace('x', 'k')
+    for a, b in DIGRAPHS:
+        w = w.replace(a, b)
+    s = ''
+    for ch in w:
+        c = CLS.get(ch, '')
+        if c and s[-1:] != c:
+            s += c
+    if len(s) > 1 and s[-1] == 'h':
+        s = s[:-1]
+    return s
+def odo20_flat(text, DIAC=DIAC, NORM=NORM):
+    # the spelling that does not matter: hamza on the alef, ta marbuta / ha, alef maqsura / ya, diacritics
+    out = ''
+    for ch in (text or '').strip().lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        out += 'ه' if ch == 'ة' else ch
+    return out
+def odo20_key(names, odo20_words=odo20_words, odo20_skel=odo20_skel, odo20_flat=odo20_flat):
+    raw = []
+    sk = []
+    for n in names:
+        n = odo20_flat(n)
+        if n and n not in raw:
+            raw.append(n)
+        for w in odo20_words(n):
+            k = odo20_skel(w)
+            if k and k not in sk:
+                sk.append(k)
+    return ' ~ '.join(raw) + ' |' + '|'.join(sk) + '|'
+
+langs = ['en_US'] + [l for l in self.env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in self:
+    rec['x_odo20_skey'] = odo20_key([rec.with_context(lang=l).name for l in langs])
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_product_category__x_odo20_skey" model="ir.model.fields">
+        <field name="model_id" ref="product.model_product_category"/>
+        <field name="name">x_odo20_skey</field>
+        <field name="field_description">Search key (Arabic / English)</field>
+        <field name="ttype">text</field>
+        <field name="store" eval="True"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="depends">name</field>
+        <field name="compute"><![CDATA[# ---- the same rules as static/src/bilingual_search.js (keep both in step) ----
+DIAC = 'ًٌٍَُِّْـ'
+NORM = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و',
+        '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'}
+CLS = {'ب': 'b', 'ت': 't', 'ط': 't', 'ث': 's', 'س': 's', 'ص': 's', 'ش': 'x', 'ج': 'j', 'غ': 'j', 'ح': 'h', 'ه': 'h',
+       'ة': 'h', 'خ': 'k', 'ك': 'k', 'ق': 'k', 'د': 'd', 'ذ': 'd', 'ض': 'd', 'ظ': 'd', 'ز': 'd', 'ر': 'r', 'ف': 'f',
+       'ل': 'l', 'م': 'm', 'ن': 'n',
+       'b': 'b', 'p': 'b', 't': 't', 's': 's', 'x': 'x', 'j': 'j', 'g': 'j', 'h': 'h', 'k': 'k', 'q': 'k', 'c': 'k',
+       'd': 'd', 'z': 'd', 'r': 'r', 'f': 'f', 'v': 'f', 'l': 'l', 'm': 'm', 'n': 'n',
+       '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9'}
+DIGRAPHS = (('sh', 'x'), ('ch', 'x'), ('th', 's'), ('kh', 'k'), ('gh', 'j'), ('dh', 'd'), ('ph', 'f'))
+def odo20_words(text, DIAC=DIAC, NORM=NORM):
+    out = []
+    cur = ''
+    for ch in (text or '').lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        if ch.isalnum():
+            cur += ch
+        else:
+            if cur:
+                out.append(cur)
+            cur = ''
+    if cur:
+        out.append(cur)
+    return out
+def odo20_skel(w, CLS=CLS, DIGRAPHS=DIGRAPHS):
+    if len(w) > 3 and w[:2] == 'ال':
+        w = w[2:]
+    if w in ('al', 'el', 'ال'):
+        return ''
+    w = w.replace('x', 'k')
+    for a, b in DIGRAPHS:
+        w = w.replace(a, b)
+    s = ''
+    for ch in w:
+        c = CLS.get(ch, '')
+        if c and s[-1:] != c:
+            s += c
+    if len(s) > 1 and s[-1] == 'h':
+        s = s[:-1]
+    return s
+def odo20_flat(text, DIAC=DIAC, NORM=NORM):
+    # the spelling that does not matter: hamza on the alef, ta marbuta / ha, alef maqsura / ya, diacritics
+    out = ''
+    for ch in (text or '').strip().lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        out += 'ه' if ch == 'ة' else ch
+    return out
+def odo20_key(names, odo20_words=odo20_words, odo20_skel=odo20_skel, odo20_flat=odo20_flat):
+    raw = []
+    sk = []
+    for n in names:
+        n = odo20_flat(n)
+        if n and n not in raw:
+            raw.append(n)
+        for w in odo20_words(n):
+            k = odo20_skel(w)
+            if k and k not in sk:
+                sk.append(k)
+    return ' ~ '.join(raw) + ' |' + '|'.join(sk) + '|'
+
+langs = ['en_US'] + [l for l in self.env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in self:
+    rec['x_odo20_skey'] = odo20_key([rec.with_context(lang=l).name for l in langs])
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_account__x_odo20_skey" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_account"/>
+        <field name="name">x_odo20_skey</field>
+        <field name="field_description">Search key (Arabic / English)</field>
+        <field name="ttype">text</field>
+        <field name="store" eval="True"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="depends">name</field>
+        <field name="compute"><![CDATA[# ---- the same rules as static/src/bilingual_search.js (keep both in step) ----
+DIAC = 'ًٌٍَُِّْـ'
+NORM = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و',
+        '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'}
+CLS = {'ب': 'b', 'ت': 't', 'ط': 't', 'ث': 's', 'س': 's', 'ص': 's', 'ش': 'x', 'ج': 'j', 'غ': 'j', 'ح': 'h', 'ه': 'h',
+       'ة': 'h', 'خ': 'k', 'ك': 'k', 'ق': 'k', 'د': 'd', 'ذ': 'd', 'ض': 'd', 'ظ': 'd', 'ز': 'd', 'ر': 'r', 'ف': 'f',
+       'ل': 'l', 'م': 'm', 'ن': 'n',
+       'b': 'b', 'p': 'b', 't': 't', 's': 's', 'x': 'x', 'j': 'j', 'g': 'j', 'h': 'h', 'k': 'k', 'q': 'k', 'c': 'k',
+       'd': 'd', 'z': 'd', 'r': 'r', 'f': 'f', 'v': 'f', 'l': 'l', 'm': 'm', 'n': 'n',
+       '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9'}
+DIGRAPHS = (('sh', 'x'), ('ch', 'x'), ('th', 's'), ('kh', 'k'), ('gh', 'j'), ('dh', 'd'), ('ph', 'f'))
+def odo20_words(text, DIAC=DIAC, NORM=NORM):
+    out = []
+    cur = ''
+    for ch in (text or '').lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        if ch.isalnum():
+            cur += ch
+        else:
+            if cur:
+                out.append(cur)
+            cur = ''
+    if cur:
+        out.append(cur)
+    return out
+def odo20_skel(w, CLS=CLS, DIGRAPHS=DIGRAPHS):
+    if len(w) > 3 and w[:2] == 'ال':
+        w = w[2:]
+    if w in ('al', 'el', 'ال'):
+        return ''
+    w = w.replace('x', 'k')
+    for a, b in DIGRAPHS:
+        w = w.replace(a, b)
+    s = ''
+    for ch in w:
+        c = CLS.get(ch, '')
+        if c and s[-1:] != c:
+            s += c
+    if len(s) > 1 and s[-1] == 'h':
+        s = s[:-1]
+    return s
+def odo20_flat(text, DIAC=DIAC, NORM=NORM):
+    # the spelling that does not matter: hamza on the alef, ta marbuta / ha, alef maqsura / ya, diacritics
+    out = ''
+    for ch in (text or '').strip().lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        out += 'ه' if ch == 'ة' else ch
+    return out
+def odo20_key(names, odo20_words=odo20_words, odo20_skel=odo20_skel, odo20_flat=odo20_flat):
+    raw = []
+    sk = []
+    for n in names:
+        n = odo20_flat(n)
+        if n and n not in raw:
+            raw.append(n)
+        for w in odo20_words(n):
+            k = odo20_skel(w)
+            if k and k not in sk:
+                sk.append(k)
+    return ' ~ '.join(raw) + ' |' + '|'.join(sk) + '|'
+
+langs = ['en_US'] + [l for l in self.env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in self:
+    rec['x_odo20_skey'] = odo20_key([rec.with_context(lang=l).name for l in langs])
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_journal__x_odo20_skey" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_journal"/>
+        <field name="name">x_odo20_skey</field>
+        <field name="field_description">Search key (Arabic / English)</field>
+        <field name="ttype">text</field>
+        <field name="store" eval="True"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="depends">name</field>
+        <field name="compute"><![CDATA[# ---- the same rules as static/src/bilingual_search.js (keep both in step) ----
+DIAC = 'ًٌٍَُِّْـ'
+NORM = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و',
+        '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'}
+CLS = {'ب': 'b', 'ت': 't', 'ط': 't', 'ث': 's', 'س': 's', 'ص': 's', 'ش': 'x', 'ج': 'j', 'غ': 'j', 'ح': 'h', 'ه': 'h',
+       'ة': 'h', 'خ': 'k', 'ك': 'k', 'ق': 'k', 'د': 'd', 'ذ': 'd', 'ض': 'd', 'ظ': 'd', 'ز': 'd', 'ر': 'r', 'ف': 'f',
+       'ل': 'l', 'م': 'm', 'ن': 'n',
+       'b': 'b', 'p': 'b', 't': 't', 's': 's', 'x': 'x', 'j': 'j', 'g': 'j', 'h': 'h', 'k': 'k', 'q': 'k', 'c': 'k',
+       'd': 'd', 'z': 'd', 'r': 'r', 'f': 'f', 'v': 'f', 'l': 'l', 'm': 'm', 'n': 'n',
+       '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9'}
+DIGRAPHS = (('sh', 'x'), ('ch', 'x'), ('th', 's'), ('kh', 'k'), ('gh', 'j'), ('dh', 'd'), ('ph', 'f'))
+def odo20_words(text, DIAC=DIAC, NORM=NORM):
+    out = []
+    cur = ''
+    for ch in (text or '').lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        if ch.isalnum():
+            cur += ch
+        else:
+            if cur:
+                out.append(cur)
+            cur = ''
+    if cur:
+        out.append(cur)
+    return out
+def odo20_skel(w, CLS=CLS, DIGRAPHS=DIGRAPHS):
+    if len(w) > 3 and w[:2] == 'ال':
+        w = w[2:]
+    if w in ('al', 'el', 'ال'):
+        return ''
+    w = w.replace('x', 'k')
+    for a, b in DIGRAPHS:
+        w = w.replace(a, b)
+    s = ''
+    for ch in w:
+        c = CLS.get(ch, '')
+        if c and s[-1:] != c:
+            s += c
+    if len(s) > 1 and s[-1] == 'h':
+        s = s[:-1]
+    return s
+def odo20_flat(text, DIAC=DIAC, NORM=NORM):
+    # the spelling that does not matter: hamza on the alef, ta marbuta / ha, alef maqsura / ya, diacritics
+    out = ''
+    for ch in (text or '').strip().lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        out += 'ه' if ch == 'ة' else ch
+    return out
+def odo20_key(names, odo20_words=odo20_words, odo20_skel=odo20_skel, odo20_flat=odo20_flat):
+    raw = []
+    sk = []
+    for n in names:
+        n = odo20_flat(n)
+        if n and n not in raw:
+            raw.append(n)
+        for w in odo20_words(n):
+            k = odo20_skel(w)
+            if k and k not in sk:
+                sk.append(k)
+    return ' ~ '.join(raw) + ' |' + '|'.join(sk) + '|'
+
+langs = ['en_US'] + [l for l in self.env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in self:
+    rec['x_odo20_skey'] = odo20_key([rec.with_context(lang=l).name for l in langs])
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_tax__x_odo20_skey" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_tax"/>
+        <field name="name">x_odo20_skey</field>
+        <field name="field_description">Search key (Arabic / English)</field>
+        <field name="ttype">text</field>
+        <field name="store" eval="True"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="depends">name</field>
+        <field name="compute"><![CDATA[# ---- the same rules as static/src/bilingual_search.js (keep both in step) ----
+DIAC = 'ًٌٍَُِّْـ'
+NORM = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و',
+        '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'}
+CLS = {'ب': 'b', 'ت': 't', 'ط': 't', 'ث': 's', 'س': 's', 'ص': 's', 'ش': 'x', 'ج': 'j', 'غ': 'j', 'ح': 'h', 'ه': 'h',
+       'ة': 'h', 'خ': 'k', 'ك': 'k', 'ق': 'k', 'د': 'd', 'ذ': 'd', 'ض': 'd', 'ظ': 'd', 'ز': 'd', 'ر': 'r', 'ف': 'f',
+       'ل': 'l', 'م': 'm', 'ن': 'n',
+       'b': 'b', 'p': 'b', 't': 't', 's': 's', 'x': 'x', 'j': 'j', 'g': 'j', 'h': 'h', 'k': 'k', 'q': 'k', 'c': 'k',
+       'd': 'd', 'z': 'd', 'r': 'r', 'f': 'f', 'v': 'f', 'l': 'l', 'm': 'm', 'n': 'n',
+       '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9'}
+DIGRAPHS = (('sh', 'x'), ('ch', 'x'), ('th', 's'), ('kh', 'k'), ('gh', 'j'), ('dh', 'd'), ('ph', 'f'))
+def odo20_words(text, DIAC=DIAC, NORM=NORM):
+    out = []
+    cur = ''
+    for ch in (text or '').lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        if ch.isalnum():
+            cur += ch
+        else:
+            if cur:
+                out.append(cur)
+            cur = ''
+    if cur:
+        out.append(cur)
+    return out
+def odo20_skel(w, CLS=CLS, DIGRAPHS=DIGRAPHS):
+    if len(w) > 3 and w[:2] == 'ال':
+        w = w[2:]
+    if w in ('al', 'el', 'ال'):
+        return ''
+    w = w.replace('x', 'k')
+    for a, b in DIGRAPHS:
+        w = w.replace(a, b)
+    s = ''
+    for ch in w:
+        c = CLS.get(ch, '')
+        if c and s[-1:] != c:
+            s += c
+    if len(s) > 1 and s[-1] == 'h':
+        s = s[:-1]
+    return s
+def odo20_flat(text, DIAC=DIAC, NORM=NORM):
+    # the spelling that does not matter: hamza on the alef, ta marbuta / ha, alef maqsura / ya, diacritics
+    out = ''
+    for ch in (text or '').strip().lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        out += 'ه' if ch == 'ة' else ch
+    return out
+def odo20_key(names, odo20_words=odo20_words, odo20_skel=odo20_skel, odo20_flat=odo20_flat):
+    raw = []
+    sk = []
+    for n in names:
+        n = odo20_flat(n)
+        if n and n not in raw:
+            raw.append(n)
+        for w in odo20_words(n):
+            k = odo20_skel(w)
+            if k and k not in sk:
+                sk.append(k)
+    return ' ~ '.join(raw) + ' |' + '|'.join(sk) + '|'
+
+langs = ['en_US'] + [l for l in self.env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in self:
+    rec['x_odo20_skey'] = odo20_key([rec.with_context(lang=l).name for l in langs])
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_analytic_account__x_odo20_skey" model="ir.model.fields">
+        <field name="model_id" ref="analytic.model_account_analytic_account"/>
+        <field name="name">x_odo20_skey</field>
+        <field name="field_description">Search key (Arabic / English)</field>
+        <field name="ttype">text</field>
+        <field name="store" eval="True"/>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="depends">name</field>
+        <field name="compute"><![CDATA[# ---- the same rules as static/src/bilingual_search.js (keep both in step) ----
+DIAC = 'ًٌٍَُِّْـ'
+NORM = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و',
+        '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'}
+CLS = {'ب': 'b', 'ت': 't', 'ط': 't', 'ث': 's', 'س': 's', 'ص': 's', 'ش': 'x', 'ج': 'j', 'غ': 'j', 'ح': 'h', 'ه': 'h',
+       'ة': 'h', 'خ': 'k', 'ك': 'k', 'ق': 'k', 'د': 'd', 'ذ': 'd', 'ض': 'd', 'ظ': 'd', 'ز': 'd', 'ر': 'r', 'ف': 'f',
+       'ل': 'l', 'م': 'm', 'ن': 'n',
+       'b': 'b', 'p': 'b', 't': 't', 's': 's', 'x': 'x', 'j': 'j', 'g': 'j', 'h': 'h', 'k': 'k', 'q': 'k', 'c': 'k',
+       'd': 'd', 'z': 'd', 'r': 'r', 'f': 'f', 'v': 'f', 'l': 'l', 'm': 'm', 'n': 'n',
+       '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9'}
+DIGRAPHS = (('sh', 'x'), ('ch', 'x'), ('th', 's'), ('kh', 'k'), ('gh', 'j'), ('dh', 'd'), ('ph', 'f'))
+def odo20_words(text, DIAC=DIAC, NORM=NORM):
+    out = []
+    cur = ''
+    for ch in (text or '').lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        if ch.isalnum():
+            cur += ch
+        else:
+            if cur:
+                out.append(cur)
+            cur = ''
+    if cur:
+        out.append(cur)
+    return out
+def odo20_skel(w, CLS=CLS, DIGRAPHS=DIGRAPHS):
+    if len(w) > 3 and w[:2] == 'ال':
+        w = w[2:]
+    if w in ('al', 'el', 'ال'):
+        return ''
+    w = w.replace('x', 'k')
+    for a, b in DIGRAPHS:
+        w = w.replace(a, b)
+    s = ''
+    for ch in w:
+        c = CLS.get(ch, '')
+        if c and s[-1:] != c:
+            s += c
+    if len(s) > 1 and s[-1] == 'h':
+        s = s[:-1]
+    return s
+def odo20_flat(text, DIAC=DIAC, NORM=NORM):
+    # the spelling that does not matter: hamza on the alef, ta marbuta / ha, alef maqsura / ya, diacritics
+    out = ''
+    for ch in (text or '').strip().lower():
+        if ch in DIAC:
+            continue
+        ch = NORM.get(ch, ch)
+        out += 'ه' if ch == 'ة' else ch
+    return out
+def odo20_key(names, odo20_words=odo20_words, odo20_skel=odo20_skel, odo20_flat=odo20_flat):
+    raw = []
+    sk = []
+    for n in names:
+        n = odo20_flat(n)
+        if n and n not in raw:
+            raw.append(n)
+        for w in odo20_words(n):
+            k = odo20_skel(w)
+            if k and k not in sk:
+                sk.append(k)
+    return ' ~ '.join(raw) + ' |' + '|'.join(sk) + '|'
+
+langs = ['en_US'] + [l for l in self.env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in self:
+    rec['x_odo20_skey'] = odo20_key([rec.with_context(lang=l).name for l in langs])
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- for the browser (every user, also without access to the fields list): the models with a search key, and the
+         relational fields that lead to them. One line each: "* model" / "model field relation". -->
+    <record id="field_res_users__x_odo20_search_map" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="name">x_odo20_search_map</field>
+        <field name="field_description">Bilingual search map</field>
+        <field name="ttype">text</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+F = self.env['ir.model.fields'].sudo()
+keyed = F.search([('name', '=', 'x_odo20_skey')]).mapped('model')
+lines = ['* %s' % m for m in keyed]
+if keyed:
+    for f in F.search([('ttype', 'in', ['many2one', 'many2many']), ('relation', 'in', keyed), ('model', 'not like', 'ir.%')]):
+        lines.append('%s %s %s' % (f.model, f.name, f.relation))
+text = '\n'.join(lines)
+for u in self:
+    u['x_odo20_search_map'] = text
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- the records there before: their key once per install / update (new and changed ones: automatically) -->
+    <record id="action_fill_keys" model="ir.actions.server">
+        <field name="name">Bilingual search: fill the search keys</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+for m in ['res.partner', 'product.template', 'product.category', 'account.account', 'account.journal', 'account.tax', 'account.analytic.account']:
+    if m in env:
+        recs = env[m].sudo().with_context(active_test=False).search([])
+        if recs:
+            recs.modified(['name'])
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_fill_keys')]"/>
+</odoo>
