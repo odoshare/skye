@@ -16,3 +16,8 @@ msgstr "ارتجاع الفاتورة"
 #: model_terms:ir.ui.view,arch_db:20_200_invoice_dashboard.view_account_move_reversal_s200
 msgid "Create Return Invoice"
 msgstr "إنشاء فاتورة مرتجع"
+
+#. module: 20_200_invoice_dashboard
+#: model_terms:ir.ui.view,arch_db:20_200_invoice_dashboard.view_move_form_s200_return
+msgid "Returned"
+msgstr "تم الإرجاع"

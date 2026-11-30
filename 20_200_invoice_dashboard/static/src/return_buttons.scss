@@ -4,3 +4,13 @@ html body.o_web_client.o_odo20_s200 .o_form_view :is(.o_form_statusbar, .o_contr
 html body.o_web_client.o_odo20_s200 .o-dropdown--menu [name="action_debit_note"] {
     display: none !important;
 }
+
+// invoice returned in full: "Returned" in place of "Return Invoice", not clickable
+html body.o_web_client .o_form_view button.o_odo20_returned {
+    pointer-events: none;
+    cursor: default;
+    color: #C92A2A !important;
+    background: color-mix(in srgb, #C92A2A 8%, #FFFFFF) !important;
+    border: 1px solid color-mix(in srgb, #C92A2A 35%, #FFFFFF) !important;
+    font-weight: 700;
+}

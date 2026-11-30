@@ -11,6 +11,13 @@
         <field name="arch" type="xml">
             <xpath expr="//header/button[@name='action_reverse']" position="attributes">
                 <attribute name="string">Return Invoice</attribute>
+                <attribute name="invisible" add="x_odo20_fully_returned" separator=" or "/>
+            </xpath>
+            <!-- returned in full: "Returned" in its place, not clickable -->
+            <xpath expr="//header/button[@name='action_reverse']" position="after">
+                <field name="x_odo20_fully_returned" invisible="1"/>
+                <button name="action_reverse" type="object" string="Returned" class="btn btn-secondary o_odo20_returned"
+                        invisible="not x_odo20_fully_returned" disabled="1"/>
             </xpath>
         </field>
     </record>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales invoice returned in full: every product of the invoice returned by POSTED returns (out_refund made from
+         it), quantity per product. Drafts do not count. Then "Return Invoice" reads "Returned" (not clickable). -->
+    <record id="field_account_move__x_odo20_fully_returned" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_fully_returned</field>
+        <field name="field_description">Returned in full</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    full = False
+    if rec.move_type == 'out_invoice' and rec.state == 'posted' and rec.id:
+        lines = rec.sudo().invoice_line_ids.filtered(lambda l: l.display_type == 'product' and l.product_id)
+        if lines:
+            invoiced = {}
+            for l in lines:
+                invoiced[l.product_id.id] = invoiced.get(l.product_id.id, 0.0) + l.quantity
+            rlines = self.env['account.move.line'].sudo().search([
+                ('move_id.reversed_entry_id', '=', rec.id), ('move_id.move_type', '=', 'out_refund'),
+                ('move_id.state', '=', 'posted'), ('display_type', '=', 'product')])
+            returned = {}
+            for l in rlines:
+                returned[l.product_id.id] = returned.get(l.product_id.id, 0.0) + l.quantity
+            full = all(returned.get(p, 0.0) >= q - 0.00001 for p, q in invoiced.items())
+    rec['x_odo20_fully_returned'] = full
+]]></field>
+        <field name="state">manual</field>
+    </record>
+</odoo>
