@@ -5,12 +5,12 @@
 > 1. `add_repo` owner `odoshare`, repo `skye`, access **push**, then clone it.
 > 2. Read `_dev/docs/SKYE20_START.md` (this file) and the top of `_dev/docs/SKYE20_HANDOFF.md` (sections «فروق أودو 20», «الأسماء الجديدة», «سجل التسليم»).
 > 3. Rebuild the test environment (§4).
-> Last batch = **121** (2026-11-30).
+> Last batch = **122** (2026-11-30).
 
 ## 1. Who / what
 - User: **Wael** (Egyptian developer). **Always reply in Egyptian Arabic.** Product: **Skye (سكاي)**, accounting software on **Odoo 20 Community** (pure, no third-party modules), ported from the Odoo 17 version.
 - Publisher in every manifest: author/maintainer **OdoShare company**, website **https://odoshare.com**, support **info@odoshare.com**, license LGPL-3.
-- **Demo server:** Contabo, IP 169.58.184.142, Ubuntu, Docker containers `sademo20` (Odoo 20) and `nginx-proxy`. Skye modules live in `/opt/docker/sademo20/odoo-data/addons/20.0`, which is a git checkout of `odoshare/skye` (deploy key «Skye Key», read-only, `/root/.ssh/skye_deploy`, host alias `github-skye` in `/root/.ssh/config`, `safe.directory` set). The container name is saved in `/root/.skye_container`. Cron every 5 min runs `skye-autopull.sh`: on a new commit it pulls and restarts the container, and (because `/root/.skye_autoupdate_dbs` exists on the demo) runs `skye-update-dbs.sh` = «تحديث الجديد» + «تثبيت الكل» in every DB via `odoo shell` in the container; log in `/var/log/skye-autopull.log`. **Demo only.** (batch 86)
+- **Demo server:** Contabo, IP 169.58.184.142, Ubuntu, Docker containers `sademo20` (Odoo 20) and `nginx-proxy`. Skye modules live in `/opt/docker/sademo20/odoo-data/addons/20.0`, which is a git checkout of `odoshare/skye` (deploy key «Skye Key», read-only, `/root/.ssh/skye_deploy`, host alias `github-skye` in `/root/.ssh/config`, `safe.directory` set). The container name is saved in `/root/.skye_container`. Cron every 2 min (was 5 until 2026-12-01) runs `skye-autopull.sh`: on a new commit it pulls and restarts the container, and (because `/root/.skye_autoupdate_dbs` exists on the demo) runs `skye-update-dbs.sh` = «تحديث الجديد» + «تثبيت الكل» in every DB via `odoo shell` in the container; log in `/var/log/skye-autopull.log`. **Demo only.** (batch 86)
 - **Client servers (future, about 30 DBs):** NEVER auto-pull or auto-restart. Update manually with `skye-update.sh` only when Wael decides. Idea, not done yet: a `stable` branch for the clients.
 - Wael logs in with `ssh root@169.58.184.142` (Windows PowerShell). He is not a Git user: give him copy-paste commands, one block at a time, and ask for a screenshot.
 
@@ -27,7 +27,7 @@
 - Never edit files directly inside the server folder: `git pull --ff-only` would stop.
 - **Language inside the program (Wael, 2026-12-01, strict): every Arabic text the user sees — labels, messages, dialogs, hints, permission names, reports, `.po` — is Modern Standard Arabic (الفصحى) only, never Egyptian colloquial.** (Talking to Wael in chat stays Egyptian; READMEs / HANDOFF are developer docs and may stay as they are.) Before delivering, scan new UI strings for colloquial words (مش، مفيش، اللي، ده/دي، عشان، بيـ/هيـ verbs, اختار, لسه, زي, بس, فاضي...).
 - **Naming (done in batch 74):** module `20_<NNN>_<english>` (number also in the display name «NNN · Name», category `Skye/...`). Plan of numbers in `SKYE20_HANDOFF.md` «خطة الترقيم». 25 numbers per section: 1st screen, 2nd permissions, 3rd print layout; reports 500–649; new sections from 650. Internal names stay `x_odo20_*` fields, `o_odo20_*` CSS, `--odo20-*` vars, `odo20_*` JS registry keys.
-- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **121**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
+- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **122**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
 - UI bilingual AR/EN by user language; Latin digits; Saudi riyal symbol U+20C1.
 - xpath: no `@string`; optional targets: hidden-anchor union `(//span[@name='anchor'] | target)[last()]` with the anchor earlier in the document. Labels in `div`, not `span` (translation terms). SCSS: avoid `min()`.
 
@@ -93,7 +93,7 @@ Key ones found while porting: `ir.access` (operation "crud" + domain) replaces i
 ## 6c. GitHub (since batch 77)
 - Repo: https://github.com/odoshare/skye (private, `main`, flat layout). Local clone: `/home/claude/skye20-repo` (remote `origin`). Push needs `add_repo odoshare/skye access=push` in the session first.
 - Server: Contabo 169.58.184.142, container `sademo20`. The addons folder is a git checkout (deploy key, read-only).
-- Demo server only: cron `skye-autopull.sh` every 5 min (pull + restart on a new commit). Client servers: NEVER auto-pull or auto-restart. Manual `skye-update.sh` only, when Wael decides.
+- Demo server only: cron `skye-autopull.sh` every 2 min (pull + restart on a new commit). Client servers: NEVER auto-pull or auto-restart. Manual `skye-update.sh` only, when Wael decides.
 - Delivery = commit + push to `main`; Wael runs `skye-update.sh`, then «تحديث الجديد» in each DB.
 
 ## 6d. Batches 75–80 (2026-11-29/30)
