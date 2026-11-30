@@ -92,7 +92,7 @@
 
 66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.1.3)
 67. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.0.3)
-68. `20_138_currency` — 138 · Currency (20.0.1.0.0) — after the sections (depends on 134, 150, 250 and the permissions 151 / 201 / 251 / 276 / 376)
+68. `20_138_currency` — 138 · Currency (20.0.1.1.0) — after the sections (depends on 134, 150, 250 and the permissions 151 / 201 / 251 / 276 / 376)
 
 **ملاحظات:**
 - `20_327_statement_layout` (كشف الحساب) متحطوط في الجزء 2 عشان `20_135_partner_form` محتاجه، فلازم يترفع قبله.

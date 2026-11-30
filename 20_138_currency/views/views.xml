@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- The currency is always shown in the header of the documents (also with one currency), read only unless the user
-         has the permission of the section (x_odo20_can_currency). -->
+    <!-- The currency is shown in the header of the documents only to the users with the permission of the section
+         (x_odo20_can_currency), and they may change it (Wael 2026-12-01: no currency box for the others). -->
 
     <!-- invoices / bills / returns: a «العملة» cell (Odoo's currency field, from "Other Info", moved into it) -->
     <record id="view_move_form_currency" model="ir.ui.view">
@@ -10,10 +10,10 @@
         <field name="inherit_id" ref="20_134_invoice_form.view_move_form_invoice_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='odo20_ig_ref']" position="before">
-                <div name="odo20_ig_currency" class="o_odo20_ig_cell" invisible="move_type == 'entry'">
+                <div name="odo20_ig_currency" class="o_odo20_ig_cell" invisible="move_type == 'entry' or not x_odo20_can_currency">
                     <label for="currency_id" string="Currency"/>
-                    <field name="x_odo20_can_currency" invisible="1"/>
                 </div>
+                <field name="x_odo20_can_currency" invisible="1"/>
             </xpath>
             <xpath expr="//div[@name='odo20_ig_currency']" position="inside">
                 <xpath expr="//field[@name='currency_id'][hasclass('oe_inline')]" position="move"/>
@@ -35,6 +35,7 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='amount_div']/field[@name='currency_id']" position="attributes">
                 <attribute name="groups"/>
+                <attribute name="invisible">not x_odo20_can_currency</attribute>
                 <attribute name="readonly">state != 'draft' or not x_odo20_can_currency</attribute>
             </xpath>
             <xpath expr="//div[@name='amount_div']" position="inside">
@@ -51,13 +52,14 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='s250_currency']" position="attributes">
                 <attribute name="groups"/>
+                <attribute name="invisible">not x_odo20_can_currency</attribute>
             </xpath>
             <xpath expr="//div[@name='s250_currency']/field[@name='currency_id']" position="attributes">
                 <attribute name="groups"/>
                 <attribute name="readonly">state in ['cancel', 'purchase'] or not x_odo20_can_currency</attribute>
                 <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
             </xpath>
-            <xpath expr="//div[@name='s250_currency']" position="inside">
+            <xpath expr="//div[@name='s250_currency']" position="after">
                 <field name="x_odo20_can_currency" invisible="1"/>
             </xpath>
             <!-- the hidden twin of the currency field (without multi-currency) is not needed any more -->
@@ -73,12 +75,12 @@
         <field name="inherit_id" ref="20_150_sales_dashboard.view_order_form_s150_screen"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='s150_ref']" position="before">
-                <div name="s150_currency" class="o_odo20_ig_cell">
+                <div name="s150_currency" class="o_odo20_ig_cell" invisible="not x_odo20_can_currency">
                     <div class="o_form_label">Currency</div>
                     <field name="currency_id" readonly="1" options="{'no_open': True}"/>
-                    <field name="x_odo20_can_currency" invisible="1"/>
-                    <field name="x_odo20_company_currency_id" invisible="1"/>
                 </div>
+                <field name="x_odo20_can_currency" invisible="1"/>
+                <field name="x_odo20_company_currency_id" invisible="1"/>
             </xpath>
             <xpath expr="//field[@name='pricelist_id']" position="attributes">
                 <attribute name="domain">[('company_id', 'in', (False, company_id))] if x_odo20_can_currency else [('company_id', 'in', (False, company_id)), ('currency_id', '=', x_odo20_company_currency_id)]</attribute>

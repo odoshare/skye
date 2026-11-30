@@ -5,16 +5,15 @@
     'description': """
 Skye Currency
 =============
-* The currency is always shown in the header of the quotations / orders, invoices / bills / returns, RFQs / purchase
-  orders and vouchers, also with one currency.
-* It is read only, unless the user has the permission of the section (from everyone, the admin too; default: no):
+* The currency box (quotations / orders, invoices / bills / returns, RFQs / purchase orders, vouchers) is shown only
+  to the users with the permission of the section, who may change it (from everyone, the admin too; default: no):
   128 quotations / orders (pricelists of other currencies), 328 sales invoices, 228 purchases, 425 vendor bills,
   815 vouchers.
 * The Saudi Riyal is shown with its official symbol (U+20C1) by 20_001_base (screens) and the print designs (PDF).
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

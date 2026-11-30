@@ -5,7 +5,7 @@
 > 1. `add_repo` owner `odoshare`, repo `skye`, access **push**, then clone it.
 > 2. Read `_dev/docs/SKYE20_START.md` (this file) and the top of `_dev/docs/SKYE20_HANDOFF.md` (sections «فروق أودو 20», «الأسماء الجديدة», «سجل التسليم»).
 > 3. Rebuild the test environment (§4).
-> Last batch = **128** (2026-11-30).
+> Last batch = **129** (2026-11-30).
 
 ## 1. Who / what
 - User: **Wael** (Egyptian developer). **Always reply in Egyptian Arabic.** Product: **Skye (سكاي)**, accounting software on **Odoo 20 Community** (pure, no third-party modules), ported from the Odoo 17 version.
@@ -27,7 +27,7 @@
 - Never edit files directly inside the server folder: `git pull --ff-only` would stop.
 - **Language inside the program (Wael, 2026-12-01, strict): every Arabic text the user sees — labels, messages, dialogs, hints, permission names, reports, `.po` — is Modern Standard Arabic (الفصحى) only, never Egyptian colloquial.** (Talking to Wael in chat stays Egyptian; READMEs / HANDOFF are developer docs and may stay as they are.) Before delivering, scan new UI strings for colloquial words (مش، مفيش، اللي، ده/دي، عشان، بيـ/هيـ verbs, اختار, لسه, زي, بس, فاضي...).
 - **Naming (done in batch 74):** module `20_<NNN>_<english>` (number also in the display name «NNN · Name», category `Skye/...`). Plan of numbers in `SKYE20_HANDOFF.md` «خطة الترقيم». 25 numbers per section: 1st screen, 2nd permissions, 3rd print layout; reports 500–649; new sections from 650. Internal names stay `x_odo20_*` fields, `o_odo20_*` CSS, `--odo20-*` vars, `odo20_*` JS registry keys.
-- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **128**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
+- Versions `20.0.x.y.z`. Every change: **bump the version**, update the module **README.md (Arabic)**, update **`_dev/docs/SKYE20_HANDOFF.md`** (versions table + «كان / أصبح» entry at the top of «سجل التسليم», batches numbered — last = **129**) and the version in `INSTALL_ORDER.md`. Test everything on a real Odoo 20 DB with screenshots first.
 - UI bilingual AR/EN by user language; Latin digits; Saudi riyal symbol U+20C1.
 - xpath: no `@string`; optional targets: hidden-anchor union `(//span[@name='anchor'] | target)[last()]` with the anchor earlier in the document. Labels in `div`, not `span` (translation terms). SCSS: avoid `min()`.
 
@@ -73,7 +73,7 @@ Key ones found while porting: `ir.access` (operation "crud" + domain) replaces i
 - 050–059 look: theme, tiles, app_menus, company_name, footer, form_bar, user_menu, user_avatar, lang_switcher, branding
 - 075 admin_access · 076 subscription · 077 activity_log
 - 100 print_design · 101 print_layout
-- 125–138 others: hide_chatter, row_numbers, columns_menu, hide_title, global_rules, list_dates, doc_columns, list_export, list_filters, 134 invoice_form (shared document screen), 135 partner_form, 136 bilingual_search (Arabic / English / transliteration / keyboard layout in every search), 137 no_duplicates (same name refused / similar name asked: partners, products, accounts), 138 currency (currency shown, editable only with the section permission 128/328/228/425/815)
+- 125–138 others: hide_chatter, row_numbers, columns_menu, hide_title, global_rules, list_dates, doc_columns, list_export, list_filters, 134 invoice_form (shared document screen), 135 partner_form, 136 bilingual_search (Arabic / English / transliteration / keyboard layout in every search), 137 no_duplicates (same name refused / similar name asked: partners, products, accounts), 138 currency (currency box shown and editable only with the section permission 128/328/228/425/815; hidden for the others)
 - Sections: 150 sales_dashboard / 151 sales_permissions / 152 quotation_layout / 153 sales_discount; 176 pos_permissions; 200 invoice_dashboard / 201 invoice_permissions / 202 invoice_layout; 225 rinvoice_dashboard; 250 purchase_dashboard / 251 purchase_permissions / 252 purchase_layout / 253 purchase_discount; 275 bill_dashboard / 276 bill_permissions / 277 bill_layout; 300 rbill_dashboard; 325 customer_dashboard / 326 customer_permissions / 327 statement_layout; 350 vendor_dashboard / 351 vendor_permissions; 375 receipt_dashboard / 376 voucher_permissions / 377 voucher_layout; 400 payment_dashboard; 425 products_dashboard / 426 products_permissions; 450 accounting_dashboard / 451 accounting_permissions / 452 journal_entry_layout / 453 accounting_menus
 - 500 reports_dashboard · 501 reports_permissions
 
