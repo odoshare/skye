@@ -171,7 +171,8 @@ html body.o_web_client .o_form_view .o_odo20_partform {
         width: 100%;
         margin: 0;
         .o_odo20_psec_grid {
-            grid-template-columns: minmax(170px, 0.8fr) minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+            // VAT number and commercial registration 35% narrower, the name wider by the same width
+            grid-template-columns: minmax(170px, 0.8fr) minmax(0, 2.3fr) minmax(0, 0.65fr) minmax(0, 0.65fr);
         }
     }
     .o_odo20_pcell_name .o_field_widget[name="name"] {
