@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Individual / company (ZATCA): Odoo 20 has no such choice, it computes is_company itself (a company = has a VAT
+         number, or for l10n_sa a company identifier such as the commercial registration SA_CRN). Here the user chooses,
+         and the choice sets those numbers: a company has a VAT number and / or a commercial registration (one of them
+         required in the screen), an individual has none (they are cleared). -->
+    <record id="field_res_partner__x_odo20_partner_kind" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_partner_kind</field>
+        <field name="field_description">Individual / Company</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('person', 'Individual'), ('company', 'Company')]</field>
+        <field name="store" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <!-- commercial registration: kept in Odoo's additional identifiers (SA_CRN, or SA_OTH outside Saudi Arabia), which
+         ZATCA and is_company read -->
+    <record id="field_res_partner__x_odo20_crn" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_crn</field>
+        <field name="field_description">Commercial Registration</field>
+        <field name="ttype">char</field>
+        <field name="store" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <!-- the choices in Arabic (the .po does not reach the choices of a manual field) -->
+    <record id="action_partner_kind_labels" model="ir.actions.server">
+        <field name="name">Skye: individual / company in Arabic</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+field = env.ref('20_135_partner_form.field_res_partner__x_odo20_partner_kind')
+langs = [code for code, _name in env['res.lang'].get_installed() if code.startswith('ar')]
+for sel in env['ir.model.fields.selection'].sudo().search([('field_id', '=', field.id)]):
+    ar = {'person': 'فرد', 'company': 'شركة'}.get(sel.value)
+    en = {'person': 'Individual', 'company': 'Company'}.get(sel.value)
+    if ar:
+        sel.update_field_translations('name', dict({'en_US': en}, **{code: ar for code in langs}))
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_partner_kind_labels')]"/>
+    <record id="default_partner_kind" model="ir.default">
+        <field name="field_id" ref="field_res_partner__x_odo20_partner_kind"/>
+        <field name="json_value">"person"</field>
+    </record>
+
+    <record id="action_partner_kind" model="ir.actions.server">
+        <field name="name">Skye: individual / company of the customer / vendor</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+# the commercial partner only (a contact of a company takes the company's)
+sa = env.ref('base.sa', raise_if_not_found=False)
+for p in records:
+    if p.parent_id:
+        continue
+    kind = p.x_odo20_partner_kind or ('company' if p.is_company else 'person')
+    vals = {}
+    if p.x_odo20_partner_kind != kind:
+        vals['x_odo20_partner_kind'] = kind
+    ids = dict(p.additional_identifiers or {})
+    for k in ('SA_CRN', 'SA_OTH'):
+        ids.pop(k, None)
+    if kind == 'person':
+        # an individual: no VAT number, no commercial registration
+        if p.vat:
+            vals['vat'] = False
+        if p.x_odo20_crn:
+            vals['x_odo20_crn'] = False
+    else:
+        crn = (p.x_odo20_crn or '').strip()
+        country = p.country_id
+        if crn and not country and sa:
+            vals['country_id'] = sa.id
+            country = sa
+        if crn:
+            ids['SA_CRN' if (not country or country.code == 'SA') else 'SA_OTH'] = crn
+    if ids != dict(p.additional_identifiers or {}):
+        vals['additional_identifiers'] = ids or False
+    if vals:
+        p.write(vals)
+]]></field>
+    </record>
+    <record id="automation_partner_kind" model="base.automation">
+        <field name="name">Skye: individual / company of the customer / vendor</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('field_res_partner__x_odo20_partner_kind'), ref('field_res_partner__x_odo20_crn'), ref('base.field_res_partner__vat'), ref('base.field_res_partner__country_id')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_partner_kind')])]"/>
+    </record>
+
+    <!-- the customers / vendors there before: individual or company as Odoo has them, and their commercial registration
+         (once per update, those without a choice) -->
+    <record id="action_partner_kind_fill" model="ir.actions.server">
+        <field name="name">Skye: individual / company of the customers / vendors there before</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+P = env['res.partner'].sudo().with_context(active_test=False)
+for p in P.search([('x_odo20_partner_kind', '=', False), ('parent_id', '=', False)]):
+    ids = p.additional_identifiers or {}
+    crn = ids.get('SA_CRN') or ids.get('SA_OTH') or False
+    vals = {'x_odo20_partner_kind': 'company' if p.is_company else 'person'}
+    if crn and not p.x_odo20_crn:
+        vals['x_odo20_crn'] = crn
+    p.write(vals)
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_partner_kind_fill')]"/>
+</odoo>

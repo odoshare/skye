@@ -12,16 +12,17 @@ Customer and Vendor Screen
 
 Data-only module: can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.1.1',
+    'version': '20.0.1.2.0',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
     'website': 'https://odoshare.com',
     'support': 'info@odoshare.com',
     'license': 'LGPL-3',
-    'depends': ['20_001_base', 'account', 'sale', '20_327_statement_layout'],
+    'depends': ['20_001_base', 'account', 'sale', 'base_automation', '20_327_statement_layout'],
     'data': [
         'data/fields.xml',
+        'data/kind.xml',
         'data/actions.xml',
         'views/partner_views.xml',
     ],

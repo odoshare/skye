@@ -112,3 +112,98 @@ msgstr "الرقم الضريبي"
 #: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
 msgid "Parent company"
 msgstr "الشركة الأم"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Main Details"
+msgstr "البيانات الأساسية"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Address"
+msgstr "العنوان"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Contact and Sales"
+msgstr "التواصل والبيع"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Individual / Company"
+msgstr "فرد / شركة"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Name"
+msgstr "الاسم"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Commercial Registration"
+msgstr "السجل التجاري"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Tags"
+msgstr "التصنيف"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Salesperson"
+msgstr "مندوب المبيعات"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Payment Terms"
+msgstr "شروط السداد"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Payment Method"
+msgstr "طريقة الدفع"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Vendor Payment Terms"
+msgstr "شروط السداد"
+
+#. module: 20_135_partner_form
+#: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
+msgid "Vendor Payment Method"
+msgstr "طريقة الدفع"
+
+#. module: 20_135_partner_form
+#: model:ir.model.fields.selection,name:20_135_partner_form.selection__res_partner__x_odo20_partner_kind__person
+msgid "Individual"
+msgstr "فرد"
+
+#. module: 20_135_partner_form
+#: model:ir.model.fields.selection,name:20_135_partner_form.selection__res_partner__x_odo20_partner_kind__company
+msgid "Company"
+msgstr "شركة"
+
+#. module: 20_135_partner_form
+#: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner__x_odo20_partner_kind
+msgid "Individual / Company"
+msgstr "فرد / شركة"
+
+#. module: 20_135_partner_form
+#: model:ir.model.fields,field_description:20_135_partner_form.field_res_partner__x_odo20_crn
+msgid "Commercial Registration"
+msgstr "السجل التجاري"
