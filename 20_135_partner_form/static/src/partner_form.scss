@@ -168,12 +168,13 @@ html body.o_web_client .o_form_view .o_odo20_partform {
     .o_odo20_psec_grid3 {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    // five in a row (Wael 2026-11-30):
-    //   address: street, district, city, state, then the ZIP (half as wide); the country alone below, as wide as the street
-    //   contact: phone, email, website, salesperson, then the tags (half as wide); the payment fields below
-    .o_odo20_psec_addr,
+    // contact: phone, email, website, salesperson, then the tags (half as wide); the payment fields below (Wael 2026-11-30)
     .o_odo20_psec_grid4 {
         grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 0.5fr);
+    }
+    // address, all in one row (Wael 2026-12-01): street, district, city, state, ZIP (half as wide), country
+    .o_odo20_psec_addr {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 0.5fr) minmax(0, 1fr);
     }
 
     // bank accounts (Wael 2026-11-30): country half as wide as before, bank name as it was, account number 20% narrower,
