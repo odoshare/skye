@@ -79,3 +79,15 @@ html body.o_web_client .o_form_view .o_field_x2many .o_field_x2many_list_row_add
     padding-inline-start: 0 !important;
     margin-inline-start: 0 !important;
 }
+
+// a required field left empty (after «حفظ»): a red frame and a light red ground, on every screen (stronger than the
+// theme's input rule: html body.o_web_client .o_form_view :is(input.o_input...):not(.o_list_renderer *)...)
+html body.o_web_client .o_form_view .o_field_widget.o_field_invalid.o_field_invalid.o_field_invalid :is(input, textarea, select, .o_input):not(.o_list_renderer *):not(.o_kanban_renderer *):not(.o_field_html *),
+html body.o_web_client .o_field_widget.o_field_invalid :is(input, textarea, select, .o_input) {
+    border: 1.5px solid #E03131 !important;
+    background-color: #FFF5F5 !important;
+    box-shadow: none !important;
+}
+html body.o_web_client .o_form_view label.o_field_invalid {
+    color: #E03131 !important;
+}

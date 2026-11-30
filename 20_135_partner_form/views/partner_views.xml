@@ -83,7 +83,7 @@
                         </div>
                         <div class="o_odo20_pcell" name="odo20_c_crn" invisible="x_odo20_partner_kind != 'company'">
                             <label for="x_odo20_crn" string="Commercial Registration"/>
-                            <field name="x_odo20_crn" required="x_odo20_partner_kind == 'company' and not vat"/>
+                            <field name="x_odo20_crn"/>
                         </div>
                     </div>
                 </div>
@@ -102,7 +102,6 @@
                 <xpath expr="//div[@name='identifiers']//field[@name='vat']" position="move"/>
             </xpath>
             <xpath expr="//field[@name='vat']" position="attributes">
-                <attribute name="required">x_odo20_partner_kind == 'company' and not x_odo20_crn</attribute>
                 <attribute name="placeholder">300000000000003</attribute>
             </xpath>
             <xpath expr="//sheet/div[hasclass('d-flex')]/group" position="attributes">

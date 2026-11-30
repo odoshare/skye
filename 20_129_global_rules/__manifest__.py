@@ -15,7 +15,7 @@ For every screen of the program (also apps installed later):
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.4.5',
+    'version': '20.0.1.4.6',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -33,6 +33,7 @@ Data-only module: Apps > Import Module.
             '20_129_global_rules/static/src/empty_docs.js',
             '20_129_global_rules/static/src/empty_docs.xml',
             '20_129_global_rules/static/src/no_autofill.js',
+            '20_129_global_rules/static/src/invalid_fields.js',
             '20_129_global_rules/static/src/global_rules.scss',
         ],
     },
