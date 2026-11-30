@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- «الاسم شبيه» / «الاسم موجود»: the names there already, «استخدام» for each one, «إكمال الإنشاء» (similar only), «رجوع» -->
+    <t t-name="20_137_no_duplicates.DupDialog">
+        <Dialog title="this.props.title" size="'md'">
+            <p t-out="this.props.message"/>
+            <div class="d-flex flex-column gap-2 o_odo20_dup_list">
+                <t t-foreach="this.props.matches" t-as="m" t-key="m.id">
+                    <div class="d-flex align-items-center justify-content-between gap-3 border rounded px-3 py-2">
+                        <span class="fw-bold">
+                            <t t-out="m.display_name"/>
+                            <span t-if="m.active === false" class="text-muted fw-normal" t-out="' ' + this.props.archivedText"/>
+                        </span>
+                        <button class="btn btn-sm btn-primary o_odo20_dup_use" t-on-click="() => this.choose(m)" t-out="this.props.useText"/>
+                    </div>
+                </t>
+            </div>
+            <t t-set-slot="footer">
+                <button t-if="!this.props.exact" class="btn btn-secondary o_odo20_dup_continue" t-on-click="() => this.choose('continue')" t-out="this.props.continueText"/>
+                <button class="btn btn-secondary o_odo20_dup_back" t-on-click="() => this.choose('back')" t-out="this.props.backText"/>
+            </t>
+        </Dialog>
+    </t>
+</templates>

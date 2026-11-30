@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- res.partner: the "duplicate key" (the name without spaces / hamza / capitals..., every translation), read by
+         static/src/no_duplicates.js for «الاسم شبيه» -->
+    <record id="field_res_partner__x_odo20_dkey" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_dkey</field>
+        <field name="field_description">Duplicate key</field>
+        <field name="ttype">char</field>
+        <field name="store" eval="True"/>
+        <field name="index">btree_not_null</field>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="depends">name</field>
+        <field name="compute"><![CDATA[DIAC = 'ًٌٍَُِّْـ'
+NORM = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و', 'ة': 'ه'}
+def odo20_flat(text, DIAC=DIAC, NORM=NORM):
+    # the same name whatever the hamza, ta marbuta / ha, alef maqsura / ya, diacritics, spaces and capitals
+    out = ''
+    for ch in (text or '').lower():
+        if ch in DIAC or ch.isspace():
+            continue
+        out += NORM.get(ch, ch)
+    return out
+langs = ['en_US'] + [l for l in self.env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in self:
+    keys = []
+    for l in langs:
+        k = odo20_flat(rec.with_context(lang=l).name)
+        if k and k not in keys:
+            keys.append(k)
+    rec['x_odo20_dkey'] = ('|' + '|'.join(keys) + '|') if keys else False
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- res.partner: the same name, same letters (capitals and outer spaces aside), is refused, archived records too -->
+    <record id="action_unique_partner" model="ir.actions.server">
+        <field name="name">Skye: no duplicate name (res.partner)</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+ar = (env.user.lang or env.context.get('lang') or '').startswith('ar')
+langs = ['en_US'] + [l for l in env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in records:
+  for lang in langs:
+      name = (rec.with_context(lang=lang).name or '').strip()
+      if not name:
+          continue
+      pattern = name.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
+      dom = [('id', '!=', rec.id), ('name', '=ilike', pattern)]
+      if rec.parent_id:
+          continue  # a contact person inside a customer / vendor: may have the same name as another one
+      dom += [('parent_id', '=', False), ('user_ids', '=', False)]
+      dup = env['res.partner'].sudo().with_context(active_test=False, lang=lang).search(dom, limit=1)
+      if dup:
+          archived = not dup.active if 'active' in dup else False
+          if ar:
+              raise UserError('يوجد جهة اتصال (عميل / مورد) بنفس الاسم «%s»%s، ولا يمكن تكرار الاسم.' % (dup.display_name, ' (مؤرشف)' if archived else ''))
+          raise UserError('The name "%s" is already used by a contact (customer / vendor)%s and cannot be repeated.' % (dup.display_name, ' (archived)' if archived else ''))
+]]></field>
+    </record>
+    <record id="automation_unique_partner" model="base.automation">
+        <field name="name">Skye: no duplicate name (res.partner)</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('base.field_res_partner__name')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_unique_partner')])]"/>
+    </record>
+
+    <!-- product.template: the "duplicate key" (the name without spaces / hamza / capitals..., every translation), read by
+         static/src/no_duplicates.js for «الاسم شبيه» -->
+    <record id="field_product_template__x_odo20_dkey" model="ir.model.fields">
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="name">x_odo20_dkey</field>
+        <field name="field_description">Duplicate key</field>
+        <field name="ttype">char</field>
+        <field name="store" eval="True"/>
+        <field name="index">btree_not_null</field>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="depends">name</field>
+        <field name="compute"><![CDATA[DIAC = 'ًٌٍَُِّْـ'
+NORM = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و', 'ة': 'ه'}
+def odo20_flat(text, DIAC=DIAC, NORM=NORM):
+    # the same name whatever the hamza, ta marbuta / ha, alef maqsura / ya, diacritics, spaces and capitals
+    out = ''
+    for ch in (text or '').lower():
+        if ch in DIAC or ch.isspace():
+            continue
+        out += NORM.get(ch, ch)
+    return out
+langs = ['en_US'] + [l for l in self.env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in self:
+    keys = []
+    for l in langs:
+        k = odo20_flat(rec.with_context(lang=l).name)
+        if k and k not in keys:
+            keys.append(k)
+    rec['x_odo20_dkey'] = ('|' + '|'.join(keys) + '|') if keys else False
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- product.template: the same name, same letters (capitals and outer spaces aside), is refused, archived records too -->
+    <record id="action_unique_product" model="ir.actions.server">
+        <field name="name">Skye: no duplicate name (product.template)</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+ar = (env.user.lang or env.context.get('lang') or '').startswith('ar')
+langs = ['en_US'] + [l for l in env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in records:
+  for lang in langs:
+      name = (rec.with_context(lang=lang).name or '').strip()
+      if not name:
+          continue
+      pattern = name.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
+      dom = [('id', '!=', rec.id), ('name', '=ilike', pattern)]
+      dup = env['product.template'].sudo().with_context(active_test=False, lang=lang).search(dom, limit=1)
+      if dup:
+          archived = not dup.active if 'active' in dup else False
+          if ar:
+              raise UserError('يوجد منتج بنفس الاسم «%s»%s، ولا يمكن تكرار الاسم.' % (dup.display_name, ' (مؤرشف)' if archived else ''))
+          raise UserError('The name "%s" is already used by a product%s and cannot be repeated.' % (dup.display_name, ' (archived)' if archived else ''))
+]]></field>
+    </record>
+    <record id="automation_unique_product" model="base.automation">
+        <field name="name">Skye: no duplicate name (product.template)</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('product.field_product_template__name')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_unique_product')])]"/>
+    </record>
+
+    <!-- account.account: the "duplicate key" (the name without spaces / hamza / capitals..., every translation), read by
+         static/src/no_duplicates.js for «الاسم شبيه» -->
+    <record id="field_account_account__x_odo20_dkey" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_account"/>
+        <field name="name">x_odo20_dkey</field>
+        <field name="field_description">Duplicate key</field>
+        <field name="ttype">char</field>
+        <field name="store" eval="True"/>
+        <field name="index">btree_not_null</field>
+        <field name="readonly" eval="True"/>
+        <field name="copied" eval="False"/>
+        <field name="depends">name</field>
+        <field name="compute"><![CDATA[DIAC = 'ًٌٍَُِّْـ'
+NORM = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و', 'ة': 'ه'}
+def odo20_flat(text, DIAC=DIAC, NORM=NORM):
+    # the same name whatever the hamza, ta marbuta / ha, alef maqsura / ya, diacritics, spaces and capitals
+    out = ''
+    for ch in (text or '').lower():
+        if ch in DIAC or ch.isspace():
+            continue
+        out += NORM.get(ch, ch)
+    return out
+langs = ['en_US'] + [l for l in self.env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in self:
+    keys = []
+    for l in langs:
+        k = odo20_flat(rec.with_context(lang=l).name)
+        if k and k not in keys:
+            keys.append(k)
+    rec['x_odo20_dkey'] = ('|' + '|'.join(keys) + '|') if keys else False
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- account.account: the same name, same letters (capitals and outer spaces aside), is refused, archived records too -->
+    <record id="action_unique_account" model="ir.actions.server">
+        <field name="name">Skye: no duplicate name (account.account)</field>
+        <field name="model_id" ref="account.model_account_account"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+ar = (env.user.lang or env.context.get('lang') or '').startswith('ar')
+langs = ['en_US'] + [l for l in env['res.lang'].sudo().search([('active', '=', True)]).mapped('code') if l != 'en_US']
+for rec in records:
+  for lang in langs:
+      name = (rec.with_context(lang=lang).name or '').strip()
+      if not name:
+          continue
+      pattern = name.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
+      dom = [('id', '!=', rec.id), ('name', '=ilike', pattern)]
+      dom += [('company_ids', 'in', rec.company_ids.ids)]
+      dup = env['account.account'].sudo().with_context(active_test=False, lang=lang).search(dom, limit=1)
+      if dup:
+          archived = not dup.active if 'active' in dup else False
+          if ar:
+              raise UserError('يوجد حساب بنفس الاسم «%s»%s، ولا يمكن تكرار الاسم.' % (dup.display_name, ' (مؤرشف)' if archived else ''))
+          raise UserError('The name "%s" is already used by an account%s and cannot be repeated.' % (dup.display_name, ' (archived)' if archived else ''))
+]]></field>
+    </record>
+    <record id="automation_unique_account" model="base.automation">
+        <field name="name">Skye: no duplicate name (account.account)</field>
+        <field name="model_id" ref="account.model_account_account"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_account__name')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_unique_account')])]"/>
+    </record>
+
+    <!-- the records there before: their key once per install / update -->
+    <record id="action_fill_dkeys" model="ir.actions.server">
+        <field name="name">No duplicates: fill the keys</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+for m in ['res.partner', 'product.template', 'account.account']:
+    recs = env[m].sudo().with_context(active_test=False).search([])
+    if recs:
+        recs.modified(['name'])
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_fill_dkeys')]"/>
+</odoo>
