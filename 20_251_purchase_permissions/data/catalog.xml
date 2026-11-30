@@ -33,7 +33,8 @@ SPECS = [
     (224, 'pur_disc_line_pct', 'purchase', 'custom', 'خصم بالنسبة على البند في أوامر الشراء', 'Discount by percent on the line in the purchase orders', 'none:none'),
     (225, 'pur_disc_line_amt', 'purchase', 'custom', 'خصم بالقيمة على البند في أوامر الشراء', 'Discount by amount on the line in the purchase orders', 'none:none'),
     (226, 'pur_disc_total_pct', 'purchase', 'custom', 'خصم بالنسبة على الإجمالي في أوامر الشراء', 'Discount by percent on the total in the purchase orders', 'none:none'),
-    (227, 'pur_disc_total_amt', 'purchase', 'custom', 'خصم بالقيمة على الإجمالي في أوامر الشراء', 'Discount by amount on the total in the purchase orders', 'none:none')
+    (227, 'pur_disc_total_amt', 'purchase', 'custom', 'خصم بالقيمة على الإجمالي في أوامر الشراء', 'Discount by amount on the total in the purchase orders', 'none:none'),
+    (228, 'pur_currency', 'purchase', 'custom', 'استخدام عملات متعددة في طلبات عروض الأسعار وأوامر الشراء (بدونها: العملة ثابتة على عملة الشركة)', 'Use several currencies on RFQs and purchase orders (without it: the currency stays the company currency)', 'none:none')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_251_purchase_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

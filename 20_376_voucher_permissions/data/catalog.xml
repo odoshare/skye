@@ -20,7 +20,8 @@ SPECS = [
     (811, 'pay_date', 'pay', 'custom', 'تسجيل السند بتاريخ غير تاريخ اليوم (سابق أو لاحق)', 'Record a payment on another date than today (earlier or later)', 'account.payment:write'),
     (812, 'pay_list_gear', 'pay', 'custom', 'ترس الإعدادات في قائمة السندات (الطباعة وغيرها)', 'Settings gear in the vouchers lists (print and more)', 'account.payment:read'),
     (813, 'pay_list_export', 'pay', 'custom', 'التصدير من قائمة السندات (PDF / Excel / CSV)', 'Export from the vouchers lists (PDF / Excel / CSV)', 'account.payment:read'),
-    (814, 'pay_list_import', 'pay', 'custom', 'الاستيراد في قائمة السندات (رفع ملفات / استيراد سجلات)', 'Import in the vouchers lists (upload files / import records)', 'none:none')
+    (814, 'pay_list_import', 'pay', 'custom', 'الاستيراد في قائمة السندات (رفع ملفات / استيراد سجلات)', 'Import in the vouchers lists (upload files / import records)', 'none:none'),
+    (815, 'pay_currency', 'pay', 'custom', 'استخدام عملات متعددة في السندات (بدونها: العملة ثابتة على عملة الشركة)', 'Use several currencies on vouchers (without it: the currency stays the company currency)', 'none:none')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_376_voucher_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The currency is always shown in the header of the documents (also with one currency), read only unless the user
+         has the permission of the section (x_odo20_can_currency). -->
+
+    <!-- invoices / bills / returns: a «العملة» cell (Odoo's currency field, from "Other Info", moved into it) -->
+    <record id="view_move_form_currency" model="ir.ui.view">
+        <field name="name">account.move.form.20_138_currency</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="20_134_invoice_form.view_move_form_invoice_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='odo20_ig_ref']" position="before">
+                <div name="odo20_ig_currency" class="o_odo20_ig_cell" invisible="move_type == 'entry'">
+                    <label for="currency_id" string="Currency"/>
+                    <field name="x_odo20_can_currency" invisible="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='odo20_ig_currency']" position="inside">
+                <xpath expr="//field[@name='currency_id'][hasclass('oe_inline')]" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_ig_currency']/field[@name='currency_id']" position="attributes">
+                <attribute name="readonly">state != 'draft' or not x_odo20_can_currency</attribute>
+                <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+                <attribute name="class"/>
+                <attribute name="groups"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- vouchers: the currency beside the amount, always shown -->
+    <record id="view_payment_form_currency" model="ir.ui.view">
+        <field name="name">account.payment.form.20_138_currency</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="20_134_invoice_form.view_payment_form_voucher_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='amount_div']/field[@name='currency_id']" position="attributes">
+                <attribute name="groups"/>
+                <attribute name="readonly">state != 'draft' or not x_odo20_can_currency</attribute>
+            </xpath>
+            <xpath expr="//div[@name='amount_div']" position="inside">
+                <field name="x_odo20_can_currency" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- RFQ / purchase orders: the «العملة» cell always shown -->
+    <record id="view_purchase_form_currency" model="ir.ui.view">
+        <field name="name">purchase.order.form.20_138_currency</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="20_250_purchase_dashboard.view_purchase_form_s250_screen"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='s250_currency']" position="attributes">
+                <attribute name="groups"/>
+            </xpath>
+            <xpath expr="//div[@name='s250_currency']/field[@name='currency_id']" position="attributes">
+                <attribute name="groups"/>
+                <attribute name="readonly">state in ['cancel', 'purchase'] or not x_odo20_can_currency</attribute>
+                <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+            </xpath>
+            <xpath expr="//div[@name='s250_currency']" position="inside">
+                <field name="x_odo20_can_currency" invisible="1"/>
+            </xpath>
+            <!-- the hidden twin of the currency field (without multi-currency) is not needed any more -->
+            <xpath expr="//field[@name='currency_id'][@groups='!base.group_multi_currency']" position="replace"/>
+        </field>
+    </record>
+
+    <!-- quotations / sales orders: the currency (it follows the pricelist) shown read only; the pricelists offered
+         without permission 128: those in the company currency -->
+    <record id="view_order_form_currency" model="ir.ui.view">
+        <field name="name">sale.order.form.20_138_currency</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="20_150_sales_dashboard.view_order_form_s150_screen"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='s150_ref']" position="before">
+                <div name="s150_currency" class="o_odo20_ig_cell">
+                    <div class="o_form_label">Currency</div>
+                    <field name="currency_id" readonly="1" options="{'no_open': True}"/>
+                    <field name="x_odo20_can_currency" invisible="1"/>
+                    <field name="x_odo20_company_currency_id" invisible="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='pricelist_id']" position="attributes">
+                <attribute name="domain">[('company_id', 'in', (False, company_id))] if x_odo20_can_currency else [('company_id', 'in', (False, company_id)), ('currency_id', '=', x_odo20_company_currency_id)]</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

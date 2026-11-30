@@ -1,10 +1,10 @@
-# ترتيب تثبيت موديولات سكاي 20 (66 موديول)
+# ترتيب تثبيت موديولات سكاي 20 (67 موديول)
 
 ## الأسرع: زر «تثبيت الكل»
-في القاعدة الجديدة: فعّل العربي، وبعدين التطبيقات ← تحديث قائمة التطبيقات ← ثبّت **`20_004_update`** بس. بعدها الإعدادات ← **تحديث سكاي** ← **«تثبيت الكل»**، وده بيثبّت الـ 66 موديول وتطبيقات أودو اللي محتاجاها مرة واحدة (بياخد كام دقيقة).
+في القاعدة الجديدة: فعّل العربي، وبعدين التطبيقات ← تحديث قائمة التطبيقات ← ثبّت **`20_004_update`** بس. بعدها الإعدادات ← **تحديث سكاي** ← **«تثبيت الكل»**، وده بيثبّت الـ 67 موديول وتطبيقات أودو اللي محتاجاها مرة واحدة (بياخد كام دقيقة).
 
 ## الطريقة الأولى (المناسبة لعدد كبير من القواعد): فولدر الموديولات على السيرفر
-1. فك `SKYE20_addons_folder.zip` وارفع الـ 66 فولدر جوه فولدر الموديولات على السيرفر (عندك: `/opt/docker/sademo20/odoo-data/addons/20.0`). **امسح الفولدرات اللي رفعتها قبل كده الأول**، لأنها كانت ناقصة ملف `__init__.py` وأودو بيتجاهلها.
+1. فك `SKYE20_addons_folder.zip` وارفع الـ 67 فولدر جوه فولدر الموديولات على السيرفر (عندك: `/opt/docker/sademo20/odoo-data/addons/20.0`). **امسح الفولدرات اللي رفعتها قبل كده الأول**، لأنها كانت ناقصة ملف `__init__.py` وأودو بيتجاهلها.
 2. اعمل **Restart للكونتينر**.
 3. في كل قاعدة جديدة: ثبّت تطبيقات أودو الأول (المبيعات، والمشتريات، والفوترة / المحاسبة، ونقاط البيع، والمخزون، والمحاسبة السعودية `l10n_sa`)، وفعّل العربي. بعدها التطبيقات ← **تحديث قائمة التطبيقات**، وثبّت الموديولات بالترتيب اللي تحت.
 4. **التحديث بعد كده:** ارفع الفولدرات الجديدة فوق القديمة، واعمل Restart، وبعدين في كل قاعدة: الإعدادات ← **تحديث سكاي** ← «تحديث الجديد».
@@ -56,20 +56,20 @@
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 
 34. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.2.4)
-35. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.4.1)
+35. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.5.0)
 36. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.1.2)
 37. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)
 38. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.0.2)
 39. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.3)
-40. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.7.1)
+40. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.8.0)
 41. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.3)
 42. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.6)
 43. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.3)
-44. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.4.0)
+44. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.5.0)
 45. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.2)
 46. `20_253_purchase_discount` — 253 · Purchase Discount (20.0.1.0.2) **جديد**
 47. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.2)
-48. `20_276_bill_permissions` — 276 · Permissions: Purchase invoices (20.0.1.4.0)
+48. `20_276_bill_permissions` — 276 · Permissions: Purchase invoices (20.0.1.5.0)
 49. `20_277_bill_layout` — 277 · Bill Layout (Purchase Invoice 1) (20.0.1.0.5)
 50. `20_300_rbill_dashboard` — 300 · Purchase Return Dashboard (20.0.1.0.6)
 51. `20_325_customer_dashboard` — 325 · Customer Dashboard (20.0.1.0.2)
@@ -77,7 +77,7 @@
 53. `20_350_vendor_dashboard` — 350 · Vendor Dashboard (20.0.1.0.2)
 54. `20_351_vendor_permissions` — 351 · Permissions: Vendors (20.0.1.3.0)
 55. `20_375_receipt_dashboard` — 375 · Receipt Dashboard (20.0.1.0.5)
-56. `20_376_voucher_permissions` — 376 · Permissions: Payments (20.0.1.2.1)
+56. `20_376_voucher_permissions` — 376 · Permissions: Payments (20.0.1.3.0)
 57. `20_377_voucher_layout` — 377 · Voucher Layout (Voucher 1) (20.0.1.0.3)
 58. `20_400_payment_dashboard` — 400 · Payment Dashboard (20.0.1.0.5)
 59. `20_425_products_dashboard` — 425 · Products Dashboard (20.0.1.0.2)
@@ -91,6 +91,7 @@
 
 65. `20_500_reports_dashboard` — 500 · Reports (20.0.1.1.3)
 66. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.0.3)
+67. `20_138_currency` — 138 · Currency (20.0.1.0.0) — after the sections (depends on 134, 150, 250 and the permissions 151 / 201 / 251 / 276 / 376)
 
 **ملاحظات:**
 - `20_327_statement_layout` (كشف الحساب) متحطوط في الجزء 2 عشان `20_135_partner_form` محتاجه، فلازم يترفع قبله.

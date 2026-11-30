@@ -33,7 +33,8 @@ SPECS = [
     (324, 'si_disc_total_amt', 'si', 'custom', 'خصم بالقيمة على الإجمالي في فواتير المبيعات', 'Discount by amount on the total in the sales invoices', 'none:none'),
     (325, 'si_refund_direct', 'si', 'custom', 'إنشاء مرتجع مبيعات مباشر (من غير فاتورة مبيعات)', 'Create a sales return directly (not from a sales invoice)', 'none:none'),
     (326, 'si_refund_price', 'si', 'custom', 'تغيير السعر في مرتجع المبيعات (بدونها: سعر فاتورة المبيعات الأصلية)', 'Change the price in a sales return (without it: the price of the original sales invoice)', 'none:none'),
-    (327, 'si_refund_lines', 'si', 'custom', 'تعديل بنود مرتجع المبيعات: المنتج والوصف والضرائب (بدونها: كما في الفاتورة الأصلية، وتُعدَّل الكمية فقط)', 'Edit the lines of a sales return: product, description, taxes (without it: as the original invoice, only the quantity changes)', 'none:none')
+    (327, 'si_refund_lines', 'si', 'custom', 'تعديل بنود مرتجع المبيعات: المنتج والوصف والضرائب (بدونها: كما في الفاتورة الأصلية، وتُعدَّل الكمية فقط)', 'Edit the lines of a sales return: product, description, taxes (without it: as the original invoice, only the quantity changes)', 'none:none'),
+    (328, 'si_currency', 'si', 'custom', 'استخدام عملات متعددة في فواتير المبيعات ومرتجعاتها (بدونها: العملة ثابتة على عملة الشركة)', 'Use several currencies on sales invoices and returns (without it: the currency stays the company currency)', 'none:none')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_201_invoice_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

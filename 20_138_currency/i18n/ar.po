@@ -1,0 +1,11 @@
+# Arabic translation of 20_138_currency
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+#. module: 20_138_currency
+#: model_terms:ir.ui.view,arch_db:20_138_currency.view_move_form_currency
+#: model_terms:ir.ui.view,arch_db:20_138_currency.view_order_form_currency
+msgid "Currency"
+msgstr "العملة"

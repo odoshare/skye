@@ -33,7 +33,8 @@ SPECS = [
     (124, 'sale_disc_line_pct', 'sale', 'custom', 'خصم بالنسبة على البند في عروض الأسعار', 'Discount by percent on the line in the quotations', 'none:none'),
     (125, 'sale_disc_line_amt', 'sale', 'custom', 'خصم بالقيمة على البند في عروض الأسعار', 'Discount by amount on the line in the quotations', 'none:none'),
     (126, 'sale_disc_total_pct', 'sale', 'custom', 'خصم بالنسبة على الإجمالي في عروض الأسعار', 'Discount by percent on the total in the quotations', 'none:none'),
-    (127, 'sale_disc_total_amt', 'sale', 'custom', 'خصم بالقيمة على الإجمالي في عروض الأسعار', 'Discount by amount on the total in the quotations', 'none:none')
+    (127, 'sale_disc_total_amt', 'sale', 'custom', 'خصم بالقيمة على الإجمالي في عروض الأسعار', 'Discount by amount on the total in the quotations', 'none:none'),
+    (128, 'sale_currency', 'sale', 'custom', 'استخدام عملات متعددة في عروض الأسعار وأوامر البيع (بدونها: قوائم أسعار بعملة الشركة فقط)', 'Use several currencies on quotations and sales orders (without it: pricelists in the company currency only)', 'none:none')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_151_sales_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

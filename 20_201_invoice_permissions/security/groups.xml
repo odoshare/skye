@@ -82,4 +82,7 @@
     <record id="g_si_refund_lines" model="res.groups">
         <field name="name">327 - Sales invoices: Edit the lines of a sales return: product, description, taxes (without it: as the original invoice, only the quantity changes)</field>
     </record>
+    <record id="g_si_currency" model="res.groups">
+        <field name="name">328 - Sales Invoices: Use several currencies on sales invoices and returns (without it: the currency stays the company currency)</field>
+    </record>
 </odoo>

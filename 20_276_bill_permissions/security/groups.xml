@@ -73,4 +73,7 @@
     <record id="g_pb_disc_total_amt" model="res.groups">
         <field name="name">424 - Purchase invoices: Discount by amount on the total in the purchase invoices</field>
     </record>
+    <record id="g_pb_currency" model="res.groups">
+        <field name="name">425 - Purchase Invoices: Use several currencies on vendor bills and returns (without it: the currency stays the company currency)</field>
+    </record>
 </odoo>

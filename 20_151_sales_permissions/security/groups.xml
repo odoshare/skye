@@ -82,4 +82,7 @@
     <record id="g_sale_disc_total_amt" model="res.groups">
         <field name="name">127 - Sales: Discount by amount on the total in the quotations</field>
     </record>
+    <record id="g_sale_currency" model="res.groups">
+        <field name="name">128 - Sales: Use several currencies on quotations and sales orders (without it: pricelists in the company currency only)</field>
+    </record>
 </odoo>

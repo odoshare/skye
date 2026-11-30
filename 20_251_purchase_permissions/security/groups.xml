@@ -82,4 +82,7 @@
     <record id="g_pur_disc_total_amt" model="res.groups">
         <field name="name">227 - Purchases: Discount by amount on the total in the purchase orders</field>
     </record>
+    <record id="g_pur_currency" model="res.groups">
+        <field name="name">228 - Purchases: Use several currencies on RFQs and purchase orders (without it: the currency stays the company currency)</field>
+    </record>
 </odoo>
