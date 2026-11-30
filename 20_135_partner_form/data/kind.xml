@@ -45,6 +45,12 @@ for sel in env['ir.model.fields.selection'].sudo().search([('field_id', '=', fie
         <field name="json_value">"company"</field>
     </record>
 
+    <!-- the country of a new customer / vendor: Saudi Arabia (can be changed) -->
+    <record id="default_partner_country" model="ir.default">
+        <field name="field_id" ref="base.field_res_partner__country_id"/>
+        <field name="json_value" eval="str(ref('base.sa'))"/>
+    </record>
+
     <record id="action_partner_kind" model="ir.actions.server">
         <field name="name">Skye: individual / company of the customer / vendor</field>
         <field name="model_id" ref="base.model_res_partner"/>
