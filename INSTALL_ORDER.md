@@ -59,7 +59,7 @@
 35. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.2)
 36. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.0.1)
 37. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.1.1)
-38. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.5.1)
+38. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.5.2)
 39. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.2)
 40. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.4)
 41. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.1)
