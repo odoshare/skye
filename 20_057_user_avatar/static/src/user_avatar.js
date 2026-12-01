@@ -1,12 +1,12 @@
 /*
- * Skye user avatar (20_057_user_avatar): a user without a photo of his own shows the picture of Skye (a faceless man,
- * the same for everyone, each user in his own colour, from his id) in the header instead of Odoo's letter on a coloured square (also the SVG letter Odoo 20 stores for new
- * users); a user with a photo shows his photo.
+ * Skye user avatar (20_057_user_avatar): every user shows the picture of Skye (a faceless man, the same for everyone,
+ * each user in his own colour, from his id), in the header and everywhere Odoo shows the avatar of a user (lists,
+ * chatter, history...), whatever photo he has. Customers / vendors keep their pictures.
  * Owl 3 (Odoo 20): the picture is kept in a proxy read by the template, so the avatar is redrawn when it is known.
  */
-import { onWillStart, proxy } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { user } from "@web/core/user";
-import { useService } from "@web/core/utils/hooks";
+import { registry } from "@web/core/registry";
 import { patch } from "@web/core/utils/patch";
 import { UserMenu } from "@web/webclient/user_menu/user_menu";
 
@@ -23,26 +23,85 @@ export function userAvatarSrc(userId) {
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
+// ---------------- every avatar of a user, everywhere (Wael 2026-12-01: «لسه الصورة دي متغيرتش») ----------------
+// Odoo draws the avatars of users in many templates (lists: salesperson, chatter, activity, history...) with links like
+// /web/image/res.users/7/avatar_128 or /web/image/res.partner/3/avatar_128 (the partner of a user). One watcher of the
+// page puts the faceless man in the colour of the user in place of any of them, whatever photo the user has. The
+// pictures of customers / vendors (partners without a user) are not touched.
+const PARTNER_USER = new Map(); // partner id -> user id (internal users, archived too)
+const RE_PATH = /\/web\/image\/(res\.users|res\.partner)\/(\d+)\/(avatar|image)_\d+/;
+const RE_QUERY = /\/web\/image\?(?=.*model=(res\.users|res\.partner))(?=.*\bid=(\d+))(?=.*field=(avatar|image)_\d+)/;
+
+function userOf(src) {
+    const m = RE_PATH.exec(src) || RE_QUERY.exec(src);
+    if (!m) {
+        return null;
+    }
+    const id = parseInt(m[2]);
+    return m[1] === "res.users" ? id : PARTNER_USER.get(id) || null;
+}
+
+function fixImg(img) {
+    const src = img.getAttribute("src") || "";
+    if (!src || src.startsWith("data:")) {
+        return;
+    }
+    const uid = userOf(src);
+    if (uid) {
+        img.setAttribute("src", userAvatarSrc(uid));
+    }
+}
+
+function fixAll(root) {
+    if (root.tagName === "IMG") {
+        fixImg(root);
+    }
+    if (root.querySelectorAll) {
+        for (const img of root.querySelectorAll("img[src*='/web/image']")) {
+            fixImg(img);
+        }
+    }
+}
+
+registry.category("services").add("odo20_user_avatars", {
+    dependencies: ["orm"],
+    async start(env, { orm }) {
+        try {
+            const users = await orm.searchRead("res.users", [["share", "=", false]], ["partner_id"], {
+                context: { active_test: false },
+            });
+            for (const u of users) {
+                if (u.partner_id) {
+                    PARTNER_USER.set(u.partner_id[0] ?? u.partner_id.id ?? u.partner_id, u.id);
+                }
+            }
+        } catch {
+            // the users that cannot be read keep their link; res.users links are still replaced
+        }
+        fixAll(document.body);
+        new MutationObserver((records) => {
+            for (const r of records) {
+                if (r.type === "attributes") {
+                    if (r.target.tagName === "IMG") {
+                        fixImg(r.target);
+                    }
+                } else {
+                    for (const n of r.addedNodes) {
+                        if (n.nodeType === 1) {
+                            fixAll(n);
+                        }
+                    }
+                }
+            }
+        }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
+    },
+});
+
+// the header: always the faceless man in the colour of the user (his own photo too, Wael 2026-12-01)
 patch(UserMenu.prototype, {
     setup() {
         super.setup(...arguments);
         this.odo20Avatar = proxy({ src: false });
-        const orm = useService("orm");
-        onWillStart(async () => {
-            try {
-                // Odoo 20 stores a generated SVG (letter on a coloured square) for new users: not a photo of his own
-                const own = await orm.searchCount("ir.attachment", [
-                    ["res_model", "=", "res.partner"],
-                    ["res_field", "=", "image_1920"],
-                    ["res_id", "=", user.partnerId],
-                    ["mimetype", "!=", "image/svg+xml"],
-                ]);
-                if (!own) {
-                    this.odo20Avatar.src = userAvatarSrc(user.userId);
-                }
-            } catch {
-                // keep Odoo's avatar
-            }
-        });
+        this.odo20Avatar.src = userAvatarSrc(user.userId);
     },
 });
