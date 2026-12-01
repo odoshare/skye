@@ -10,11 +10,15 @@ Skye Accounts Dashboard
 * Sales / purchase invoices and returns of a period (paid / unpaid / drafts), top customers / vendors
 * Monthly revenue / expenses / profit and cash movement charts, expenses and assets composition, cash and banks,
   custody, fixed assets and budgets (when installed), journals, latest entries, quick links
-* Every figure opens its entries / documents; the "Accounts" tile opens this dashboard
+* Every figure opens its entries / documents
+* Accounts page (opened by the "Accounts" tile): a side menu of the accounting sections; journal entries first
+  (summary of the month, status tabs, the Odoo list of entries inside the page), the dashboard as "Overview",
+  chart of accounts, journals, journal items, taxes, cost centers, currencies, payment terms, settings,
+  financial reports (20_500) and the detailed statement (20_327) when installed
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.0.3',
+    'version': '20.0.1.1.0',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -24,7 +28,7 @@ Data-only module: Apps > Import Module.
     'depends': ['20_001_base', 'account'],
     'data': ['views/dashboard_views.xml'],
     'assets': {
-        'web.assets_backend': ['20_450_accounting_dashboard/static/src/dashboard.scss', '20_450_accounting_dashboard/static/src/dashboard.xml', '20_450_accounting_dashboard/static/src/dashboard.js'],
+        'web.assets_backend': ['20_450_accounting_dashboard/static/src/dashboard.scss', '20_450_accounting_dashboard/static/src/dashboard.xml', '20_450_accounting_dashboard/static/src/dashboard.js', '20_450_accounting_dashboard/static/src/accounts_page.scss', '20_450_accounting_dashboard/static/src/accounts_page.xml', '20_450_accounting_dashboard/static/src/accounts_page.js'],
     },
     'installable': True,
     'application': False,

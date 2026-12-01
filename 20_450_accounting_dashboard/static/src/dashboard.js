@@ -726,16 +726,16 @@ export class Odo20AccountsDashboard extends Component {
 
 registry.category("actions").add("20_450_accounting_dashboard", Odo20AccountsDashboard);
 
-// "Accounts" tile of the odo20 backend theme: opens this dashboard, with the menus of the Accounting / Invoicing app
+// "Accounts" tile of the odo20 backend theme: opens the accounts page (accounts_page.js; journal entries first,
+// with the side menu of the accounting sections, the Odoo menu bar of the app is not shown)
 registry.category("odo20_theme_extra_tiles").add("accounts_dashboard", {
     sequence: 40,
     name: { ar: "الحسابات", en: "Accounts" },
-    subtitle: { ar: "لوحة الحسابات", en: "Accounts dashboard" },
+    subtitle: { ar: "القيود والحسابات والتقارير", en: "Entries, accounts and reports" },
     icon: "account_tree",
     color: "#8B5A2B",
-    action: "20_450_accounting_dashboard.action_dashboard",
-    tag: "20_450_accounting_dashboard",
-    menu: "account.menu_finance",
+    action: "20_450_accounting_dashboard.action_accounts_page",
+    tag: "20_450_accounting_page",
     replaces: "account.action_account_form",
     replacesNames: ["Accounts", "الحسابات"],
 });

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="20_450_accounting_dashboard.AccountsPage">
+        <div class="o_odo20_accp_page o_action"><div class="o_odo20_accp" t-att-dir="this.isArabic ? 'rtl' : 'ltr'">
+
+            <!-- Side menu -->
+            <aside class="o_odo20_accp_side">
+                <t t-foreach="this.state.menu" t-as="g" t-key="g.group or 'main'">
+                    <div class="o_odo20_accp_side_title" t-out="g.title"/>
+                    <t t-foreach="g.items" t-as="i" t-key="i.key">
+                        <a href="#" t-att-class="'o_odo20_accp_side_item' + (this.state.section === i.key ? ' o_active' : '')"
+                           t-on-click.prevent="() => this.openSection(i.key)">
+                            <i class="o_odo20_mi" t-out="i.icon"/>
+                            <span t-out="i.label"/>
+                            <i t-if="!i.inPage" class="o_odo20_mi o_odo20_accp_ext" t-out="'open_in_new'"/>
+                        </a>
+                    </t>
+                </t>
+            </aside>
+
+            <section class="o_odo20_accp_main">
+                <!-- Journal entries (home) -->
+                <t t-if="this.state.section === 'entries'">
+                    <div class="o_odo20_accp_head">
+                        <div>
+                            <h1 t-out="this.t.sections.entries"/>
+                            <div class="o_odo20_accp_sub" t-out="this.t.entriesSub"/>
+                        </div>
+                        <div class="o_odo20_accp_btns">
+                            <button class="btn o_odo20_accp_btn" t-on-click="this.reload"><i class="o_odo20_mi" t-out="'refresh'"/> <t t-out="this.t.refresh"/></button>
+                            <button class="btn o_odo20_accp_btn o_primary" t-on-click="this.newEntry"><i class="o_odo20_mi" t-out="'add'"/> <t t-out="this.t.newEntry"/></button>
+                        </div>
+                    </div>
+                    <div class="o_odo20_accp_sum">
+                        <a href="#" t-on-click.prevent="() => this.setTab('posted')"><span t-out="this.t.monthPosted"/><b class="o_odo20_n" t-out="this.state.summary.posted"/></a>
+                        <div><span t-out="this.t.monthTotal"/><b class="o_odo20_n o_info"><t t-out="this.fmt(this.state.summary.total)"/> <small t-out="this.state.currency"/></b></div>
+                        <a href="#" t-on-click.prevent="() => this.setTab('draft')"><span t-out="this.t.drafts"/><b class="o_odo20_n o_warn" t-out="this.state.summary.drafts"/></a>
+                        <a href="#" t-on-click.prevent="() => this.setTab('manual')"><span t-out="this.t.manual"/><b class="o_odo20_n" t-out="this.state.summary.manual"/></a>
+                        <div><span t-out="this.t.lastEntry"/>
+                            <b class="o_odo20_accp_last"><t t-if="this.state.summary.last"><span class="o_odo20_n" t-out="this.formatDate(this.state.summary.last.date)"/> <small t-out="this.state.summary.last.name"/></t><t t-else="" t-out="this.t.none"/></b>
+                        </div>
+                    </div>
+                    <div class="o_odo20_accp_card">
+                        <div class="o_odo20_accp_tabs">
+                            <t t-foreach="this.tabs" t-as="tb" t-key="tb.key">
+                                <a href="#" t-att-class="'o_odo20_accp_tab' + (this.state.tab === tb.key ? ' o_active' : '')" t-on-click.prevent="() => this.setTab(tb.key)" t-out="tb.label"/>
+                            </t>
+                        </div>
+                        <div t-if="this.state.viewError" class="o_odo20_accp_empty" t-out="this.t.noAccess"/>
+                        <div t-elif="this.state.viewReady" class="o_odo20_accp_view o_flat" t-key="this.state.viewKey">
+                            <View t-props="this.viewProps"/>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Overview: the accounts dashboard -->
+                <t t-elif="this.state.section === 'overview'">
+                    <div class="o_odo20_accp_overview"><Odo20AccountsDashboard/></div>
+                </t>
+
+                <!-- Odoo screen of the section -->
+                <t t-else="">
+                    <div class="o_odo20_accp_head o_small">
+                        <h1 t-out="this.menuItem(this.state.section).label"/>
+                    </div>
+                    <div t-if="this.state.viewError" class="o_odo20_accp_card o_odo20_accp_empty" t-out="this.t.noAccess"/>
+                    <div t-elif="this.state.viewReady" class="o_odo20_accp_view" t-key="this.state.viewKey">
+                        <View t-props="this.viewProps"/>
+                    </div>
+                </t>
+            </section>
+        </div></div>
+    </t>
+</templates>
