@@ -21,7 +21,9 @@ SPECS = [
     (812, 'pay_list_gear', 'pay', 'custom', 'ترس الإعدادات في قائمة السندات (الطباعة وغيرها)', 'Settings gear in the vouchers lists (print and more)', 'account.payment:read'),
     (813, 'pay_list_export', 'pay', 'custom', 'التصدير من قائمة السندات (PDF / Excel / CSV)', 'Export from the vouchers lists (PDF / Excel / CSV)', 'account.payment:read'),
     (814, 'pay_list_import', 'pay', 'custom', 'الاستيراد في قائمة السندات (رفع ملفات / استيراد سجلات)', 'Import in the vouchers lists (upload files / import records)', 'none:none'),
-    (815, 'pay_currency', 'pay', 'custom', 'استخدام عملات متعددة في السندات (بدونها: العملة ثابتة على عملة الشركة)', 'Use several currencies on vouchers (without it: the currency stays the company currency)', 'none:none')
+    (815, 'pay_currency', 'pay', 'custom', 'استخدام عملات متعددة في السندات (بدونها: العملة ثابتة على عملة الشركة)', 'Use several currencies on vouchers (without it: the currency stays the company currency)', 'none:none'),
+    (816, 'pay_journal', 'pay', 'general', 'تغيير جهة القبض أو الصرف في السندات', 'Change the journal (Receive In / Pay From) on the vouchers', 'account.payment:write'),
+    (817, 'pay_method', 'pay', 'general', 'تغيير طريقة الدفع في السندات', 'Change the payment method on the vouchers', 'account.payment:write')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_376_voucher_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

@@ -46,4 +46,10 @@
     <record id="g_pay_currency" model="res.groups">
         <field name="name">815 - Vouchers: Use several currencies on vouchers (without it: the currency stays the company currency)</field>
     </record>
+    <record id="g_pay_journal" model="res.groups">
+        <field name="name">816 - Vouchers: Change the journal (Receive In / Pay From) on the vouchers</field>
+    </record>
+    <record id="g_pay_method" model="res.groups">
+        <field name="name">817 - Vouchers: Change the payment method on the vouchers</field>
+    </record>
 </odoo>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Options of the vouchers (one record for the receipts, one for the payment vouchers), edited in the settings
+         page of the section (gear of the list > tab «القيم الافتراضية»):
+         - default journal (Receive In / Pay From) with «لا يمكن تغييرها»;
+         - default payment method with «لا يمكن تغييرها».
+         A user changes them only with his permission (816 journal, 817 payment method) AND when not locked here. -->
+    <record id="model_x_odo20_pv_opt" model="ir.model">
+        <field name="name">Skye Voucher Options</field>
+        <field name="model">x_odo20_pv_opt</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_pv_opt__x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_pv_opt"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Name</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_pv_opt__x_type" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_pv_opt"/>
+        <field name="name">x_type</field>
+        <field name="field_description">Voucher type</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_pv_opt__x_journal_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_pv_opt"/>
+        <field name="name">x_journal_id</field>
+        <field name="field_description">Default journal</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.journal</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_pv_opt__x_journal_lock" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_pv_opt"/>
+        <field name="name">x_journal_lock</field>
+        <field name="field_description">Journal cannot be changed</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_pv_opt__x_method_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_pv_opt"/>
+        <field name="name">x_method_id</field>
+        <field name="field_description">Default payment method</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.payment.method.line</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_x_odo20_pv_opt__x_method_lock" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_pv_opt"/>
+        <field name="name">x_method_lock</field>
+        <field name="field_description">Payment method cannot be changed</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="access_x_odo20_pv_opt_user" model="ir.access">
+        <field name="name">x_odo20_pv_opt user</field>
+        <field name="model_id" ref="model_x_odo20_pv_opt"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">ru</field>
+    </record>
+    <!-- the two records: no default, nothing locked -->
+    <record id="pv_in" model="x_odo20_pv_opt" forcecreate="True">
+        <field name="x_name">سندات القبض / Receipts</field>
+        <field name="x_type">inbound</field>
+    </record>
+    <record id="pv_out" model="x_odo20_pv_opt" forcecreate="True">
+        <field name="x_name">سندات الصرف / Payment Vouchers</field>
+        <field name="x_type">outbound</field>
+    </record>
+    <function model="ir.model.data" name="write">
+        <value model="ir.model.data" search="[('module', '=', '20_378_voucher_options'), ('name', 'in', ['pv_in', 'pv_out'])]"/>
+        <value eval="{'noupdate': True}"/>
+    </function>
+
+    <!-- what the current user may change on THIS voucher -->
+
+    <record id="field_account_payment__x_odo20_pv_journal_ro" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="name">x_odo20_pv_journal_ro</field>
+        <field name="field_description">Journal locked</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+ok = u.has_group('base.group_system') or u.has_group('20_376_voucher_permissions.g_pay_journal')
+cfgs = self.env['x_odo20_pv_opt'].sudo().search([])
+for rec in self:
+    cfg = cfgs.filtered(lambda c: c.x_type == rec.payment_type)[:1]
+    rec['x_odo20_pv_journal_ro'] = bool(not ok or (cfg and cfg.x_journal_lock))
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_account_payment__x_odo20_pv_method_ro" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="name">x_odo20_pv_method_ro</field>
+        <field name="field_description">Payment method locked</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+ok = u.has_group('base.group_system') or u.has_group('20_376_voucher_permissions.g_pay_method')
+cfgs = self.env['x_odo20_pv_opt'].sudo().search([])
+for rec in self:
+    cfg = cfgs.filtered(lambda c: c.x_type == rec.payment_type)[:1]
+    rec['x_odo20_pv_method_ro'] = bool(not ok or (cfg and cfg.x_method_lock))
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
+
+    <!-- a new voucher (and a changed type): the default journal, then the default payment method of that journal -->
+    <record id="action_pv_defaults_onchange" model="ir.actions.server">
+        <field name="name">Voucher options: defaults</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+cfg = env['x_odo20_pv_opt'].sudo().search([('x_type', '=', record.payment_type)], limit=1)
+if cfg and record.state == 'draft':
+    if cfg.x_journal_id and (cfg.x_journal_lock or not record.id):
+        record['journal_id'] = cfg.x_journal_id
+    if cfg.x_method_id and record.journal_id == cfg.x_method_id.journal_id and (cfg.x_method_lock or not record.id):
+        record['payment_method_line_id'] = cfg.x_method_id
+]]></field>
+    </record>
+    <record id="automation_pv_defaults_onchange" model="base.automation">
+        <field name="name">Voucher options: defaults (new voucher)</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="trigger">on_change</field>
+        <field name="on_change_field_ids" eval="[(6, 0, [ref('account.field_account_payment__payment_type'), ref('account.field_account_payment__partner_id')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_pv_defaults_onchange')])]"/>
+    </record>
+    <!-- on save: a locked journal / payment method with a default is that default, whatever the way in -->
+    <record id="action_pv_defaults_enforce" model="ir.actions.server">
+        <field name="name">Voucher options: locked values</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+cfgs = env['x_odo20_pv_opt'].sudo().search([])
+for rec in records:
+    cfg = cfgs.filtered(lambda c: c.x_type == rec.payment_type)[:1]
+    if not cfg or rec.state != 'draft':
+        continue
+    vals = {}
+    if cfg.x_journal_lock and cfg.x_journal_id and rec.journal_id != cfg.x_journal_id:
+        vals['journal_id'] = cfg.x_journal_id.id
+    if vals:
+        rec.write(vals)
+    if cfg.x_method_lock and cfg.x_method_id and rec.journal_id == cfg.x_method_id.journal_id and rec.payment_method_line_id != cfg.x_method_id:
+        rec.write({'payment_method_line_id': cfg.x_method_id.id})
+]]></field>
+    </record>
+    <record id="automation_pv_defaults_enforce" model="base.automation">
+        <field name="name">Voucher options: locked values (on save)</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('account.field_account_payment__journal_id'), ref('account.field_account_payment__payment_method_line_id'), ref('account.field_account_payment__payment_type')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_pv_defaults_enforce')])]"/>
+    </record>
+</odoo>

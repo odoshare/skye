@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- the settings form (tab «القيم الافتراضية» of the settings page of the receipts / payment vouchers) -->
+    <record id="view_pv_opt_defaults" model="ir.ui.view">
+        <field name="name">x_odo20_pv_opt.defaults</field>
+        <field name="model">x_odo20_pv_opt</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <form string="Default values" create="0" delete="0" class="o_odo20_pv_opt">
+                <sheet>
+                    <field name="x_type" invisible="1"/>
+                    <div class="o_odo20_so_box">
+                        <div class="o_odo20_so_title">القيم الافتراضية <span>Default values</span></div>
+                        <div class="o_odo20_so_grid">
+                            <label for="x_journal_id" string="جهة القبض" invisible="x_type != 'inbound'"/>
+                            <label for="x_journal_id" string="جهة الصرف" invisible="x_type != 'outbound'"/>
+                            <field name="x_journal_id" options="{'no_create': True, 'no_open': True}" domain="[('type', 'in', ('bank', 'cash'))]" placeholder="اليومية التي يختارها البرنامج"/>
+                            <div class="o_odo20_so_lock"><field name="x_journal_lock" widget="boolean_toggle"/><label for="x_journal_lock" string="لا يمكن تغييرها"/></div>
+                            <label for="x_method_id" string="طريقة الدفع"/>
+                            <field name="x_method_id" options="{'no_create': True, 'no_open': True}" domain="[('journal_id', '=', x_journal_id), ('payment_type', '=', x_type)]" readonly="not x_journal_id" placeholder="اختر جهة القبض أو الصرف أولًا"/>
+                            <div class="o_odo20_so_lock"><field name="x_method_lock" widget="boolean_toggle"/><label for="x_method_lock" string="لا يمكن تغييرها"/></div>
+                        </div>
+                    </div>
+                    <div class="o_odo20_so_hint">
+                        القيم الافتراضية تُطبَّق على كل سند جديد. وعند قفلها لا يمكن تغييرها، ويعيدها البرنامج عند الحفظ.
+                        والمستخدم يغيّر أي قيمة فقط إذا كانت غير مقفلة هنا وكان يملك صلاحيتها في قسم الصلاحيات
+                        (816 جهة القبض أو الصرف، 817 طريقة الدفع).
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_pv_opt_in" model="ir.actions.act_window">
+        <field name="name">القيم الافتراضية — سندات القبض</field>
+        <field name="res_model">x_odo20_pv_opt</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="pv_in"/>
+        <field name="view_id" ref="view_pv_opt_defaults"/>
+    </record>
+    <record id="action_pv_opt_out" model="ir.actions.act_window">
+        <field name="name">القيم الافتراضية — سندات الصرف</field>
+        <field name="res_model">x_odo20_pv_opt</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="pv_out"/>
+        <field name="view_id" ref="view_pv_opt_defaults"/>
+    </record>
+
+    <!-- the voucher: locked journal / payment method -->
+    <record id="view_payment_form_pv_options" model="ir.ui.view">
+        <field name="name">account.payment.form.20_378_voucher_options</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="20_134_invoice_form.view_payment_form_voucher_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='odo20_pf_partner']" position="before">
+                <field name="x_odo20_pv_journal_ro" invisible="1"/>
+                <field name="x_odo20_pv_method_ro" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_journal']/field[@name='journal_id'][1]" position="attributes">
+                <attribute name="readonly" add="x_odo20_pv_journal_ro" separator=" or "/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_journal']/field[@name='journal_id'][2]" position="attributes">
+                <attribute name="readonly" add="x_odo20_pv_journal_ro" separator=" or "/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_pf_method']/field[@name='payment_method_line_id']" position="attributes">
+                <attribute name="readonly" add="x_odo20_pv_method_ro" separator=" or "/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

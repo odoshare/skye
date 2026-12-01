@@ -194,6 +194,23 @@ const SETTINGS_TABS = [
             "note": "The same print settings as the receipt voucher.",
             "missing": "Install the print layout module 20_377_voucher_layout to see its settings here."
         }
+    },
+    {
+        "key": "defaults",
+        "icon": "tune",
+        "action": "20_378_voucher_options.action_pv_opt_out",
+        "ar": {
+            "label": "القيم الافتراضية",
+            "title": "القيم الافتراضية في سند الصرف",
+            "note": "جهة الصرف وطريقة الدفع الافتراضيتان، وما لا يمكن تغييره. ولا يغيّر المستخدم أي قيمة إلا إذا كانت غير مقفلة هنا وكان يملك صلاحيتها.",
+            "missing": "ثبّت وحدة خيارات السندات 20_378_voucher_options لتظهر إعداداتها هنا."
+        },
+        "en": {
+            "label": "Default values",
+            "title": "Default values of the payment voucher",
+            "note": "Default journal and payment method, and what cannot be changed. A user changes a value only when it is not locked here and he has its permission.",
+            "missing": "Install the module 20_378_voucher_options to see its settings here."
+        }
     }
 ];
 const GEAR_TEXT = {

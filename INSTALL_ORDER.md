@@ -77,10 +77,10 @@
 53. `20_326_customer_permissions` — 326 · Permissions: Customers (20.0.1.3.0)
 54. `20_350_vendor_dashboard` — 350 · Vendor Dashboard (20.0.1.0.2)
 55. `20_351_vendor_permissions` — 351 · Permissions: Vendors (20.0.1.3.0)
-56. `20_375_receipt_dashboard` — 375 · Receipt Dashboard (20.0.1.0.5)
-57. `20_376_voucher_permissions` — 376 · Permissions: Payments (20.0.1.3.0)
+56. `20_375_receipt_dashboard` — 375 · Receipt Dashboard (20.0.1.0.6)
+57. `20_376_voucher_permissions` — 376 · Permissions: Payments (20.0.1.4.0)
 58. `20_377_voucher_layout` — 377 · Voucher Layout (Voucher 1) (20.0.1.0.3)
-59. `20_400_payment_dashboard` — 400 · Payment Dashboard (20.0.1.0.5)
+59. `20_400_payment_dashboard` — 400 · Payment Dashboard (20.0.1.0.6)
 60. `20_425_products_dashboard` — 425 · Products Dashboard (20.0.1.0.2)
 61. `20_426_products_permissions` — 426 · Permissions: Products (20.0.1.0.1)
 62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.0.1)
@@ -100,3 +100,4 @@
 - الأسامي الجديدة لقاعدة جديدة بس. ماترفعهاش على قاعدة فيها موديولات `odo20_*`.
 69. `20_203_invoice_options` — 203 · Sales Invoice Options (20.0.1.0.0) — after 134 and 201
 70. `20_278_bill_options` — 278 · Vendor Bill Options (20.0.1.0.0) — after 134 and 276
+71. `20_378_voucher_options` — 378 · Voucher Options (20.0.1.0.0) — after 134 and 376
