@@ -94,3 +94,22 @@ html body.o_web_client .o_odo20_statement_form {
         font-weight: 700;
     }
 }
+
+// the whole width, the content in the middle, the scroll bar at the edge of the page (Wael 2026-12-01): Odoo's large
+// screen layout kept the sheet in a box of at most 1400px pushed to one side (room of the chatter), scrolling by itself
+html body.o_web_client .o_form_view.o_odo20_statement_form {
+    .o_form_renderer {
+        display: block !important;
+    }
+    .o_form_sheet_bg {
+        max-width: none !important;
+        width: 100% !important;
+        overflow: visible !important;
+        flex: none !important;
+    }
+    .o_form_sheet {
+        max-width: 1500px;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+}
