@@ -718,6 +718,8 @@ html body.o_web_client .o_odo20_s250_sheet .o_odo20_ig_cell[name="s250_date"] .o
     margin: 0;
     > .o_field_widget {
         flex: 1 1 auto;
+        // Odoo puts flex-grow-0 (Bootstrap, !important) on the date: it filled only 141px of its cell, a gap beside it
+        flex-grow: 1 !important;
         width: auto !important;
     }
 }
