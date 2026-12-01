@@ -38,7 +38,7 @@ $odo20-accp-line: #E3EAF3;
     .o_odo20_accp_side_title {
         font-size: 12px;
         font-weight: 700;
-        color: #7A8899;
+        color: #8B5A2B;
         padding: 12px 10px 6px;
         &:first-child { padding-top: 0; }
     }
@@ -46,19 +46,32 @@ $odo20-accp-line: #E3EAF3;
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 9px 12px;
-        border-radius: 8px;
+        padding: 7px 10px;
+        border-radius: 10px;
         color: #3B4A5C;
         font-weight: 500;
-        margin-bottom: 2px;
+        margin-bottom: 3px;
         text-decoration: none;
-        .o_odo20_mi { color: #7A8899; font-size: 20px; }
-        &:hover { background: #F3F6FA; color: $odo20-accp-blue; }
+        border-inline-start: 3px solid transparent;
+        // icon in a rounded chip of its colour (as the icons of the dashboard cards)
+        .o_odo20_accp_chip {
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: color-mix(in srgb, var(--c) 13%, #fff);
+            .o_odo20_mi { color: var(--c); font-size: 18px; vertical-align: 0; }
+        }
+        &:hover { background: color-mix(in srgb, var(--c) 7%, #fff); color: var(--c); }
         &.o_active {
-            background: #EEF4FB;
-            color: $odo20-accp-blue;
+            background: color-mix(in srgb, var(--c) 11%, #fff);
+            border-inline-start-color: var(--c);
+            color: var(--c);
             font-weight: 700;
-            .o_odo20_mi { color: $odo20-accp-blue; }
+            .o_odo20_accp_chip { background: var(--c); .o_odo20_mi { color: #fff; } }
         }
     }
 

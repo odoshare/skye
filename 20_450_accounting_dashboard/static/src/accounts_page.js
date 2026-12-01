@@ -2,9 +2,9 @@
  * Accounts page (client action "20_450_accounting_page"), opened by the "Accounts" tile.
  *
  * A side menu with the accounting sections and, beside it, the chosen section:
- *  - "Journal entries" (the home of the page): summary cards of the month, status tabs, and the Odoo list of
+ *  - "Overview" (the home of the page): the accounts dashboard of this module, inside the page;
+ *  - "Journal entries": summary cards of the month, status tabs, and the Odoo list of
  *    journal entries shown inside the page (search, filters, grouping, new entry... stay as in Odoo);
- *  - "Overview": the accounts dashboard of this module, inside the page;
  *  - every other section is the Odoo screen of that function (its window action, or the window action returned by
  *    its server action) shown inside the page with the Odoo View component; opening a record opens its form;
  *  - the financial reports open the report of the reports page (20_500_reports_dashboard, when installed).
@@ -113,26 +113,26 @@ const REPORT = (key) => ({
     context: { odo20_section: "accounting", odo20_report: key },
 });
 
-// side menu: { group, key, icon, xmlid (embedded Odoo screen) | action (opened as a page) | own, group (required
+// side menu: { group, key, color (of its icon, as the dashboard cards), icon, xmlid (embedded Odoo screen) | action (opened as a page) | own, group (required
 // user group), model (shown only when the user can read it), tag (shown only when that client action exists) }
 const MENU = [
-    { group: "", key: "entries", icon: "receipt_long", own: true, xmlid: "account.action_move_journal_line" },
-    { group: "", key: "overview", icon: "bar_chart", own: true },
-    { group: "", key: "coa", icon: "account_tree", xmlid: "account.action_account_form" },
-    { group: "", key: "journals", icon: "book", xmlid: "account.action_account_journal_form" },
-    { group: "", key: "items", icon: "format_list_bulleted", xmlid: "account.action_account_moves_all" },
-    { group: "setup", key: "taxes", icon: "percent", xmlid: "account.action_tax_form" },
-    { group: "setup", key: "analytic", icon: "pie_chart", xmlid: "analytic.action_account_analytic_account_form", userGroup: "analytic.group_analytic_accounting" },
-    { group: "setup", key: "currencies", icon: "attach_money", xmlid: "base.action_currency_form", userGroup: "base.group_multi_currency" },
-    { group: "setup", key: "terms", icon: "event_available", xmlid: "account.action_payment_term_form" },
-    { group: "setup", key: "settings", icon: "settings", action: "account.action_account_config", userGroup: "base.group_system" },
-    { group: "reports", key: "trial", icon: "balance", action: REPORT("trial_balance"), tag: "20_500_reports_dashboard" },
-    { group: "reports", key: "ledger", icon: "book", action: REPORT("general_ledger"), tag: "20_500_reports_dashboard" },
-    { group: "reports", key: "pnl", icon: "show_chart", action: REPORT("pnl"), tag: "20_500_reports_dashboard" },
-    { group: "reports", key: "bs", icon: "account_balance", action: REPORT("balance_sheet"), tag: "20_500_reports_dashboard" },
-    { group: "reports", key: "statement", icon: "description", action: "20_327_statement_layout.action_server_statement_detailed_new", model: "x_odo20_partner_statement" },
-    { group: "reports", key: "cashflow", icon: "table_chart", xmlid: "account.action_account_cashflow_analysis" },
-    { group: "reports", key: "audit", icon: "history", xmlid: "account.action_account_audit_trail_report", userGroup: "base.group_system" },
+    { group: "", key: "overview", color: "#1971C2", icon: "bar_chart", own: true },
+    { group: "", key: "entries", color: "#364FC7", icon: "receipt_long", own: true, xmlid: "account.action_move_journal_line" },
+    { group: "", key: "coa", color: "#2B8A3E", icon: "account_tree", xmlid: "account.action_account_form" },
+    { group: "", key: "journals", color: "#0C8599", icon: "book", xmlid: "account.action_account_journal_form" },
+    { group: "", key: "items", color: "#5C7CFA", icon: "format_list_bulleted", xmlid: "account.action_account_moves_all" },
+    { group: "setup", key: "taxes", color: "#7048E8", icon: "percent", xmlid: "account.action_tax_form" },
+    { group: "setup", key: "analytic", color: "#C2255C", icon: "pie_chart", xmlid: "analytic.action_account_analytic_account_form", userGroup: "analytic.group_analytic_accounting" },
+    { group: "setup", key: "currencies", color: "#F08C00", icon: "attach_money", xmlid: "base.action_currency_form", userGroup: "base.group_multi_currency" },
+    { group: "setup", key: "terms", color: "#E8590C", icon: "event_available", xmlid: "account.action_payment_term_form" },
+    { group: "setup", key: "settings", color: "#868E96", icon: "settings", action: "account.action_account_config", userGroup: "base.group_system" },
+    { group: "reports", key: "trial", color: "#1971C2", icon: "balance", action: REPORT("trial_balance"), tag: "20_500_reports_dashboard" },
+    { group: "reports", key: "ledger", color: "#0C8599", icon: "book", action: REPORT("general_ledger"), tag: "20_500_reports_dashboard" },
+    { group: "reports", key: "pnl", color: "#2B8A3E", icon: "show_chart", action: REPORT("pnl"), tag: "20_500_reports_dashboard" },
+    { group: "reports", key: "bs", color: "#7048E8", icon: "account_balance", action: REPORT("balance_sheet"), tag: "20_500_reports_dashboard" },
+    { group: "reports", key: "statement", color: "#E8590C", icon: "description", action: "20_327_statement_layout.action_server_statement_detailed_new", model: "x_odo20_partner_statement" },
+    { group: "reports", key: "cashflow", color: "#0C8599", icon: "table_chart", xmlid: "account.action_account_cashflow_analysis" },
+    { group: "reports", key: "audit", color: "#868E96", icon: "history", xmlid: "account.action_account_audit_trail_report", userGroup: "base.group_system" },
 ];
 
 const TABS = {
@@ -144,7 +144,7 @@ const TABS = {
 };
 
 // the last opened section, kept while the page is left for a record and opened again by the breadcrumb
-let lastSection = "entries";
+let lastSection = "overview";
 let lastTab = "all";
 
 export class Odo20AccountsPage extends Component {
@@ -176,7 +176,7 @@ export class Odo20AccountsPage extends Component {
         onWillStart(async () => {
             await this.loadMenu();
             if (!this.menuItem(this.state.section) || !this.menuItem(this.state.section).inPage) {
-                this.state.section = "entries";
+                this.state.section = "overview";
             }
             await this.showSection(this.state.section);
         });

@@ -10,8 +10,9 @@
                     <div class="o_odo20_accp_side_title" t-out="g.title"/>
                     <t t-foreach="g.items" t-as="i" t-key="i.key">
                         <a href="#" t-att-class="'o_odo20_accp_side_item' + (this.state.section === i.key ? ' o_active' : '')"
+                           t-att-style="'--c: ' + (i.color or '#1971C2')"
                            t-on-click.prevent="() => this.openSection(i.key)">
-                            <i class="o_odo20_mi" t-out="i.icon"/>
+                            <span class="o_odo20_accp_chip"><i class="o_odo20_mi" t-out="i.icon"/></span>
                             <span t-out="i.label"/>
                             <i t-if="!i.inPage" class="o_odo20_mi o_odo20_accp_ext" t-out="'open_in_new'"/>
                         </a>
