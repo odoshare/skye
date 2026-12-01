@@ -208,3 +208,10 @@ html body.o_web_client .o_odo20_s150_form .o_field_widget[name="order_line"] .o_
     width: 135px !important;
     min-width: 135px !important;
 }
+// the amount of the line ("$ 999,000,000.00", bold) next to it: at least 150px (Wael 2026-12-01: it was cut "…");
+// quotations: the header after the discount
+html body.o_web_client .o_form_view .o_field_widget:is([name="invoice_line_ids"], [name="order_line"]) .o_list_renderer th:is([data-name="price_subtotal"], [data-name="price_total"]),
+html body.o_web_client .o_odo20_s150_form .o_field_widget[name="order_line"] .o_list_renderer th[data-name="discount"] + th:not([data-name]) {
+    width: 150px !important;
+    min-width: 150px !important;
+}
