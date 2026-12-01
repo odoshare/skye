@@ -27,9 +27,10 @@ html body.o_web_client .o_form_view .o_odo20_partform {
         grid-template-columns: minmax(0, 6fr) minmax(0, 6fr) minmax(0, 5fr);
         grid-auto-flow: column;
         grid-template-rows: repeat(3, auto);
-        gap: 10px 26px;
+        gap: 7px 12px;
+        padding-inline: 22px;
         max-width: 1200px;
-        margin: 18px auto 18px;
+        margin: 10px auto 10px;
     }
     // the VAT number (with Odoo's additional identifiers) takes the third column, its three rows
     .o_odo20_pcell_vat {
@@ -43,7 +44,7 @@ html body.o_web_client .o_form_view .o_odo20_partform {
         grid-row: 4;
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px 26px;
+        gap: 7px 12px;
     }
     // label above its box (bold, grey, in the middle), as on every screen
     .o_odo20_pcell {
@@ -149,20 +150,23 @@ html body.o_web_client .o_form_view .o_odo20_partform {
         border: 1px solid #E3E8EE;
         border-radius: 12px;
         background: #FFFFFF;
-        padding: 12px 18px 16px;
-        margin: 0 0 16px;
+        padding: 9px 18px 11px;
+        margin: 0 0 10px;
     }
     .o_odo20_psec_title {
         font-weight: 800;
         font-size: 0.95rem;
         color: $pf-c;
-        padding-bottom: 8px;
-        margin-bottom: 12px;
+        padding-bottom: 5px;
+        margin-bottom: 8px;
         border-bottom: 2px solid color-mix(in srgb, #{$pf-c} 25%, #FFFFFF);
     }
+    // the boxes closer to each other (Wael 2026-12-01: 12px instead of 24px), the room saved goes to the two ends of
+    // the row (between the edge of the page and the first / last box)
     .o_odo20_psec_grid {
         display: grid;
-        gap: 12px 24px;
+        gap: 7px 12px;
+        padding-inline: 22px;
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
     .o_odo20_psec_grid3 {

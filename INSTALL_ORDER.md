@@ -50,7 +50,7 @@
 29. `20_133_list_filters` — 133 · List Filters (20.0.1.1.1)
 30. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.7)
 31. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.0.1)
-32. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.5.4)
+32. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.5.5)
 33. `20_136_bilingual_search` — 136 · Bilingual Search (20.0.1.0.0)
 34. `20_137_no_duplicates` — 137 · No Duplicate Names (20.0.1.0.1)
 
