@@ -445,7 +445,7 @@
                                             <t t-foreach="d.budgets.over" t-as="ov" t-key="ov.id">
                                                 <a href="#" class="o_odo20_ad_listrow" t-on-click.prevent="() => this.openRecord('x_odo20_budget', ov.x_budget_id[0])">
                                                     <span class="o_odo20_ad_listrow_main"><b t-out="ov.x_account_id[1]"/><small><t t-out="this.t.budget.planned"/> <span class="o_odo20_n" t-out="this.fmt(ov.x_planned)"/></small></span>
-                                                    <span class="o_odo20_ad_listrow_side neg"><b class="o_odo20_n" t-out="this.pct(ov.x_percent)"/></span>
+                                                    <span class="o_odo20_ad_listrow_side neg"><b class="o_odo20_n" t-out="this.pct(ov.x_progress)"/></span>
                                                 </a>
                                             </t>
                                         </div>

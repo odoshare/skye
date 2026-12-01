@@ -58,7 +58,7 @@ const TEXTS = {
             periodDep: "إهلاك الفترة", next: "الإهلاك القادم", noModule: "الأرقام هنا من أرصدة حسابات الأصول الثابتة. لإدارة الأصول وجداول الإهلاك يلزم موديول «الأصول الثابتة» وصلاحية استخدامه (923).",
             fromAccounts: "رصيد حسابات الأصول الثابتة", none: "لا توجد أصول بعد",
         },
-        budget: { title: "الميزانيات التقديرية", planned: "المخطط", actual: "الفعلي", achieved: "نسبة التحقق", over: "بنود تجاوزت المخطط", none: "لا توجد ميزانية معتمدة", noModule: "ثبّت وحدة «الميزانيات التقديرية» لمقارنة المخطط بالفعلي." },
+        budget: { title: "الميزانيات التقديرية", planned: "المخطط", actual: "الفعلي", achieved: "نسبة التحقق", over: "بنود تجاوزت المخطط", none: "لا توجد ميزانية معتمدة", noModule: "مقارنة المخطط بالفعلي تحتاج إلى موديول «الميزانيات التقديرية» وصلاحية استخدامه (930)." },
         links: {
             title: "روابط سريعة", detailedStatement: "كشف حساب تفصيلي", newEntry: "قيد يومية جديد", coa: "دليل الحسابات", journals: "دفاتر اليومية", moves: "القيود اليومية",
             receipt: "سند قبض", payment: "سند صرف", reports: "التقارير", trial: "ميزان المراجعة", ledger: "الأستاذ العام", pnl: "قائمة الدخل",
@@ -96,7 +96,7 @@ const TEXTS = {
             periodDep: "Depreciation of the period", next: "Next depreciation", noModule: "The figures here come from the balances of the fixed asset accounts. Managing assets and depreciation boards needs the \"Fixed Assets\" module and its permission (923).",
             fromAccounts: "Balance of the fixed asset accounts", none: "No asset yet",
         },
-        budget: { title: "Budgets", planned: "Planned", actual: "Actual", achieved: "Achieved", over: "Lines over budget", none: "No approved budget", noModule: "Install the \"Budgets\" module to compare planned and actual amounts." },
+        budget: { title: "Budgets", planned: "Planned", actual: "Actual", achieved: "Achieved", over: "Lines over budget", none: "No approved budget", noModule: "Comparing planned and actual amounts needs the \"Budgets\" module and its permission (930)." },
         links: {
             title: "Quick links", detailedStatement: "Detailed statement", newEntry: "New journal entry", coa: "Chart of accounts", journals: "Journals", moves: "Journal entries",
             receipt: "Receipt", payment: "Payment", reports: "Reports", trial: "Trial balance", ledger: "General ledger", pnl: "Profit and loss",
@@ -523,8 +523,9 @@ export class Odo20AccountsDashboard extends Component {
             const list = await orm.searchRead("x_odo20_budget", [["x_state", "=", "confirm"]], ["x_name", "x_date_from", "x_date_to", "x_planned_total", "x_actual_total", "x_progress"], { order: "x_date_from desc", limit: 4 });
             let over = [];
             if (list.length) {
-                const lines = await orm.searchRead("x_odo20_budget_line", [["x_budget_id", "in", list.map((b) => b.id)]], ["x_account_id", "x_planned", "x_actual", "x_percent", "x_kind", "x_budget_id"]);
-                over = lines.filter((l) => l.x_kind === "expense" && l.x_percent > 100).sort((a, b) => b.x_percent - a.x_percent).slice(0, 4);
+                const lines = await orm.searchRead("x_odo20_budget_line", [["x_budget_id", "in", list.map((b) => b.id)]], ["x_account_id", "x_planned", "x_actual", "x_progress", "x_over", "x_budget_id"]);
+                // over budget (20_455_budgets: expense lines whose committed or actual amount is above the planned one)
+                over = lines.filter((l) => l.x_over).sort((a, b) => b.x_progress - a.x_progress).slice(0, 4);
             }
             budgets = { ...budgets, list, over };
         }
@@ -701,7 +702,7 @@ export class Odo20AccountsDashboard extends Component {
             case "assets":
                 return this.go("20_454_fixed_assets.action_assets");
             case "budgets":
-                return this.go("odo20_budget.action_budgets");
+                return this.go("20_455_budgets.action_budgets");
             case "detailedStatement":
                 return d_id() && this.go(d_id());
         }

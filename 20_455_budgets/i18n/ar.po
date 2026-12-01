@@ -1,0 +1,458 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_455_budgets
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_name
+msgid "Budget name"
+msgstr "اسم الميزانية"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_active
+msgid "Active"
+msgstr "نشط"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_date_from
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_date_from
+msgid "From"
+msgstr "من تاريخ"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_date_to
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_date_to
+msgid "To"
+msgstr "إلى تاريخ"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_note
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_gen_scope
+msgid "Accounts of the lines"
+msgstr "حسابات البنود"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_gen_split
+msgid "Split the lines"
+msgstr "تقسيم البنود"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_refreshed
+msgid "Figures updated on"
+msgstr "آخر تحديث للأرقام"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_name
+msgid "Description"
+msgstr "البيان"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_budget_id
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Budget"
+msgstr "الميزانية"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_account_id
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Account"
+msgstr "الحساب"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_analytic_id
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Cost center"
+msgstr "مركز التكلفة"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_planned
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_planned_total
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Planned"
+msgstr "المخطط"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_actual
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_actual_total
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Actual"
+msgstr "الفعلي"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_committed
+msgid "Committed"
+msgstr "الملتزم به"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_income
+msgid "Income line"
+msgstr "بند إيرادات"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_variance
+msgid "Remaining"
+msgstr "المتبقي"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_progress
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_progress
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Achieved %"
+msgstr "نسبة التنفيذ %"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_over
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Over budget"
+msgstr "متجاوز للميزانية"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget_line__x_budget_state
+msgid "Budget status"
+msgstr "حالة الميزانية"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_line_ids
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Budget lines"
+msgstr "بنود الميزانية"
+
+#. module: 20_455_budgets
+#: model:ir.model.fields,field_description:20_455_budgets.field_x_odo20_budget__x_over_count
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Lines over budget"
+msgstr "بنود متجاوزة"
+
+#. module: 20_455_budgets
+#: model:ir.model,name:20_455_budgets.model_x_odo20_budget
+msgid "Estimated Budget"
+msgstr "ميزانية تقديرية"
+
+#. module: 20_455_budgets
+#: model:ir.model,name:20_455_budgets.model_x_odo20_budget_line
+msgid "Budget Line"
+msgstr "بند ميزانية"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+#: model:ir.actions.act_window,name:20_455_budgets.action_budgets
+#: model:ir.ui.menu,name:20_455_budgets.menu_budgets
+msgid "Budgets"
+msgstr "الميزانيات التقديرية"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Approved"
+msgstr "معتمدة"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Closed"
+msgstr "مقفلة"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+#: model:ir.actions.server,name:20_455_budgets.action_budget_confirm
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+#: model:ir.actions.server,name:20_455_budgets.action_budget_generate
+msgid "Generate the lines"
+msgstr "توليد البنود"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+#: model:ir.actions.server,name:20_455_budgets.action_budget_split
+msgid "Split the amounts"
+msgstr "توزيع المبالغ"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+#: model:ir.actions.server,name:20_455_budgets.action_budget_refresh
+msgid "Update the figures"
+msgstr "تحديث الأرقام"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+#: model:ir.actions.server,name:20_455_budgets.action_budget_done
+msgid "Close"
+msgstr "إقفال"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+#: model:ir.actions.server,name:20_455_budgets.action_budget_draft
+msgid "Reset to draft"
+msgstr "إعادة إلى مسودة"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+#: model:ir.actions.server,name:20_455_budgets.action_budget_cancel
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Some lines are over budget (committed or actual above the planned amount). They are shown in red."
+msgstr "بعض البنود تجاوزت الميزانية (الملتزم به أو الفعلي أكبر من المخطط)، وهي ظاهرة باللون الأحمر."
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "e.g. Budget 2027"
+msgstr "مثال: ميزانية 2027"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Period"
+msgstr "الفترة"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "«Generate the lines» adds one line per account of this kind (per month or quarter when split). «Split the amounts» shares the planned amount of each line out over the months or quarters."
+msgstr "«توليد البنود» يضيف بندًا لكل حساب من هذا النوع (لكل شهر أو ربع عند التقسيم). و«توزيع المبالغ» يوزّع المبلغ المخطط لكل بند على الأشهر أو الأرباع بالتساوي."
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+#: model:ir.actions.act_window,name:20_455_budgets.action_budget_lines
+#: model:ir.ui.menu,name:20_455_budgets.menu_budget_lines
+msgid "Planned vs actual"
+msgstr "المخطط مقابل الفعلي"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Approved budgets"
+msgstr "الميزانيات المعتمدة"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Income"
+msgstr "الإيرادات"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Expenses"
+msgstr "المصروفات"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Add your first budget"
+msgstr "أضف أول ميزانية تقديرية"
+
+#. module: 20_455_budgets
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_search
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_form
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_list
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_pivot
+#: model_terms:ir.ui.view,arch_db:20_455_budgets.view_budget_line_search
+msgid "Set its period, generate its lines (income and expense accounts, by month if you like) and the planned amounts, then approve it: the actual figures are compared with the plan."
+msgstr "حدد فترتها، وولّد بنودها (حسابات الإيرادات والمصروفات، لكل شهر إن أردت) واكتب المبالغ المخططة، ثم اعتمدها: تُقارَن الأرقام الفعلية بالمخطط."

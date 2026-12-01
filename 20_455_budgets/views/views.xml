@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_budget_list" model="ir.ui.view">
+        <field name="name">x_odo20_budget.list</field>
+        <field name="model">x_odo20_budget</field>
+        <field name="arch" type="xml">
+            <list string="Budgets" decoration-muted="x_state in ('done', 'cancel')" decoration-danger="x_over_count &gt; 0 and x_state == 'confirm'">
+                <field name="x_name"/>
+                <field name="x_date_from"/>
+                <field name="x_date_to"/>
+                <field name="x_planned_total" sum="Total" widget="float" options="{'digits': [16, 2]}"/>
+                <field name="x_actual_total" sum="Total" widget="float" options="{'digits': [16, 2]}"/>
+                <field name="x_progress" widget="progressbar"/>
+                <field name="x_over_count"/>
+                <field name="x_state" widget="badge" decoration-success="x_state == 'confirm'" decoration-info="x_state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_budget_search" model="ir.ui.view">
+        <field name="name">x_odo20_budget.search</field>
+        <field name="model">x_odo20_budget</field>
+        <field name="arch" type="xml">
+            <search string="Budgets">
+                <field name="x_name"/>
+                <filter name="draft" string="Draft" domain="[('x_state', '=', 'draft')]"/>
+                <filter name="confirm" string="Approved" domain="[('x_state', '=', 'confirm')]"/>
+                <filter name="done" string="Closed" domain="[('x_state', '=', 'done')]"/>
+                <separator/>
+                <filter name="over" string="Over budget" domain="[('x_over_count', '&gt;', 0)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('x_active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_budget_form" model="ir.ui.view">
+        <field name="name">x_odo20_budget.form</field>
+        <field name="model">x_odo20_budget</field>
+        <field name="arch" type="xml">
+            <form string="Budget" class="o_odo20_budget_form">
+                <header>
+                    <button name="%(action_budget_confirm)d" type="action" string="Approve" class="btn-primary"
+                            invisible="x_state != 'draft' or not id" groups="20_455_budgets.g_budget_confirm"/>
+                    <button name="%(action_budget_generate)d" type="action" string="Generate the lines"
+                            invisible="x_state != 'draft' or not id" groups="20_455_budgets.g_budget_create"/>
+                    <button name="%(action_budget_split)d" type="action" string="Split the amounts"
+                            invisible="x_state != 'draft' or not id or x_gen_split == 'none'" groups="20_455_budgets.g_budget_create"/>
+                    <button name="%(action_budget_refresh)d" type="action" string="Update the figures"
+                            invisible="x_state not in ('confirm', 'done')"/>
+                    <button name="%(action_budget_done)d" type="action" string="Close"
+                            invisible="x_state != 'confirm'" groups="20_455_budgets.g_budget_confirm"/>
+                    <button name="%(action_budget_draft)d" type="action" string="Reset to draft"
+                            invisible="x_state == 'draft' or not id" groups="20_455_budgets.g_budget_confirm"/>
+                    <button name="%(action_budget_cancel)d" type="action" string="Cancel"
+                            invisible="x_state not in ('draft', 'confirm') or not id" groups="20_455_budgets.g_budget_confirm"/>
+                    <field name="x_state" widget="statusbar" statusbar_visible="draft,confirm,done"/>
+                </header>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not x_over_count or x_state == 'draft'">
+                    <div class="o_odo20_bd_alert">Some lines are over budget (committed or actual above the planned amount). They are shown in red.</div>
+                </div>
+                <sheet>
+                    <field name="x_active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="x_active"/>
+                    <div class="oe_title">
+                        <label for="x_name"/>
+                        <h1><field name="x_name" placeholder="e.g. Budget 2027" readonly="x_state != 'draft'"/></h1>
+                    </div>
+                    <div class="o_odo20_bd_kpis" invisible="x_state == 'draft'">
+                        <div><div class="o_odo20_bd_lbl">Planned</div><field name="x_planned_total" widget="float" options="{'digits': [16, 2]}"/></div>
+                        <div><div class="o_odo20_bd_lbl">Actual</div><field name="x_actual_total" widget="float" options="{'digits': [16, 2]}"/></div>
+                        <div><div class="o_odo20_bd_lbl">Achieved %</div><field name="x_progress" widget="progressbar"/></div>
+                        <div class="o_odo20_bd_over"><div class="o_odo20_bd_lbl">Lines over budget</div><field name="x_over_count"/></div>
+                    </div>
+                    <div class="o_odo20_bd_grid">
+                        <div class="o_odo20_bd_card">
+                            <div class="o_odo20_bd_card_title">Period</div>
+                            <group>
+                                <field name="x_date_from" readonly="x_state != 'draft'"/>
+                                <field name="x_date_to" readonly="x_state != 'draft'"/>
+                                <field name="x_company_id" groups="base.group_multi_company" options="{'no_create': True}" readonly="x_state != 'draft'"/>
+                                <field name="x_refreshed" invisible="not x_refreshed" readonly="1"/>
+                            </group>
+                        </div>
+                        <div class="o_odo20_bd_card" invisible="x_state != 'draft'">
+                            <div class="o_odo20_bd_card_title">Generate the lines</div>
+                            <group>
+                                <field name="x_gen_scope"/>
+                                <field name="x_gen_split"/>
+                            </group>
+                            <div class="o_odo20_bd_hint">«Generate the lines» adds one line per account of this kind (per month or quarter when split). «Split the amounts» shares the planned amount of each line out over the months or quarters.</div>
+                        </div>
+                    </div>
+                    <notebook>
+                        <page string="Budget lines" name="lines">
+                            <field name="x_line_ids" readonly="x_state != 'draft'" context="{'default_x_date_from': x_date_from, 'default_x_date_to': x_date_to}">
+                                <list editable="bottom" decoration-danger="x_over" decoration-success="x_income and x_planned and x_actual &gt;= x_planned">
+                                    <field name="x_account_id" options="{'no_create': True}"/>
+                                    <field name="x_analytic_id" groups="analytic.group_analytic_accounting" options="{'no_create': True}" optional="show"/>
+                                    <field name="x_name" optional="hide"/>
+                                    <field name="x_date_from"/>
+                                    <field name="x_date_to"/>
+                                    <field name="x_planned" sum="Total" widget="float" options="{'digits': [16, 2]}"/>
+                                    <field name="x_actual" sum="Total" widget="float" options="{'digits': [16, 2]}" readonly="1" column_invisible="parent.x_state == 'draft'"/>
+                                    <field name="x_committed" sum="Total" widget="float" options="{'digits': [16, 2]}" readonly="1" column_invisible="parent.x_state == 'draft'" optional="show"/>
+                                    <field name="x_variance" sum="Total" widget="float" options="{'digits': [16, 2]}" column_invisible="parent.x_state == 'draft'"/>
+                                    <field name="x_progress" widget="progressbar" column_invisible="parent.x_state == 'draft'"/>
+                                    <field name="x_over" column_invisible="1"/>
+                                    <field name="x_income" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="x_note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Planned vs actual: all the budget lines (list, pivot) -->
+    <record id="view_budget_line_list" model="ir.ui.view">
+        <field name="name">x_odo20_budget_line.list</field>
+        <field name="model">x_odo20_budget_line</field>
+        <field name="arch" type="xml">
+            <list string="Planned vs actual" create="0" decoration-danger="x_over">
+                <field name="x_budget_id"/>
+                <field name="x_account_id"/>
+                <field name="x_analytic_id" groups="analytic.group_analytic_accounting" optional="show"/>
+                <field name="x_date_from"/>
+                <field name="x_date_to"/>
+                <field name="x_planned" sum="Total" widget="float" options="{'digits': [16, 2]}"/>
+                <field name="x_actual" sum="Total" widget="float" options="{'digits': [16, 2]}"/>
+                <field name="x_committed" sum="Total" widget="float" options="{'digits': [16, 2]}" optional="show"/>
+                <field name="x_variance" sum="Total" widget="float" options="{'digits': [16, 2]}"/>
+                <field name="x_progress" widget="progressbar"/>
+                <field name="x_over" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_budget_line_pivot" model="ir.ui.view">
+        <field name="name">x_odo20_budget_line.pivot</field>
+        <field name="model">x_odo20_budget_line</field>
+        <field name="arch" type="xml">
+            <pivot string="Planned vs actual">
+                <field name="x_account_id" type="row"/>
+                <field name="x_date_from" interval="month" type="col"/>
+                <field name="x_planned" type="measure"/>
+                <field name="x_actual" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_budget_line_search" model="ir.ui.view">
+        <field name="name">x_odo20_budget_line.search</field>
+        <field name="model">x_odo20_budget_line</field>
+        <field name="arch" type="xml">
+            <search string="Planned vs actual">
+                <field name="x_budget_id"/>
+                <field name="x_account_id"/>
+                <field name="x_analytic_id" groups="analytic.group_analytic_accounting"/>
+                <filter name="approved" string="Approved budgets" domain="[('x_budget_id.x_state', '=', 'confirm')]"/>
+                <filter name="over" string="Over budget" domain="[('x_over', '=', True)]"/>
+                <separator/>
+                <filter name="income" string="Income" domain="[('x_income', '=', True)]"/>
+                <filter name="expense" string="Expenses" domain="[('x_income', '=', False)]"/>
+                <group>
+                    <filter name="by_budget" string="Budget" context="{'group_by': 'x_budget_id'}"/>
+                    <filter name="by_account" string="Account" context="{'group_by': 'x_account_id'}"/>
+                    <filter name="by_analytic" string="Cost center" context="{'group_by': 'x_analytic_id'}" groups="analytic.group_analytic_accounting"/>
+                    <filter name="by_month" string="Month" context="{'group_by': 'x_date_from:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_budgets" model="ir.actions.act_window">
+        <field name="name">Budgets</field>
+        <field name="res_model">x_odo20_budget</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_budget_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first budget</p>
+            <p>Set its period, generate its lines (income and expense accounts, by month if you like) and the planned amounts, then approve it: the actual figures are compared with the plan.</p>
+        </field>
+    </record>
+    <record id="action_budget_lines" model="ir.actions.act_window">
+        <field name="name">Planned vs actual</field>
+        <field name="res_model">x_odo20_budget_line</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="search_view_id" ref="view_budget_line_search"/>
+        <field name="context">{'search_default_approved': 1, 'search_default_by_budget': 1}</field>
+    </record>
+
+    <menuitem id="menu_budgets" name="Budgets" parent="account.menu_finance_entries" action="action_budgets"
+              sequence="41" groups="20_455_budgets.group_budget_user"/>
+    <menuitem id="menu_budget_lines" name="Planned vs actual" parent="account.account_report_folder" action="action_budget_lines"
+              sequence="60" groups="20_455_budgets.group_budget_user"/>
+</odoo>

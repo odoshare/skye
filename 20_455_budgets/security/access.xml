@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Only the users of the budgets (group_budget_user, permission 930) see them; creating / editing / deleting also
+         needs 931 / 933. Approve, close, generate, refresh... are server actions that check their permission. -->
+    <record id="access_budget_read" model="ir.access">
+        <field name="name">Budgets: read</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="group_id" ref="group_budget_user"/>
+        <field name="operation">r</field>
+    </record>
+    <record id="access_budget_edit" model="ir.access">
+        <field name="name">Budgets: create and edit (931)</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="group_id" ref="g_budget_create"/>
+        <field name="operation">cu</field>
+        <field name="domain">[(1, '=', 1)] if user.has_group('20_455_budgets.group_budget_user') else [(0, '=', 1)]</field>
+    </record>
+    <record id="access_budget_delete" model="ir.access">
+        <field name="name">Budgets: delete the drafts (933)</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="group_id" ref="g_budget_delete"/>
+        <field name="operation">d</field>
+        <field name="domain">[('x_state', '=', 'draft')] if user.has_group('20_455_budgets.group_budget_user') else [(0, '=', 1)]</field>
+    </record>
+    <record id="access_budget_line_read" model="ir.access">
+        <field name="name">Budget lines: read</field>
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="group_id" ref="group_budget_user"/>
+        <field name="operation">r</field>
+    </record>
+    <record id="access_budget_line_edit" model="ir.access">
+        <field name="name">Budget lines: create, edit and delete those of a draft budget (931)</field>
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="group_id" ref="g_budget_create"/>
+        <field name="operation">cud</field>
+        <field name="domain">[('x_budget_id.x_state', '=', 'draft')] if user.has_group('20_455_budgets.group_budget_user') else [(0, '=', 1)]</field>
+    </record>
+</odoo>

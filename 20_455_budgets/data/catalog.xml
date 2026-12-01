@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The permissions of the budgets (tab «الحسابات»): created / refreshed on every install or update.
+         930 is never ticked automatically (probe none:none), even for the administrator: the company that uses the
+         budgets ticks it for the users who work on them. -->
+    <record id="action_catalog" model="ir.actions.server">
+        <field name="name">Permissions: 20_455_budgets definitions</field>
+        <field name="model_id" ref="20_002_permissions.model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (930, 'budget_access', 'account', 'custom', 'استخدام الميزانيات التقديرية (لا تُعلَّم تلقائيًا لأحد، حتى المدير)', 'Use the budgets (ticked for nobody automatically, even the admin)', 'none:none'),
+    (931, 'budget_create', 'account', 'custom', 'إنشاء الميزانيات التقديرية وبنودها وتعديلها', 'Create and edit budgets and their lines', 'group:account.group_account_user'),
+    (932, 'budget_confirm', 'account', 'custom', 'اعتماد الميزانية وإقفالها وإلغاؤها وإعادتها إلى مسودة', 'Approve, close, cancel and reset budgets', 'group:account.group_account_manager'),
+    (933, 'budget_delete', 'account', 'custom', 'حذف الميزانيات التقديرية (المسودة)', 'Delete budgets (draft)', 'group:account.group_account_manager'),
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_455_budgets', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog')]"/>
+
+    <!-- 930: the group "use the budgets" follows the permission (enabled AND ticked), for every user -->
+    <record id="rule_budget_user" model="base.automation">
+        <field name="name">Budgets: users of the budgets (permission 930)</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('20_002_permissions.field_res_users__x_odo20_perm_enabled'), ref('20_002_permissions.field_res_users__x_odo20_perm_ids')])]"/>
+    </record>
+    <record id="action_budget_user" model="ir.actions.server">
+        <field name="name">Budgets: users of the budgets (permission 930)</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="base_automation_id" ref="rule_budget_user"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+g = env.ref('20_455_budgets.group_budget_user')
+users = records if records else env['res.users'].sudo().with_context(active_test=False).search([('share', '=', False)])
+for u in users.sudo():
+    if u.share:
+        continue
+    on = bool(u.x_odo20_perm_enabled) and 'budget_access' in u.x_odo20_perm_ids.mapped('x_code')
+    has = g in u.group_ids
+    if on and not has:
+        u.write({'group_ids': [(4, g.id)]})
+    elif has and not on:
+        u.write({'group_ids': [(3, g.id)]})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_budget_user')]"/>
+</odoo>

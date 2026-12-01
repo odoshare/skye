@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Models of the budgets (manual models, data only) -->
+    <record id="model_x_odo20_budget" model="ir.model">
+        <field name="name">Estimated Budget</field>
+        <field name="model">x_odo20_budget</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="model_x_odo20_budget_line" model="ir.model">
+        <field name="name">Budget Line</field>
+        <field name="model">x_odo20_budget_line</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Budget name</field>
+        <field name="ttype">char</field>
+        <field name="required" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_active" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_active</field>
+        <field name="field_description">Active</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_date_from" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_date_from</field>
+        <field name="field_description">From</field>
+        <field name="ttype">date</field>
+        <field name="required" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_date_to" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_date_to</field>
+        <field name="field_description">To</field>
+        <field name="ttype">date</field>
+        <field name="required" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_state" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_state</field>
+        <field name="field_description">Status</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('draft', 'Draft'), ('confirm', 'Approved'), ('done', 'Closed'), ('cancel', 'Cancelled')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_company_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_company_id</field>
+        <field name="field_description">Company</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.company</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_note" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_note</field>
+        <field name="field_description">Notes</field>
+        <field name="ttype">text</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_gen_scope" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_gen_scope</field>
+        <field name="field_description">Accounts of the lines</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('expense', 'Expenses'), ('income', 'Income'), ('both', 'Income and expenses')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_gen_split" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_gen_split</field>
+        <field name="field_description">Split the lines</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('none', 'One line for the whole period'), ('month', 'Monthly'), ('quarter', 'Quarterly')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_refreshed" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_refreshed</field>
+        <field name="field_description">Figures updated on</field>
+        <field name="ttype">datetime</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Description</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_budget_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_budget_id</field>
+        <field name="field_description">Budget</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">x_odo20_budget</field>
+        <field name="on_delete">cascade</field>
+        <field name="required" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_account_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_account_id</field>
+        <field name="field_description">Account</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.account</field>
+        <field name="on_delete">restrict</field>
+        <field name="required" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_analytic_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_analytic_id</field>
+        <field name="field_description">Cost center</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.analytic.account</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_date_from" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_date_from</field>
+        <field name="field_description">From</field>
+        <field name="ttype">date</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_date_to" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_date_to</field>
+        <field name="field_description">To</field>
+        <field name="ttype">date</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_planned" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_planned</field>
+        <field name="field_description">Planned</field>
+        <field name="ttype">float</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_actual" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_actual</field>
+        <field name="field_description">Actual</field>
+        <field name="ttype">float</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_committed" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_committed</field>
+        <field name="field_description">Committed</field>
+        <field name="ttype">float</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_income" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_income</field>
+        <field name="field_description">Income line</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="True"/>
+        <field name="depends">x_account_id</field>
+        <field name="readonly" eval="True"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    rec['x_income'] = rec.x_account_id.account_type in ('income', 'income_other')
+]]></field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_variance" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_variance</field>
+        <field name="field_description">Remaining</field>
+        <field name="ttype">float</field>
+        <field name="store" eval="True"/>
+        <field name="depends">x_planned,x_actual,x_committed,x_account_id</field>
+        <field name="readonly" eval="True"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    rec['x_variance'] = round(rec.x_planned - (rec.x_actual if rec.x_account_id.account_type in ('income', 'income_other') else rec.x_committed), 2)
+]]></field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_progress" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_progress</field>
+        <field name="field_description">Achieved %</field>
+        <field name="ttype">float</field>
+        <field name="store" eval="True"/>
+        <field name="depends">x_planned,x_actual</field>
+        <field name="readonly" eval="True"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    rec['x_progress'] = round(100.0 * rec.x_actual / rec.x_planned, 1) if rec.x_planned else 0.0
+]]></field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_over" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_over</field>
+        <field name="field_description">Over budget</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="True"/>
+        <field name="depends">x_planned,x_actual,x_committed,x_account_id</field>
+        <field name="readonly" eval="True"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    rec['x_over'] = rec.x_account_id.account_type not in ('income', 'income_other') and rec.x_planned > 0 and max(rec.x_actual, rec.x_committed) > rec.x_planned
+]]></field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget_line__x_budget_state" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="name">x_budget_state</field>
+        <field name="field_description">Budget status</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('draft', 'Draft'), ('confirm', 'Approved'), ('done', 'Closed'), ('cancel', 'Cancelled')]</field>
+        <field name="related">x_budget_id.x_state</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_line_ids" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_line_ids</field>
+        <field name="field_description">Budget lines</field>
+        <field name="ttype">one2many</field>
+        <field name="relation">x_odo20_budget_line</field>
+        <field name="relation_field">x_budget_id</field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_planned_total" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_planned_total</field>
+        <field name="field_description">Planned</field>
+        <field name="ttype">float</field>
+        <field name="store" eval="True"/>
+        <field name="depends">x_line_ids.x_planned</field>
+        <field name="readonly" eval="True"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    rec['x_planned_total'] = sum(rec.x_line_ids.mapped('x_planned'))
+]]></field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_actual_total" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_actual_total</field>
+        <field name="field_description">Actual</field>
+        <field name="ttype">float</field>
+        <field name="store" eval="True"/>
+        <field name="depends">x_line_ids.x_actual</field>
+        <field name="readonly" eval="True"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    rec['x_actual_total'] = sum(rec.x_line_ids.mapped('x_actual'))
+]]></field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_progress" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_progress</field>
+        <field name="field_description">Achieved %</field>
+        <field name="ttype">float</field>
+        <field name="store" eval="True"/>
+        <field name="depends">x_line_ids.x_planned,x_line_ids.x_actual</field>
+        <field name="readonly" eval="True"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    p = sum(rec.x_line_ids.mapped('x_planned'))
+    rec['x_progress'] = round(100.0 * sum(rec.x_line_ids.mapped('x_actual')) / p, 1) if p else 0.0
+]]></field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_budget__x_over_count" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="name">x_over_count</field>
+        <field name="field_description">Lines over budget</field>
+        <field name="ttype">integer</field>
+        <field name="store" eval="True"/>
+        <field name="depends">x_line_ids.x_over</field>
+        <field name="readonly" eval="True"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    rec['x_over_count'] = len(rec.x_line_ids.filtered(lambda l: l.x_over))
+]]></field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <!-- order of the lines (set once the fields exist) -->
+    <record id="model_x_odo20_budget_line" model="ir.model">
+        <field name="order">x_budget_id, x_date_from, id</field>
+    </record>
+    <record id="model_x_odo20_budget" model="ir.model">
+        <field name="order">x_date_from desc, id desc</field>
+    </record>
+</odoo>

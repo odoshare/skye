@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Defaults of a new budget -->
+    <record id="default_budget_state" model="ir.default">
+        <field name="field_id" ref="field_x_odo20_budget__x_state"/>
+        <field name="json_value">"draft"</field>
+    </record>
+    <record id="default_budget_active" model="ir.default">
+        <field name="field_id" ref="field_x_odo20_budget__x_active"/>
+        <field name="json_value">true</field>
+    </record>
+    <record id="default_budget_scope" model="ir.default">
+        <field name="field_id" ref="field_x_odo20_budget__x_gen_scope"/>
+        <field name="json_value">"expense"</field>
+    </record>
+    <record id="default_budget_split" model="ir.default">
+        <field name="field_id" ref="field_x_odo20_budget__x_gen_split"/>
+        <field name="json_value">"none"</field>
+    </record>
+
+    <!-- A new budget: its company; a new line: the dates of its budget -->
+    <record id="automation_budget_create" model="base.automation">
+        <field name="name">Budgets: company of a new budget</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_budget_create" model="ir.actions.server">
+        <field name="name">Budgets: company of a new budget</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="base_automation_id" ref="automation_budget_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+for rec in records.filtered(lambda r: not r.x_company_id):
+    rec.write({'x_company_id': env.company.id})
+]]></field>
+    </record>
+    <record id="automation_line_dates" model="base.automation">
+        <field name="name">Budgets: dates of a line (those of its budget when empty)</field>
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('field_x_odo20_budget_line__x_date_from'), ref('field_x_odo20_budget_line__x_date_to'), ref('field_x_odo20_budget_line__x_budget_id')])]"/>
+    </record>
+    <record id="action_line_dates" model="ir.actions.server">
+        <field name="name">Budgets: dates of a line</field>
+        <field name="model_id" ref="model_x_odo20_budget_line"/>
+        <field name="base_automation_id" ref="automation_line_dates"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+for l in records.sudo():
+    vals = {}
+    if not l.x_date_from:
+        vals['x_date_from'] = l.x_budget_id.x_date_from
+    if not l.x_date_to:
+        vals['x_date_to'] = l.x_budget_id.x_date_to
+    if vals:
+        l.write(vals)
+]]></field>
+    </record>
+
+    <!-- The figures of the lines: actual = posted journal items of the account in the dates of the line (and of
+         the cost center when the line has one); income lines: credit - debit, others: debit - credit.
+         Committed (expense lines, with Purchase) = actual + what is not billed yet of the confirmed purchase orders
+         of the period whose product goes to that account (and cost center). -->
+    <record id="action_budget_refresh_all" model="ir.actions.server">
+        <field name="name">Budgets: update the actual figures</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+AML = env['account.move.line'].sudo()
+has_po = 'purchase.order.line' in env
+for b in records.sudo():
+    for l in b.x_line_ids:
+        d1 = l.x_date_from or b.x_date_from
+        d2 = l.x_date_to or b.x_date_to
+        dom = [('account_id', '=', l.x_account_id.id), ('parent_state', '=', 'posted'), ('date', '>=', d1), ('date', '<=', d2)]
+        if b.x_company_id:
+            dom.append(('company_id', '=', b.x_company_id.id))
+        if l.x_analytic_id:
+            dom.append(('analytic_distribution', 'in', [l.x_analytic_id.id]))
+        res = AML.formatted_read_group(dom, [], ['balance:sum'])
+        bal = (res[0].get('balance:sum') or 0.0) if res else 0.0
+        actual = -bal if l.x_income else bal
+        committed = actual
+        if has_po and not l.x_income:
+            pdom = [('order_id.state', '=', 'purchase'), ('order_id.date_order', '>=', str(d1) + ' 00:00:00'), ('order_id.date_order', '<=', str(d2) + ' 23:59:59'), ('display_type', '=', False)]
+            if b.x_company_id:
+                pdom.append(('company_id', '=', b.x_company_id.id))
+            if l.x_analytic_id:
+                pdom.append(('analytic_distribution', 'in', [l.x_analytic_id.id]))
+            for pl in env['purchase.order.line'].sudo().search(pdom):
+                acc = pl.product_id.property_account_expense_id or pl.product_id.categ_id.property_account_expense_categ_id
+                if acc != l.x_account_id:
+                    continue
+                qty = pl.product_qty - pl.qty_invoiced
+                if qty > 0:
+                    committed += qty * pl.price_unit * (1 - (pl.discount or 0.0) / 100.0)
+        l.write({'x_actual': round(actual, 2), 'x_committed': round(committed, 2)})
+    b.write({'x_refreshed': datetime.datetime.now()})
+]]></field>
+    </record>
+
+    <!-- ===== Buttons of the budget (each one checks its permission, then works as superuser) ===== -->
+    <!-- Generate the lines: one line per account of the chosen kind (income / expenses) that has no line yet, for
+         the whole period or one line per month / quarter -->
+    <record id="action_budget_generate" model="ir.actions.server">
+        <field name="name">Generate the lines</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_455_budgets.g_budget_create'):
+    raise UserError('لا تملك صلاحية تعديل الميزانيات (931).')
+rd = dateutil.relativedelta.relativedelta
+INCOME = ['income', 'income_other']
+EXPENSE = ['expense', 'expense_depreciation', 'expense_direct_cost']
+for b in records.sudo():
+    if b.x_state != 'draft':
+        raise UserError('يمكن توليد البنود في الميزانية المسودة فقط.')
+    if b.x_date_to < b.x_date_from:
+        raise UserError('تاريخ النهاية قبل تاريخ البداية.')
+    types = INCOME if b.x_gen_scope == 'income' else (EXPENSE if b.x_gen_scope == 'expense' else INCOME + EXPENSE)
+    company = b.x_company_id or env.company
+    accounts = env['account.account'].sudo().search([('account_type', 'in', types), ('company_ids', 'in', [company.id])], order='code')
+    done = set(b.x_line_ids.mapped('x_account_id').ids)
+    step = 1 if b.x_gen_split == 'month' else (3 if b.x_gen_split == 'quarter' else 0)
+    periods = []
+    if step:
+        d = b.x_date_from
+        while d <= b.x_date_to:
+            e = d + rd(months=step, day=1) - rd(days=1)
+            periods.append((d, e if e < b.x_date_to else b.x_date_to))
+            d = e + rd(days=1)
+    else:
+        periods = [(b.x_date_from, b.x_date_to)]
+    vals = []
+    for acc in accounts:
+        if acc.id in done:
+            continue
+        for (p1, p2) in periods:
+            vals.append({'x_budget_id': b.id, 'x_account_id': acc.id, 'x_date_from': p1, 'x_date_to': p2, 'x_planned': 0.0})
+    if vals:
+        env['x_odo20_budget_line'].sudo().create(vals)
+]]></field>
+    </record>
+
+    <!-- Split the amounts: each line longer than one month (or quarter) becomes one line per month (quarter) with
+         the planned amount shared out equally (the last one takes the rounding) -->
+    <record id="action_budget_split" model="ir.actions.server">
+        <field name="name">Split the amounts</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_455_budgets.g_budget_create'):
+    raise UserError('لا تملك صلاحية تعديل الميزانيات (931).')
+rd = dateutil.relativedelta.relativedelta
+for b in records.sudo():
+    if b.x_state != 'draft':
+        raise UserError('يمكن توزيع المبالغ في الميزانية المسودة فقط.')
+    step = 3 if b.x_gen_split == 'quarter' else 1
+    for l in b.x_line_ids:
+        d1 = l.x_date_from or b.x_date_from
+        d2 = l.x_date_to or b.x_date_to
+        periods = []
+        d = d1
+        while d <= d2:
+            e = d + rd(months=step, day=1) - rd(days=1)
+            periods.append((d, e if e < d2 else d2))
+            d = e + rd(days=1)
+        if len(periods) < 2:
+            continue
+        part = round(l.x_planned / len(periods), 2)
+        vals = []
+        for i, (p1, p2) in enumerate(periods):
+            amt = part if i < len(periods) - 1 else round(l.x_planned - part * (len(periods) - 1), 2)
+            vals.append({'x_budget_id': b.id, 'x_account_id': l.x_account_id.id, 'x_analytic_id': l.x_analytic_id.id,
+                         'x_name': l.x_name, 'x_date_from': p1, 'x_date_to': p2, 'x_planned': amt})
+        env['x_odo20_budget_line'].sudo().create(vals)
+        l.unlink()
+]]></field>
+    </record>
+
+    <record id="action_budget_refresh" model="ir.actions.server">
+        <field name="name">Update the figures</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+env.ref('20_455_budgets.action_budget_refresh_all').with_context(active_model='x_odo20_budget', active_ids=records.ids, active_id=records[:1].id).sudo().run()
+]]></field>
+    </record>
+
+    <record id="action_budget_confirm" model="ir.actions.server">
+        <field name="name">Approve</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_455_budgets.g_budget_confirm'):
+    raise UserError('لا تملك صلاحية اعتماد الميزانيات (932).')
+for b in records.sudo():
+    if not b.x_line_ids:
+        raise UserError('أضف بنود الميزانية «%s» أولًا.' % b.x_name)
+    if b.x_date_to < b.x_date_from:
+        raise UserError('تاريخ النهاية قبل تاريخ البداية.')
+    b.write({'x_state': 'confirm'})
+env.ref('20_455_budgets.action_budget_refresh_all').with_context(active_model='x_odo20_budget', active_ids=records.ids, active_id=records[:1].id).sudo().run()
+]]></field>
+    </record>
+
+    <record id="action_budget_done" model="ir.actions.server">
+        <field name="name">Close</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_455_budgets.g_budget_confirm'):
+    raise UserError('لا تملك صلاحية إقفال الميزانيات (932).')
+env.ref('20_455_budgets.action_budget_refresh_all').with_context(active_model='x_odo20_budget', active_ids=records.ids, active_id=records[:1].id).sudo().run()
+records.sudo().filtered(lambda b: b.x_state == 'confirm').write({'x_state': 'done'})
+]]></field>
+    </record>
+
+    <record id="action_budget_cancel" model="ir.actions.server">
+        <field name="name">Cancel</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_455_budgets.g_budget_confirm'):
+    raise UserError('لا تملك صلاحية إلغاء الميزانيات (932).')
+records.sudo().write({'x_state': 'cancel'})
+]]></field>
+    </record>
+
+    <record id="action_budget_draft" model="ir.actions.server">
+        <field name="name">Reset to draft</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_455_budgets.g_budget_confirm'):
+    raise UserError('لا تملك صلاحية إعادة الميزانية إلى مسودة (932).')
+records.sudo().write({'x_state': 'draft'})
+]]></field>
+    </record>
+
+    <!-- Every hour: the figures of the approved budgets -->
+    <record id="cron_budget_refresh" model="ir.cron">
+        <field name="name">Budgets: update the actual figures</field>
+        <field name="model_id" ref="model_x_odo20_budget"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+budgets = env['x_odo20_budget'].sudo().search([('x_state', '=', 'confirm')])
+if budgets:
+    env.ref('20_455_budgets.action_budget_refresh_all').with_context(active_model='x_odo20_budget', active_ids=budgets.ids, active_id=budgets[0].id).sudo().run()
+]]></field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Arabic labels of the selection values (no xml id for the .po file) -->
+    <record id="action_labels" model="ir.actions.server">
+        <field name="name">Budgets: Arabic labels of the choices</field>
+        <field name="model_id" ref="base.model_ir_model_fields"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+AR = {
+    'x_state': {'draft': 'مسودة', 'confirm': 'معتمدة', 'done': 'مقفلة', 'cancel': 'ملغاة'},
+    'x_budget_state': {'draft': 'مسودة', 'confirm': 'معتمدة', 'done': 'مقفلة', 'cancel': 'ملغاة'},
+    'x_gen_scope': {'expense': 'المصروفات', 'income': 'الإيرادات', 'both': 'الإيرادات والمصروفات'},
+    'x_gen_split': {'none': 'بند واحد للفترة كلها', 'month': 'شهري', 'quarter': 'ربع سنوي'},
+}
+langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+sels = env['ir.model.fields.selection'].sudo().search([('field_id.model', 'in', ['x_odo20_budget', 'x_odo20_budget_line']), ('field_id.name', 'in', list(AR.keys()))])
+for s in sels:
+    lab = AR.get(s.field_id.name, {}).get(s.value)
+    if lab and langs:
+        s.update_field_translations('name', dict((c, lab) for c in langs))
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_labels')]"/>
+</odoo>

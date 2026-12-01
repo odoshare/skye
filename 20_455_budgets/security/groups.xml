@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Uses the budgets: ONLY the users whose permissions are enabled with 930 ticked (even an administrator).
+         Given / removed by rule_budget_user (data/catalog.xml), not by the permission sync of 20_002. -->
+    <record id="group_budget_user" model="res.groups">
+        <field name="name">Budgets: use the budgets (permission 930)</field>
+    </record>
+
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_budget_access" model="res.groups">
+        <field name="name">930 - Accounts: Use the budgets</field>
+    </record>
+    <record id="g_budget_create" model="res.groups">
+        <field name="name">931 - Accounts: Create and edit budgets and their lines</field>
+    </record>
+    <record id="g_budget_confirm" model="res.groups">
+        <field name="name">932 - Accounts: Approve, close, cancel and reset budgets</field>
+    </record>
+    <record id="g_budget_delete" model="res.groups">
+        <field name="name">933 - Accounts: Delete budgets (draft)</field>
+    </record>
+</odoo>

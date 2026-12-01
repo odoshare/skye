@@ -1,0 +1,46 @@
+// Budget form (20_455_budgets): figures on top, period / generation cards
+.o_form_view {
+    .o_odo20_bd_grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin: 10px 0 18px;
+        @media (max-width: 900px) { grid-template-columns: 1fr; }
+    }
+    .o_odo20_bd_card {
+        border: 1px solid #E3EAF3;
+        border-radius: 12px;
+        padding: 12px 16px 8px;
+        background: #fff;
+        > .o_group { margin: 0; }
+    }
+    .o_odo20_bd_card_title {
+        font-weight: 700;
+        color: #8B5A2B;
+        font-size: 14px;
+        padding-bottom: 8px;
+        margin-bottom: 6px;
+        border-bottom: 1px solid #EEF2F7;
+    }
+    .o_odo20_bd_hint { color: #7A8899; font-size: 12.5px; line-height: 1.7; margin-top: 4px; }
+    .o_odo20_bd_kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin: 6px 0 4px;
+        > div {
+            border: 1px solid #E3EAF3;
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            border-inline-start: 4px solid #1971C2;
+            .o_odo20_bd_lbl { color: #7A8899; font-size: 12.5px; }
+            .o_field_widget { font-size: 20px; font-weight: 700; }
+        }
+        > div:nth-child(2) { border-inline-start-color: #2B8A3E; }
+        > div:nth-child(3) { border-inline-start-color: #7048E8; }
+        > .o_odo20_bd_over { border-inline-start-color: #C92A2A; .o_field_widget { color: #C92A2A; } }
+    }
+}
