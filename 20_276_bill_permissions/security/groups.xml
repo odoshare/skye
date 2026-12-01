@@ -82,4 +82,7 @@
     <record id="g_pb_negative" model="res.groups">
         <field name="name">427 - Purchase Invoices: Post a purchase return even without enough stock (negative stock)</field>
     </record>
+    <record id="g_pb_stock" model="res.groups">
+        <field name="name">428 - Purchase Invoices: Move the stock from the vendor bill and return on posting (ticked for nobody, even the admin)</field>
+    </record>
 </odoo>

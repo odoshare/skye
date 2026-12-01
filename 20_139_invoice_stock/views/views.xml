@@ -8,7 +8,8 @@
         <field name="inherit_id" ref="20_134_invoice_form.view_move_form_invoice_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='odo20_ig_ref']" position="after">
-                <div name="odo20_ig_warehouse" class="o_odo20_ig_cell" invisible="move_type not in ('out_invoice', 'in_invoice', 'out_refund', 'in_refund')">
+                <field name="x_odo20_stock_on" invisible="1"/>
+                <div name="odo20_ig_warehouse" class="o_odo20_ig_cell" invisible="move_type not in ('out_invoice', 'in_invoice', 'out_refund', 'in_refund') or not x_odo20_stock_on">
                     <label for="x_odo20_warehouse_id" string="Warehouse"/>
                     <field name="x_odo20_warehouse_id" options="{'no_create': True, 'no_open': True}" readonly="state != 'draft'"/>
                 </div>

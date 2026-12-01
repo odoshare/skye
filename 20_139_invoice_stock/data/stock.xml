@@ -8,7 +8,9 @@
          Lines coming from a sales / purchase order are skipped (their delivery / receipt moves the stock).
          Not enough stock for an outgoing transfer: posting is refused, unless the user has permission 331 (sales
          invoice) / 427 (purchase return): then the stock goes negative.
-         Back to draft / cancelled: each validated transfer of the invoice is reversed (stock as before). -->
+         Back to draft / cancelled: each validated transfer of the invoice is reversed (stock as before).
+         Only for a user with the permission 332 (sales invoices / returns) / 428 (vendor bills / returns), strict:
+         without it the invoice is posted without moving the stock. -->
 
     <!-- the warehouse of the invoice -->
     <record id="field_account_move__x_odo20_warehouse_id" model="ir.model.fields">
@@ -52,6 +54,23 @@ for rec in self:
         <field name="state">manual</field>
     </record>
 
+    <!-- the current user moves the stock from this invoice (332 / 428): the «المخزن» box is shown -->
+    <record id="field_account_move__x_odo20_stock_on" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_stock_on</field>
+        <field name="field_description">Moves the stock</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+mine = set(u.sudo().x_odo20_perm_ids.mapped('x_code')) if u.x_odo20_perm_enabled else set()
+for rec in self:
+    code = 'si_stock' if rec.move_type in ('out_invoice', 'out_refund') else ('pb_stock' if rec.move_type in ('in_invoice', 'in_refund') else False)
+    rec['x_odo20_stock_on'] = bool(code and code in mine)
+]]></field>
+        <field name="state">manual</field>
+    </record>
+
     <!-- posted: the transfer -->
     <record id="action_invoice_stock_post" model="ir.actions.server">
         <field name="name">Invoice stock: move the stock (posted)</field>
@@ -64,9 +83,14 @@ admin = env.user.has_group('base.group_system')
 cust = env.ref('stock.stock_location_customers')
 supp = env.ref('stock.stock_location_suppliers')
 Picking = env['stock.picking'].sudo()
+# only for a user with the permission (strict, even the admin): 332 sales invoice / return, 428 vendor bill / return
+u = env.user
+mine = set(u.sudo().x_odo20_perm_ids.mapped('x_code')) if u.x_odo20_perm_enabled else set()
 for inv in records:
     kind = KIND.get(inv.move_type)
     if not kind:
+        continue
+    if ('si_stock' if inv.move_type in ('out_invoice', 'out_refund') else 'pb_stock') not in mine:
         continue
     lines = inv.invoice_line_ids.filtered(lambda l: l.display_type == 'product' and l.product_id and l.product_id.is_storable and l.quantity > 0 and not l.sale_line_ids and not l.purchase_line_id)
     if not lines:

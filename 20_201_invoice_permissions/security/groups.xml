@@ -94,4 +94,7 @@
     <record id="g_si_negative" model="res.groups">
         <field name="name">331 - Sales Invoices: Post a sales invoice even without enough stock (negative stock)</field>
     </record>
+    <record id="g_si_stock" model="res.groups">
+        <field name="name">332 - Sales Invoices: Move the stock from the sales invoice and return on posting (ticked for nobody, even the admin)</field>
+    </record>
 </odoo>

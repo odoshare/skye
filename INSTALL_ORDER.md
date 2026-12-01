@@ -62,7 +62,7 @@
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)
 39. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.0.2)
 40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.4)
-41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.10.0)
+41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.11.0)
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.3)
 43. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.6)
 44. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.6)
@@ -70,7 +70,7 @@
 46. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.3)
 47. `20_253_purchase_discount` — 253 · Purchase Discount (20.0.1.0.2) **جديد**
 48. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.3)
-49. `20_276_bill_permissions` — 276 · Permissions: Purchase invoices (20.0.1.7.0)
+49. `20_276_bill_permissions` — 276 · Permissions: Purchase invoices (20.0.1.8.0)
 50. `20_277_bill_layout` — 277 · Bill Layout (Purchase Invoice 1) (20.0.1.0.6)
 51. `20_300_rbill_dashboard` — 300 · Purchase Return Dashboard (20.0.1.0.6)
 52. `20_325_customer_dashboard` — 325 · Customer Dashboard (20.0.1.0.2)
@@ -102,4 +102,4 @@
 70. `20_278_bill_options` — 278 · Vendor Bill Options (20.0.1.1.0) — after 134 and 276
 71. `20_378_voucher_options` — 378 · Voucher Options (20.0.1.0.0) — after 134 and 376
 72. `20_427_product_form` — 427 · Product Form (20.0.1.1.0) — after 426
-73. `20_139_invoice_stock` — 139 · Stock from Invoices (20.0.1.0.0) — after 134, 201 and 276 (needs stock, sale_stock, purchase_stock)
+73. `20_139_invoice_stock` — 139 · Stock from Invoices (20.0.1.1.0) — after 134, 201 and 276 (needs stock, sale_stock, purchase_stock)
