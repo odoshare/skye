@@ -504,18 +504,31 @@ html body.o_web_client .o_form_view .o_form_renderer:has(.o_odo20_payform) {
 }
 // the fields (Odoo 20: our cells .o_odo20_pf_cell, made by the view): two lines of boxes in the middle of the page,
 // label above in the middle, the content in the middle of its box
-html body.o_web_client .o_form_view .o_odo20_payform .o_odo20_pf {
+// the two lines share one grid (Wael 2026-12-01): the memo starts with the customer / vendor and goes to the end of
+// the date, the bank account under the journal ("Receive In" / "Pay From"). The class twice: stronger than the old
+// copies of these rules in 20_150 / 20_250 (order_screen.scss), loaded after this file
+html body.o_web_client .o_form_view .o_odo20_payform .o_odo20_pf.o_odo20_pf {
     margin: 14px 0 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: grid;
+    grid-auto-columns: max-content;
+    justify-content: center;
+    align-items: start;
+    gap: 12px 20px;
     .o_odo20_pf_line {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: flex-start;
-        gap: 12px 20px;
+        display: contents;
     }
+    .o_odo20_pf_line:first-child > .o_odo20_pf_cell {
+        grid-row: 1;
+    }
+    .o_odo20_pf_partner { grid-column: 1; width: 340px; }
+    .o_odo20_pf_amount { grid-column: 2; width: 200px; }
+    .o_odo20_pf_date { grid-column: 3; width: 150px; }
+    .o_odo20_pf_journal { grid-column: 4; width: 288px; }
+    .o_odo20_pf_method { grid-column: 5; width: 200px; }
+    .o_odo20_pf_memo_cell { grid-row: 2; grid-column: 1 / span 3; width: auto !important; }
+    .o_odo20_pf_bank { grid-row: 2; grid-column: 4; width: 288px; }
+    :is(.o_odo20_pf_journal, .o_odo20_pf_bank) .o_many2one > .o_field_many2one_selection { flex: 1 1 auto; min-width: 0; }
+    .o_odo20_pf_type { grid-row: 2; grid-column: 5; }
     .o_odo20_pf_cell {
         display: flex;
         flex-direction: column;
@@ -598,7 +611,7 @@ html body.o_web_client .o_form_view .o_odo20_payform .o_odo20_pf {
         }
     }
     .o_odo20_pf_memo_cell {
-        flex: 0 0 calc(50% - 8px);
+        flex: none;
         textarea.o_input {
             min-height: 34px;
             line-height: 1.5;
@@ -618,9 +631,23 @@ html body.o_web_client .o_form_view .o_odo20_payform .o_odo20_pf {
             justify-content: center;
         }
     }
+    @media (max-width: 1199.98px) {
+        display: flex;
+        flex-direction: column;
+        .o_odo20_pf_line {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 20px;
+        }
+        .o_odo20_pf_memo_cell {
+            flex: 1 1 100% !important;
+        }
+    }
     @media (max-width: 575.98px) {
         .o_odo20_pf_cell {
             flex: 1 1 100% !important;
+            width: auto !important;
         }
     }
 }
