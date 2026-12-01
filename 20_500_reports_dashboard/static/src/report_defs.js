@@ -14,6 +14,7 @@
  *  - pnl:       profit and loss
  *  - balance:   balance sheet
  *  - movement:  product movement (opening quantity, in, out, balance)
+ *  - action:    a page of another module (r.action: xml id of the action, r.context), opened in place of a report
  *
  * Common keys: key, name {ar,en}, desc {ar,en}, icon, kind, model, requires (models), dateField, datetime,
  * dateMode ("range" | "upto" | "none"), period (default preset), domain (fixed domain), partner / product
@@ -305,6 +306,8 @@ export const SECTIONS = [
         reports: [
             { key: "customer_statement", name: L("كشف حساب عميل", "Customer statement"), desc: L("رصيد أول المدة وحركات الفترة والرصيد بعد كل حركة؛ وبلا عميل: أرصدة كل العملاء", "Opening balance, movements and running balance; without a customer: balances of all customers"), icon: "fa-user", kind: "statement", accountType: "asset_receivable", partner: "partner_id", partnerLabel: L("العميل", "Customer") },
             { key: "vendor_statement", name: L("كشف حساب مورد", "Vendor statement"), desc: L("رصيد أول المدة وحركات الفترة والرصيد بعد كل حركة؛ وبلا مورد: أرصدة كل الموردين", "Opening balance, movements and running balance; without a vendor: balances of all vendors"), icon: "fa-building", kind: "statement", accountType: "liability_payable", partner: "partner_id", partnerLabel: L("المورد", "Vendor") },
+            { key: "customer_statement_detailed", name: L("كشف حساب عميل مفصل", "Detailed customer statement"), desc: L("كشف الحساب ومعه تفاصيل كل مستند: بنود الفواتير وبيان السندات وسطور القيود؛ PDF بالعرض وExcel", "The statement with the details of each document: invoice lines, voucher memos, journal entry lines; landscape PDF and Excel"), icon: "fa-file-text-o", kind: "action", requires: ["x_odo20_partner_statement"], action: "20_327_statement_layout.action_server_statement_detailed_new", context: { odo20_account_type: "receivable" } },
+            { key: "vendor_statement_detailed", name: L("كشف حساب مورد مفصل", "Detailed vendor statement"), desc: L("كشف الحساب ومعه تفاصيل كل مستند: بنود فواتير الشراء وبيان سندات الصرف وسطور القيود؛ PDF بالعرض وExcel", "The statement with the details of each document: bill lines, payment memos, journal entry lines; landscape PDF and Excel"), icon: "fa-file-text-o", kind: "action", requires: ["x_odo20_partner_statement"], action: "20_327_statement_layout.action_server_statement_detailed_new", context: { odo20_account_type: "payable" } },
             paymentDocs("customer_payments", L("التحصيلات عن فترة (سندات القبض)", "Receipts for a period"), L("المبالغ المقبوضة من العملاء حسب الخزينة أو البنك", "Amounts received from customers, by cash or bank"), "fa-arrow-down", "inbound", "customer"),
             paymentDocs("vendor_payments", L("المدفوعات عن فترة (سندات الصرف)", "Payments for a period"), L("المبالغ المدفوعة للموردين حسب الخزينة أو البنك", "Amounts paid to vendors, by cash or bank"), "fa-arrow-up", "outbound", "supplier"),
             { key: "collections", name: L("تحصيلات المناديب", "Collections by salesperson"), desc: L("ما حُصِّل من فواتير المبيعات في الفترة لكل مندوب (مندوب الفاتورة)", "Amounts collected on sales invoices in the period, per salesperson (of the invoice)"), icon: "fa-handshake-o", kind: "collections", partner: "partner_id", partnerLabel: L("العميل", "Customer") },

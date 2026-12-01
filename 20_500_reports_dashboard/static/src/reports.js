@@ -264,6 +264,12 @@ export class Odo20Reports extends Component {
         this.state.report = false;
     }
     openReport(key) {
+        const s = this.currentSection;
+        const r = s && s.reports.find((x) => x.key === key);
+        if (r && r.kind === "action") {
+            // a page of another module (e.g. the detailed statement of 20_327_statement_layout)
+            return this.action.doAction(r.action, { additionalContext: r.context || {} });
+        }
         this.state.report = key;
     }
     get currentSection() {

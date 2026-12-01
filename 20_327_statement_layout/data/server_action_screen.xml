@@ -100,7 +100,7 @@ today = datetime.date.today()
 w = env['x_odo20_partner_statement'].create({
     'x_detailed': True,
     'x_name': L('كشف حساب مفصل', 'Detailed Statement of Account'),
-    'x_account_type': 'both',
+    'x_account_type': env.context.get('odo20_account_type') if env.context.get('odo20_account_type') in ('receivable', 'payable') else 'both',
     'x_hide_reversed': True,
     'x_date_from': today.replace(month=1, day=1),
     'x_date_to': today,

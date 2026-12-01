@@ -205,6 +205,14 @@
     <record id="g_rep_r_vendor_statement" model="res.groups">
         <field name="name">1173 - Reports: Financial reports &gt; Vendor statement</field>
     </record>
+    <!-- added by hand (Wael 2026-12-01), at the end of the numbering: the generator build_perm_reports.py numbers the
+         reports in their order and would renumber the ones after them -->
+    <record id="g_rep_r_customer_statement_detailed" model="res.groups">
+        <field name="name">1197 - Reports: Financial reports &gt; Detailed customer statement</field>
+    </record>
+    <record id="g_rep_r_vendor_statement_detailed" model="res.groups">
+        <field name="name">1198 - Reports: Financial reports &gt; Detailed vendor statement</field>
+    </record>
     <record id="g_rep_r_customer_payments" model="res.groups">
         <field name="name">1174 - Reports: Financial reports &gt; Receipts for a period</field>
     </record>

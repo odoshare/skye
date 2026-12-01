@@ -97,7 +97,9 @@ SPECS = [
     (1193, 'rep_r_cash_book', 'report', 'custom', 'الحسابات ← دفتر النقدية والبنوك', 'Accounting > Cash and bank book', 'account.move.line:read'),
     (1194, 'rep_r_partner_ledger', 'report', 'custom', 'الحسابات ← دفتر أستاذ الشركاء', 'Accounting > Partner ledger', 'account.move.line:read'),
     (1195, 'rep_r_journal_audit', 'report', 'custom', 'الحسابات ← دفتر اليومية', 'Accounting > Journal audit', 'account.move.line:read'),
-    (1196, 'rep_r_account_analysis', 'report', 'custom', 'الحسابات ← تحليل الحسابات', 'Accounting > Accounts analysis', 'account.move.line:read')
+    (1196, 'rep_r_account_analysis', 'report', 'custom', 'الحسابات ← تحليل الحسابات', 'Accounting > Accounts analysis', 'account.move.line:read'),
+    (1197, 'rep_r_customer_statement_detailed', 'report', 'custom', 'التقارير المالية ← كشف حساب عميل مفصل', 'Financial reports > Detailed customer statement', 'account.payment:read'),
+    (1198, 'rep_r_vendor_statement_detailed', 'report', 'custom', 'التقارير المالية ← كشف حساب مورد مفصل', 'Financial reports > Detailed vendor statement', 'account.payment:read')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_501_reports_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>
