@@ -44,7 +44,7 @@
 23. `20_127_columns_menu` — 127 · Columns Menu (20.0.1.0.2)
 24. `20_128_hide_title` — 128 · Lists Without Title (20.0.1.0.1)
 25. `20_129_global_rules` — 129 · Global Rules (20.0.1.4.8)
-26. `20_130_list_dates` — 130 · List Dates (20.0.1.0.1)
+26. `20_130_list_dates` — 130 · List Dates (20.0.1.0.2)
 27. `20_131_doc_columns` — 131 · Document Columns (20.0.1.0.2)
 28. `20_132_list_export` — 132 · List Export (20.0.1.1.1)
 29. `20_133_list_filters` — 133 · List Filters (20.0.1.1.1)

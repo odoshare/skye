@@ -1,6 +1,6 @@
 /*
  * Skye list dates (20_130_list_dates): "from date → to date" in the control panel of the documents lists (sales /
- * purchase invoices and returns, receipts / payment vouchers, quotations), list and kanban.
+ * purchase invoices and returns, receipts / payment vouchers, quotations, purchases), list and kanban.
  * - One filter on the date of the document (invoice_date / date / date_order), updated in place, shown as a facet.
  * - No date chosen: the two dates show the real first and last dates of the current results (refreshed on every
  *   search).
@@ -49,6 +49,10 @@ export function odo20DocumentScreen(env) {
         return Object.values(sm.searchItems).some((i) => i.type === "filter" && i.name === "my_quotation")
             ? "quote"
             : false;
+    }
+    if (sm.resModel === "purchase.order") {
+        // purchases (requests for quotation and purchase orders): date_order, a date-time like the quotations
+        return "quote";
     }
     if (sm.resModel === "res.partner") {
         return ["customer", "supplier"].includes(sm.globalContext.res_partner_search_mode) ? "partner" : false;
