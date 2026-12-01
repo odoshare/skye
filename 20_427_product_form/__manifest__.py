@@ -10,7 +10,7 @@ and a width that fits what it holds.
 
 Data-only module.
 """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

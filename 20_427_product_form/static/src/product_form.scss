@@ -99,4 +99,22 @@ html body.o_web_client .o_form_view .o_odo20_prodform {
     @media (max-width: 767.98px) {
         .o_odo20_prc { flex: 1 1 100% !important; }
     }
+    // «الأسعار والضرائب» on one line (Wael 2026-12-01): no wrapping, the boxes shrink a little on smaller screens,
+    // the "Incl. Taxes" note under the sales taxes box
+    .o_odo20_prrow_one {
+        flex-wrap: nowrap;
+        gap: 8px 22px;
+        > .o_odo20_prc_price { flex: 0 1 380px; min-width: 300px; }
+        > .o_odo20_prc_tax {
+            flex: 0 1 300px;
+            min-width: 220px;
+            > div.o_row {
+                flex-direction: column;
+                gap: 3px;
+                > .o_field_widget[name="taxes_id"] { flex: 0 0 auto !important; width: 100% !important; min-width: 0; }
+            }
+        }
+        > .o_odo20_prc_cost { flex: 0 1 230px; min-width: 170px; }
+        > .o_odo20_prc_ptax { flex: 0 1 300px; min-width: 220px; }
+    }
 }

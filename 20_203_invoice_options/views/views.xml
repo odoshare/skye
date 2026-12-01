@@ -12,6 +12,7 @@
                         <div class="o_odo20_so_row"><field name="x_show_due" widget="boolean_toggle"/><label for="x_show_due" string="تاريخ الاستحقاق"/></div>
                         <div class="o_odo20_so_row"><field name="x_show_user" widget="boolean_toggle"/><label for="x_show_user" string="مندوب المبيعات"/></div>
                         <div class="o_odo20_so_row"><field name="x_show_ref" widget="boolean_toggle"/><label for="x_show_ref" string="المرجع / رقم أمر الشراء"/></div>
+                        <div class="o_odo20_so_row"><field name="x_show_uom" widget="boolean_toggle"/><label for="x_show_uom" string="الوحدات (عمود الوحدة في البنود)"/></div>
                         <div class="o_odo20_so_hint">الحقل المخفي لا يظهر في فاتورة المبيعات لأي مستخدم، وتبقى قيمته محفوظة.</div>
                     </div>
                 </sheet>
@@ -74,6 +75,7 @@
                 <field name="x_odo20_si_hide_due" invisible="1"/>
                 <field name="x_odo20_si_hide_user" invisible="1"/>
                 <field name="x_odo20_si_hide_ref" invisible="1"/>
+                <field name="x_odo20_si_hide_uom" invisible="1"/>
                 <field name="x_odo20_si_term_ro" invisible="1"/>
                 <field name="x_odo20_si_user_ro" invisible="1"/>
                 <field name="x_odo20_si_price_lock" invisible="1"/>
@@ -99,6 +101,9 @@
             </xpath>
             <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='tax_ids']" position="attributes">
                 <attribute name="readonly" add="parent.x_odo20_si_tax_lock" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='product_uom_id'][1]" position="attributes">
+                <attribute name="column_invisible" add="parent.x_odo20_si_hide_uom" separator=" or "/>
             </xpath>
         </field>
     </record>

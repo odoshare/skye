@@ -30,6 +30,13 @@
     </record>
 
 
+    <record id="field_x_odo20_pb_opt__x_show_uom" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_pb_opt"/>
+        <field name="name">x_show_uom</field>
+        <field name="field_description">Show the units</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
     <record id="field_x_odo20_pb_opt__x_show_ref" model="ir.model.fields">
         <field name="model_id" ref="model_x_odo20_pb_opt"/>
         <field name="name">x_show_ref</field>
@@ -86,10 +93,17 @@
         <field name="x_name">فواتير المشتريات / Vendor Bills</field>
         <field name="x_show_due" eval="True"/>
         <field name="x_show_ref" eval="True"/>
+        <field name="x_show_uom" eval="True"/>
     </record>
     <function model="ir.model.data" name="write">
         <value model="ir.model.data" search="[('module', '=', '20_278_bill_options'), ('name', '=', 'pb_opt')]"/>
         <value eval="{'noupdate': True}"/>
+    </function>
+
+    <!-- the new option "units" (20.0.1.1.0): shown on the existing record -->
+    <function model="x_odo20_pb_opt" name="write">
+        <value model="x_odo20_pb_opt" search="[('x_show_uom', '=', False)]"/>
+        <value eval="{'x_show_uom': True}"/>
     </function>
 
     <!-- what the current user sees / may change on THIS vendor bill -->
@@ -125,6 +139,22 @@ cfg = self.env['x_odo20_pb_opt'].sudo().search([], limit=1)
 for rec in self:
     si = rec.move_type == 'in_invoice'
     rec['x_odo20_pb_hide_ref'] = bool(si and (not cfg.x_show_ref))
+]]></field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_pb_hide_uom" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_pb_hide_uom</field>
+        <field name="field_description">Units hidden</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+u = self.env.user
+ADMIN = u.has_group('base.group_system')
+cfg = self.env['x_odo20_pb_opt'].sudo().search([], limit=1)
+for rec in self:
+    si = rec.move_type == 'in_invoice'
+    rec['x_odo20_pb_hide_uom'] = bool(si and (not cfg.x_show_uom))
 ]]></field>
         <field name="state">manual</field>
     </record>

@@ -98,7 +98,7 @@
 - `20_327_statement_layout` (كشف الحساب) متحطوط في الجزء 2 عشان `20_135_partner_form` محتاجه، فلازم يترفع قبله.
 - `odo20_voucher_layout` القديم مش موجود، لأن `20_377_voucher_layout` بيغني عنه.
 - الأسامي الجديدة لقاعدة جديدة بس. ماترفعهاش على قاعدة فيها موديولات `odo20_*`.
-69. `20_203_invoice_options` — 203 · Sales Invoice Options (20.0.1.0.0) — after 134 and 201
-70. `20_278_bill_options` — 278 · Vendor Bill Options (20.0.1.0.0) — after 134 and 276
+69. `20_203_invoice_options` — 203 · Sales Invoice Options (20.0.1.1.0) — after 134 and 201
+70. `20_278_bill_options` — 278 · Vendor Bill Options (20.0.1.1.0) — after 134 and 276
 71. `20_378_voucher_options` — 378 · Voucher Options (20.0.1.0.0) — after 134 and 376
-72. `20_427_product_form` — 427 · Product Form (20.0.1.0.0) — after 426
+72. `20_427_product_form` — 427 · Product Form (20.0.1.0.1) — after 426

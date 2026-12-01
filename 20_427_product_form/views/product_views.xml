@@ -22,7 +22,8 @@
                             <div class="o_odo20_prc o_odo20_prc_type" name="prc_type"><label for="type" string="Product Type"/></div>
                             <div class="o_odo20_prc o_odo20_prc_policy" name="prc_policy" invisible="not sale_ok or type == 'combo'"><label for="invoice_policy"/></div>
                             <div class="o_odo20_prc o_odo20_prc_service" name="prc_service" invisible="type != 'service' or not sale_ok"><label for="service_tracking"/></div>
-                            <div class="o_odo20_prc o_odo20_prc_storable" name="prc_storable" invisible="type != 'consu'"><label for="is_storable" string="Track Inventory"/></div>
+                            <!-- «تتبّع المخزون»: not shown (Wael 2026-12-01), the field keeps its value -->
+                            <div class="o_odo20_prc o_odo20_prc_storable" name="prc_storable" invisible="1"><label for="is_storable" string="Track Inventory"/></div>
                             <div class="o_odo20_prc o_odo20_prc_qty" name="prc_qty"/>
                             <div class="o_odo20_prc o_odo20_prc_combo" name="prc_combo" invisible="type != 'combo'"><label for="combo_ids"/></div>
                         </div>
@@ -30,7 +31,7 @@
                     </div>
                     <div class="o_odo20_prsec">
                         <div class="o_odo20_prsec_title">Prices and Taxes</div>
-                        <div class="o_odo20_prrow">
+                        <div class="o_odo20_prrow o_odo20_prrow_one">
                             <div class="o_odo20_prc o_odo20_prc_price" name="prc_price"><label for="list_price"/></div>
                             <div class="o_odo20_prc o_odo20_prc_tax" name="prc_tax" invisible="type == 'combo'"><label for="taxes_id"/></div>
                             <div class="o_odo20_prc o_odo20_prc_cost" name="prc_cost" invisible="type == 'combo' or (not is_product_variant and (product_variant_count &gt; 1 or (product_variant_count == 0 and is_dynamically_created)))"><label for="standard_price"/></div>
