@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Product form, tab "General Information" (Wael 2026-12-01: «الصفحة غير منظمة»): three cards with a title, each
+         box in a cell with its label above and a width that fits what it holds:
+         1. Type and invoicing: product type, invoicing policy, track inventory / quantity on hand, service tracking;
+         2. Prices and taxes: sales price per unit, sales taxes, cost, purchase taxes;
+         3. Category and reference: category, internal reference, barcode, tags.
+         The boxes are moved (position="move") from Odoo's two groups (whatever module added them), so their
+         attributes (readonly of the permissions 426, invisible...) are kept. Odoo's groups stay, hidden, for the
+         technical fields left in them. -->
+    <record id="view_product_template_form_skye" model="ir.ui.view">
+        <field name="name">product.template.form.20_427_product_form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="priority">200</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='general_information']/group[1]" position="before">
+                <div class="o_odo20_prodform">
+                    <div class="o_odo20_prsec">
+                        <div class="o_odo20_prsec_title">Type and Invoicing</div>
+                        <div class="o_odo20_prrow">
+                            <div class="o_odo20_prc o_odo20_prc_type" name="prc_type"><label for="type" string="Product Type"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_policy" name="prc_policy" invisible="not sale_ok or type == 'combo'"><label for="invoice_policy"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_service" name="prc_service" invisible="type != 'service' or not sale_ok"><label for="service_tracking"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_storable" name="prc_storable" invisible="type != 'consu'"><label for="is_storable" string="Track Inventory"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_qty" name="prc_qty"/>
+                            <div class="o_odo20_prc o_odo20_prc_combo" name="prc_combo" invisible="type != 'combo'"><label for="combo_ids"/></div>
+                        </div>
+                        <div class="o_odo20_prnote" name="prc_tooltip"/>
+                    </div>
+                    <div class="o_odo20_prsec">
+                        <div class="o_odo20_prsec_title">Prices and Taxes</div>
+                        <div class="o_odo20_prrow">
+                            <div class="o_odo20_prc o_odo20_prc_price" name="prc_price"><label for="list_price"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_tax" name="prc_tax" invisible="type == 'combo'"><label for="taxes_id"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_cost" name="prc_cost" invisible="type == 'combo' or (not is_product_variant and (product_variant_count &gt; 1 or (product_variant_count == 0 and is_dynamically_created)))"><label for="standard_price"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_ptax" name="prc_ptax" invisible="not purchase_ok or type == 'combo'"><label for="supplier_taxes_id"/></div>
+                        </div>
+                    </div>
+                    <div class="o_odo20_prsec">
+                        <div class="o_odo20_prsec_title">Category and Reference</div>
+                        <div class="o_odo20_prrow">
+                            <div class="o_odo20_prc o_odo20_prc_categ" name="prc_categ"><label for="categ_id" string="Product Category"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_ref" name="prc_ref"><label for="default_code" string="Internal Reference"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_barcode" name="prc_barcode" invisible="type in ['service', 'combo']"><label for="barcode"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_tags" name="prc_tags"><label for="product_tag_ids"/></div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <!-- the boxes into the cells -->
+            <xpath expr="//div[@name='prc_type']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='type']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_policy']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='invoice_policy']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_service']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='service_tracking']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_storable']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='is_storable']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_qty']" position="inside">
+                <xpath expr="//page[@name='general_information']//label[@for='qty_available']" position="move"/>
+                <xpath expr="//page[@name='general_information']//div[@name='qty_available_with_stock']" position="move"/>
+            </xpath>
+            <xpath expr="//div[@name='prc_combo']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='combo_ids']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_tooltip']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='product_tooltip']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_price']" position="inside"><xpath expr="//page[@name='general_information']//div[@name='list_price_per_uom_id']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_tax']" position="inside"><xpath expr="//page[@name='general_information']//div[@name='taxes_div']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_cost']" position="inside"><xpath expr="//page[@name='general_information']//div[@name='standard_price_uom']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_ptax']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='supplier_taxes_id']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_categ']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='categ_id']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_ref']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='default_code']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_barcode']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='barcode']" position="move"/></xpath>
+            <xpath expr="//div[@name='prc_tags']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='product_tag_ids']" position="move"/></xpath>
+            <!-- Odoo's two groups: only technical fields are left in them -->
+            <xpath expr="//page[@name='general_information']/group[1]" position="attributes">
+                <attribute name="class">d-none</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

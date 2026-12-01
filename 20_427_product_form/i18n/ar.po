@@ -1,0 +1,38 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: 20_427_product_form
+#: model_terms:ir.ui.view,arch_db:20_427_product_form.view_product_template_form_skye
+msgid "Type and Invoicing"
+msgstr "النوع والفوترة"
+
+#. module: 20_427_product_form
+#: model_terms:ir.ui.view,arch_db:20_427_product_form.view_product_template_form_skye
+msgid "Prices and Taxes"
+msgstr "الأسعار والضرائب"
+
+#. module: 20_427_product_form
+#: model_terms:ir.ui.view,arch_db:20_427_product_form.view_product_template_form_skye
+msgid "Category and Reference"
+msgstr "التصنيف والمرجع"
+
+#. module: 20_427_product_form
+#: model_terms:ir.ui.view,arch_db:20_427_product_form.view_product_template_form_skye
+msgid "Product Type"
+msgstr "نوع المنتج"
+
+#. module: 20_427_product_form
+#: model_terms:ir.ui.view,arch_db:20_427_product_form.view_product_template_form_skye
+msgid "Track Inventory"
+msgstr "تتبّع المخزون"
+
+#. module: 20_427_product_form
+#: model_terms:ir.ui.view,arch_db:20_427_product_form.view_product_template_form_skye
+msgid "Product Category"
+msgstr "الفئة"
+
+#. module: 20_427_product_form
+#: model_terms:ir.ui.view,arch_db:20_427_product_form.view_product_template_form_skye
+msgid "Internal Reference"
+msgstr "الرقم المرجعي"

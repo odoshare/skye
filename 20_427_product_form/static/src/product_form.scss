@@ -1,0 +1,102 @@
+// Product form, tab "General Information" (20_427_product_form): three cards, label above its box, widths that fit
+$pr-c: var(--odo20-new, #D6336C);
+html body.o_web_client .o_form_view .o_odo20_prodform {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 4px 0 12px;
+    .o_odo20_prsec {
+        border: 1px solid #E3E8EE;
+        border-radius: 12px;
+        background: #FFFFFF;
+        padding: 9px 18px 12px;
+    }
+    .o_odo20_prsec_title {
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: $pr-c;
+        padding-bottom: 5px;
+        margin-bottom: 8px;
+        border-bottom: 2px solid color-mix(in srgb, #{$pr-c} 25%, #FFFFFF);
+    }
+    .o_odo20_prrow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 8px 28px;
+        padding-inline: 22px;
+    }
+    .o_odo20_prc {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+        > .o_form_label {
+            font-size: 0.8rem;
+            font-weight: 700 !important;
+            color: #5B6B7C !important;
+            margin: 0 !important;
+            text-align: center;
+        }
+        > .o_field_widget,
+        > div {
+            width: 100%;
+            margin: 0 !important;
+        }
+        // rows of several boxes (price per unit, taxes + "Incl. Taxes", cost)
+        > div.d-flex,
+        > div.o_row {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center;
+            gap: 8px;
+            > .o_field_widget { margin: 0 !important; }
+        }
+        // radio choices, switches: in the middle under the label
+        > .o_field_radio .o_horizontal { justify-content: center; }
+        > :is(.o_field_boolean_toggle, .o_field_boolean, .o_field_radio) { width: auto; }
+    }
+    // widths that fit what the boxes hold (20_129: amount ≈ 230px, choice 260-320px, tags 300px...)
+    .o_odo20_prc_type { flex: 0 0 auto; }
+    .o_odo20_prc_policy { flex: 0 0 260px; }
+    .o_odo20_prc_service { flex: 0 0 260px; }
+    .o_odo20_prc_storable { flex: 0 0 auto; min-width: 110px; }
+    .o_odo20_prc_qty { flex: 0 0 auto; min-width: 120px; }
+    .o_odo20_prc_combo { flex: 0 0 340px; }
+    .o_odo20_prc_price {
+        flex: 0 0 400px;
+        .o_field_monetary { flex: 0 0 210px; width: 210px !important; }
+        .o_field_many2one, [name="uom_id"] { flex: 1 1 auto; min-width: 0; }
+    }
+    .o_odo20_prc_tax {
+        flex: 0 0 420px;
+        > div.o_row > .o_field_widget[name="taxes_id"] {
+            flex: 1 1 220px !important;
+            width: auto !important;
+            min-width: 200px;
+        }
+        > div.o_row > .o_field_widget[name="tax_string"] {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            white-space: nowrap;
+            color: #7A8795;
+            font-size: 0.78rem;
+        }
+    }
+    .o_odo20_prc_cost { flex: 0 0 230px; .o_field_monetary { width: 100% !important; } }
+    .o_odo20_prc_ptax { flex: 0 0 300px; }
+    .o_odo20_prc_categ { flex: 0 0 300px; }
+    .o_odo20_prc_ref { flex: 0 0 220px; }
+    .o_odo20_prc_barcode { flex: 0 0 220px; }
+    .o_odo20_prc_tags { flex: 0 0 300px; }
+    .o_odo20_prnote:empty { display: none; }
+    .o_odo20_prnote { padding: 6px 22px 0; font-size: 0.8rem; }
+    // the boxes: inset, like every screen
+    .o_odo20_prc .o_field_widget:not(.o_readonly_modifier):not(.o_field_radio):not(.o_field_boolean_toggle) :is(input.o_input, .o_input.o_field_tags, select.o_input) {
+        text-align: center;
+    }
+    @media (max-width: 767.98px) {
+        .o_odo20_prc { flex: 1 1 100% !important; }
+    }
+}
