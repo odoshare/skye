@@ -158,3 +158,39 @@ html body.o_web_client .o_odo20_s275_form .o_form_statusbar .o_statusbar_buttons
         color: #FFFFFF !important;
     }
 }
+
+// ---------------- width of the boxes by what they hold (Wael 2026-12-01) ----------------
+// The groups of the forms (label above its box, 20_050_theme) gave every box the whole width of its column. Each box
+// is now as wide as the biggest value expected in it + about 10%, in the middle under its label:
+// amount 99,999,999,999,999.00 + currency ≈ 230px, number ≈ 210px, date 150px, date-time 210px, choice / link 320px,
+// tags 340px, phone 210px, short text / e-mail / website 360px. Long texts, notes, tables, pictures keep the width.
+// Any box of a group (Odoo's o_wrap_input, or a custom cell with a d-flex row), not inside a table.
+$odo20-grp: "html body.o_web_client .o_form_view .o_inner_group:not(.o_property_group)";
+#{$odo20-grp} .o_field_widget:not(.o_list_renderer *):not(.o_field_x2many *) {
+    &.o_field_monetary { max-width: 230px; }
+    &:is(.o_field_float, .o_field_integer, .o_field_float_time, .o_field_percentage) { max-width: 210px; }
+    &.o_field_date { max-width: 150px; }
+    &:is(.o_field_datetime, .o_field_daterange) { max-width: 210px; }
+    &:is(.o_field_selection, .o_field_many2one, .o_field_res_partner_many2one, .o_field_many2one_avatar, .o_field_many2one_avatar_user) { max-width: 320px; }
+    &:is(.o_field_many2many_tags, .o_field_many2many_tax_tags) { max-width: 340px; }
+    &.o_field_phone { max-width: 210px; }
+    &:is(.o_field_char, .o_field_email, .o_field_url, .o_field_CopyClipboardChar) { max-width: 360px; }
+}
+// in the middle under the label: a box alone in its place gets auto margins, a row of boxes is centred
+#{$odo20-grp} :is(.o_wrap_input, .o_cell) > .o_field_widget:is(.o_field_monetary, .o_field_float, .o_field_integer, .o_field_float_time, .o_field_percentage, .o_field_date, .o_field_datetime, .o_field_daterange, .o_field_selection, .o_field_many2one, .o_field_res_partner_many2one, .o_field_many2many_tags, .o_field_many2many_tax_tags, .o_field_phone, .o_field_char, .o_field_email, .o_field_url) {
+    display: block;
+    margin-inline: auto !important;
+    width: 100%;
+}
+#{$odo20-grp} :is(.o_wrap_input, .o_cell) > :is(.d-flex, .o_row):has(> .o_field_widget) {
+    justify-content: center;
+    > .o_field_widget {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+#{$odo20-grp} .o_wrap_input {
+    &:has(> .o_field_widget:is(.o_field_monetary, .o_field_float, .o_field_integer, .o_field_date, .o_field_datetime, .o_field_selection, .o_field_many2one, .o_field_many2many_tags, .o_field_phone, .o_field_char, .o_field_email, .o_field_url)) {
+        display: block !important;
+    }
+}
