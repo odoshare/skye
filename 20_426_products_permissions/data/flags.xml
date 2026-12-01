@@ -86,9 +86,12 @@ for rec in self:
         <field name="ttype">boolean</field>
         <field name="store" eval="False"/>
         <field name="compute"><![CDATA[
-v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_426_products_permissions.g_prod_policy')
+# strict (Wael 2026-12-01): only a user with 514 ticked, even the admin (like the currency permissions)
+u = self.env.user
+on = ('x_odo20_perm_enabled' in u) and u.x_odo20_perm_enabled
+v = on and 'prod_policy' in set(u.sudo().x_odo20_perm_ids.mapped('x_code'))
 for rec in self:
-    rec['x_odo20_can_prod_policy'] = v
+    rec['x_odo20_can_prod_policy'] = bool(v)
 ]]></field>
         <field name="state">manual</field>
     </record>
