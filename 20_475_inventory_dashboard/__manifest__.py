@@ -18,7 +18,7 @@ The "Inventory" page of the program, opened by the "Inventory" tile (in place of
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.1.2',
+    'version': '20.0.1.1.3',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

@@ -579,4 +579,5 @@ registry.category("odo20_theme_extra_tiles").add("inventory", {
     tag: "20_475_inventory_dashboard",
     replaces: "stock.stock_picking_type_action",
     replacesNames: ["Inventory", "المخزون"],
+    ownMenu: true,
 });

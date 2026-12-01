@@ -20,6 +20,10 @@ patch(Odo20TilesBar.prototype, {
     // by a tile whose screen has no app menu
     get showSections() {
         const active = this.activeTile;
+        // a screen with its own side menu (e.g. the accounts and inventory pages): never the app menus row
+        if (active && active.extra && active.ownMenu) {
+            return false;
+        }
         if (
             active &&
             ((active.extra && !active.menu && this.state.lastTileId === active.id) ||

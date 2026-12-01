@@ -738,6 +738,7 @@ registry.category("odo20_theme_extra_tiles").add("accounts_dashboard", {
     tag: "20_450_accounting_page",
     replaces: "account.action_account_form",
     replacesNames: ["Accounts", "الحسابات"],
+    ownMenu: true,
 });
 
 /*

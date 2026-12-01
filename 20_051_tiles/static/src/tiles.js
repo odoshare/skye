@@ -92,7 +92,8 @@ export class Odo20TilesBar extends Component {
      * { sequence, name: {ar, en}, subtitle: {ar, en}, icon, color, action (xml id or client action), tag (client
      *   action tag), menu (optional xml id of its app menu, set as current app on click),
      *   replaces (optional xml id of a window action: the tile takes the place of the regular tile of that action),
-     *   replacesNames (optional names of a regular tile to replace when no tile opens that action) }
+     *   replacesNames (optional names of a regular tile to replace when no tile opens that action),
+     *   ownMenu (optional: the screen has its own side menu, the app menus row is never shown on it) }
      */
     extraTiles() {
         const ar = (user.lang || "").startsWith("ar");
@@ -113,6 +114,7 @@ export class Odo20TilesBar extends Component {
                 menu: t.menu || false,
                 replaces: t.replaces || false,
                 replacesNames: t.replacesNames || [],
+                ownMenu: !!t.ownMenu,
             }))
             .sort((a, b) => a.sequence - b.sequence);
     }

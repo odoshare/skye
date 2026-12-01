@@ -22,8 +22,8 @@
 4. `20_005_backup` — 005 · Backup (20.0.1.0.0) — the one module with Python: from the server addons folder only
 5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.0.1)
 6. `20_050_theme` — 050 · Theme (20.0.1.3.5)
-7. `20_051_tiles` — 051 · Tiles (20.0.1.3.0)
-8. `20_052_app_menus` — 052 · App Menus (20.0.1.0.1)
+7. `20_051_tiles` — 051 · Tiles (20.0.1.3.1)
+8. `20_052_app_menus` — 052 · App Menus (20.0.1.0.2)
 9. `20_053_company_name` — 053 · Company Name (20.0.1.0.1)
 10. `20_054_footer` — 054 · Footer (20.0.1.0.1)
 11. `20_055_form_bar` — 055 · Form Bar (20.0.1.0.1)
@@ -83,7 +83,7 @@
 59. `20_400_payment_dashboard` — 400 · Payment Dashboard (20.0.1.0.6)
 60. `20_425_products_dashboard` — 425 · Products Dashboard (20.0.1.0.2)
 61. `20_426_products_permissions` — 426 · Permissions: Products (20.0.1.1.1)
-62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.2.0)
+62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.2.1)
 63. `20_451_accounting_permissions` — 451 · Permissions: Accounts (20.0.1.0.1)
 64. `20_452_journal_entry_layout` — 452 · Journal Entry Print (20.0.1.0.1)
 65. `20_453_accounting_menus` — 453 · Accounting Menus (20.0.1.0.1)
@@ -103,4 +103,4 @@
 71. `20_378_voucher_options` — 378 · Voucher Options (20.0.1.0.0) — after 134 and 376
 72. `20_427_product_form` — 427 · Product Form (20.0.1.2.0) — after 426
 73. `20_139_invoice_stock` — 139 · Stock from Invoices (20.0.1.1.0) — after 134, 201 and 276 (needs stock, sale_stock, purchase_stock)
-74. `20_475_inventory_dashboard` — 475 · Inventory Dashboard (20.0.1.1.2) — needs stock_account
+74. `20_475_inventory_dashboard` — 475 · Inventory Dashboard (20.0.1.1.3) — needs stock_account
