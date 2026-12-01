@@ -217,17 +217,20 @@ $odo20-inv-line: #E3EAF3;
     }
 }
 
-// Warehouse form: the four fields in a grid of two columns, label above the field
+// Warehouse form: the fields on one row, label above the field
 .o_form_view .o_odo20_wh_grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 32px;
-    max-width: 900px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 24px;
+    max-width: 1300px;
     margin: 8px 0 16px;
     .o_odo20_wh_cell {
         display: flex;
         flex-direction: column;
         gap: 6px;
+        flex: 2 1 220px;
+        min-width: 0;
+        &.o_odo20_wh_short { flex: 1 1 120px; }
         > label, > .o_form_label { font-weight: 700; color: #3B4A5C; margin: 0; }
         > .o_field_widget { width: 100%; }
     }

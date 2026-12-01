@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Warehouse form: name, short name, company and address in one tidy card of two rows (static/src/inventory.scss) -->
+    <!-- Warehouse form: name, short name, company and address on one row (static/src/inventory.scss) -->
     <record id="view_warehouse_form_odo20" model="ir.ui.view">
         <field name="name">stock.warehouse.form.odo20</field>
         <field name="model">stock.warehouse</field>
@@ -16,7 +16,7 @@
                         <label for="name"/>
                         <field name="name" placeholder="e.g. Central Warehouse"/>
                     </div>
-                    <div class="o_odo20_wh_cell">
+                    <div class="o_odo20_wh_cell o_odo20_wh_short">
                         <label for="code"/>
                         <field name="code" placeholder="e.g. CW"/>
                     </div>
