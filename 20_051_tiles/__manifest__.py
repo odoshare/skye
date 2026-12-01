@@ -14,7 +14,7 @@ Skye Tiles
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.2.4',
+    'version': '20.0.1.3.0',
     'category': 'Skye/Look',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

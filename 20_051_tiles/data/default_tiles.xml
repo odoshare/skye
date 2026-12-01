@@ -8,9 +8,10 @@
         <field name="code"><![CDATA[
 # Default tiles, in their order: (screen, English title, Arabic title, English subtitle, Arabic subtitle, icon, colour,
 # show app menus). Order 2 (20.0.1.2.0): Purchases before Purchase Invoice, Inventory after Accounts.
+# Order 3 (Wael 2026-12-01): Point of Sale second, right after Home.
 DEFAULTS = [
-    ('sale.action_quotations_with_onboarding', 'Quotations', 'عروض الأسعار', 'Create and follow quotations sent to customers', 'إنشاء ومتابعة عروض الأسعار المُرسلة للعملاء', 'description', '#E8590C', False),
     ('point_of_sale.action_pos_config_kanban', 'Point of Sale', 'نقاط البيع', 'Manage points of sale and their sessions', 'إدارة نقاط البيع وجلساتها', 'storefront', '#9C36B5', True),
+    ('sale.action_quotations_with_onboarding', 'Quotations', 'عروض الأسعار', 'Create and follow quotations sent to customers', 'إنشاء ومتابعة عروض الأسعار المُرسلة للعملاء', 'description', '#E8590C', False),
     ('account.action_move_out_invoice_type', 'Sales Invoice', 'فاتورة مبيعات', 'Issue and follow sales invoices', 'إصدار ومتابعة فواتير المبيعات', 'receipt_long', '#2B8A3E', False),
     ('account.action_move_out_refund_type', 'Sales Return', 'مرتجع مبيعات', 'Credit notes and customer returns', 'إشعارات الدائن ومرتجعات العملاء', 'undo', '#C92A2A', False),
     ('purchase.purchase_rfq', 'Purchases', 'المشتريات', 'Requests for quotation and purchase orders', 'طلبات عروض الأسعار وأوامر الشراء', 'shopping_cart', '#5F3DC4', False),
@@ -56,6 +57,14 @@ if not ICP.get_bool('20_051_tiles.order_v2'):
         if act:
             Tile.search([('x_action_id', '=', act.id)]).write({'x_sequence': (i + 1) * 10})
     ICP.set_bool('20_051_tiles.order_v2', True)
+# Order 3 (once per database): Point of Sale right after Home, before every other tile; the others keep their order
+if not ICP.get_bool('20_051_tiles.order_v3_pos_first'):
+    pos = env.ref('point_of_sale.action_pos_config_kanban', raise_if_not_found=False)
+    if pos:
+        others = Tile.search([('x_action_id', '!=', pos.id)])
+        first = min(others.mapped('x_sequence') or [10])
+        Tile.search([('x_action_id', '=', pos.id)]).write({'x_sequence': first - 5})
+    ICP.set_bool('20_051_tiles.order_v3_pos_first', True)
 # A tile created (or present) once is never added again, even if the user deletes it
 for row in DEFAULTS:
     if env.ref(row[0], raise_if_not_found=False):
