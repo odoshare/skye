@@ -1,12 +1,13 @@
 // Quotations / sales orders: the orange "Print" button (Quotation R)
+// three colours on the document, as on the sales invoice: Print in green (the document is orange: Save orange, Confirm blue, Print green)
 html body.o_web_client .o_form_view .o_form_statusbar .btn.o_odo20_print_q {
-    background-color: #F76707 !important;
-    border-color: #F76707 !important;
+    background-color: #2F9E44 !important;
+    border-color: #2F9E44 !important;
     color: #FFFFFF !important;
     &:hover,
     &:focus {
-        background-color: #E8590C !important;
-        border-color: #E8590C !important;
+        background-color: #2B8A3E !important;
+        border-color: #2B8A3E !important;
         color: #FFFFFF !important;
     }
 }

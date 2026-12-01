@@ -20,7 +20,7 @@ Adds "Purchase Invoice 1 R" (right to left) and "Purchase Invoice 1 L" (left to 
 
 Data-only module: can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.0.5',
+    'version': '20.0.1.0.6',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

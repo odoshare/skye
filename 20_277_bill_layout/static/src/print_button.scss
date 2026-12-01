@@ -1,12 +1,13 @@
 // Purchase Invoice 1: the blue "Print" button of purchase invoices and returns (blue of the purchases)
+// three colours on the document, as on the sales invoice: Print in orange (the document is blue: Save blue, Post green, Print orange)
 html body.o_web_client .o_form_view .o_form_statusbar .btn.o_odo20_print_p1 {
-    background-color: #1C7ED6 !important;
-    border-color: #1C7ED6 !important;
+    background-color: #F76707 !important;
+    border-color: #F76707 !important;
     color: #FFFFFF !important;
     &:hover,
     &:focus {
-        background-color: #1971C2 !important;
-        border-color: #1971C2 !important;
+        background-color: #E8590C !important;
+        border-color: #E8590C !important;
         color: #FFFFFF !important;
     }
 }

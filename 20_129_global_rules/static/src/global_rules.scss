@@ -133,3 +133,28 @@ td.o_datetime_cell {
     direction: ltr;
     unicode-bidi: plaintext;
 }
+
+// three colours on the documents, as on the sales invoice (Save in the colour of the document, Print vivid, the main
+// action in a third colour): "Confirm" of quotations / purchases in blue; "Post" of the purchase invoice in green
+// (the purchase invoice is blue)
+html body.o_web_client .o_form_view .o_form_statusbar .o_statusbar_buttons > button:is([name="action_confirm"], [name="button_confirm"]) {
+    background-color: #1971C2 !important;
+    border-color: #1971C2 !important;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    &:hover, &:focus {
+        background-color: #1864AB !important;
+        border-color: #1864AB !important;
+        color: #FFFFFF !important;
+    }
+}
+html body.o_web_client .o_odo20_s275_form .o_form_statusbar .o_statusbar_buttons > button[name="action_post"] {
+    background-color: #2F9E44 !important;
+    border-color: #2F9E44 !important;
+    color: #FFFFFF !important;
+    &:hover, &:focus {
+        background-color: #2B8A3E !important;
+        border-color: #2B8A3E !important;
+        color: #FFFFFF !important;
+    }
+}
