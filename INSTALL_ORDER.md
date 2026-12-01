@@ -82,7 +82,7 @@
 58. `20_377_voucher_layout` — 377 · Voucher Layout (Voucher 1) (20.0.1.0.3)
 59. `20_400_payment_dashboard` — 400 · Payment Dashboard (20.0.1.0.6)
 60. `20_425_products_dashboard` — 425 · Products Dashboard (20.0.1.0.2)
-61. `20_426_products_permissions` — 426 · Permissions: Products (20.0.1.0.1)
+61. `20_426_products_permissions` — 426 · Permissions: Products (20.0.1.1.0)
 62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.0.1)
 63. `20_451_accounting_permissions` — 451 · Permissions: Accounts (20.0.1.0.1)
 64. `20_452_journal_entry_layout` — 452 · Journal Entry Print (20.0.1.0.1)
@@ -101,4 +101,4 @@
 69. `20_203_invoice_options` — 203 · Sales Invoice Options (20.0.1.1.0) — after 134 and 201
 70. `20_278_bill_options` — 278 · Vendor Bill Options (20.0.1.1.0) — after 134 and 276
 71. `20_378_voucher_options` — 378 · Voucher Options (20.0.1.0.0) — after 134 and 376
-72. `20_427_product_form` — 427 · Product Form (20.0.1.0.1) — after 426
+72. `20_427_product_form` — 427 · Product Form (20.0.1.1.0) — after 426

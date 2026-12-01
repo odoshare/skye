@@ -36,3 +36,8 @@ msgstr "الفئة"
 #: model_terms:ir.ui.view,arch_db:20_427_product_form.view_product_template_form_skye
 msgid "Internal Reference"
 msgstr "الرقم المرجعي"
+
+#. module: 20_427_product_form
+#: model_terms:ir.ui.view,arch_db:20_427_product_form.view_product_template_form_skye
+msgid "Invoicing and Inventory"
+msgstr "الفوترة والمخزون"

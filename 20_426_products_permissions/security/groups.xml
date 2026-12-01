@@ -25,6 +25,9 @@
     <record id="g_prod_code" model="res.groups">
         <field name="name">508 - Products: Edit the internal reference and the barcode</field>
     </record>
+    <record id="g_prod_policy" model="res.groups">
+        <field name="name">514 - Products: Show and change the invoicing policy on the product screen</field>
+    </record>
     <record id="g_prod_archive" model="res.groups">
         <field name="name">509 - Products: Archive and unarchive products</field>
     </record>

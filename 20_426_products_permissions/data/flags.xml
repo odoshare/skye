@@ -79,6 +79,19 @@ for rec in self:
 ]]></field>
         <field name="state">manual</field>
     </record>
+    <record id="field_product_template__x_odo20_can_prod_policy" model="ir.model.fields">
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="name">x_odo20_can_prod_policy</field>
+        <field name="field_description">Can prod_policy</field>
+        <field name="ttype">boolean</field>
+        <field name="store" eval="False"/>
+        <field name="compute"><![CDATA[
+v = self.env.user.has_group('base.group_system') or self.env.user.has_group('20_426_products_permissions.g_prod_policy')
+for rec in self:
+    rec['x_odo20_can_prod_policy'] = v
+]]></field>
+        <field name="state">manual</field>
+    </record>
     <record id="field_product_template__x_odo20_can_prod_archive" model="ir.model.fields">
         <field name="model_id" ref="product.model_product_template"/>
         <field name="name">x_odo20_can_prod_archive</field>

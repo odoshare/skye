@@ -19,7 +19,8 @@ SPECS = [
     (510, 'prod_delete', 'product', 'custom', 'حذف المنتجات', 'Delete products', 'product.template:unlink'),
     (511, 'prod_categ_create', 'product', 'custom', 'إنشاء فئة منتجات جديدة', 'Create a new product category', 'product.category:create'),
     (512, 'prod_categ_edit', 'product', 'custom', 'تعديل فئات المنتجات الموجودة', 'Edit existing product categories', 'product.category:write'),
-    (513, 'prod_categ_delete', 'product', 'custom', 'حذف فئات المنتجات', 'Delete product categories', 'product.category:unlink')
+    (513, 'prod_categ_delete', 'product', 'custom', 'حذف فئات المنتجات', 'Delete product categories', 'product.category:unlink'),
+    (514, 'prod_policy', 'product', 'custom', 'إظهار سياسة الفوترة وتغييرها في شاشة المنتج', 'Show and change the invoicing policy on the product screen', 'product.template:write')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_426_products_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

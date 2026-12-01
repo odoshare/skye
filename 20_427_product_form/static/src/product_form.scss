@@ -118,3 +118,38 @@ html body.o_web_client .o_form_view .o_odo20_prodform {
         > .o_odo20_prc_ptax { flex: 0 1 300px; min-width: 220px; }
     }
 }
+
+// the product type beside the name (Wael 2026-12-01): the title is a row, the name a little narrower
+html body.o_web_client .o_form_view .oe_title:has(> .o_odo20_prc_type) {
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    > h1 {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+    > .o_odo20_prc_type {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        padding-bottom: 6px;
+        > .o_form_label {
+            font-size: 0.8rem;
+            font-weight: 700 !important;
+            color: #5B6B7C !important;
+            margin: 0 !important;
+        }
+        .o_horizontal { justify-content: center; }
+    }
+    @media (max-width: 767.98px) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+// a card left without boxes (e.g. no invoicing policy permission, product not tracked): not shown
+html body.o_web_client .o_form_view .o_odo20_prodform .o_odo20_prsec:not(:has(.o_odo20_prc)) {
+    display: none;
+}

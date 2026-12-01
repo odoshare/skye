@@ -15,16 +15,17 @@
         <field name="priority">200</field>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='general_information']/group[1]" position="before">
+                <field name="x_odo20_can_prod_policy" invisible="1"/>
                 <div class="o_odo20_prodform">
                     <div class="o_odo20_prsec">
-                        <div class="o_odo20_prsec_title">Type and Invoicing</div>
+                        <div class="o_odo20_prsec_title">Invoicing and Inventory</div>
                         <div class="o_odo20_prrow">
                             <div class="o_odo20_prc o_odo20_prc_type" name="prc_type"><label for="type" string="Product Type"/></div>
-                            <div class="o_odo20_prc o_odo20_prc_policy" name="prc_policy" invisible="not sale_ok or type == 'combo'"><label for="invoice_policy"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_policy" name="prc_policy" invisible="not sale_ok or type == 'combo' or not x_odo20_can_prod_policy"><label for="invoice_policy"/></div>
                             <div class="o_odo20_prc o_odo20_prc_service" name="prc_service" invisible="type != 'service' or not sale_ok"><label for="service_tracking"/></div>
                             <!-- «تتبّع المخزون»: not shown (Wael 2026-12-01), the field keeps its value -->
                             <div class="o_odo20_prc o_odo20_prc_storable" name="prc_storable" invisible="1"><label for="is_storable" string="Track Inventory"/></div>
-                            <div class="o_odo20_prc o_odo20_prc_qty" name="prc_qty"/>
+                            <div class="o_odo20_prc o_odo20_prc_qty" name="prc_qty" invisible="store_by == 'untracked'"/>
                             <div class="o_odo20_prc o_odo20_prc_combo" name="prc_combo" invisible="type != 'combo'"><label for="combo_ids"/></div>
                         </div>
                         <div class="o_odo20_prnote" name="prc_tooltip"/>
@@ -51,6 +52,10 @@
             </xpath>
             <!-- the boxes into the cells -->
             <xpath expr="//div[@name='prc_type']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='type']" position="move"/></xpath>
+            <!-- the product type beside the name, at the top (Wael 2026-12-01) -->
+            <xpath expr="//div[hasclass('oe_title')]" position="inside">
+                <xpath expr="//div[@name='prc_type']" position="move"/>
+            </xpath>
             <xpath expr="//div[@name='prc_policy']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='invoice_policy']" position="move"/></xpath>
             <xpath expr="//div[@name='prc_service']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='service_tracking']" position="move"/></xpath>
             <xpath expr="//div[@name='prc_storable']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='is_storable']" position="move"/></xpath>
@@ -71,6 +76,19 @@
             <!-- Odoo's two groups: only technical fields are left in them -->
             <xpath expr="//page[@name='general_information']/group[1]" position="attributes">
                 <attribute name="class">d-none</attribute>
+            </xpath>
+            <!-- tabs not used in Skye (Wael 2026-12-01): attributes and variants, sales, purchase, inventory -->
+            <xpath expr="//page[@name='variants']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='sales']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='purchase']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='inventory']" position="attributes">
+                <attribute name="invisible">1</attribute>
             </xpath>
         </field>
     </record>
