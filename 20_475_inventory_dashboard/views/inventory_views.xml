@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inventory page (client action, static/src/inventory.js); opened by the "Inventory" tile -->
+    <record id="action_inventory" model="ir.actions.client">
+        <field name="name">Inventory</field>
+        <field name="tag">20_475_inventory_dashboard</field>
+    </record>
+</odoo>

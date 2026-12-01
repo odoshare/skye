@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="20_475_inventory_dashboard.Page">
+        <div class="o_odo20_inv_page o_action"><div class="o_odo20_inv" t-att-dir="this.isArabic ? 'rtl' : 'ltr'">
+
+            <!-- Side menu -->
+            <aside class="o_odo20_inv_side">
+                <t t-foreach="this.state.menu" t-as="g" t-key="g.group or 'main'">
+                    <div class="o_odo20_inv_side_title" t-out="g.title"/>
+                    <t t-foreach="g.items" t-as="i" t-key="i.key">
+                        <a href="#" t-att-class="'o_odo20_inv_side_item' + (this.state.section === i.key ? ' o_active' : '')"
+                           t-on-click.prevent="() => this.openSection(i.key)">
+                            <i class="o_odo20_mi" t-out="i.icon"/>
+                            <span t-out="i.label"/>
+                        </a>
+                    </t>
+                </t>
+            </aside>
+
+            <!-- Section -->
+            <section class="o_odo20_inv_main">
+                <t t-if="this.state.section === 'items'">
+                    <div class="o_odo20_inv_head">
+                        <div>
+                            <h1 t-out="this.t.sections.items"/>
+                            <div class="o_odo20_inv_sub" t-out="this.t.itemsSub"/>
+                        </div>
+                        <div class="o_odo20_inv_btns">
+                            <button class="btn o_odo20_inv_btn" t-on-click="this.reload"><i class="o_odo20_mi" t-out="'refresh'"/> <t t-out="this.t.refresh"/></button>
+                            <button class="btn o_odo20_inv_btn" t-on-click="this.importItems"><i class="o_odo20_mi" t-out="'upload'"/> <t t-out="this.t.import"/></button>
+                            <button class="btn o_odo20_inv_btn o_primary" t-on-click="this.createItem"><i class="o_odo20_mi" t-out="'add'"/> <t t-out="this.t.create"/></button>
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="o_odo20_inv_sum">
+                        <div><span t-out="this.t.value"/><b class="o_odo20_n"><t t-out="this.fmt(this.state.summary.value)"/> <small t-out="this.state.currency"/></b></div>
+                        <a href="#" t-on-click.prevent="() => this.setTab('all')"><span t-out="this.t.activeItems"/><b class="o_odo20_n" t-out="this.state.summary.active"/></a>
+                        <a href="#" t-on-click.prevent="() => this.setTab('low')" t-att-title="this.t.minHint"><span t-out="this.t.low"/><b class="o_odo20_n o_low" t-out="this.state.summary.low"/></a>
+                        <a href="#" t-on-click.prevent="() => this.setTab('out')"><span t-out="this.t.out"/><b class="o_odo20_n o_out" t-out="this.state.summary.out"/></a>
+                        <a href="#" t-on-click.prevent="this.openCounts"><span t-out="this.t.openCounts"/><b class="o_odo20_n o_info" t-out="this.state.summary.counts"/></a>
+                    </div>
+
+                    <div class="o_odo20_inv_card">
+                        <!-- Status tabs + search -->
+                        <div class="o_odo20_inv_tabs">
+                            <t t-foreach="this.tabs" t-as="tb" t-key="tb.key">
+                                <a href="#" t-att-class="'o_odo20_inv_tab' + (this.state.tab === tb.key ? ' o_active' : '')" t-on-click.prevent="() => this.setTab(tb.key)">
+                                    <t t-out="tb.label"/>
+                                    <em t-if="tb.count !== false" t-out="tb.count"/>
+                                </a>
+                            </t>
+                            <div class="o_odo20_inv_tools">
+                                <t t-if="this.selectedIds.length">
+                                    <span class="o_odo20_inv_selcount" t-out="this.t.selected(this.selectedIds.length)"/>
+                                    <button class="btn o_odo20_inv_btn" t-on-click="this.archiveSelected">
+                                        <i class="o_odo20_mi" t-out="this.state.tab === 'archived' ? 'unarchive' : 'archive'"/>
+                                        <t t-out="this.state.tab === 'archived' ? this.t.restore : this.t.archive"/>
+                                    </button>
+                                </t>
+                                <div class="o_odo20_inv_search">
+                                    <i class="o_odo20_mi" t-out="'search'"/>
+                                    <input type="text" t-att-placeholder="this.t.search" t-att-value="this.state.search" t-on-input="this.onSearch"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div t-if="this.state.loading" class="o_odo20_inv_empty" t-out="this.t.loading"/>
+                        <t t-else="">
+                            <table class="o_odo20_inv_table">
+                                <thead>
+                                    <tr>
+                                        <th class="o_chk"><input type="checkbox" t-att-checked="this.allSelected" t-on-change="this.toggleAll"/></th>
+                                        <th t-out="this.t.name"/>
+                                        <th t-out="this.t.code"/>
+                                        <th t-out="this.t.category"/>
+                                        <th t-out="this.t.uom"/>
+                                        <t t-if="this.multiWh">
+                                            <t t-foreach="this.state.warehouses" t-as="wh" t-key="wh.id">
+                                                <th class="o_num" t-out="wh.name"/>
+                                            </t>
+                                            <th class="o_num" t-out="this.t.total"/>
+                                        </t>
+                                        <th t-else="" class="o_num" t-out="this.t.qty"/>
+                                        <th class="o_num" t-out="this.t.cost"/>
+                                        <th class="o_num" t-out="this.t.valueCol"/>
+                                        <th t-out="this.t.status"/>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="this.pageItems" t-as="it" t-key="it.id" t-att-class="this.state.selected[it.id] ? 'o_sel' : ''" t-on-click="() => this.openItem(it)">
+                                        <td class="o_chk" t-on-click.stop="() => this.toggle(it.id)"><input type="checkbox" t-att-checked="this.state.selected[it.id]"/></td>
+                                        <td class="o_name" t-out="it.name"/>
+                                        <td class="o_code" t-out="it.default_code or ''"/>
+                                        <td t-out="it.categ_id ? it.categ_id[1] : ''"/>
+                                        <td t-out="it.uom_id ? it.uom_id[1] : ''"/>
+                                        <t t-if="this.multiWh">
+                                            <t t-foreach="it.wh" t-as="q" t-key="q_index">
+                                                <td class="o_num" t-out="this.fmtQty(q)"/>
+                                            </t>
+                                        </t>
+                                        <td class="o_num o_qty" t-out="this.fmtQty(it.qty_available)"/>
+                                        <td class="o_num" t-out="this.fmt(it.avg_cost)"/>
+                                        <td class="o_num" t-out="this.fmt(it.total_value)"/>
+                                        <td><span t-att-class="'o_odo20_inv_pill o_' + it.status" t-out="this.statusLabel(it.status)"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div t-if="!this.pageItems.length" class="o_odo20_inv_empty" t-out="this.t.empty"/>
+                            <div t-if="this.pageItems.length" class="o_odo20_inv_pager">
+                                <span t-out="this.pager"/>
+                                <span t-if="this.pageCount > 1" class="o_odo20_inv_pages">
+                                    <button class="btn o_odo20_inv_btn" t-on-click="this.prevPage" t-att-disabled="this.state.page === 0"><i class="o_odo20_mi" t-out="'chevron_right'"/></button>
+                                    <b t-out="(this.state.page + 1) + ' / ' + this.pageCount"/>
+                                    <button class="btn o_odo20_inv_btn" t-on-click="this.nextPage" t-att-disabled="this.state.page >= this.pageCount - 1"><i class="o_odo20_mi" t-out="'chevron_left'"/></button>
+                                </span>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+
+                <!-- Odoo screen of the section -->
+                <t t-else="">
+                    <div class="o_odo20_inv_head o_small">
+                        <h1 t-out="this.menuItem(this.state.section).label"/>
+                    </div>
+                    <div t-if="this.state.viewError" class="o_odo20_inv_card o_odo20_inv_empty" t-out="this.t.noAccess"/>
+                    <div t-elif="this.state.viewReady" class="o_odo20_inv_view" t-key="this.state.viewKey">
+                        <View t-props="this.viewProps"/>
+                    </div>
+                </t>
+            </section>
+        </div></div>
+    </t>
+</templates>

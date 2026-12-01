@@ -1,0 +1,218 @@
+// Inventory page (20_475_inventory_dashboard)
+$odo20-inv-blue: #1971C2;
+$odo20-inv-line: #E3EAF3;
+
+.o_odo20_inv_page { height: 100%; overflow: hidden; }
+.o_odo20_inv {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    height: 100%;
+    overflow: hidden;
+    background: #F3F6FA;
+    color: #1F2D3D;
+    font-size: 14px;
+
+    .o_odo20_mi {
+        font-family: var(--icon-font-family, 'Material Symbols Outlined') !important;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 1.25em;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        white-space: nowrap;
+        direction: ltr;
+        display: inline-block;
+        vertical-align: -0.22em;
+        -webkit-font-smoothing: antialiased;
+    }
+    .o_odo20_n { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+
+    // ---------- side menu ----------
+    .o_odo20_inv_side {
+        background: #fff;
+        border-inline-end: 1px solid $odo20-inv-line;
+        padding: 16px 12px;
+        overflow-y: auto;
+    }
+    .o_odo20_inv_side_title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #7A8899;
+        padding: 12px 10px 6px;
+        &:first-child { padding-top: 0; }
+    }
+    .o_odo20_inv_side_item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 8px;
+        color: #3B4A5C;
+        font-weight: 500;
+        margin-bottom: 2px;
+        text-decoration: none;
+        .o_odo20_mi { color: #7A8899; font-size: 20px; }
+        &:hover { background: #F3F6FA; color: $odo20-inv-blue; }
+        &.o_active {
+            background: #EEF4FB;
+            color: $odo20-inv-blue;
+            font-weight: 700;
+            .o_odo20_mi { color: $odo20-inv-blue; }
+        }
+    }
+
+    // ---------- main ----------
+    .o_odo20_inv_main {
+        padding: 22px 28px;
+        overflow-y: auto;
+        min-width: 0;
+    }
+    .o_odo20_inv_head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 16px;
+        h1 { font-size: 24px; font-weight: 700; margin: 0; }
+        &.o_small { margin-bottom: 10px; h1 { font-size: 20px; } }
+    }
+    .o_odo20_inv_sub { color: #7A8899; font-size: 13px; margin-top: 4px; }
+    .o_odo20_inv_btns, .o_odo20_inv_tools { display: flex; gap: 8px; align-items: center; }
+    .o_odo20_inv_btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 13px;
+        border: 1px solid #D4E4F5;
+        background: #fff;
+        color: $odo20-inv-blue;
+        &:hover { background: #EEF4FB; }
+        &.o_primary { background: $odo20-inv-blue; border-color: $odo20-inv-blue; color: #fff; &:hover { background: #1864AB; } }
+        &:disabled { opacity: .45; }
+    }
+
+    // summary
+    .o_odo20_inv_sum {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        background: #fff;
+        border: 1px solid $odo20-inv-line;
+        border-radius: 12px;
+        margin-bottom: 16px;
+        > * {
+            padding: 14px 18px;
+            border-inline-start: 1px solid $odo20-inv-line;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            color: #7A8899;
+            font-size: 12.5px;
+            text-decoration: none;
+            &:first-child { border-inline-start: 0; }
+        }
+        > a:hover { background: #F7FAFD; }
+        b { font-size: 20px; color: #1F2D3D; text-align: start; small { font-size: 12px; color: #7A8899; } }
+        b.o_low { color: #C77700; }
+        b.o_out { color: #C62828; }
+        b.o_info { color: $odo20-inv-blue; }
+    }
+
+    .o_odo20_inv_card {
+        background: #fff;
+        border: 1px solid $odo20-inv-line;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    // tabs
+    .o_odo20_inv_tabs {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 0 16px;
+        border-bottom: 1px solid $odo20-inv-line;
+        flex-wrap: wrap;
+    }
+    .o_odo20_inv_tab {
+        padding: 13px 14px;
+        font-weight: 700;
+        color: #5B6B7F;
+        text-decoration: none;
+        em { font-style: normal; font-size: 11px; background: #EEF4FB; color: $odo20-inv-blue; border-radius: 10px; padding: 1px 7px; margin-inline-start: 4px; }
+        &:hover { color: $odo20-inv-blue; }
+        &.o_active { color: $odo20-inv-blue; box-shadow: inset 0 -3px $odo20-inv-blue; }
+    }
+    .o_odo20_inv_tools { margin-inline-start: auto; padding: 8px 0; }
+    .o_odo20_inv_selcount { color: #5B6B7F; font-weight: 700; font-size: 13px; }
+    .o_odo20_inv_search {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 300px;
+        border: 1px solid #D4E4F5;
+        border-radius: 8px;
+        padding: 0 10px;
+        background: #fff;
+        .o_odo20_mi { color: #94A3B8; }
+        input { border: 0; outline: 0; flex: 1; padding: 7px 0; background: transparent; }
+    }
+
+    // table
+    .o_odo20_inv_table {
+        width: 100%;
+        border-collapse: collapse;
+        th {
+            text-align: start;
+            font-weight: 700;
+            color: #5B6B7F;
+            font-size: 12.5px;
+            padding: 11px 12px;
+            background: #F7FAFD;
+            border-bottom: 1px solid $odo20-inv-line;
+            white-space: nowrap;
+        }
+        td { padding: 10px 12px; border-bottom: 1px solid #EEF2F7; }
+        tbody tr { cursor: pointer; &:hover td { background: #F7FAFD; } &.o_sel td { background: #EEF4FB; } }
+        .o_num { text-align: end; direction: ltr; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .o_chk { width: 36px; text-align: center; }
+        .o_name { font-weight: 700; }
+        .o_code { color: #7A8899; font-size: 12.5px; }
+        .o_qty { font-weight: 700; }
+    }
+    .o_odo20_inv_pill {
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        &.o_ok { background: #E6F6EC; color: #1E8E4A; }
+        &.o_low { background: #FFF4E0; color: #C77700; }
+        &.o_out { background: #FDE8E8; color: #C62828; }
+    }
+    .o_odo20_inv_empty { padding: 40px; text-align: center; color: #7A8899; }
+    .o_odo20_inv_pager {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        color: #7A8899;
+        font-size: 12.5px;
+    }
+    .o_odo20_inv_pages { display: flex; align-items: center; gap: 8px; b { color: #1F2D3D; } }
+
+    // embedded Odoo screen
+    .o_odo20_inv_view {
+        background: #fff;
+        border: 1px solid $odo20-inv-line;
+        border-radius: 12px;
+        overflow: hidden;
+        > .o_view_controller, .o_action { height: auto; }
+        .o_content { overflow: visible; }
+        .o_list_renderer { overflow-x: auto; }
+        .o_control_panel { padding-inline: 16px; }
+    }
+}
