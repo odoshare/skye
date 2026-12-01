@@ -14,17 +14,27 @@
                     <button string="Export Excel" type="action" name="%(action_server_partner_statement_xlsx)d" class="btn-secondary" icon="table" invisible="not x_partner_id"/>
                 </header>
                 <sheet>
-                    <group>
-                        <group>
+                    <!-- filters in the middle (Wael 2026-12-01): customer / vendor, then from date, then to date; the
+                         accounts are not shown (customer page: both; financial reports: customer or vendor) -->
+                    <div class="o_odo20_stf">
+                        <div class="o_odo20_stf_cell o_odo20_stf_partner">
+                            <label for="x_partner_id"/>
                             <field name="x_partner_id" required="1" options="{'no_create': True, 'no_open': True}"/>
-                            <field name="x_account_type" required="1"/>
-                            <field name="x_hide_reversed"/>
-                        </group>
-                        <group>
+                        </div>
+                        <div class="o_odo20_stf_cell o_odo20_stf_date">
+                            <label for="x_date_from"/>
                             <field name="x_date_from" required="1"/>
+                        </div>
+                        <div class="o_odo20_stf_cell o_odo20_stf_date">
+                            <label for="x_date_to"/>
                             <field name="x_date_to" required="1"/>
-                        </group>
-                    </group>
+                        </div>
+                        <div class="o_odo20_stf_rev">
+                            <field name="x_hide_reversed"/>
+                            <label for="x_hide_reversed"/>
+                        </div>
+                        <field name="x_account_type" invisible="1"/>
+                    </div>
                     <div class="text-muted mb-3">After changing the period or the options, press "Show / Refresh" to update the statement shown. The statement includes posted entries only; the opening balance is computed from all movements before the start date. With "Hide fully reversed invoices", a fully reversed invoice and its credit note are not shown, and the balance does not change.</div>
                     <field name="x_preview" widget="html" readonly="1" nolabel="1"/>
                     <field name="x_name" invisible="1"/>

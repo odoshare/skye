@@ -1,0 +1,73 @@
+// Statement page (20_327_statement_layout): the filters in the middle, one under the other (Wael 2026-12-01)
+html body.o_web_client .o_odo20_statement_form {
+    .o_odo20_stf {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        margin: 6px auto 16px;
+    }
+    .o_odo20_stf_cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        > .o_form_label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #5B6B7C;
+            margin: 0;
+        }
+        > .o_field_widget { width: 100%; }
+    }
+    .o_odo20_stf_partner { width: 420px; max-width: 100%; }
+    .o_odo20_stf_date { width: 170px; }
+    // the date box: a little smaller, light blue
+    .o_odo20_stf_date button.o_input {
+        width: 100%;
+        min-height: 31px;
+        padding: 3px 10px;
+        text-align: center !important;
+        direction: ltr;
+        font-size: 0.92rem;
+        background-color: rgba(25, 113, 194, 0.07);
+        border: 1px solid rgba(25, 113, 194, 0.3);
+        border-radius: 9px;
+        color: #1864AB;
+        font-weight: 600;
+        &:hover { border-color: rgba(25, 113, 194, 0.55); }
+    }
+    // "Hide fully reversed invoices": red, clearly
+    .o_odo20_stf_rev {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+        padding: 6px 14px;
+        border: 1px solid rgba(224, 49, 49, 0.35);
+        border-radius: 9px;
+        background: rgba(224, 49, 49, 0.06);
+        > .o_form_label {
+            margin: 0;
+            color: #C92A2A !important;
+            font-weight: 700;
+        }
+        .form-check-input:checked {
+            background-color: #E03131;
+            border-color: #E03131;
+        }
+        .o_field_widget { width: auto; }
+    }
+}
+
+// the calendar (date picker), everywhere: a light, translucent blue header (month and arrows)
+.o_datetime_picker .o_datetime_picker_header {
+    background: rgba(25, 113, 194, 0.1);
+    border-radius: 8px;
+    padding: 2px 4px;
+    margin-bottom: 4px;
+    .o_zoom_out, .o_previous, .o_next {
+        color: #1864AB;
+        font-weight: 700;
+    }
+}
