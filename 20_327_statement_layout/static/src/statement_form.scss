@@ -4,9 +4,19 @@ html body.o_web_client .o_odo20_statement_form {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
         margin: 6px auto 16px;
     }
+    // a row of boxes in the middle (first row: customer / vendor, from date, to date; second row: the options)
+    .o_odo20_stf_row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 12px 22px;
+        width: 100%;
+    }
+    .o_odo20_stf_opts { align-items: center; }
     .o_odo20_stf_cell {
         display: flex;
         flex-direction: column;
@@ -20,7 +30,7 @@ html body.o_web_client .o_odo20_statement_form {
         }
         > .o_field_widget { width: 100%; }
     }
-    .o_odo20_stf_partner { width: 420px; max-width: 100%; }
+    .o_odo20_stf_partner { width: 380px; max-width: 100%; }
     .o_odo20_stf_date { width: 170px; }
     // the date box: a little smaller, light blue
     .o_odo20_stf_date button.o_input {
@@ -57,6 +67,7 @@ html body.o_web_client .o_odo20_statement_form {
         margin-top: 4px;
         padding: 6px 14px;
         border: 1px solid rgba(224, 49, 49, 0.35);
+        margin-top: 0 !important;
         border-radius: 9px;
         background: rgba(224, 49, 49, 0.06);
         > .o_form_label {

@@ -14,9 +14,11 @@
                     <button string="Export Excel" type="action" name="%(action_server_partner_statement_xlsx)d" class="btn-secondary" icon="table" invisible="not x_partner_id"/>
                 </header>
                 <sheet>
-                    <!-- filters in the middle (Wael 2026-12-01): customer / vendor, then from date, then to date; the
-                         accounts are not shown (customer page: both; financial reports: customer or vendor) -->
+                    <!-- filters in the middle (Wael 2026-12-01): first row customer / vendor, from date, to date; second
+                         row the two options; the accounts are not shown (customer page: both; financial reports:
+                         customer or vendor) -->
                     <div class="o_odo20_stf">
+                        <div class="o_odo20_stf_row">
                         <div class="o_odo20_stf_cell o_odo20_stf_partner">
                             <label for="x_partner_id"/>
                             <field name="x_partner_id" required="1" options="{'no_create': True, 'no_open': True}"/>
@@ -29,6 +31,9 @@
                             <label for="x_date_to"/>
                             <field name="x_date_to" required="1"/>
                         </div>
+                        </div>
+                        <!-- second row: the two options side by side -->
+                        <div class="o_odo20_stf_row o_odo20_stf_opts">
                         <div class="o_odo20_stf_rev">
                             <field name="x_hide_reversed"/>
                             <label for="x_hide_reversed"/>
@@ -36,6 +41,7 @@
                         <div class="o_odo20_stf_ack">
                             <field name="x_show_ack"/>
                             <label for="x_show_ack"/>
+                        </div>
                         </div>
                         <field name="x_account_type" invisible="1"/>
                     </div>
