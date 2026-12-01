@@ -73,6 +73,13 @@
             .st .dt-h td { color: #6b7785; font-size: <t t-out="'%.1f' % (10.5 * (fc or 1))"/>px; border-top: none !important; }
             .st .det-note { color: #6b7785; margin-top: 2px; }
             .st .det-note p { margin: 0; }
+            .st .ack { margin-top: 16px; border: 1px solid #dfe5ea; border-radius: 8px; padding: 10px 30px 6px 18px; page-break-inside: avoid; text-align: right; }
+            .st .ack-title { font-weight: bold; font-size: <t t-out="'%.1f' % (15 * (fl or 1))"/>px; border-bottom: 2px solid; padding-bottom: 4px; margin-bottom: 8px; }
+            .st .ack-text { line-height: 1.7; margin-bottom: 10px; }
+            .st .ack-f { width: 100%; table-layout: fixed; }
+            .st .ack-f td { padding: 9px 4px; vertical-align: bottom; }
+            .st .ack-f .ack-k { width: 17%; font-weight: bold; white-space: nowrap; color: #4a5561; padding-right: 8px; }
+            .st .ack-f .ack-v { width: 33%; color: #9aa5b1; white-space: nowrap; overflow: hidden; }
             .st .ftr { border-top: 1px solid #dfe5ea; padding-top: 5px; font-size: <t t-out="'%.1f' % (11 * (fc or 1))"/>px; color: #6b7785; }
         </style>
     </template>
@@ -348,6 +355,19 @@
                         </td>
                     </tr>
                 </table>
+
+                <!-- acknowledgment and approval (option x_show_ack, Wael 2026-12-01) -->
+                <div t-if="o.x_show_ack" class="ack" dir="rtl">
+                    <div class="ack-title" t-attf-style="color: #{color}; border-bottom-color: #{color};">إقرار واعتماد كشف الحساب</div>
+                    <div class="ack-text">أقر أنا الموقع أدناه بمراجعتي لكشف الحساب أعلاه، وأوافق على صحة البيانات والأرصدة الواردة فيه، ولا توجد لدي أي اعتراضات عليها حتى تاريخ الكشف.</div>
+                    <table class="ack-f">
+                        <tr><td class="ack-k">الاسم:</td><td class="ack-v">........................................................</td>
+                            <td class="ack-k">المسمى الوظيفي:</td><td class="ack-v">........................................................</td></tr>
+                        <tr><td class="ack-k">التوقيع:</td><td class="ack-v">........................................................</td>
+                            <td class="ack-k">التاريخ:</td><td class="ack-v" style="direction: ltr; text-align: right;">........ / .... / ....</td></tr>
+                        <tr><td class="ack-k">ختم الشركة:</td><td class="ack-v">........................................................</td><td/><td/></tr>
+                    </table>
+                </div>
             </div>
     </template>
 

@@ -37,6 +37,18 @@ html body.o_web_client .o_odo20_statement_form {
         font-weight: 600;
         &:hover { border-color: rgba(25, 113, 194, 0.55); }
     }
+    // acknowledgment and approval option
+    .o_odo20_stf_ack {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border: 1px solid rgba(25, 113, 194, 0.3);
+        border-radius: 9px;
+        background: rgba(25, 113, 194, 0.06);
+        > .o_form_label { margin: 0; color: #1864AB !important; font-weight: 700; }
+        .o_field_widget { width: auto; }
+    }
     // "Hide fully reversed invoices": red, clearly
     .o_odo20_stf_rev {
         display: flex;

@@ -33,6 +33,10 @@
                             <field name="x_hide_reversed"/>
                             <label for="x_hide_reversed"/>
                         </div>
+                        <div class="o_odo20_stf_ack">
+                            <field name="x_show_ack"/>
+                            <label for="x_show_ack"/>
+                        </div>
                         <field name="x_account_type" invisible="1"/>
                     </div>
                     <div class="text-muted mb-3">After changing the period or the options, press "Show / Refresh" to update the statement shown. The statement includes posted entries only; the opening balance is computed from all movements before the start date. With "Hide fully reversed invoices", a fully reversed invoice and its credit note are not shown, and the balance does not change.</div>

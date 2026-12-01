@@ -126,6 +126,15 @@ rows.append((None, [('s', 'الرصيد الافتتاحي / Opening Balance', 7
 rows.append((None, [('s', 'إجمالي المدين / Total Debit', 7), ('n', total_debit, 8)]))
 rows.append((None, [('s', 'إجمالي الدائن / Total Credit', 7), ('n', total_credit, 8)]))
 rows.append((None, [('s', 'الرصيد الختامي / Closing Balance', 7), ('n', closing, 8)]))
+if w.x_show_ack:
+    # acknowledgment and approval (option x_show_ack)
+    dots = '........................................'
+    rows.append((None, []))
+    rows.append((None, [('s', 'إقرار واعتماد كشف الحساب', 7)]))
+    rows.append((None, [('s', 'أقر أنا الموقع أدناه بمراجعتي لكشف الحساب أعلاه، وأوافق على صحة البيانات والأرصدة الواردة فيه، ولا توجد لدي أي اعتراضات عليها حتى تاريخ الكشف.', 0)]))
+    rows.append((None, []))
+    for lbl, val in (('الاسم:', dots), ('المسمى الوظيفي:', dots), ('التوقيع:', dots), ('التاريخ:', '.... / .... / ........'), ('ختم الشركة:', dots)):
+        rows.append((22, [('s', lbl, 7), ('s', val, 0)]))
 
 # ---- sheet XML ----
 if det:

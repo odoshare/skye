@@ -65,6 +65,15 @@
         <field name="state">manual</field>
     </record>
 
+    <!-- acknowledgment and approval block at the end of the statement (Wael 2026-12-01) -->
+    <record id="field_x_show_ack" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_partner_statement"/>
+        <field name="name">x_show_ack</field>
+        <field name="field_description">Show the acknowledgment and approval of the statement</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
     <record id="field_x_preview" model="ir.model.fields">
         <field name="model_id" ref="model_x_odo20_partner_statement"/>
         <field name="name">x_preview</field>

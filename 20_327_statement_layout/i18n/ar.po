@@ -281,3 +281,8 @@ msgstr "كشف حساب تفصيلي (عرضي)"
 #: model:ir.actions.report,name:20_327_statement_layout.action_report_partner_statement_detailed_portrait
 msgid "Itemized Statement of Account (portrait)"
 msgstr "كشف حساب تفصيلي (طولي)"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.field_x_show_ack
+msgid "Show the acknowledgment and approval of the statement"
+msgstr "إظهار إقرار واعتماد كشف الحساب"
