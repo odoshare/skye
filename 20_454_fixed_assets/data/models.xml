@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Models of the fixed assets (manual models, data only) -->
+    <record id="model_x_odo20_asset_cat" model="ir.model">
+        <field name="name">Asset Category</field>
+        <field name="model">x_odo20_asset_cat</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="model_x_odo20_asset" model="ir.model">
+        <field name="name">Fixed Asset</field>
+        <field name="model">x_odo20_asset</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="model_x_odo20_asset_line" model="ir.model">
+        <field name="name">Depreciation Line</field>
+        <field name="model">x_odo20_asset_line</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Name</field>
+        <field name="ttype">char</field>
+        <field name="required" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_active" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_active</field>
+        <field name="field_description">Active</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_method" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_method</field>
+        <field name="field_description">Depreciation method</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('linear', 'Straight line'), ('degressive', 'Declining balance')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_months" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_months</field>
+        <field name="field_description">Depreciation period (months)</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_rate" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_rate</field>
+        <field name="field_description">Declining rate per year (%)</field>
+        <field name="ttype">float</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_account_asset_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_account_asset_id</field>
+        <field name="field_description">Asset account</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.account</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_account_dep_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_account_dep_id</field>
+        <field name="field_description">Accumulated depreciation account</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.account</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_account_exp_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_account_exp_id</field>
+        <field name="field_description">Depreciation expense account</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.account</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_account_gain_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_account_gain_id</field>
+        <field name="field_description">Gain on disposal account</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.account</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_account_loss_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_account_loss_id</field>
+        <field name="field_description">Loss on disposal account</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.account</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_journal_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_journal_id</field>
+        <field name="field_description">Journal</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.journal</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_company_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_company_id</field>
+        <field name="field_description">Company</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.company</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_cat__x_asset_count" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="name">x_asset_count</field>
+        <field name="field_description">Assets</field>
+        <field name="ttype">integer</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    rec['x_asset_count'] = self.env['x_odo20_asset'].search_count([('x_category_id', '=', rec.id)])
+]]></field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_line__x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_line"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Description</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_line__x_asset_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_line"/>
+        <field name="name">x_asset_id</field>
+        <field name="field_description">Asset</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">x_odo20_asset</field>
+        <field name="on_delete">cascade</field>
+        <field name="required" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_line__x_date" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_line"/>
+        <field name="name">x_date</field>
+        <field name="field_description">Date</field>
+        <field name="ttype">date</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_line__x_amount" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_line"/>
+        <field name="name">x_amount</field>
+        <field name="field_description">Depreciation</field>
+        <field name="ttype">float</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_line__x_cumulative" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_line"/>
+        <field name="name">x_cumulative</field>
+        <field name="field_description">Accumulated</field>
+        <field name="ttype">float</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_line__x_remaining" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_line"/>
+        <field name="name">x_remaining</field>
+        <field name="field_description">Book value</field>
+        <field name="ttype">float</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset_line__x_move_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset_line"/>
+        <field name="name">x_move_id</field>
+        <field name="field_description">Journal entry</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.move</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Asset name</field>
+        <field name="ttype">char</field>
+        <field name="required" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_code" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_code</field>
+        <field name="field_description">Reference</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_active" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_active</field>
+        <field name="field_description">Active</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_category_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_category_id</field>
+        <field name="field_description">Category</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">x_odo20_asset_cat</field>
+        <field name="on_delete">restrict</field>
+        <field name="required" eval="True"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_state" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_state</field>
+        <field name="field_description">Status</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('draft', 'Draft'), ('open', 'Running'), ('paused', 'Paused'), ('close', 'Fully depreciated'), ('disposed', 'Sold / disposed')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_acq_date" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_acq_date</field>
+        <field name="field_description">Acquisition date</field>
+        <field name="ttype">date</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_start_date" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_start_date</field>
+        <field name="field_description">Depreciation start</field>
+        <field name="ttype">date</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_value" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_value</field>
+        <field name="field_description">Cost</field>
+        <field name="ttype">float</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_salvage" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_salvage</field>
+        <field name="field_description">Salvage value</field>
+        <field name="ttype">float</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_opening_dep" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_opening_dep</field>
+        <field name="field_description">Depreciation before the start</field>
+        <field name="ttype">float</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_method" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_method</field>
+        <field name="field_description">Depreciation method</field>
+        <field name="ttype">selection</field>
+        <field name="selection">[('linear', 'Straight line'), ('degressive', 'Declining balance')]</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_months" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_months</field>
+        <field name="field_description">Depreciation period (months)</field>
+        <field name="ttype">integer</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_rate" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_rate</field>
+        <field name="field_description">Declining rate per year (%)</field>
+        <field name="ttype">float</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_partner_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_partner_id</field>
+        <field name="field_description">Vendor</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.partner</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_bill_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_bill_id</field>
+        <field name="field_description">Purchase invoice</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.move</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_note" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_note</field>
+        <field name="field_description">Notes</field>
+        <field name="ttype">text</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_company_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_company_id</field>
+        <field name="field_description">Company</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.company</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_line_ids" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_line_ids</field>
+        <field name="field_description">Depreciation board</field>
+        <field name="ttype">one2many</field>
+        <field name="relation">x_odo20_asset_line</field>
+        <field name="relation_field">x_asset_id</field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_depreciated" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_depreciated</field>
+        <field name="field_description">Accumulated depreciation</field>
+        <field name="ttype">float</field>
+        <field name="store" eval="True"/>
+        <field name="depends">x_opening_dep,x_line_ids.x_amount,x_line_ids.x_move_id</field>
+        <field name="readonly" eval="True"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    rec['x_depreciated'] = rec.x_opening_dep + sum(rec.x_line_ids.filtered(lambda l: l.x_move_id).mapped('x_amount'))
+]]></field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_book_value" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_book_value</field>
+        <field name="field_description">Book value</field>
+        <field name="ttype">float</field>
+        <field name="store" eval="True"/>
+        <field name="depends">x_value,x_opening_dep,x_state,x_line_ids.x_amount,x_line_ids.x_move_id</field>
+        <field name="readonly" eval="True"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    rec['x_book_value'] = 0.0 if rec.x_state == 'disposed' else rec.x_value - rec.x_opening_dep - sum(rec.x_line_ids.filtered(lambda l: l.x_move_id).mapped('x_amount'))
+]]></field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_posted_count" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_posted_count</field>
+        <field name="field_description">Posted months</field>
+        <field name="ttype">integer</field>
+        <field name="store" eval="False"/>
+        <field name="readonly" eval="True"/>
+        <field name="compute"><![CDATA[
+for rec in self:
+    rec['x_posted_count'] = len(rec.x_line_ids.filtered(lambda l: l.x_move_id))
+]]></field>
+        <field name="copied" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_disposal_date" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_disposal_date</field>
+        <field name="field_description">Disposal date</field>
+        <field name="ttype">date</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_disposal_amount" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_disposal_amount</field>
+        <field name="field_description">Sale amount</field>
+        <field name="ttype">float</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_disposal_account_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_disposal_account_id</field>
+        <field name="field_description">Sale proceeds account</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.account</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_asset__x_disposal_move_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="name">x_disposal_move_id</field>
+        <field name="field_description">Disposal entry</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">account.move</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <!-- order of the depreciation lines (set once the fields exist) -->
+    <record id="model_x_odo20_asset_line" model="ir.model">
+        <field name="order">x_date, id</field>
+    </record>
+</odoo>

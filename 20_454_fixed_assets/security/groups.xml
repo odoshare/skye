@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Uses the fixed assets: ONLY the users whose permissions are enabled with 923 ticked (even an administrator:
+         a company that does not use the assets sees nothing of them). Given / removed by rule_asset_user below,
+         not by the permission sync of 20_002 (that one gives every group to the administrators and to the users
+         whose permissions are not enabled). -->
+    <record id="group_asset_user" model="res.groups">
+        <field name="name">Fixed Assets: use the fixed assets (permission 923)</field>
+    </record>
+
+    <!-- One hidden group per permission (given / removed by 20_002_permissions sync rule) -->
+    <record id="g_asset_access" model="res.groups">
+        <field name="name">923 - Accounts: Use the fixed assets and their depreciation</field>
+    </record>
+    <record id="g_asset_create" model="res.groups">
+        <field name="name">924 - Accounts: Create and edit fixed assets</field>
+    </record>
+    <record id="g_asset_confirm" model="res.groups">
+        <field name="name">925 - Accounts: Start, pause and reset fixed assets, compute the depreciation board</field>
+    </record>
+    <record id="g_asset_post" model="res.groups">
+        <field name="name">926 - Accounts: Post the depreciation entries</field>
+    </record>
+    <record id="g_asset_dispose" model="res.groups">
+        <field name="name">927 - Accounts: Sell or dispose of a fixed asset</field>
+    </record>
+    <record id="g_asset_delete" model="res.groups">
+        <field name="name">928 - Accounts: Delete fixed assets (draft)</field>
+    </record>
+    <record id="g_asset_category" model="res.groups">
+        <field name="name">929 - Accounts: Manage the asset categories</field>
+    </record>
+</odoo>

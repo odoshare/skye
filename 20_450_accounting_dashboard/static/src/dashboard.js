@@ -55,7 +55,7 @@ const TEXTS = {
         custody: { title: "العهد والسلف", none: "لا توجد حسابات عهد أو سلف في دليل الحسابات (حساب اسمه فيه «عهد» أو «سلف»).", byPerson: "الأرصدة حسب الموظف" },
         assets: {
             title: "الأصول الثابتة", running: "أصول قيد الإهلاك", gross: "قيمة الأصول", depreciated: "مجمع الإهلاك", book: "القيمة الدفترية",
-            periodDep: "إهلاك الفترة", next: "الإهلاك القادم", noModule: "ثبّت وحدة «الأصول الثابتة» لإدارة الأصول وجداول الإهلاك. الأرقام هنا من حسابات الأصول الثابتة.",
+            periodDep: "إهلاك الفترة", next: "الإهلاك القادم", noModule: "الأرقام هنا من أرصدة حسابات الأصول الثابتة. لإدارة الأصول وجداول الإهلاك يلزم موديول «الأصول الثابتة» وصلاحية استخدامه (923).",
             fromAccounts: "رصيد حسابات الأصول الثابتة", none: "لا توجد أصول بعد",
         },
         budget: { title: "الميزانيات التقديرية", planned: "المخطط", actual: "الفعلي", achieved: "نسبة التحقق", over: "بنود تجاوزت المخطط", none: "لا توجد ميزانية معتمدة", noModule: "ثبّت وحدة «الميزانيات التقديرية» لمقارنة المخطط بالفعلي." },
@@ -93,7 +93,7 @@ const TEXTS = {
         custody: { title: "Custodies and advances", none: "No custody or advance account in the chart of accounts (an account named \"custody\" or \"advance\").", byPerson: "Balances by employee" },
         assets: {
             title: "Fixed assets", running: "Running assets", gross: "Gross value", depreciated: "Accumulated depreciation", book: "Book value",
-            periodDep: "Depreciation of the period", next: "Next depreciation", noModule: "Install the \"Fixed Assets\" module to manage assets and depreciation boards. The figures here come from the fixed asset accounts.",
+            periodDep: "Depreciation of the period", next: "Next depreciation", noModule: "The figures here come from the balances of the fixed asset accounts. Managing assets and depreciation boards needs the \"Fixed Assets\" module and its permission (923).",
             fromAccounts: "Balance of the fixed asset accounts", none: "No asset yet",
         },
         budget: { title: "Budgets", planned: "Planned", actual: "Actual", achieved: "Achieved", over: "Lines over budget", none: "No approved budget", noModule: "Install the \"Budgets\" module to compare planned and actual amounts." },
@@ -353,11 +353,18 @@ export class Odo20AccountsDashboard extends Component {
             custodyDomain.push(["name", "ilike", w]);
         });
 
-        const models = await orm.searchRead("ir.model", [["model", "in", ["x_odo20_asset", "x_odo20_budget"]]], ["model"]);
-        const has = new Set(models.map((m) => m.model));
-        const optional = await orm.searchRead("ir.model.data", ["|", "&", ["module", "=", "20_500_reports_dashboard"], ["name", "=", "action_reports"], "&", ["module", "=", "20_327_statement_layout"], ["name", "=", "action_server_statement_detailed_new"]], ["module", "res_id"]);
-        const detailedStatement = optional.filter((x) => x.module === "20_327_statement_layout");
-        const reportsAction = optional.filter((x) => x.module === "20_500_reports_dashboard");
+        // optional modules (assets, budgets): the user can read their model (ir.model itself is for administrators)
+        const has = new Set();
+        for (const m of ["x_odo20_asset", "x_odo20_budget"]) {
+            if (await user.checkAccessRight(m, "read").catch(() => false)) {
+                has.add(m);
+            }
+        }
+        // optional pages (ir.model.data itself is for administrators): the reports page (client action registered
+        // when 20_500 is installed) and the detailed statement of 20_327 (the user can read its wizard)
+        const reportsAction = registry.category("actions").contains("20_500_reports_dashboard") ? ["20_500_reports_dashboard.action_reports"] : [];
+        const detailedStatement = (await user.checkAccessRight("x_odo20_partner_statement", "read").catch(() => false))
+            ? ["20_327_statement_layout.action_server_statement_detailed_new"] : [];
 
         const [accounts, periodByAcc, prevByAcc, balByAcc, monthly, cashMonthly, vatRows, custodyAccs, journals,
             salesInv, salesRef, bills, billRef, unpaid, overdue, drafts, topCust, topVend, unpaidBills,
@@ -487,6 +494,7 @@ export class Odo20AccountsDashboard extends Component {
         const entries = { posted: byJournal.reduce((s, j) => s + j.count, 0), draft: draftMoves, byJournal: byJournal.slice(0, 7), latest };
 
         // fixed assets
+        // fixed assets (20_454_fixed_assets): only for the users of the assets (permission 923)
         let assets = { module: has.has("x_odo20_asset") };
         const fixedAccounts = balance((t) => t === "asset_fixed");
         assets.fromAccounts = fixedAccounts;
@@ -529,9 +537,9 @@ export class Odo20AccountsDashboard extends Component {
                 custodyCount: custodyAccs.length,
             },
             months, expenseSlices, assetSlices, custodyAccs, custodyPeople, cashJournals, inv, entries, assets, budgets,
-            reportsActionId: reportsAction.length ? reportsAction[0].res_id : false,
+            reportsActionId: reportsAction.length ? reportsAction[0] : false,
             // the detailed statement of account (20_327_statement_layout): customer / vendor chosen on its page
-            detailedStatementId: detailedStatement.length ? detailedStatement[0].res_id : false,
+            detailedStatementId: detailedStatement.length ? detailedStatement[0] : false,
         };
     }
 
@@ -691,7 +699,7 @@ export class Odo20AccountsDashboard extends Component {
             case "bs":
                 return reports && openReport("accounting", "balance_sheet");
             case "assets":
-                return this.go("odo20_assets.action_assets");
+                return this.go("20_454_fixed_assets.action_assets");
             case "budgets":
                 return this.go("odo20_budget.action_budgets");
             case "detailedStatement":

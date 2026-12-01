@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The permissions of the fixed assets (tab «الحسابات»): created / refreshed on every install or update.
+         923 is never ticked automatically (probe none:none), even for the administrator: the company that uses the
+         assets ticks it for the users who work on them. -->
+    <record id="action_catalog" model="ir.actions.server">
+        <field name="name">Permissions: 20_454_fixed_assets definitions</field>
+        <field name="model_id" ref="20_002_permissions.model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (923, 'asset_access', 'account', 'custom', 'استخدام الأصول الثابتة والإهلاك (لا تُعلَّم تلقائيًا لأحد، حتى المدير)', 'Use the fixed assets and their depreciation (ticked for nobody automatically, even the admin)', 'none:none'),
+    (924, 'asset_create', 'account', 'custom', 'إنشاء الأصول الثابتة وتعديلها', 'Create and edit fixed assets', 'group:account.group_account_user'),
+    (925, 'asset_confirm', 'account', 'custom', 'تشغيل الأصل وإيقافه وإعادته إلى مسودة واحتساب جدول الإهلاك', 'Start, pause and reset a fixed asset, compute the depreciation board', 'group:account.group_account_user'),
+    (926, 'asset_post', 'account', 'custom', 'ترحيل قيود الإهلاك', 'Post the depreciation entries', 'group:account.group_account_user'),
+    (927, 'asset_dispose', 'account', 'custom', 'بيع الأصل الثابت أو استبعاده', 'Sell or dispose of a fixed asset', 'group:account.group_account_manager'),
+    (928, 'asset_delete', 'account', 'custom', 'حذف الأصول الثابتة (المسودة)', 'Delete fixed assets (draft)', 'group:account.group_account_manager'),
+    (929, 'asset_category', 'account', 'custom', 'إدارة فئات الأصول (إنشاء وتعديل وحذف)', 'Manage the asset categories (create, edit, delete)', 'group:account.group_account_manager'),
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_454_fixed_assets', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog')]"/>
+
+    <!-- 923: the group "use the fixed assets" follows the permission (enabled AND ticked), for every user -->
+    <record id="rule_asset_user" model="base.automation">
+        <field name="name">Fixed assets: users of the fixed assets (permission 923)</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('20_002_permissions.field_res_users__x_odo20_perm_enabled'), ref('20_002_permissions.field_res_users__x_odo20_perm_ids')])]"/>
+    </record>
+    <record id="action_asset_user" model="ir.actions.server">
+        <field name="name">Fixed assets: users of the fixed assets (permission 923)</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="base_automation_id" ref="rule_asset_user"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+g = env.ref('20_454_fixed_assets.group_asset_user')
+users = records if records else env['res.users'].sudo().with_context(active_test=False).search([('share', '=', False)])
+for u in users.sudo():
+    if u.share:
+        continue
+    on = bool(u.x_odo20_perm_enabled) and 'asset_access' in u.x_odo20_perm_ids.mapped('x_code')
+    has = g in u.group_ids
+    if on and not has:
+        u.write({'group_ids': [(4, g.id)]})
+    elif has and not on:
+        u.write({'group_ids': [(3, g.id)]})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_asset_user')]"/>
+</odoo>

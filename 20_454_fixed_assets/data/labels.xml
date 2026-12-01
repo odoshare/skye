@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Arabic labels of the selection values (the values of manual fields have no xml id for the .po file) -->
+    <record id="action_labels" model="ir.actions.server">
+        <field name="name">Fixed assets: Arabic labels of the choices</field>
+        <field name="model_id" ref="base.model_ir_model_fields"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+AR = {
+    'linear': 'القسط الثابت', 'degressive': 'القسط المتناقص',
+    'draft': 'مسودة', 'open': 'قيد الإهلاك', 'paused': 'موقوف مؤقتًا', 'close': 'مُهلك بالكامل', 'disposed': 'مباع أو مستبعد',
+}
+langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+sels = env['ir.model.fields.selection'].sudo().search([('field_id.model', 'in', ['x_odo20_asset', 'x_odo20_asset_cat']), ('field_id.name', 'in', ['x_method', 'x_state'])])
+for s in sels:
+    if s.value in AR and langs:
+        s.update_field_translations('name', dict((c, AR[s.value]) for c in langs))
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_labels')]"/>
+
+    <!-- the book value of the sold / disposed assets is zero (recomputed once for the existing ones) -->
+    <function model="x_odo20_asset" name="write">
+        <value model="x_odo20_asset" search="[('x_state', '=', 'disposed')]"/>
+        <value eval="{'x_state': 'disposed'}"/>
+    </function>
+</odoo>

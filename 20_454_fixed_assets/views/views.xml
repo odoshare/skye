@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===== Asset categories ===== -->
+    <record id="view_asset_cat_list" model="ir.ui.view">
+        <field name="name">x_odo20_asset_cat.list</field>
+        <field name="model">x_odo20_asset_cat</field>
+        <field name="arch" type="xml">
+            <list string="Asset Categories">
+                <field name="x_name"/>
+                <field name="x_method"/>
+                <field name="x_months"/>
+                <field name="x_account_asset_id"/>
+                <field name="x_account_dep_id"/>
+                <field name="x_account_exp_id"/>
+                <field name="x_journal_id"/>
+                <field name="x_asset_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_asset_cat_form" model="ir.ui.view">
+        <field name="name">x_odo20_asset_cat.form</field>
+        <field name="model">x_odo20_asset_cat</field>
+        <field name="arch" type="xml">
+            <form string="Asset Category">
+                <sheet>
+                    <field name="x_active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="x_active"/>
+                    <div class="oe_title">
+                        <label for="x_name"/>
+                        <h1><field name="x_name" placeholder="e.g. Vehicles"/></h1>
+                    </div>
+                    <div class="o_odo20_as_grid">
+                        <div class="o_odo20_as_card">
+                            <div class="o_odo20_as_card_title">Depreciation</div>
+                            <group>
+                                <field name="x_method"/>
+                                <field name="x_months"/>
+                                <field name="x_rate" invisible="x_method != 'degressive'"/>
+                                <field name="x_journal_id" domain="[('type', '=', 'general')]" options="{'no_create': True}"/>
+                                <field name="x_company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                            </group>
+                        </div>
+                        <div class="o_odo20_as_card">
+                            <div class="o_odo20_as_card_title">Accounts</div>
+                            <group>
+                                <field name="x_account_asset_id" options="{'no_create': True}"/>
+                                <field name="x_account_dep_id" options="{'no_create': True}"/>
+                                <field name="x_account_exp_id" options="{'no_create': True}"/>
+                                <field name="x_account_gain_id" options="{'no_create': True}"/>
+                                <field name="x_account_loss_id" options="{'no_create': True}"/>
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ===== Assets ===== -->
+    <record id="view_asset_list" model="ir.ui.view">
+        <field name="name">x_odo20_asset.list</field>
+        <field name="model">x_odo20_asset</field>
+        <field name="arch" type="xml">
+            <list string="Fixed Assets" decoration-muted="x_state in ('disposed', 'close')" decoration-info="x_state == 'draft'">
+                <field name="x_code" optional="show"/>
+                <field name="x_name"/>
+                <field name="x_category_id"/>
+                <field name="x_acq_date" optional="show"/>
+                <field name="x_start_date" optional="hide"/>
+                <field name="x_method" optional="hide"/>
+                <field name="x_value" sum="Total" widget="float" options="{'digits': [16, 2]}"/>
+                <field name="x_depreciated" sum="Total" widget="float" options="{'digits': [16, 2]}"/>
+                <field name="x_book_value" sum="Total" widget="float" options="{'digits': [16, 2]}"/>
+                <field name="x_state" widget="badge" decoration-success="x_state == 'open'" decoration-warning="x_state == 'paused'" decoration-info="x_state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_search" model="ir.ui.view">
+        <field name="name">x_odo20_asset.search</field>
+        <field name="model">x_odo20_asset</field>
+        <field name="arch" type="xml">
+            <search string="Fixed Assets">
+                <field name="x_name" filter_domain="['|', ('x_name', 'ilike', self), ('x_code', 'ilike', self)]"/>
+                <field name="x_category_id"/>
+                <filter name="draft" string="Draft" domain="[('x_state', '=', 'draft')]"/>
+                <filter name="running" string="Running" domain="[('x_state', '=', 'open')]"/>
+                <filter name="paused" string="Paused" domain="[('x_state', '=', 'paused')]"/>
+                <filter name="closed" string="Fully depreciated" domain="[('x_state', '=', 'close')]"/>
+                <filter name="disposed" string="Sold / disposed" domain="[('x_state', '=', 'disposed')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('x_active', '=', False)]"/>
+                <group>
+                    <filter name="by_category" string="Category" context="{'group_by': 'x_category_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'x_state'}"/>
+                    <filter name="by_year" string="Acquisition year" context="{'group_by': 'x_acq_date:year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_asset_form" model="ir.ui.view">
+        <field name="name">x_odo20_asset.form</field>
+        <field name="model">x_odo20_asset</field>
+        <field name="arch" type="xml">
+            <form string="Fixed Asset" class="o_odo20_asset_form">
+                <header>
+                    <button name="%(action_asset_confirm)d" type="action" string="Start depreciation" class="btn-primary"
+                            invisible="x_state != 'draft' or not id" groups="20_454_fixed_assets.g_asset_confirm"/>
+                    <button name="%(action_asset_compute)d" type="action" string="Compute the board"
+                            invisible="x_state not in ('draft', 'open') or not id" groups="20_454_fixed_assets.g_asset_confirm"/>
+                    <button name="%(action_asset_post)d" type="action" string="Post the depreciation due" class="btn-primary"
+                            invisible="x_state != 'open'" groups="20_454_fixed_assets.g_asset_post"/>
+                    <button name="%(action_asset_pause)d" type="action" string="Pause"
+                            invisible="x_state != 'open'" groups="20_454_fixed_assets.g_asset_confirm"/>
+                    <button name="%(action_asset_resume)d" type="action" string="Resume" class="btn-primary"
+                            invisible="x_state != 'paused'" groups="20_454_fixed_assets.g_asset_confirm"/>
+                    <button name="%(action_asset_dispose)d" type="action" string="Sell / dispose"
+                            invisible="x_state not in ('open', 'paused', 'close')" groups="20_454_fixed_assets.g_asset_dispose"
+                            confirm="The depreciation up to the disposal date will be posted, then the disposal entry. Continue?"/>
+                    <button name="%(action_asset_draft)d" type="action" string="Reset to draft"
+                            invisible="x_state not in ('open', 'paused') or x_posted_count" groups="20_454_fixed_assets.g_asset_confirm"/>
+                    <field name="x_state" widget="statusbar" statusbar_visible="draft,open,close"/>
+                </header>
+                <sheet>
+                    <field name="x_active" invisible="1"/>
+                    <field name="x_posted_count" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="x_active"/>
+                    <div class="oe_title">
+                        <label for="x_name"/>
+                        <h1><field name="x_name" placeholder="e.g. Delivery van" readonly="x_state not in ('draft',)"/></h1>
+                    </div>
+                    <div class="o_odo20_as_kpis" invisible="x_state == 'draft'">
+                        <div><div class="o_odo20_as_lbl">Cost</div><field name="x_value" widget="float" options="{'digits': [16, 2]}" readonly="1"/></div>
+                        <div><div class="o_odo20_as_lbl">Accumulated depreciation</div><field name="x_depreciated" widget="float" options="{'digits': [16, 2]}"/></div>
+                        <div class="o_odo20_as_book"><div class="o_odo20_as_lbl">Book value</div><field name="x_book_value" widget="float" options="{'digits': [16, 2]}"/></div>
+                    </div>
+                    <div class="o_odo20_as_grid">
+                        <div class="o_odo20_as_card">
+                            <div class="o_odo20_as_card_title">The asset</div>
+                            <group>
+                                <field name="x_code" readonly="x_state != 'draft'"/>
+                                <field name="x_category_id" options="{'no_create': True}" readonly="x_state != 'draft'"/>
+                                <field name="x_acq_date" readonly="x_state != 'draft'"/>
+                                <field name="x_partner_id" options="{'no_create': True}"/>
+                                <field name="x_bill_id" domain="[('move_type', '=', 'in_invoice'), ('state', '=', 'posted')]" options="{'no_create': True}"/>
+                                <field name="x_company_id" groups="base.group_multi_company" options="{'no_create': True}" readonly="x_state != 'draft'"/>
+                            </group>
+                        </div>
+                        <div class="o_odo20_as_card">
+                            <div class="o_odo20_as_card_title">Depreciation</div>
+                            <group>
+                                <field name="x_value" widget="float" options="{'digits': [16, 2]}" readonly="x_state != 'draft'"/>
+                                <field name="x_salvage" widget="float" options="{'digits': [16, 2]}" readonly="x_state != 'draft'"/>
+                                <field name="x_opening_dep" widget="float" options="{'digits': [16, 2]}" readonly="x_state != 'draft'"/>
+                                <field name="x_start_date" readonly="x_state != 'draft'"/>
+                                <field name="x_method" readonly="x_state != 'draft'"/>
+                                <field name="x_months" readonly="x_state != 'draft'"/>
+                                <field name="x_rate" invisible="x_method != 'degressive'" readonly="x_state != 'draft'"/>
+                            </group>
+                        </div>
+                    </div>
+                    <notebook>
+                        <page string="Depreciation board" name="board">
+                            <field name="x_line_ids" readonly="1">
+                                <list create="0" delete="0" decoration-muted="x_move_id" decoration-bf="not x_move_id">
+                                    <field name="x_date"/>
+                                    <field name="x_amount" sum="Total" widget="float" options="{'digits': [16, 2]}"/>
+                                    <field name="x_cumulative" widget="float" options="{'digits': [16, 2]}"/>
+                                    <field name="x_remaining" widget="float" options="{'digits': [16, 2]}"/>
+                                    <field name="x_move_id" widget="many2one" options="{'no_create': True}"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Sale / disposal" name="disposal" invisible="x_state == 'draft'">
+                            <group>
+                                <group>
+                                    <field name="x_disposal_date" readonly="x_state == 'disposed'"/>
+                                    <field name="x_disposal_amount" widget="float" options="{'digits': [16, 2]}" readonly="x_state == 'disposed'"/>
+                                    <field name="x_disposal_account_id" options="{'no_create': True}" readonly="x_state == 'disposed'"
+                                           invisible="not x_disposal_amount and x_state != 'disposed'"/>
+                                    <field name="x_disposal_move_id" invisible="not x_disposal_move_id" readonly="1"/>
+                                </group>
+                                <group>
+                                    <div class="o_odo20_as_hint" colspan="2">A sale amount of zero disposes of the asset (scrapped, lost, donated). The difference between the book value and the sale amount is posted as a gain or a loss.</div>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="x_note" placeholder="Serial number, location, insurance..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ===== Actions and menus ===== -->
+    <record id="action_assets" model="ir.actions.act_window">
+        <field name="name">Fixed Assets</field>
+        <field name="res_model">x_odo20_asset</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_asset_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first fixed asset</p>
+            <p>Choose its category, cost and acquisition date, then start the depreciation: the board is computed and the monthly entries are posted.</p>
+        </field>
+    </record>
+    <record id="action_asset_cats" model="ir.actions.act_window">
+        <field name="name">Asset Categories</field>
+        <field name="res_model">x_odo20_asset_cat</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_assets" name="Fixed Assets" parent="account.menu_finance_entries" action="action_assets"
+              sequence="40" groups="20_454_fixed_assets.group_asset_user"/>
+    <menuitem id="menu_asset_cats" name="Asset Categories" parent="account.account_account_menu" action="action_asset_cats"
+              sequence="40" groups="20_454_fixed_assets.group_asset_user"/>
+</odoo>

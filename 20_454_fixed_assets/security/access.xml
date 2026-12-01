@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Only the users of the fixed assets (group_asset_user, permission 923) see them; creating / editing / deleting
+         also needs the permission of the action (924 / 928 / 929). The other operations (start, post, dispose...)
+         are server actions that check their permission and then write as superuser. -->
+    <record id="access_asset_cat_read" model="ir.access">
+        <field name="name">Fixed assets: read the categories</field>
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="group_id" ref="group_asset_user"/>
+        <field name="operation">r</field>
+    </record>
+    <record id="access_asset_cat_manage" model="ir.access">
+        <field name="name">Fixed assets: manage the categories (929)</field>
+        <field name="model_id" ref="model_x_odo20_asset_cat"/>
+        <field name="group_id" ref="g_asset_category"/>
+        <field name="operation">cud</field>
+        <field name="domain">[(1, '=', 1)] if user.has_group('20_454_fixed_assets.group_asset_user') else [(0, '=', 1)]</field>
+    </record>
+    <record id="access_asset_read" model="ir.access">
+        <field name="name">Fixed assets: read the assets</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="group_id" ref="group_asset_user"/>
+        <field name="operation">r</field>
+    </record>
+    <record id="access_asset_edit" model="ir.access">
+        <field name="name">Fixed assets: create and edit the assets (924)</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="group_id" ref="g_asset_create"/>
+        <field name="operation">cu</field>
+        <field name="domain">[(1, '=', 1)] if user.has_group('20_454_fixed_assets.group_asset_user') else [(0, '=', 1)]</field>
+    </record>
+    <record id="access_asset_delete" model="ir.access">
+        <field name="name">Fixed assets: delete the draft assets (928)</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="group_id" ref="g_asset_delete"/>
+        <field name="operation">d</field>
+        <field name="domain">[('x_state', '=', 'draft')] if user.has_group('20_454_fixed_assets.group_asset_user') else [(0, '=', 1)]</field>
+    </record>
+    <record id="access_asset_line_read" model="ir.access">
+        <field name="name">Fixed assets: read the depreciation boards</field>
+        <field name="model_id" ref="model_x_odo20_asset_line"/>
+        <field name="group_id" ref="group_asset_user"/>
+        <field name="operation">r</field>
+    </record>
+</odoo>

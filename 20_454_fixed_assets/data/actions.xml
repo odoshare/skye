@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Defaults of a new asset / category -->
+    <record id="default_asset_state" model="ir.default">
+        <field name="field_id" ref="field_x_odo20_asset__x_state"/>
+        <field name="json_value">"draft"</field>
+    </record>
+    <record id="default_asset_method" model="ir.default">
+        <field name="field_id" ref="field_x_odo20_asset__x_method"/>
+        <field name="json_value">"linear"</field>
+    </record>
+    <record id="default_asset_active" model="ir.default">
+        <field name="field_id" ref="field_x_odo20_asset__x_active"/>
+        <field name="json_value">true</field>
+    </record>
+    <record id="default_cat_method" model="ir.default">
+        <field name="field_id" ref="field_x_odo20_asset_cat__x_method"/>
+        <field name="json_value">"linear"</field>
+    </record>
+    <record id="default_cat_active" model="ir.default">
+        <field name="field_id" ref="field_x_odo20_asset_cat__x_active"/>
+        <field name="json_value">true</field>
+    </record>
+    <record id="default_cat_months" model="ir.default">
+        <field name="field_id" ref="field_x_odo20_asset_cat__x_months"/>
+        <field name="json_value">60</field>
+    </record>
+
+    <!-- A category chosen on an asset: its method, period and rate; the acquisition date: the start of the
+         depreciation (when empty); the company -->
+    <record id="action_asset_onchange" model="ir.actions.server">
+        <field name="name">Fixed assets: values of the category</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+cat = record.x_category_id
+if cat and record.x_state == 'draft':
+    record['x_method'] = cat.x_method or 'linear'
+    record['x_months'] = cat.x_months
+    record['x_rate'] = cat.x_rate
+if record.x_acq_date and not record.x_start_date:
+    record['x_start_date'] = record.x_acq_date
+if not record.x_company_id:
+    record['x_company_id'] = env.company
+]]></field>
+    </record>
+    <record id="automation_asset_onchange" model="base.automation">
+        <field name="name">Fixed assets: values of the category</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="trigger">on_change</field>
+        <field name="on_change_field_ids" eval="[(6, 0, [ref('field_x_odo20_asset__x_category_id'), ref('field_x_odo20_asset__x_acq_date')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_asset_onchange')])]"/>
+    </record>
+    <record id="automation_asset_create" model="base.automation">
+        <field name="name">Fixed assets: company and start date of a new asset</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="trigger">on_create</field>
+    </record>
+    <record id="action_asset_create" model="ir.actions.server">
+        <field name="name">Fixed assets: company and start date of a new asset</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="base_automation_id" ref="automation_asset_create"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+for rec in records:
+    vals = {}
+    if not rec.x_company_id:
+        vals['x_company_id'] = env.company.id
+    if not rec.x_start_date and rec.x_acq_date:
+        vals['x_start_date'] = rec.x_acq_date
+    if vals:
+        rec.write(vals)
+]]></field>
+    </record>
+
+    <!-- The depreciation board: one line a month (end of month) from the start month (or the month after the last
+         posted line; with context odo20_asset_from, not before that month: an asset started again after a pause).
+         Straight line: what is left to depreciate / months left. Declining balance: book value x rate / 12, never
+         less than the straight line on what is left. The last month takes the rest. Posted lines are kept. -->
+    <record id="action_asset_board" model="ir.actions.server">
+        <field name="name">Fixed assets: compute the depreciation board</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+rd = dateutil.relativedelta.relativedelta
+start_from = env.context.get('odo20_asset_from')
+if start_from:
+    start_from = datetime.date.fromisoformat(start_from).replace(day=1)
+for a in records.sudo():
+    if a.x_state not in ('draft', 'open', 'paused'):
+        continue
+    if not a.x_start_date:
+        raise UserError('حدد تاريخ بدء الإهلاك للأصل «%s».' % a.x_name)
+    if a.x_months <= 0:
+        raise UserError('حدد مدة الإهلاك بالأشهر للأصل «%s».' % a.x_name)
+    if a.x_value <= 0:
+        raise UserError('حدد تكلفة الأصل «%s».' % a.x_name)
+    if a.x_salvage < 0 or a.x_opening_dep < 0 or a.x_salvage + a.x_opening_dep > a.x_value:
+        raise UserError('قيمة الخردة والإهلاك السابق يجب ألا تتجاوز تكلفة الأصل «%s».' % a.x_name)
+    if a.x_method == 'degressive' and a.x_rate <= 0:
+        raise UserError('حدد نسبة القسط المتناقص للأصل «%s».' % a.x_name)
+    posted = a.x_line_ids.filtered(lambda l: l.x_move_id)
+    (a.x_line_ids - posted).unlink()
+    cum = round(a.x_opening_dep + sum(posted.mapped('x_amount')), 2)
+    left = round(a.x_value - a.x_salvage - cum, 2)
+    months_left = a.x_months - len(posted)
+    if posted:
+        d = max(posted.mapped('x_date')).replace(day=1) + rd(months=1)
+    else:
+        d = a.x_start_date.replace(day=1)
+    if start_from and start_from > d:
+        d = start_from
+    vals = []
+    while left > 0.004 and months_left > 0:
+        end = d + rd(day=31)
+        if months_left == 1:
+            amt = left
+        else:
+            amt = round(left / months_left, 2)
+            if a.x_method == 'degressive':
+                deg = round((a.x_value - cum) * a.x_rate / 1200.0, 2)
+                if deg > amt:
+                    amt = deg
+            if amt > left:
+                amt = left
+        cum = round(cum + amt, 2)
+        left = round(left - amt, 2)
+        months_left -= 1
+        vals.append({
+            'x_asset_id': a.id,
+            'x_name': 'إهلاك %s - %s' % (a.x_name, end.strftime('%m/%Y')),
+            'x_date': end,
+            'x_amount': amt,
+            'x_cumulative': cum,
+            'x_remaining': round(a.x_value - cum, 2),
+        })
+        d = d + rd(months=1)
+    if vals:
+        env['x_odo20_asset_line'].sudo().create(vals)
+]]></field>
+    </record>
+
+    <!-- The depreciation lines due (date up to today, or up to context odo20_asset_until) of the running assets:
+         one posted journal entry each (debit expense, credit accumulated depreciation). An asset whose lines are all
+         posted is "fully depreciated". -->
+    <record id="action_asset_post_due" model="ir.actions.server">
+        <field name="name">Fixed assets: post the depreciation due</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+until = env.context.get('odo20_asset_until')
+until = datetime.date.fromisoformat(until) if until else datetime.date.today()
+Move = env['account.move'].sudo()
+for a in records.sudo():
+    if a.x_state != 'open' and not env.context.get('odo20_asset_disposing'):
+        continue
+    cat = a.x_category_id
+    if not (cat.x_journal_id and cat.x_account_dep_id and cat.x_account_exp_id):
+        raise UserError('أكمل دفتر اليومية وحساب مجمع الإهلاك وحساب مصروف الإهلاك في فئة الأصول «%s».' % cat.x_name)
+    company = a.x_company_id or env.company
+    for l in a.x_line_ids.filtered(lambda l: not l.x_move_id and l.x_date <= until).sorted(lambda l: l.x_date):
+        label = l.x_name or ('إهلاك %s' % a.x_name)
+        move = Move.with_company(company).create({
+            'move_type': 'entry',
+            'date': l.x_date,
+            'journal_id': cat.x_journal_id.id,
+            'ref': label,
+            'line_ids': [
+                (0, 0, {'name': label, 'account_id': cat.x_account_exp_id.id, 'debit': l.x_amount, 'credit': 0.0}),
+                (0, 0, {'name': label, 'account_id': cat.x_account_dep_id.id, 'debit': 0.0, 'credit': l.x_amount}),
+            ],
+        })
+        move.action_post()
+        l.write({'x_move_id': move.id})
+    if a.x_state == 'open' and a.x_line_ids and not a.x_line_ids.filtered(lambda l: not l.x_move_id):
+        a.write({'x_state': 'close'})
+]]></field>
+    </record>
+
+    <!-- ===== Buttons of the asset form (each one checks its permission, then works as superuser) ===== -->
+    <record id="action_asset_compute" model="ir.actions.server">
+        <field name="name">Compute the board</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_454_fixed_assets.g_asset_confirm'):
+    raise UserError('لا تملك صلاحية احتساب جدول الإهلاك (925).')
+env.ref('20_454_fixed_assets.action_asset_board').with_context(active_model='x_odo20_asset', active_ids=records.ids, active_id=records[:1].id).sudo().run()
+]]></field>
+    </record>
+
+    <record id="action_asset_confirm" model="ir.actions.server">
+        <field name="name">Start the depreciation</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_454_fixed_assets.g_asset_confirm'):
+    raise UserError('لا تملك صلاحية تشغيل الأصل (925).')
+for a in records.sudo():
+    if a.x_state != 'draft':
+        continue
+    cat = a.x_category_id
+    if not (cat.x_journal_id and cat.x_account_asset_id and cat.x_account_dep_id and cat.x_account_exp_id):
+        raise UserError('أكمل دفتر اليومية وحساب الأصل وحساب مجمع الإهلاك وحساب مصروف الإهلاك في فئة الأصول «%s».' % cat.x_name)
+    if not a.x_start_date:
+        a.write({'x_start_date': a.x_acq_date or datetime.date.today()})
+    ctx = dict(active_model='x_odo20_asset', active_ids=[a.id], active_id=a.id)
+    env.ref('20_454_fixed_assets.action_asset_board').with_context(**ctx).sudo().run()
+    a.write({'x_state': 'open'})
+    # the months already due are posted at once when the user may post them, otherwise by the daily job
+    if env.user.has_group('20_454_fixed_assets.g_asset_post'):
+        env.ref('20_454_fixed_assets.action_asset_post_due').with_context(**ctx).sudo().run()
+]]></field>
+    </record>
+
+    <record id="action_asset_post" model="ir.actions.server">
+        <field name="name">Post the depreciation due</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_454_fixed_assets.g_asset_post'):
+    raise UserError('لا تملك صلاحية ترحيل قيود الإهلاك (926).')
+env.ref('20_454_fixed_assets.action_asset_post_due').with_context(active_model='x_odo20_asset', active_ids=records.ids, active_id=records[:1].id).sudo().run()
+]]></field>
+    </record>
+
+    <record id="action_asset_pause" model="ir.actions.server">
+        <field name="name">Pause</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_454_fixed_assets.g_asset_confirm'):
+    raise UserError('لا تملك صلاحية إيقاف الأصل (925).')
+records.filtered(lambda a: a.x_state == 'open').sudo().write({'x_state': 'paused'})
+]]></field>
+    </record>
+
+    <record id="action_asset_resume" model="ir.actions.server">
+        <field name="name">Resume</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_454_fixed_assets.g_asset_confirm'):
+    raise UserError('لا تملك صلاحية استئناف الأصل (925).')
+for a in records.sudo().filtered(lambda a: a.x_state == 'paused'):
+    # the months of the pause are not depreciated: the rest of the board starts this month
+    ctx = dict(active_model='x_odo20_asset', active_ids=[a.id], active_id=a.id, odo20_asset_from=str(datetime.date.today()))
+    env.ref('20_454_fixed_assets.action_asset_board').with_context(**ctx).sudo().run()
+    a.write({'x_state': 'open'})
+]]></field>
+    </record>
+
+    <record id="action_asset_draft" model="ir.actions.server">
+        <field name="name">Reset to draft</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_454_fixed_assets.g_asset_confirm'):
+    raise UserError('لا تملك صلاحية إعادة الأصل إلى مسودة (925).')
+for a in records.sudo():
+    if a.x_line_ids.filtered(lambda l: l.x_move_id):
+        raise UserError('لا يمكن إعادة الأصل «%s» إلى مسودة: له قيود إهلاك مرحّلة. ألغِ القيود أولًا.' % a.x_name)
+    a.x_line_ids.unlink()
+    a.write({'x_state': 'draft'})
+]]></field>
+    </record>
+
+    <!-- Sale / disposal on the disposal date: the depreciation up to that date is posted, the rest of the board
+         is removed, then one entry: debit accumulated depreciation, debit the proceeds (sale amount), credit the
+         asset account (cost), and the difference as a gain (credit) or a loss (debit). -->
+    <record id="action_asset_dispose" model="ir.actions.server">
+        <field name="name">Sell / dispose</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.user.has_group('20_454_fixed_assets.g_asset_dispose'):
+    raise UserError('لا تملك صلاحية بيع الأصل أو استبعاده (927).')
+for a in records.sudo():
+    if a.x_state not in ('open', 'paused', 'close'):
+        continue
+    cat = a.x_category_id
+    if not a.x_disposal_date:
+        raise UserError('اكتب تاريخ البيع أو الاستبعاد في تبويب «البيع أو الاستبعاد» للأصل «%s».' % a.x_name)
+    if a.x_disposal_amount < 0:
+        raise UserError('مبلغ البيع لا يكون سالبًا.')
+    if a.x_disposal_amount and not a.x_disposal_account_id:
+        raise UserError('اختر حساب متحصلات البيع (الصندوق أو البنك أو العميل) للأصل «%s».' % a.x_name)
+    if not (cat.x_journal_id and cat.x_account_asset_id and cat.x_account_dep_id):
+        raise UserError('أكمل دفتر اليومية وحساب الأصل وحساب مجمع الإهلاك في فئة الأصول «%s».' % cat.x_name)
+    ctx = dict(active_model='x_odo20_asset', active_ids=[a.id], active_id=a.id, odo20_asset_until=str(a.x_disposal_date), odo20_asset_disposing=True)
+    env.ref('20_454_fixed_assets.action_asset_post_due').with_context(**ctx).sudo().run()
+    a.x_line_ids.filtered(lambda l: not l.x_move_id).unlink()
+    acc = round(a.x_opening_dep + sum(a.x_line_ids.mapped('x_amount')), 2)
+    sale = round(a.x_disposal_amount, 2)
+    diff = round(a.x_value - acc - sale, 2)
+    label = ('بيع الأصل %s' if sale else 'استبعاد الأصل %s') % a.x_name
+    lines = []
+    if acc:
+        lines.append((0, 0, {'name': label, 'account_id': cat.x_account_dep_id.id, 'debit': acc, 'credit': 0.0}))
+    if sale:
+        lines.append((0, 0, {'name': label, 'account_id': a.x_disposal_account_id.id, 'debit': sale, 'credit': 0.0}))
+    lines.append((0, 0, {'name': label, 'account_id': cat.x_account_asset_id.id, 'debit': 0.0, 'credit': round(a.x_value, 2)}))
+    if diff > 0:
+        if not cat.x_account_loss_id:
+            raise UserError('اختر حساب خسائر بيع الأصول في فئة الأصول «%s».' % cat.x_name)
+        lines.append((0, 0, {'name': label, 'account_id': cat.x_account_loss_id.id, 'debit': diff, 'credit': 0.0}))
+    elif diff < 0:
+        if not cat.x_account_gain_id:
+            raise UserError('اختر حساب أرباح بيع الأصول في فئة الأصول «%s».' % cat.x_name)
+        lines.append((0, 0, {'name': label, 'account_id': cat.x_account_gain_id.id, 'debit': 0.0, 'credit': -diff}))
+    move = env['account.move'].sudo().with_company(a.x_company_id or env.company).create({
+        'move_type': 'entry',
+        'date': a.x_disposal_date,
+        'journal_id': cat.x_journal_id.id,
+        'ref': label,
+        'line_ids': lines,
+    })
+    move.action_post()
+    a.write({'x_state': 'disposed', 'x_disposal_move_id': move.id})
+]]></field>
+    </record>
+
+    <!-- Every day: the depreciation due of the running assets is posted -->
+    <record id="cron_asset_post" model="ir.cron">
+        <field name="name">Fixed assets: post the depreciation due</field>
+        <field name="model_id" ref="model_x_odo20_asset"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+assets = env['x_odo20_asset'].sudo().search([('x_state', '=', 'open')])
+for a in assets:
+    env.ref('20_454_fixed_assets.action_asset_post_due').with_context(active_model='x_odo20_asset', active_ids=[a.id], active_id=a.id).sudo().run()
+]]></field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

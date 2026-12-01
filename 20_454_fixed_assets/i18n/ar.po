@@ -1,0 +1,536 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_454_fixed_assets
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_active
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_active
+msgid "Active"
+msgstr "نشط"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_method
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_method
+msgid "Depreciation method"
+msgstr "طريقة الإهلاك"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_months
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_months
+msgid "Depreciation period (months)"
+msgstr "مدة الإهلاك (بالأشهر)"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_rate
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_rate
+msgid "Declining rate per year (%)"
+msgstr "نسبة القسط المتناقص سنويًا (%)"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_account_asset_id
+msgid "Asset account"
+msgstr "حساب الأصل"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_account_dep_id
+msgid "Accumulated depreciation account"
+msgstr "حساب مجمع الإهلاك"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_account_exp_id
+msgid "Depreciation expense account"
+msgstr "حساب مصروف الإهلاك"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_account_gain_id
+msgid "Gain on disposal account"
+msgstr "حساب أرباح بيع الأصول"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_account_loss_id
+msgid "Loss on disposal account"
+msgstr "حساب خسائر بيع الأصول"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_journal_id
+msgid "Journal"
+msgstr "دفتر اليومية"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_company_id
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_cat__x_asset_count
+msgid "Assets"
+msgstr "الأصول"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_name
+msgid "Asset name"
+msgstr "اسم الأصل"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_code
+msgid "Reference"
+msgstr "الرمز"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_category_id
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Category"
+msgstr "الفئة"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_state
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Status"
+msgstr "الحالة"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_acq_date
+msgid "Acquisition date"
+msgstr "تاريخ الشراء"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_start_date
+msgid "Depreciation start"
+msgstr "تاريخ بدء الإهلاك"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_value
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_salvage
+msgid "Salvage value"
+msgstr "قيمة الخردة"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_opening_dep
+msgid "Depreciation before the start"
+msgstr "إهلاك سابق قبل تاريخ البدء"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_partner_id
+msgid "Vendor"
+msgstr "المورد"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_bill_id
+msgid "Purchase invoice"
+msgstr "فاتورة الشراء"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_note
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_line_ids
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Depreciation board"
+msgstr "جدول الإهلاك"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_depreciated
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Accumulated depreciation"
+msgstr "مجمع الإهلاك"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_book_value
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_line__x_remaining
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Book value"
+msgstr "القيمة الدفترية"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_posted_count
+msgid "Posted months"
+msgstr "الأشهر المرحّلة"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_disposal_date
+msgid "Disposal date"
+msgstr "تاريخ البيع أو الاستبعاد"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_disposal_amount
+msgid "Sale amount"
+msgstr "مبلغ البيع"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_disposal_account_id
+msgid "Sale proceeds account"
+msgstr "حساب متحصلات البيع"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset__x_disposal_move_id
+msgid "Disposal entry"
+msgstr "قيد البيع أو الاستبعاد"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_line__x_name
+msgid "Description"
+msgstr "البيان"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_line__x_asset_id
+msgid "Asset"
+msgstr "الأصل"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_line__x_date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_line__x_amount
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Depreciation"
+msgstr "الإهلاك"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_line__x_cumulative
+msgid "Accumulated"
+msgstr "المجمع"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model.fields,field_description:20_454_fixed_assets.field_x_odo20_asset_line__x_move_id
+msgid "Journal entry"
+msgstr "القيد"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model,name:20_454_fixed_assets.model_x_odo20_asset_cat
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Asset Category"
+msgstr "فئة الأصول"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model,name:20_454_fixed_assets.model_x_odo20_asset
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Fixed Asset"
+msgstr "أصل ثابت"
+
+#. module: 20_454_fixed_assets
+#: model:ir.model,name:20_454_fixed_assets.model_x_odo20_asset_line
+msgid "Depreciation Line"
+msgstr "سطر إهلاك"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+#: model:ir.actions.act_window,name:20_454_fixed_assets.action_asset_cats
+#: model:ir.ui.menu,name:20_454_fixed_assets.menu_asset_cats
+msgid "Asset Categories"
+msgstr "فئات الأصول"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "e.g. Vehicles"
+msgstr "مثال: السيارات"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Accounts"
+msgstr "الحسابات"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+#: model:ir.actions.act_window,name:20_454_fixed_assets.action_assets
+#: model:ir.ui.menu,name:20_454_fixed_assets.menu_assets
+msgid "Fixed Assets"
+msgstr "الأصول الثابتة"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Running"
+msgstr "قيد الإهلاك"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Paused"
+msgstr "موقوف مؤقتًا"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Fully depreciated"
+msgstr "مُهلك بالكامل"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Sold / disposed"
+msgstr "مباع أو مستبعد"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Acquisition year"
+msgstr "سنة الشراء"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Start depreciation"
+msgstr "تشغيل الإهلاك"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+#: model:ir.actions.server,name:20_454_fixed_assets.action_asset_compute
+msgid "Compute the board"
+msgstr "احتساب جدول الإهلاك"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+#: model:ir.actions.server,name:20_454_fixed_assets.action_asset_post
+msgid "Post the depreciation due"
+msgstr "ترحيل الإهلاك المستحق"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+#: model:ir.actions.server,name:20_454_fixed_assets.action_asset_pause
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+#: model:ir.actions.server,name:20_454_fixed_assets.action_asset_resume
+msgid "Resume"
+msgstr "استئناف"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+#: model:ir.actions.server,name:20_454_fixed_assets.action_asset_dispose
+msgid "Sell / dispose"
+msgstr "بيع أو استبعاد"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "The depreciation up to the disposal date will be posted, then the disposal entry. Continue?"
+msgstr "سيُرحَّل الإهلاك حتى تاريخ البيع أو الاستبعاد، ثم قيد البيع أو الاستبعاد. هل تريد المتابعة؟"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+#: model:ir.actions.server,name:20_454_fixed_assets.action_asset_draft
+msgid "Reset to draft"
+msgstr "إعادة إلى مسودة"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "e.g. Delivery van"
+msgstr "مثال: سيارة توزيع"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "The asset"
+msgstr "الأصل"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Sale / disposal"
+msgstr "البيع أو الاستبعاد"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "A sale amount of zero disposes of the asset (scrapped, lost, donated). The difference between the book value and the sale amount is posted as a gain or a loss."
+msgstr "مبلغ البيع صفر يعني استبعاد الأصل (تالف أو مفقود أو متبرع به). ويُرحَّل الفرق بين القيمة الدفترية ومبلغ البيع ربحًا أو خسارة."
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Serial number, location, insurance..."
+msgstr "الرقم التسلسلي، الموقع، التأمين..."
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Add your first fixed asset"
+msgstr "أضف أول أصل ثابت"
+
+#. module: 20_454_fixed_assets
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_cat_form
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_list
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_search
+#: model_terms:ir.ui.view,arch_db:20_454_fixed_assets.view_asset_form
+msgid "Choose its category, cost and acquisition date, then start the depreciation: the board is computed and the monthly entries are posted."
+msgstr "اختر فئته وتكلفته وتاريخ شرائه، ثم شغّل الإهلاك: يُحتسب جدول الإهلاك وتُرحَّل القيود الشهرية."
+
+#. module: 20_454_fixed_assets
+#: model:ir.actions.server,name:20_454_fixed_assets.action_asset_confirm
+msgid "Start the depreciation"
+msgstr "تشغيل الإهلاك"
