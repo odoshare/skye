@@ -1,6 +1,6 @@
 /** @odoo-module **/
 /*
- * Sales invoices, vendor bills and purchases (Wael 2026-12-01): a draft without lines shows one empty line ready to
+ * Sales invoices, vendor bills, purchases and quotations (Wael 2026-12-01): a draft without lines shows one empty line ready to
  * fill (the same boxes as the other lines); more lines with «إضافة منتج» or a click on the «المنتج» column title.
  * The empty line is an untouched "manually added" line: it does not count as a change (leaving a new invoice stays
  * silent), it comes back when it is dropped or deleted, and it is removed on save when still untouched (an empty
@@ -17,6 +17,7 @@ const TYPES = new Set(["out_invoice", "in_invoice"]);
 const DOCS = {
     "account.move": { field: "invoice_line_ids", draft: (d) => TYPES.has(d.move_type) && d.state === "draft" },
     "purchase.order": { field: "order_line", draft: (d) => ["draft", "sent"].includes(d.state) },
+    "sale.order": { field: "order_line", draft: (d) => ["draft", "sent"].includes(d.state) },
 };
 const pending = new WeakSet();
 
