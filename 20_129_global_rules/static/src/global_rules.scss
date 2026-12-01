@@ -194,3 +194,17 @@ $odo20-grp: "html body.o_web_client .o_form_view .o_inner_group:not(.o_property_
         display: block !important;
     }
 }
+
+// ---------------- price column of the document lines: at least 999,000,000.00 clearly (Wael 2026-12-01) ----------------
+// the number needs 93px in the font of the lines + 28px of the cell and box padding + a little room = 135px
+// (invoices, bills, returns, quotations, purchases: invoice_line_ids / order_line)
+html body.o_web_client .o_form_view .o_field_widget:is([name="invoice_line_ids"], [name="order_line"]) .o_list_renderer th[data-name="price_unit"] {
+    width: 135px !important;
+    min-width: 135px !important;
+}
+// quotations: Odoo draws the headers of the price / quantity without data-name; the price is the header just before
+// the taxes there
+html body.o_web_client .o_odo20_s150_form .o_field_widget[name="order_line"] .o_list_renderer th:has(+ th[data-name="tax_ids"]) {
+    width: 135px !important;
+    min-width: 135px !important;
+}
