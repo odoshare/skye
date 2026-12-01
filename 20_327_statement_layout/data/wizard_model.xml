@@ -55,6 +55,16 @@
         <field name="state">manual</field>
     </record>
 
+    <!-- detailed statement (Wael 2026-12-01): each movement with what the document says (invoice lines, voucher
+         memo, journal entry lines), landscape PDF -->
+    <record id="field_x_detailed" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_partner_statement"/>
+        <field name="name">x_detailed</field>
+        <field name="field_description">Detailed</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
     <record id="field_x_preview" model="ir.model.fields">
         <field name="model_id" ref="model_x_odo20_partner_statement"/>
         <field name="name">x_preview</field>

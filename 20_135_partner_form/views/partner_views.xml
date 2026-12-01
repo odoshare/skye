@@ -24,6 +24,14 @@
                             <div class="o_stat_text">Statement of Account</div>
                         </div>
                     </button>
+                    <!-- the detailed statement, right after it (Wael 2026-12-01) -->
+                    <button name="%(20_327_statement_layout.action_server_partner_statement_detailed_open)d" type="action"
+                            class="oe_stat_button o_odo20_pbtn" icon="receipt"
+                            groups="account.group_account_invoice,account.group_account_readonly">
+                        <div class="o_stat_info">
+                            <div class="o_stat_text">Detailed Statement</div>
+                        </div>
+                    </button>
                     <button name="%(action_partner_quotations)d" type="action" class="oe_stat_button o_odo20_pbtn" icon="contract">
                         <div class="o_stat_info">
                             <div class="o_stat_value"><field name="x_odo20_quote_count"/></div>

@@ -14,6 +14,14 @@
                         <span class="o_stat_text">Statement of Account</span>
                     </div>
                 </button>
+                <!-- the detailed statement, right after it (Wael 2026-12-01) -->
+                <button name="%(action_server_partner_statement_detailed_open)d" type="action"
+                        class="oe_stat_button" icon="receipt_long"
+                        groups="account.group_account_invoice,account.group_account_readonly">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Detailed Statement</span>
+                    </div>
+                </button>
             </xpath>
         </field>
     </record>

@@ -33,7 +33,7 @@
             .st .lines th:first-child { border-left: none; }
             .st .lines th .th-ar { display: block; font-size: <t t-out="'%.1f' % (12.5 * (fl or 1))"/>px; font-weight: bold; }
             .st .lines th .th-en { display: block; font-size: <t t-out="'%.1f' % (11 * (fl or 1))"/>px; font-weight: normal; opacity: 0.9; direction: ltr; unicode-bidi: embed; }
-            .st .lines td { padding: 5px 4px; border-bottom: 1px solid #e6ebef; font-size: <t t-out="'%.1f' % (13 * (fc or 1))"/>px; }
+            .st .lines td { padding: 5px 4px; word-wrap: break-word; overflow-wrap: break-word; border-bottom: 1px solid #e6ebef; font-size: <t t-out="'%.1f' % (13 * (fc or 1))"/>px; }
             .st .lines tr { page-break-inside: avoid; }
             .st .lines tr.odd td { background: #f8fafb; }
             .st .lines tr.special td { background: #eef3f5; font-weight: bold; }
@@ -48,6 +48,26 @@
             .st .sum tr.grand .t-v { font-size: <t t-out="'%.1f' % (17 * (fc or 1))"/>px; }
             .st a.st-link { color: inherit; text-decoration: underline; text-decoration-style: dotted; }
             .st a.st-link:hover { color: #0E5A6B; text-decoration-style: solid; }
+            .st .lines td.det { padding: 4px 6px; font-size: <t t-out="'%.1f' % (11.5 * (fc or 1))"/>px; color: #3d4852; }
+            .st .dt { width: 100%; border-collapse: collapse; table-layout: fixed; }
+            .st .dt td { padding: 1px 3px; border: none; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
+            .st .dt td.dk { font-weight: bold; color: #4a5561; white-space: nowrap; }
+            /* wkhtmltopdf: mixed Arabic / Latin text in narrow cells needs its direction set on the cell itself */
+            .st[dir="rtl"] .dt td, .st[dir="rtl"] .lines td.desc, .st[dir="rtl"] .lines td.det { direction: rtl; }
+            .st[dir="rtl"] .dt td.dq, .st[dir="rtl"] .dt td.da { direction: ltr; }
+            .st .lines td.docno { direction: rtl; white-space: normal; }
+            /* wkhtmltopdf draws Arabic a little wider than it measures it: room on both sides of the detail texts */
+            .st .dt td { padding: 1px 9px; }
+            .st .lines td.det { padding: 5px 4px; }
+            .st .lines td.desc { padding-left: 10px; padding-right: 10px; }
+            .st .dt td.dq, .st .dt td.da { white-space: nowrap; direction: ltr; text-align: center; color: #1f2933; }
+            .st .dt td.da { font-weight: bold; }
+            .st .dt tr + tr td { border-top: 1px dotted #e1e6ea; }
+            .st .dt tr.ds td { font-weight: bold; color: #1f2933; padding-top: 3px; }
+            .st .dt tr.dn td { font-style: italic; color: #6b7785; }
+            .st .dt-h td { color: #6b7785; font-size: <t t-out="'%.1f' % (10.5 * (fc or 1))"/>px; border-top: none !important; }
+            .st .det-note { color: #6b7785; margin-top: 2px; }
+            .st .det-note p { margin: 0; }
             .st .ftr { border-top: 1px solid #dfe5ea; padding-top: 5px; font-size: <t t-out="'%.1f' % (11 * (fc or 1))"/>px; color: #6b7785; }
         </style>
     </template>
@@ -57,6 +77,71 @@
             <span class="nowrap"><img t-att-src="'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0wLjAxIC05NjAuMDAgOTE2LjIxIDEwMjQuMDAiIHdpZHRoPSI4OS41IiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSIgZD0iTTU3MC4yMTQgNTIuODUxdjBjLTE2LjM1LTM2LjI1My0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDM0NS45OSA3My41NDljMTYuMzUgMzYuMjQ1IDI3LjE0OSA3NS41OTQgMzEuMjk3IDExNi44NTFsLTM0NS45OS03My41NDl6TTg4NC45MDYgMjI5Ljg5M2MxNi4zNSAzNi4yNDUgMjcuMTU3IDc1LjU5NCAzMS4yOTcgMTE2Ljg1MWwtMjY5LjUxNS01Ny4zMjF2MTEwLjE5M2wyMzguMjEgNTAuNjIyYzE2LjM1IDM2LjI0NSAyNy4xNTcgNzUuNTk0IDMxLjI5NyAxMTYuODUxbC0yNjkuNTE1LTU3LjI3MnYzOTYuMjg2Yy00MS4yOTgtMjMuMTg4LTc3Ljk3NC01NC4wNTMtMTA3Ljc4OC05MC40NjF2LTMyOC43NDRsLTEwNy43ODgtMjIuOTExdjQ5Ni4wMTNjLTQxLjI5OC0yMy4xOC03Ny45NzQtNTQuMDUzLTEwNy43ODgtOTAuNDYxdi00MjguNDU1bC0yNDEuMTc3LTUxLjI0OWMtMTYuMzUtMzYuMjQ1LTI3LjE2NS03NS41OTQtMzEuMzE0LTExNi44NTFsMjcyLjQ5IDU3LjkwOHYtMTM4Ljc2OGwtMjkyLjAyNy02Mi4wNTdjLTE2LjM1LTM2LjI0NS0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDMwNS42NyA2NC45NThjMjQuODgzIDUuMTc1IDQ2LjI2OSAxOS44ODcgNjAuMTc0IDQwLjEzMmw1Ni4wNTggODMuMTI1YzUuODE5IDguNTk5IDkuMjEgMTguOTY2IDkuMjEgMzAuMTMydjEyMi4yMzlsMTA3Ljc4OCAyMi45MTF2LTIyMC4zODVsMzQ2LjAwNiA3My41ODF6Ii8+PC9zdmc+' if amount_white else 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0wLjAxIC05NjAuMDAgOTE2LjIxIDEwMjQuMDAiIHdpZHRoPSI4OS41IiBoZWlnaHQ9IjEwMCI+PHBhdGggZmlsbD0iIzFmMjkzMyIgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSIgZD0iTTU3MC4yMTQgNTIuODUxdjBjLTE2LjM1LTM2LjI1My0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDM0NS45OSA3My41NDljMTYuMzUgMzYuMjQ1IDI3LjE0OSA3NS41OTQgMzEuMjk3IDExNi44NTFsLTM0NS45OS03My41NDl6TTg4NC45MDYgMjI5Ljg5M2MxNi4zNSAzNi4yNDUgMjcuMTU3IDc1LjU5NCAzMS4yOTcgMTE2Ljg1MWwtMjY5LjUxNS01Ny4zMjF2MTEwLjE5M2wyMzguMjEgNTAuNjIyYzE2LjM1IDM2LjI0NSAyNy4xNTcgNzUuNTk0IDMxLjI5NyAxMTYuODUxbC0yNjkuNTE1LTU3LjI3MnYzOTYuMjg2Yy00MS4yOTgtMjMuMTg4LTc3Ljk3NC01NC4wNTMtMTA3Ljc4OC05MC40NjF2LTMyOC43NDRsLTEwNy43ODgtMjIuOTExdjQ5Ni4wMTNjLTQxLjI5OC0yMy4xOC03Ny45NzQtNTQuMDUzLTEwNy43ODgtOTAuNDYxdi00MjguNDU1bC0yNDEuMTc3LTUxLjI0OWMtMTYuMzUtMzYuMjQ1LTI3LjE2NS03NS41OTQtMzEuMzE0LTExNi44NTFsMjcyLjQ5IDU3LjkwOHYtMTM4Ljc2OGwtMjkyLjAyNy02Mi4wNTdjLTE2LjM1LTM2LjI0NS0yNy4xNTctNzUuNTk0LTMxLjI5Ny0xMTYuODUxbDMwNS42NyA2NC45NThjMjQuODgzIDUuMTc1IDQ2LjI2OSAxOS44ODcgNjAuMTc0IDQwLjEzMmw1Ni4wNTggODMuMTI1YzUuODE5IDguNTk5IDkuMjEgMTguOTY2IDkuMjEgMzAuMTMydjEyMi4yMzlsMTA3Ljc4OCAyMi45MTF2LTIyMC4zODVsMzQ2LjAwNiA3My41ODF6Ii8+PC9zdmc+'" style="height: 0.82em; width: auto; vertical-align: -0.06em; margin-right: 4px;" alt="SAR"/><t t-out="amount" t-options="{'widget': 'float', 'precision': amount_currency.decimal_places}"/></span>
         </t>
         <t t-else="" t-out="amount" t-options="{'widget': 'monetary', 'display_currency': amount_currency}"/>
+    </template>
+
+    <!-- Details of one document in the detailed statement (Wael 2026-12-01): what the document says, with the total
+         amounts only (no untaxed / tax split):
+         * invoice / refund: its lines (sections, notes, products with the quantity and the line total incl. taxes)
+           and its notes;
+         * receipt / payment voucher: its memo, the journal (Receive In / Pay From) and the payment method;
+         * journal entry: its lines (account, label, amount) and its notes.
+         Expects `mv` (account.move), `rtl`. -->
+    <template id="statement_details">
+        <t t-set="pay" t-value="mv.origin_payment_id"/>
+        <t t-set="dcur" t-value="mv.currency_id"/>
+        <t t-set="dprec" t-value="dcur.decimal_places"/>
+        <t t-set="note" t-value="mv.narration and mv.narration.striptags().strip()"/>
+        <t t-if="mv.is_invoice(include_receipts=True)">
+            <t t-set="ilines" t-value="mv.invoice_line_ids.filtered(lambda l: l.display_type in ('product', 'line_section', 'line_subsection', 'line_note')).sorted(lambda l: (l.sequence, l.id))"/>
+            <table class="dt" t-if="ilines">
+                <colgroup><col style="width: 62%;"/><col style="width: 15%;"/><col style="width: 23%;"/></colgroup>
+                <tr class="dt-h">
+                    <td t-out="'البند' if rtl else 'Item'"/>
+                    <td class="dq" t-out="'الكمية' if rtl else 'Qty'"/>
+                    <td class="dq" t-out="'الإجمالي' if rtl else 'Total'"/>
+                </tr>
+                <t t-foreach="ilines" t-as="il">
+                    <tr t-if="il.display_type in ('line_section', 'line_subsection')" class="ds"><td colspan="3" t-out="il.name"/></tr>
+                    <tr t-elif="il.display_type == 'line_note'" class="dn"><td colspan="3" t-out="il.name"/></tr>
+                    <tr t-else="">
+                        <td t-out="il.name or il.product_id.display_name"/>
+                        <td class="dq"><t t-out="il.quantity" t-options="{'widget': 'float', 'precision': 2}"/><t t-if="il.product_uom_id and il.product_uom_id != il.product_id.uom_id" t-out="' ' + il.product_uom_id.name"/></td>
+                        <td class="da"><t t-out="il.price_total" t-options="{'widget': 'float', 'precision': dprec}"/><t t-if="dcur != mv.company_id.currency_id" t-out="' ' + dcur.name"/></td>
+                    </tr>
+                </t>
+            </table>
+        </t>
+        <t t-elif="pay">
+            <table class="dt">
+                <colgroup><col style="width: 22%;"/><col style="width: 78%;"/></colgroup>
+                <tr t-if="pay.memo or mv.ref"><td class="dk" t-out="'البيان' if rtl else 'Memo'"/><td t-out="pay.memo or mv.ref"/></tr>
+                <tr><td class="dk" t-out="(('جهة القبض' if pay.payment_type == 'inbound' else 'جهة الصرف') if rtl else ('Receive In' if pay.payment_type == 'inbound' else 'Pay From'))"/><td t-out="pay.journal_id.name"/></tr>
+                <tr t-if="pay.payment_method_line_id"><td class="dk" t-out="'طريقة الدفع' if rtl else 'Method'"/><td t-out="pay.payment_method_line_id.name"/></tr>
+                <tr t-if="pay.currency_id != mv.company_id.currency_id"><td class="dk" t-out="'المبلغ' if rtl else 'Amount'"/><td class="da" style="text-align: inherit;"><t t-out="pay.amount" t-options="{'widget': 'float', 'precision': pay.currency_id.decimal_places}"/> <t t-out="pay.currency_id.name"/></td></tr>
+            </table>
+        </t>
+        <t t-else="">
+            <t t-set="elines" t-value="mv.line_ids.sorted(lambda l: (l.sequence, l.id))"/>
+            <table class="dt" t-if="elines">
+                <colgroup><col style="width: 27%;"/><col style="width: 45%;"/><col style="width: 14%;"/><col style="width: 14%;"/></colgroup>
+                <tr class="dt-h">
+                    <td t-out="'الحساب' if rtl else 'Account'"/>
+                    <td t-out="'البيان' if rtl else 'Label'"/>
+                    <td class="dq" t-out="'مدين' if rtl else 'Debit'"/>
+                    <td class="dq" t-out="'دائن' if rtl else 'Credit'"/>
+                </tr>
+                <tr t-foreach="elines" t-as="el">
+                    <td t-out="el.account_id.display_name"/>
+                    <td t-out="el.name or ''"/>
+                    <td class="dq"><t t-if="el.debit" t-out="el.debit" t-options="{'widget': 'float', 'precision': prec}"/></td>
+                    <td class="dq"><t t-if="el.credit" t-out="el.credit" t-options="{'widget': 'float', 'precision': prec}"/></td>
+                </tr>
+            </table>
+        </t>
+        <table class="dt" t-if="note" style="margin-top: 2px;">
+            <colgroup><col style="width: 22%;"/><col style="width: 78%;"/></colgroup>
+            <tr class="dn"><td class="dk" t-out="'ملاحظات' if rtl else 'Notes'"/><td t-out="note"/></tr>
+        </table>
     </template>
 
     <!-- Statement content (title, partner info, movements table, summary).
@@ -97,8 +182,8 @@
                 <div class="title" t-attf-style="background: #{color};">
                     <table dir="ltr">
                         <tr>
-                            <td style="width: 50%;"><div class="title-en" t-out="'Statement of Account'"/></td>
-                            <td class="r" style="width: 50%;"><div class="title-ar" dir="rtl">كشف حساب</div></td>
+                            <td style="width: 50%;"><div class="title-en" t-out="'Detailed Statement of Account' if o.x_detailed else 'Statement of Account'"/></td>
+                            <td class="r" style="width: 50%;"><div class="title-ar" dir="rtl" t-out="'كشف حساب مفصل' if o.x_detailed else 'كشف حساب'"/></td>
                         </tr>
                     </table>
                 </div>
@@ -137,8 +222,14 @@
                 </div>
                 </t>
 
+                <t t-set="det" t-value="o.x_detailed"/>
+                <t t-set="ncol" t-value="7 if det else 6"/>
                 <table class="lines">
-                    <colgroup>
+                    <colgroup t-if="det">
+                        <col style="width: 8%;"/><col style="width: 13%;"/><col style="width: 18%;"/><col style="width: 31%;"/>
+                        <col style="width: 10%;"/><col style="width: 10%;"/><col style="width: 10%;"/>
+                    </colgroup>
+                    <colgroup t-else="">
                         <col style="width: 12%;"/><col style="width: 17%;"/><col style="width: 29%;"/>
                         <col style="width: 14%;"/><col style="width: 14%;"/><col style="width: 14%;"/>
                     </colgroup>
@@ -147,6 +238,7 @@
                             <th><span class="th-ar">التاريخ</span><span class="th-en">Date</span></th>
                             <th><span class="th-ar">رقم المستند</span><span class="th-en">Document No.</span></th>
                             <th><span class="th-ar">البيان</span><span class="th-en">Description</span></th>
+                            <th t-if="det"><span class="th-ar">التفاصيل</span><span class="th-en">Details</span></th>
                             <th><span class="th-ar">مدين</span><span class="th-en">Debit</span></th>
                             <th><span class="th-ar">دائن</span><span class="th-en">Credit</span></th>
                             <th><span class="th-ar">الرصيد</span><span class="th-en">Balance</span></th>
@@ -157,38 +249,47 @@
                             <td class="num" t-out="o.x_date_from and o.x_date_from.strftime('%Y-%m-%d') or ''"/>
                             <td/>
                             <td class="desc" t-att-style="'text-align: right;' if rtl else 'text-align: left;'">رصيد افتتاحي · Opening Balance</td>
+                            <td t-if="det"/>
                             <td/>
                             <td/>
                             <td class="num" t-out="opening" t-options="{'widget': 'float', 'precision': prec}"/>
                         </tr>
                         <t t-set="running" t-value="opening"/>
+                        <t t-set="shown_moves" t-value="[]"/>
                         <t t-foreach="mlines" t-as="ml">
                             <t t-set="running" t-value="running + ml.debit - ml.credit"/>
                             <t t-set="mv" t-value="ml.move_id"/>
                             <t t-set="ml_type" t-value="(type_names.get(mv.move_type) or ((type_names['inbound'] if mv.origin_payment_id.payment_type == 'inbound' else type_names['outbound']) if mv.origin_payment_id else type_names['journal']))"/>
                             <t t-set="ml_ref" t-value="mv.ref or (ml.name if ml.name and ml.name != ml.move_name and not mv.is_invoice(include_receipts=True) and not mv.origin_payment_id else '')"/>
                             <t t-set="ml_desc" t-value="ml_type + (' - ' + ml_ref if ml_ref else '')"/>
-                            <tr t-att-class="'odd' if ml_index % 2 == 1 else ''">
+                            <tr t-att-class="'odd' if ml_index % 2 == 1 else ''" t-att-style="'page-break-inside: auto;' if det else None">
                                 <td class="num" t-out="ml.date.strftime('%Y-%m-%d')"/>
-                                <td class="num">
+                                <td t-att-class="'num docno' if det and rtl else 'num'">
                                     <a t-if="screen" class="st-link" target="_blank" t-att-title="'فتح المستند' if rtl else 'Open document'"
                                        t-att-href="('/web#id=%s&amp;model=account.payment&amp;view_type=form' % mv.origin_payment_id.id) if mv.origin_payment_id else ('/web#id=%s&amp;model=account.move&amp;view_type=form' % mv.id)"
                                        t-out="ml.move_name"/>
                                     <t t-else="" t-out="ml.move_name"/>
                                 </td>
                                 <td class="desc" t-att-dir="'rtl' if rtl else 'ltr'" t-att-style="'text-align: right;' if rtl else 'text-align: left;'"><span t-out="ml_desc"/></td>
+                                <td t-if="det" class="det" t-att-dir="'rtl' if rtl else 'ltr'" t-att-style="'text-align: right;' if rtl else 'text-align: left;'">
+                                    <t t-if="mv.id not in shown_moves">
+                                        <t t-call="20_327_statement_layout.statement_details"/>
+                                        <t t-set="shown_moves" t-value="shown_moves + [mv.id]"/>
+                                    </t>
+                                </td>
                                 <td class="num"><t t-if="ml.debit" t-out="ml.debit" t-options="{'widget': 'float', 'precision': prec}"/></td>
                                 <td class="num"><t t-if="ml.credit" t-out="ml.credit" t-options="{'widget': 'float', 'precision': prec}"/></td>
                                 <td class="num b" t-out="running" t-options="{'widget': 'float', 'precision': prec}"/>
                             </tr>
                         </t>
                         <tr t-if="not mlines">
-                            <td colspan="6" class="c muted">لا توجد حركات خلال الفترة المحددة · No transactions in this period</td>
+                            <td t-att-colspan="ncol" class="c muted">لا توجد حركات خلال الفترة المحددة · No transactions in this period</td>
                         </tr>
                         <tr class="special">
                             <td/>
                             <td/>
                             <td class="desc" t-att-style="'text-align: right;' if rtl else 'text-align: left;'">الإجمالي · Total</td>
+                            <td t-if="det"/>
                             <td class="num" t-out="total_debit" t-options="{'widget': 'float', 'precision': prec}"/>
                             <td class="num" t-out="total_credit" t-options="{'widget': 'float', 'precision': prec}"/>
                             <td class="num" t-out="closing" t-options="{'widget': 'float', 'precision': prec}"/>
@@ -333,7 +434,7 @@
             <style>
                 @font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Regular.ttf') format('truetype'); font-weight: normal; }
                 @font-face { font-family: 'Tajawal'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Bold.ttf') format('truetype'); font-weight: bold; }
-                .o_odo20_statement_preview { background: #ffffff; max-width: 1050px; margin: 0 auto; padding: 24px 28px; border: 1px solid #dfe5ea; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+                .o_odo20_statement_preview { background: #ffffff; max-width: <t t-out="'1400px' if o.x_detailed else '1050px'"/>; margin: 0 auto; padding: 24px 28px; border: 1px solid #dfe5ea; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
                 .o_odo20_statement_preview .lines thead { display: table-header-group; }
             </style>
             <t t-call="20_327_statement_layout.statement_styles"/>

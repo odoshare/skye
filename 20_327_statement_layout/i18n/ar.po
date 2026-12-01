@@ -240,3 +240,25 @@ msgid ""
 "Customer / vendor statement of account with date range, exported to PDF or "
 "Excel"
 msgstr "كشف حساب العميل والمورد لفترة محددة، مع التصدير إلى PDF وExcel"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_partner_form_statement_button
+msgid "Detailed Statement"
+msgstr "كشف حساب مفصل"
+
+#. module: 20_327_statement_layout
+#: model:ir.actions.report,name:20_327_statement_layout.action_report_partner_statement_detailed
+#: model:ir.actions.server,name:20_327_statement_layout.action_server_partner_statement_detailed_open
+#: model:ir.actions.server,name:20_327_statement_layout.action_server_statement_detailed_new
+msgid "Detailed Statement of Account"
+msgstr "كشف حساب مفصل"
+
+#. module: 20_327_statement_layout
+#: model:ir.model.fields,field_description:20_327_statement_layout.field_x_detailed
+msgid "Detailed"
+msgstr "مفصل"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_partner_form_statement_button
+msgid "<span class=\"o_stat_text\">Detailed Statement</span>"
+msgstr "<span class=\"o_stat_text\">كشف حساب مفصل</span>"

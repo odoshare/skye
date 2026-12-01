@@ -13,6 +13,9 @@
         <field name="code"><![CDATA[
 w = record
 company = env.company
+if not w.x_partner_id:
+    raise UserError('اختر العميل أو المورد أولًا.' if (env.user.lang or '').startswith('ar') else 'Choose the customer or vendor first.')
+det = bool(w.x_detailed)
 cfg_model = env['x_odo20_statement_settings'].sudo()
 cfg = cfg_model.search([('x_company_id', '=', company.id)], limit=1) or cfg_model.search([('x_company_id', '=', False)], limit=1)
 color = ((cfg.x_color or '').strip() or company.primary_color or '#0E5A6B').lstrip('#').upper()
@@ -49,13 +52,13 @@ d_from = w.x_date_from and w.x_date_from.strftime('%Y-%m-%d') or ''
 d_to = w.x_date_to and w.x_date_to.strftime('%Y-%m-%d') or ''
 
 esc = lambda s: str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
-cols = 'ABCDEF'
+cols = 'ABCDEFGHI' if det else 'ABCDEF'
 lrm = chr(8206)
 num_fmt = '#,##0' + ('.' + '0' * prec if prec else '')
 
 # ---- rows: list of (row_height or None, [cells]); cell = (kind, value, style) ----
 rows = []
-rows.append((24, [('s', 'كشف حساب - Statement of Account', 1)]))
+rows.append((24, [('s', 'كشف حساب مفصل - Detailed Statement of Account' if det else 'كشف حساب - Statement of Account', 1)]))
 rows.append((None, [('s', company.name or '', 7)]))
 rows.append((None, []))
 rows.append((None, [('s', 'الاسم / Name', 7), ('s', partner.name or '', 0)]))
@@ -67,9 +70,13 @@ rows.append((None, [('s', 'إلى تاريخ / To Date', 7), ('s', d_to, 0)]))
 rows.append((None, [('s', 'العملة / Currency', 7), ('s', cur.name, 0)]))
 rows.append((None, []))
 header_row = len(rows) + 1
-rows.append((30, [('s', 'التاريخ\nDate', 2), ('s', 'رقم المستند\nDocument No.', 2), ('s', 'البيان\nDescription', 2), ('s', 'مدين\nDebit', 2), ('s', 'دائن\nCredit', 2), ('s', 'الرصيد\nBalance', 2)]))
-rows.append((None, [('s', d_from, 6), ('s', '', 6), ('s', 'رصيد افتتاحي / Opening Balance', 6), ('s', '', 6), ('s', '', 6), ('n', opening, 5)]))
+if det:
+    rows.append((30, [('s', 'التاريخ\nDate', 2), ('s', 'رقم المستند\nDocument No.', 2), ('s', 'البيان\nDescription', 2), ('s', 'التفاصيل\nDetails', 2), ('s', 'الكمية\nQty', 2), ('s', 'قيمة البند\nLine Total', 2), ('s', 'مدين\nDebit', 2), ('s', 'دائن\nCredit', 2), ('s', 'الرصيد\nBalance', 2)]))
+else:
+    rows.append((30, [('s', 'التاريخ\nDate', 2), ('s', 'رقم المستند\nDocument No.', 2), ('s', 'البيان\nDescription', 2), ('s', 'مدين\nDebit', 2), ('s', 'دائن\nCredit', 2), ('s', 'الرصيد\nBalance', 2)]))
+rows.append((None, [('s', d_from, 6), ('s', '', 6), ('s', 'رصيد افتتاحي / Opening Balance', 6)] + ([('s', '', 6)] * 3 if det else []) + [('s', '', 6), ('s', '', 6), ('n', opening, 5)]))
 running = opening
+shown_moves = []
 for ml in mlines:
     running = running + ml.debit - ml.credit
     mv = ml.move_id
@@ -80,11 +87,40 @@ for ml in mlines:
         ('s', ml.date.strftime('%Y-%m-%d'), 4),
         ('s', ml.move_name or '', 4),
         ('s', desc, 4),
+    ] + ([('s', '', 4), ('s', '', 4), ('s', '', 4)] if det else []) + [
         ('n', ml.debit, 3) if ml.debit else ('s', '', 4),
         ('n', ml.credit, 3) if ml.credit else ('s', '', 4),
         ('n', running, 3),
     ]))
-rows.append((None, [('s', '', 6), ('s', '', 6), ('s', 'الإجمالي / Total', 6), ('n', total_debit, 5), ('n', total_credit, 5), ('n', closing, 5)]))
+    # detailed: what the document says, one row each (details / qty / line total), once per document
+    if det and mv.id not in shown_moves:
+        shown_moves.append(mv.id)
+        sub = []
+        pay = mv.origin_payment_id
+        if mv.is_invoice(include_receipts=True):
+            for il in mv.invoice_line_ids.filtered(lambda l: l.display_type in ('product', 'line_section', 'line_subsection', 'line_note')).sorted(lambda l: (l.sequence, l.id)):
+                if il.display_type == 'product':
+                    uom = il.product_uom_id.name if il.product_uom_id and il.product_uom_id != il.product_id.uom_id else ''
+                    sub.append((il.name or il.product_id.display_name or '', ('n', il.quantity, 10), ('n', il.price_total, 10), uom))
+                else:
+                    sub.append(((il.name or ''), None, None, ''))
+            note = mv.narration and mv.narration.striptags().strip()
+            if note:
+                sub.append(('ملاحظات: ' + note, None, None, ''))
+        elif pay:
+            if pay.memo or mv.ref:
+                sub.append(('البيان: ' + (pay.memo or mv.ref), None, None, ''))
+            sub.append((('جهة القبض: ' if pay.payment_type == 'inbound' else 'جهة الصرف: ') + (pay.journal_id.name or '') + ((' · ' + pay.payment_method_line_id.name) if pay.payment_method_line_id else ''), None, None, ''))
+        else:
+            for el in mv.line_ids.sorted(lambda l: (l.sequence, l.id)):
+                amt = el.debit - el.credit
+                sub.append(((el.account_id.display_name or '') + ((' — ' + el.name) if el.name else ''), None, ('n', amt, 10), ''))
+            note = mv.narration and mv.narration.striptags().strip()
+            if note:
+                sub.append(('ملاحظات: ' + note, None, None, ''))
+        for text, qty, amount, uom in sub:
+            rows.append((None, [('s', '', 9), ('s', '', 9), ('s', '', 9), ('s', text + ((' (' + uom + ')') if uom else ''), 9), qty or ('s', '', 9), amount or ('s', '', 9), ('s', '', 9), ('s', '', 9), ('s', '', 9)]))
+rows.append((None, [('s', '', 6), ('s', '', 6), ('s', 'الإجمالي / Total', 6)] + ([('s', '', 6)] * 3 if det else []) + [('n', total_debit, 5), ('n', total_credit, 5), ('n', closing, 5)]))
 rows.append((None, []))
 rows.append((None, [('s', 'الرصيد الافتتاحي / Opening Balance', 7), ('n', opening, 8)]))
 rows.append((None, [('s', 'إجمالي المدين / Total Debit', 7), ('n', total_debit, 8)]))
@@ -92,6 +128,13 @@ rows.append((None, [('s', 'إجمالي الدائن / Total Credit', 7), ('n', 
 rows.append((None, [('s', 'الرصيد الختامي / Closing Balance', 7), ('n', closing, 8)]))
 
 # ---- sheet XML ----
+if det:
+    col_xml = ('<cols><col min="1" max="1" width="13" customWidth="1"/><col min="2" max="2" width="18" customWidth="1"/><col min="3" max="3" width="30" customWidth="1"/>'
+               '<col min="4" max="4" width="48" customWidth="1"/><col min="5" max="5" width="10" customWidth="1"/><col min="6" max="6" width="15" customWidth="1"/>'
+               '<col min="7" max="9" width="16" customWidth="1"/></cols>')
+else:
+    col_xml = ('<cols><col min="1" max="1" width="26" customWidth="1"/><col min="2" max="2" width="20" customWidth="1"/><col min="3" max="3" width="42" customWidth="1"/>'
+               '<col min="4" max="6" width="17" customWidth="1"/></cols>')
 parts = []
 for idx, (height, cells) in enumerate(rows):
     r = idx + 1
@@ -109,21 +152,21 @@ sheet = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'
     '<sheetViews><sheetView workbookViewId="0" rightToLeft="%s"><pane ySplit="%s" topLeftCell="A%s" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
     '<sheetFormatPr defaultRowHeight="16"/>'
-    '<cols><col min="1" max="1" width="26" customWidth="1"/><col min="2" max="2" width="20" customWidth="1"/><col min="3" max="3" width="42" customWidth="1"/>'
-    '<col min="4" max="6" width="17" customWidth="1"/></cols>'
+    '%s'
     '<sheetData>%s</sheetData>'
-    '<mergeCells count="1"><mergeCell ref="A1:F1"/></mergeCells>'
-    '<pageSetup orientation="portrait" paperSize="9" fitToWidth="1" fitToHeight="0"/>'
-    '</worksheet>') % ('1' if rtl else '0', header_row, header_row + 1, ''.join(parts))
+    '<mergeCells count="1"><mergeCell ref="A1:%s1"/></mergeCells>'
+    '<pageSetup orientation="%s" paperSize="9" fitToWidth="1" fitToHeight="0"/>'
+    '</worksheet>') % ('1' if rtl else '0', header_row, header_row + 1, col_xml, ''.join(parts), cols[-1], 'landscape' if det else 'portrait')
 
 styles = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
     '<numFmts count="1"><numFmt numFmtId="164" formatCode="%s"/></numFmts>'
-    '<fonts count="4">'
+    '<fonts count="5">'
     '<font><sz val="11"/><name val="Calibri"/></font>'
     '<font><b/><sz val="15"/><color rgb="FF' + color + '"/><name val="Calibri"/></font>'
     '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>'
     '<font><b/><sz val="11"/><name val="Calibri"/></font>'
+    '<font><sz val="10"/><color rgb="FF4A5561"/><name val="Calibri"/></font>'
     '</fonts>'
     '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
     '<fill><patternFill patternType="solid"><fgColor rgb="FF' + color + '"/><bgColor indexed="64"/></patternFill></fill>'
@@ -131,7 +174,7 @@ styles = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'
     '<border><left style="thin"><color rgb="FFDFE5EA"/></left><right style="thin"><color rgb="FFDFE5EA"/></right><top style="thin"><color rgb="FFDFE5EA"/></top><bottom style="thin"><color rgb="FFDFE5EA"/></bottom><diagonal/></border></borders>'
     '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-    '<cellXfs count="9">'
+    '<cellXfs count="11">'
     '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
     '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
     '<xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
@@ -141,6 +184,8 @@ styles = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     '<xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'
     '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>'
     '<xf numFmtId="164" fontId="3" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyAlignment="1"><alignment horizontal="left"/></xf>'
+    '<xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'
+    '<xf numFmtId="164" fontId="4" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>'
     '</cellXfs>'
     '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
     '</styleSheet>') % num_fmt
@@ -200,7 +245,7 @@ central = b''.join(central_parts)
 eocd = b'PK\x05\x06' + le2(0) + le2(0) + le2(len(files)) + le2(len(files)) + le4(len(central)) + le4(offset) + le2(0)
 xlsx = b''.join(local_parts) + central + eocd
 
-fname = ('كشف حساب - %s - %s إلى %s.xlsx' % (partner.name or '', w.x_date_from or '', w.x_date_to or '')).replace('/', '-')
+fname = (('كشف حساب مفصل - %s - %s إلى %s.xlsx' if det else 'كشف حساب - %s - %s إلى %s.xlsx') % (partner.name or '', w.x_date_from or '', w.x_date_to or '')).replace('/', '-')
 att = env['ir.attachment'].create({
     'name': fname,
     'raw': xlsx,  # Odoo 20: no 'datas' field, the content is given as bytes

@@ -60,7 +60,7 @@ const TEXTS = {
         },
         budget: { title: "الميزانيات التقديرية", planned: "المخطط", actual: "الفعلي", achieved: "نسبة التحقق", over: "بنود تجاوزت المخطط", none: "لا توجد ميزانية معتمدة", noModule: "ثبّت وحدة «الميزانيات التقديرية» لمقارنة المخطط بالفعلي." },
         links: {
-            title: "روابط سريعة", newEntry: "قيد يومية جديد", coa: "دليل الحسابات", journals: "دفاتر اليومية", moves: "القيود اليومية",
+            title: "روابط سريعة", detailedStatement: "كشف حساب مفصل", newEntry: "قيد يومية جديد", coa: "دليل الحسابات", journals: "دفاتر اليومية", moves: "القيود اليومية",
             receipt: "سند قبض", payment: "سند صرف", reports: "التقارير", trial: "ميزان المراجعة", ledger: "الأستاذ العام", pnl: "قائمة الدخل",
             bs: "الميزانية العمومية", assets: "الأصول الثابتة", budgets: "الميزانيات التقديرية", taxes: "الضرائب",
         },
@@ -98,7 +98,7 @@ const TEXTS = {
         },
         budget: { title: "Budgets", planned: "Planned", actual: "Actual", achieved: "Achieved", over: "Lines over budget", none: "No approved budget", noModule: "Install the \"Budgets\" module to compare planned and actual amounts." },
         links: {
-            title: "Quick links", newEntry: "New journal entry", coa: "Chart of accounts", journals: "Journals", moves: "Journal entries",
+            title: "Quick links", detailedStatement: "Detailed statement", newEntry: "New journal entry", coa: "Chart of accounts", journals: "Journals", moves: "Journal entries",
             receipt: "Receipt", payment: "Payment", reports: "Reports", trial: "Trial balance", ledger: "General ledger", pnl: "Profit and loss",
             bs: "Balance sheet", assets: "Fixed assets", budgets: "Budgets", taxes: "Taxes",
         },
@@ -355,7 +355,8 @@ export class Odo20AccountsDashboard extends Component {
 
         const models = await orm.searchRead("ir.model", [["model", "in", ["x_odo20_asset", "x_odo20_budget"]]], ["model"]);
         const has = new Set(models.map((m) => m.model));
-        const optional = await orm.searchRead("ir.model.data", [["module", "=", "20_500_reports_dashboard"], ["name", "=", "action_reports"]], ["module"]);
+        const optional = await orm.searchRead("ir.model.data", ["|", "&", ["module", "=", "20_500_reports_dashboard"], ["name", "=", "action_reports"], "&", ["module", "=", "20_327_statement_layout"], ["name", "=", "action_server_statement_detailed_new"]], ["module", "res_id"]);
+        const detailedStatement = optional.filter((x) => x.module === "20_327_statement_layout");
         const reportsAction = optional.filter((x) => x.module === "20_500_reports_dashboard");
 
         const [accounts, periodByAcc, prevByAcc, balByAcc, monthly, cashMonthly, vatRows, custodyAccs, journals,
@@ -529,6 +530,8 @@ export class Odo20AccountsDashboard extends Component {
             },
             months, expenseSlices, assetSlices, custodyAccs, custodyPeople, cashJournals, inv, entries, assets, budgets,
             reportsActionId: reportsAction.length ? reportsAction[0].res_id : false,
+            // the detailed statement of account (20_327_statement_layout): customer / vendor chosen on its page
+            detailedStatementId: detailedStatement.length ? detailedStatement[0].res_id : false,
         };
     }
 
@@ -661,6 +664,7 @@ export class Odo20AccountsDashboard extends Component {
         const l = this.t.links;
         const reports = this.state.d && this.state.d.reportsActionId;
         const openReport = (section, report) => this.go({ type: "ir.actions.client", tag: "20_500_reports_dashboard", name: l.reports, context: { odo20_section: section, odo20_report: report } });
+        const d_id = () => this.state.d && this.state.d.detailedStatementId;
         switch (key) {
             case "newEntry":
                 return this.go({ type: "ir.actions.act_window", res_model: "account.move", views: [[false, "form"]], target: "current", context: { default_move_type: "entry" } });
@@ -690,6 +694,8 @@ export class Odo20AccountsDashboard extends Component {
                 return this.go("odo20_assets.action_assets");
             case "budgets":
                 return this.go("odo20_budget.action_budgets");
+            case "detailedStatement":
+                return d_id() && this.go(d_id());
         }
     }
     get quickLinks() {
@@ -704,6 +710,7 @@ export class Odo20AccountsDashboard extends Component {
             { key: "receipt", icon: "fa-arrow-down", label: l.receipt },
             { key: "payment", icon: "fa-arrow-up", label: l.payment },
             { key: "taxes", icon: "fa-percent", label: l.taxes },
+            ...(d.detailedStatementId ? [{ key: "detailedStatement", icon: "fa-file-text-o", label: l.detailedStatement }] : []),
             ...(r ? [
                 { key: "trial", icon: "fa-th-list", label: l.trial },
                 { key: "ledger", icon: "fa-book", label: l.ledger },
@@ -753,6 +760,7 @@ const SIDE_LINKS = [
     ["ledger", 70, "الأستاذ العام", "General ledger", "fa-book", { requires: "20_500_reports_dashboard", report: "general_ledger", action: REPORT("general_ledger", "الأستاذ العام") }],
     ["pnl", 80, "قائمة الدخل", "Profit and loss", "fa-line-chart", { requires: "20_500_reports_dashboard", report: "pnl", action: REPORT("pnl", "قائمة الدخل") }],
     ["bs", 90, "الميزانية العمومية", "Balance sheet", "fa-balance-scale", { requires: "20_500_reports_dashboard", report: "balance_sheet", action: REPORT("balance_sheet", "الميزانية العمومية") }],
+    ["detailed_statement", 95, "كشف حساب مفصل", "Detailed statement", "fa-file-text-o", { requires: "20_327_statement_layout", action: "20_327_statement_layout.action_server_statement_detailed_new" }],
 ];
 for (const [key, sequence, ar, en, icon, extra] of SIDE_LINKS) {
     registry.category("odo20_side_links").add(`accounts_${key}`, { sequence, name: { ar, en }, icon, ...extra });
