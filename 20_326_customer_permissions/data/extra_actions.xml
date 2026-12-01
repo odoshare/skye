@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo's extra actions of the "Actions" (gear) menu, on every screen where they appear (Wael 2026-12-01):
+         only for the admin and for a user with permission 617. Merge contacts, send email (contacts, PoS orders,
+         transfers, stock moves), send SMS, download vCard, Enrich, grant portal access. An action of a module that is
+         not installed is skipped; a module installed later: update this module to restrict its actions too. -->
+    <record id="action_extra_actions" model="ir.actions.server">
+        <field name="name">Customers permissions: extra Odoo actions for 617 only</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+XMLIDS = [
+    'base.action_partner_merge',
+    'mail.action_partner_mass_mail',
+    'sms.res_partner_act_window_sms_composer_multi',
+    'sms.res_partner_act_window_sms_composer_single',
+    'web.download_contact',
+    'partner_autocomplete.model_res_partner_enrich',
+    'portal.partner_wizard_action_create_and_open',
+    'point_of_sale.model_pos_order_send_mail',
+    'stock.action_send_email_move_line',
+    'stock.action_lead_mass_mail',
+]
+groups = [env.ref('20_326_customer_permissions.g_cust_extra_actions').id, env.ref('base.group_system').id]
+for xid in XMLIDS:
+    act = env.ref(xid, raise_if_not_found=False)
+    if act:
+        act.sudo().write({'group_ids': [(6, 0, groups)]})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_extra_actions')]"/>
+</odoo>

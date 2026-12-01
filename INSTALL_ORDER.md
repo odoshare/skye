@@ -74,7 +74,7 @@
 50. `20_277_bill_layout` — 277 · Bill Layout (Purchase Invoice 1) (20.0.1.0.6)
 51. `20_300_rbill_dashboard` — 300 · Purchase Return Dashboard (20.0.1.0.6)
 52. `20_325_customer_dashboard` — 325 · Customer Dashboard (20.0.1.0.2)
-53. `20_326_customer_permissions` — 326 · Permissions: Customers (20.0.1.3.0)
+53. `20_326_customer_permissions` — 326 · Permissions: Customers (20.0.1.4.0)
 54. `20_350_vendor_dashboard` — 350 · Vendor Dashboard (20.0.1.0.2)
 55. `20_351_vendor_permissions` — 351 · Permissions: Vendors (20.0.1.3.0)
 56. `20_375_receipt_dashboard` — 375 · Receipt Dashboard (20.0.1.0.6)

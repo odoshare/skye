@@ -49,4 +49,7 @@
     <record id="g_cust_bank_del" model="res.groups">
         <field name="name">616 - Customers: Delete a bank account on the customer screen</field>
     </record>
+    <record id="g_cust_extra_actions" model="res.groups">
+        <field name="name">617 - Customers: Show the extra Odoo actions (merge, email, SMS, vCard, Enrich, portal)</field>
+    </record>
 </odoo>

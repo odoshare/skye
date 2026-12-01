@@ -22,7 +22,8 @@ SPECS = [
     (613, 'cust_tab_billing', 'customer', 'custom', 'إظهار تبويب «الفوترة» في شاشة العميل', 'Show the "Invoicing" tab on the customer screen', 'none:none'),
     (614, 'cust_bank_add', 'customer', 'general', 'إضافة حساب بنكي في شاشة العميل', 'Add a bank account on the customer screen', 'res.partner.bank:create'),
     (615, 'cust_bank_edit', 'customer', 'general', 'تعديل الحساب البنكي في شاشة العميل', 'Edit a bank account on the customer screen', 'res.partner.bank:write'),
-    (616, 'cust_bank_del', 'customer', 'general', 'حذف الحساب البنكي في شاشة العميل', 'Delete a bank account on the customer screen', 'res.partner.bank:unlink')
+    (616, 'cust_bank_del', 'customer', 'general', 'حذف الحساب البنكي في شاشة العميل', 'Delete a bank account on the customer screen', 'res.partner.bank:unlink'),
+    (617, 'cust_extra_actions', 'customer', 'custom', 'إظهار إجراءات أودو الإضافية في قائمة «الإجراءات»: الدمج، وإرسال بريد إلكتروني، وإرسال رسالة نصية، وتنزيل vCard، وEnrich، ومنح الوصول إلى البوابة (المدير يراها دائمًا)', 'Show the extra Odoo actions in the "Actions" menu: merge, send email, send SMS, download vCard, Enrich, grant portal access (the admin always sees them)', 'none:none')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_326_customer_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>
