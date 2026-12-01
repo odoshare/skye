@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: 20_139_invoice_stock
+#: model_terms:ir.ui.view,arch_db:20_139_invoice_stock.view_move_form_invoice_stock
+msgid "Warehouse"
+msgstr "المخزن"
+
+#. module: 20_139_invoice_stock
+#: model:ir.model.fields,field_description:20_139_invoice_stock.field_account_move__x_odo20_warehouse_id
+msgid "Warehouse"
+msgstr "المخزن"
+
+#. module: 20_139_invoice_stock
+#: model:ir.model.fields,field_description:20_139_invoice_stock.field_stock_picking__x_odo20_invoice_id
+msgid "Invoice"
+msgstr "الفاتورة"

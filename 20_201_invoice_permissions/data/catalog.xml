@@ -36,7 +36,8 @@ SPECS = [
     (327, 'si_refund_lines', 'si', 'custom', 'تعديل بنود مرتجع المبيعات: المنتج والوصف والضرائب (بدونها: كما في الفاتورة الأصلية، وتُعدَّل الكمية فقط)', 'Edit the lines of a sales return: product, description, taxes (without it: as the original invoice, only the quantity changes)', 'none:none'),
     (328, 'si_currency', 'si', 'custom', 'استخدام عملات متعددة في فواتير المبيعات ومرتجعاتها (بدونها: العملة ثابتة على عملة الشركة)', 'Use several currencies on sales invoices and returns (without it: the currency stays the company currency)', 'none:none'),
     (329, 'si_terms', 'si', 'general', 'تغيير شروط الدفع في فاتورة المبيعات', 'Change the payment terms on the sales invoice', 'account.move:write'),
-    (330, 'si_user', 'si', 'general', 'تغيير مندوب المبيعات في فاتورة المبيعات', 'Change the salesperson on the sales invoice', 'account.move:write')
+    (330, 'si_user', 'si', 'general', 'تغيير مندوب المبيعات في فاتورة المبيعات', 'Change the salesperson on the sales invoice', 'account.move:write'),
+    (331, 'si_negative', 'si', 'custom', 'ترحيل فاتورة المبيعات رغم نقص المخزون (المخزون بالسالب)', 'Post a sales invoice even without enough stock (negative stock)', 'account.move:write')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_201_invoice_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

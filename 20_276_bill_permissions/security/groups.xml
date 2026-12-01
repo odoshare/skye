@@ -79,4 +79,7 @@
     <record id="g_pb_terms" model="res.groups">
         <field name="name">426 - Purchase Invoices: Change the payment terms on the vendor bill</field>
     </record>
+    <record id="g_pb_negative" model="res.groups">
+        <field name="name">427 - Purchase Invoices: Post a purchase return even without enough stock (negative stock)</field>
+    </record>
 </odoo>

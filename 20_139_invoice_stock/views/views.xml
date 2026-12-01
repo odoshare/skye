@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- the invoice: «المخزن» in the row of fields (sales / purchase invoices and returns), with its default value;
+         read-only once posted -->
+    <record id="view_move_form_invoice_stock" model="ir.ui.view">
+        <field name="name">account.move.form.20_139_invoice_stock</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="20_134_invoice_form.view_move_form_invoice_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='odo20_ig_ref']" position="after">
+                <div name="odo20_ig_warehouse" class="o_odo20_ig_cell" invisible="move_type not in ('out_invoice', 'in_invoice', 'out_refund', 'in_refund')">
+                    <label for="x_odo20_warehouse_id" string="Warehouse"/>
+                    <field name="x_odo20_warehouse_id" options="{'no_create': True, 'no_open': True}" readonly="state != 'draft'"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- the transfers made by an invoice, from the transfer: its invoice -->
+    <record id="view_picking_form_invoice_stock" model="ir.ui.view">
+        <field name="name">stock.picking.form.20_139_invoice_stock</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="x_odo20_invoice_id" readonly="1" invisible="not x_odo20_invoice_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

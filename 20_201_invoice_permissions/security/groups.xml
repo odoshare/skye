@@ -91,4 +91,7 @@
     <record id="g_si_user" model="res.groups">
         <field name="name">330 - Sales Invoices: Change the salesperson on the sales invoice</field>
     </record>
+    <record id="g_si_negative" model="res.groups">
+        <field name="name">331 - Sales Invoices: Post a sales invoice even without enough stock (negative stock)</field>
+    </record>
 </odoo>
