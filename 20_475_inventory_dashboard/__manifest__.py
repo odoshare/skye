@@ -14,10 +14,11 @@ The "Inventory" page of the program, opened by the "Inventory" tile (in place of
 * Items: summary (stock value, items, below minimum, out of stock, counts not applied), status tabs
   (all, in stock, low, out of stock, archived), search, quantity per warehouse, average cost, value, status;
   select items to archive / restore them.
+* Warehouse form: name, short name, company and address in one card of two rows.
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -27,6 +28,7 @@ Data-only module: Apps > Import Module.
     'depends': ['20_001_base', 'stock_account'],
     'data': [
         'views/inventory_views.xml',
+        'views/warehouse_form.xml',
     ],
     'assets': {
         'web.assets_backend': [

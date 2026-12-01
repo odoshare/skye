@@ -103,4 +103,4 @@
 71. `20_378_voucher_options` — 378 · Voucher Options (20.0.1.0.0) — after 134 and 376
 72. `20_427_product_form` — 427 · Product Form (20.0.1.2.0) — after 426
 73. `20_139_invoice_stock` — 139 · Stock from Invoices (20.0.1.1.0) — after 134, 201 and 276 (needs stock, sale_stock, purchase_stock)
-74. `20_475_inventory_dashboard` — 475 · Inventory Dashboard (20.0.1.0.0) — needs stock_account
+74. `20_475_inventory_dashboard` — 475 · Inventory Dashboard (20.0.1.1.0) — needs stock_account

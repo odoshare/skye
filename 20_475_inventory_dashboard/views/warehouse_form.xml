@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Warehouse form: name, short name, company and address in one tidy card of two rows (static/src/inventory.scss) -->
+    <record id="view_warehouse_form_odo20" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.odo20</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[2]" position="replace">
+                <field name="active" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="replace">
+                <div class="o_odo20_wh_grid">
+                    <div class="o_odo20_wh_cell">
+                        <label for="name"/>
+                        <field name="name" placeholder="e.g. Central Warehouse"/>
+                    </div>
+                    <div class="o_odo20_wh_cell">
+                        <label for="code"/>
+                        <field name="code" placeholder="e.g. CW"/>
+                    </div>
+                    <div class="o_odo20_wh_cell" groups="base.group_multi_company">
+                        <label for="company_id"/>
+                        <field name="company_id" options="{'no_create': True}" readonly="id"/>
+                    </div>
+                    <div class="o_odo20_wh_cell">
+                        <label for="partner_id"/>
+                        <field name="partner_id"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
