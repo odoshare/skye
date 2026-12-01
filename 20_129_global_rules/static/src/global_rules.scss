@@ -80,6 +80,36 @@ html body.o_web_client .o_form_view .o_field_x2many .o_field_x2many_list_row_add
     margin-inline-start: 0 !important;
 }
 
+// document lines: "Add a product" (the first link) is a light button, apart from "Add a note" (a link)
+// (invoices, bills, returns, quotations, orders: invoice_line_ids / order_line)
+html body.o_web_client .o_form_view .o_field_x2many:is([name="invoice_line_ids"], [name="order_line"]) .o_field_x2many_list_row_add > :is(a, button):first-child,
+html body.o_web_client .o_form_view :is(.o_field_widget[name="invoice_line_ids"], .o_field_widget[name="order_line"]) .o_field_x2many_list_row_add > :is(a, button):first-child {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px !important;
+    margin-inline-end: 22px !important;
+    border: 1px solid color-mix(in srgb, var(--odo20-new, #1971C2) 28%, #fff) !important;
+    border-radius: 8px !important;
+    background: color-mix(in srgb, var(--odo20-new, #1971C2) 8%, #fff) !important;
+    color: var(--odo20-new, #1971C2) !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    line-height: 1.4;
+    transition: background-color .15s, border-color .15s;
+    &::before {
+        content: "+";
+        font-size: 1.15em;
+        font-weight: 800;
+        line-height: 1;
+    }
+    &:hover {
+        background: color-mix(in srgb, var(--odo20-new, #1971C2) 15%, #fff) !important;
+        border-color: color-mix(in srgb, var(--odo20-new, #1971C2) 45%, #fff) !important;
+        color: color-mix(in srgb, var(--odo20-new, #1971C2) 85%, #000) !important;
+    }
+}
+
 // a required field left empty (after «حفظ»): a red frame and a light red ground, on every screen (stronger than the
 // theme's input rule: html body.o_web_client .o_form_view :is(input.o_input...):not(.o_list_renderer *)...)
 html body.o_web_client .o_form_view .o_field_widget.o_field_invalid.o_field_invalid.o_field_invalid :is(input, textarea, select, .o_input):not(.o_list_renderer *):not(.o_kanban_renderer *):not(.o_field_html *),
