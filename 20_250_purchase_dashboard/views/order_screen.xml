@@ -177,6 +177,11 @@
             <xpath expr="//page[@name='products']/group[@name='note_group']/group[2]" position="attributes">
                 <attribute name="colspan">5</attribute>
             </xpath>
+            <!-- no "Other Info" tab (Wael 2026-12-01): buyer, fiscal position, incoterm, source document... stay in the
+                 view, hidden -->
+            <xpath expr="//page[@name='purchase_delivery_invoice']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
         </field>
     </record>
 </odoo>
