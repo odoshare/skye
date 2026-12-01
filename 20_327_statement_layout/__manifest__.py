@@ -17,7 +17,7 @@ the user picks the period and the accounts (customers, vendors or both), then ex
 
 Data-only module (no Python): can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.6.0',
+    'version': '20.0.1.6.1',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
