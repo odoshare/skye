@@ -23,6 +23,9 @@ import { Odo20AccountsDashboard } from "./dashboard";
 
 const { DateTime } = luxon;
 
+// tag of this page, also given to the forms opened from it (see openRecord)
+const PAGE_TAG = "20_450_accounting_page";
+
 const TEXTS = {
     ar: {
         title: "الحسابات",
@@ -298,6 +301,8 @@ export class Odo20AccountsPage extends Component {
     openRecord(resModel, resId, formViewId, context) {
         return this.action.doAction({
             type: "ir.actions.act_window",
+            // tag of this page: the tiles bar keeps its tile active (and no app menus) on the opened form
+            tag: PAGE_TAG,
             res_model: resModel,
             res_id: resId || undefined,
             views: [[formViewId || false, "form"]],
@@ -361,6 +366,8 @@ export class Odo20AccountsPage extends Component {
     newEntry() {
         return this.action.doAction({
             type: "ir.actions.act_window",
+            // tag of this page: the tiles bar keeps its tile active (and no app menus) on the opened form
+            tag: PAGE_TAG,
             res_model: "account.move",
             views: [[false, "form"]],
             context: { default_move_type: "entry" },

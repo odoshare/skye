@@ -22,6 +22,9 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { View } from "@web/views/view";
 
+// tag of this page, also given to the forms opened from it (see openRecord)
+const PAGE_TAG = "20_475_inventory_dashboard";
+
 const TEXTS = {
     ar: {
         title: "المخزون",
@@ -307,6 +310,8 @@ export class Odo20Inventory extends Component {
     openRecord(resModel, resId, formViewId, context) {
         return this.action.doAction({
             type: "ir.actions.act_window",
+            // tag of this page: the tiles bar keeps its tile active (and no app menus) on the opened form
+            tag: PAGE_TAG,
             res_model: resModel,
             res_id: resId || undefined,
             views: [[formViewId || false, "form"]],
@@ -513,6 +518,8 @@ export class Odo20Inventory extends Component {
     openItem(item) {
         return this.action.doAction({
             type: "ir.actions.act_window",
+            // tag of this page: the tiles bar keeps its tile active (and no app menus) on the opened form
+            tag: PAGE_TAG,
             res_model: "product.template",
             res_id: item.product_tmpl_id[0],
             views: [[false, "form"]],
@@ -522,6 +529,8 @@ export class Odo20Inventory extends Component {
     createItem() {
         return this.action.doAction({
             type: "ir.actions.act_window",
+            // tag of this page: the tiles bar keeps its tile active (and no app menus) on the opened form
+            tag: PAGE_TAG,
             res_model: "product.template",
             views: [[false, "form"]],
             context: { default_type: "consu", default_is_storable: true },

@@ -20,3 +20,8 @@ msgstr "لوحة الحسابات"
 #: model:ir.ui.menu,name:20_450_accounting_dashboard.menu_dashboard
 msgid "Accounts dashboard"
 msgstr "لوحة الحسابات"
+
+#. module: 20_450_accounting_dashboard
+#: model:ir.actions.client,name:20_450_accounting_dashboard.action_accounts_page
+msgid "Accounts"
+msgstr "الحسابات"

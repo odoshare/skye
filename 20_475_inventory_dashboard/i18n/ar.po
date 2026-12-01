@@ -1,0 +1,32 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_475_inventory_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_475_inventory_dashboard
+#: model:ir.actions.client,name:20_475_inventory_dashboard.action_inventory
+msgid "Inventory"
+msgstr "المخزون"
+
+#. module: 20_475_inventory_dashboard
+#: model_terms:ir.ui.view,arch_db:20_475_inventory_dashboard.view_picking_form_odo20
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: 20_475_inventory_dashboard
+#: model_terms:ir.ui.view,arch_db:20_475_inventory_dashboard.view_warehouse_form_odo20
+msgid "e.g. Central Warehouse"
+msgstr "مثال: المستودع الرئيسي"
+
+#. module: 20_475_inventory_dashboard
+#: model_terms:ir.ui.view,arch_db:20_475_inventory_dashboard.view_warehouse_form_odo20
+msgid "e.g. CW"
+msgstr "مثال: CW"

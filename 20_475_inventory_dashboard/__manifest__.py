@@ -18,7 +18,7 @@ The "Inventory" page of the program, opened by the "Inventory" tile (in place of
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.1.1',
+    'version': '20.0.1.1.2',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -29,6 +29,7 @@ Data-only module: Apps > Import Module.
     'data': [
         'views/inventory_views.xml',
         'views/warehouse_form.xml',
+        'views/picking_form.xml',
     ],
     'assets': {
         'web.assets_backend': [
