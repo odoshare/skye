@@ -20,7 +20,7 @@ Budgets (455)
 
 Data-only module (no Python): Apps > Import Module, or the server addons folder.
 """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

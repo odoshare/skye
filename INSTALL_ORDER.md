@@ -17,7 +17,7 @@
 ## الجزء 1: الأساس والشكل والحماية (001–077) (`SKYE20_1_base_look_protection.zip`)
 
 1. `20_001_base` — 001 · Base (20.0.1.1.0)
-2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.4.1)
+2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.4.2)
 3. `20_004_update` — 004 · Skye Update (20.0.1.1.1) **جديد**
 4. `20_005_backup` — 005 · Backup (20.0.1.0.0) — the one module with Python: from the server addons folder only
 5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.0.1)
@@ -84,14 +84,14 @@
 60. `20_425_products_dashboard` — 425 · Products Dashboard (20.0.1.0.2)
 61. `20_426_products_permissions` — 426 · Permissions: Products (20.0.1.1.1)
 62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.4.0)
-63. `20_451_accounting_permissions` — 451 · Permissions: Accounts (20.0.1.0.1)
+63. `20_451_accounting_permissions` — 451 · Permissions: Accounts (20.0.1.0.2)
 64. `20_452_journal_entry_layout` — 452 · Journal Entry Print (20.0.1.0.1)
 65. `20_453_accounting_menus` — 453 · Accounting Menus (20.0.1.0.1)
 
 ## الجزء 4: التقارير (500–501) (`SKYE20_4_reports.zip`)
 
-66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.2.1)
-67. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.1.1)
+66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.3.0)
+67. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.2.0)
 68. `20_138_currency` — 138 · Currency (20.0.1.1.0) — after the sections (depends on 134, 150, 250 and the permissions 151 / 201 / 251 / 276 / 376)
 
 **ملاحظات:**
@@ -104,5 +104,5 @@
 72. `20_427_product_form` — 427 · Product Form (20.0.1.2.0) — after 426
 73. `20_139_invoice_stock` — 139 · Stock from Invoices (20.0.1.1.0) — after 134, 201 and 276 (needs stock, sale_stock, purchase_stock)
 74. `20_475_inventory_dashboard` — 475 · Inventory Dashboard (20.0.1.1.3) — needs stock_account
-75. `20_454_fixed_assets` — 454 · Fixed Assets (20.0.1.0.0) — after 002 and 450 (needs base_automation)
-76. `20_455_budgets` — 455 · Budgets (20.0.1.0.0) — after 002 and 450 (needs base_automation)
+75. `20_454_fixed_assets` — 454 · Fixed Assets (20.0.1.0.1) — after 002 and 450 (needs base_automation)
+76. `20_455_budgets` — 455 · Budgets (20.0.1.0.1) — after 002 and 450 (needs base_automation)

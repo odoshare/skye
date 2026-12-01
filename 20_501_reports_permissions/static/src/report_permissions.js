@@ -31,6 +31,9 @@ const OWN = {
     "pos.order": "user_id", "pos.session": "user_id", "report.pos.order": "user_id", "pos.payment": "pos_order_id.user_id",
     "account.move": "invoice_user_id", "account.invoice.report": "invoice_user_id", "account.payment": "create_uid",
     "stock.picking": "user_id",
+    // fixed assets (20_454) and budgets (20_455): the user who created them
+    "x_odo20_asset": "create_uid", "x_odo20_asset_line": "x_asset_id.create_uid",
+    "x_odo20_budget": "create_uid", "x_odo20_budget_line": "x_budget_id.create_uid",
 };
 const MARGIN_FIELDS = ["margin", "price_margin"];
 const COST_REPORTS = ["stock_valuation"];

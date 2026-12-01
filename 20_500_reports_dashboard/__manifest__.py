@@ -28,7 +28,7 @@ comparison with the previous period, expandable rows, totals, PDF and Excel expo
 
 Data-only module (no Python): can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.2.1',
+    'version': '20.0.1.3.0',
     'category': 'Skye/Reports',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

@@ -99,7 +99,17 @@ SPECS = [
     (1195, 'rep_r_journal_audit', 'report', 'custom', 'الحسابات ← دفتر اليومية', 'Accounting > Journal audit', 'account.move.line:read'),
     (1196, 'rep_r_account_analysis', 'report', 'custom', 'الحسابات ← تحليل الحسابات', 'Accounting > Accounts analysis', 'account.move.line:read'),
     (1197, 'rep_r_customer_statement_detailed', 'report', 'custom', 'التقارير المالية ← كشف حساب عميل تفصيلي', 'Financial reports > Detailed customer statement', 'account.payment:read'),
-    (1198, 'rep_r_vendor_statement_detailed', 'report', 'custom', 'التقارير المالية ← كشف حساب مورد تفصيلي', 'Financial reports > Detailed vendor statement', 'account.payment:read')
+    (1198, 'rep_r_vendor_statement_detailed', 'report', 'custom', 'التقارير المالية ← كشف حساب مورد تفصيلي', 'Financial reports > Detailed vendor statement', 'account.payment:read'),
+    (1116, 'rep_sec_assets', 'report', 'general', 'قسم تقارير الأصول الثابتة', 'Fixed assets reports section', 'x_odo20_asset:read'),
+    (1117, 'rep_sec_budgets', 'report', 'general', 'قسم تقارير الميزانيات التقديرية', 'Budgets reports section', 'x_odo20_budget:read'),
+    (1199, 'rep_r_asset_register', 'report', 'custom', 'الأصول الثابتة ← سجل الأصول الثابتة', 'Fixed assets > Fixed asset register', 'x_odo20_asset:read'),
+    (1200, 'rep_r_asset_by_category', 'report', 'custom', 'الأصول الثابتة ← الأصول حسب الفئة', 'Fixed assets > Assets by category', 'x_odo20_asset:read'),
+    (1201, 'rep_r_asset_depreciation', 'report', 'custom', 'الأصول الثابتة ← إهلاك الفترة', 'Fixed assets > Depreciation of the period', 'x_odo20_asset:read'),
+    (1202, 'rep_r_asset_board', 'report', 'custom', 'الأصول الثابتة ← جدول الإهلاك القادم', 'Fixed assets > Upcoming depreciation', 'x_odo20_asset:read'),
+    (1203, 'rep_r_asset_disposals', 'report', 'custom', 'الأصول الثابتة ← الأصول المباعة والمستبعدة', 'Fixed assets > Sold and disposed assets', 'x_odo20_asset:read'),
+    (1204, 'rep_r_budget_vs_actual', 'report', 'custom', 'الميزانيات التقديرية ← المخطط مقابل الفعلي', 'Budgets > Planned vs actual', 'x_odo20_budget:read'),
+    (1205, 'rep_r_budget_over', 'report', 'custom', 'الميزانيات التقديرية ← البنود المتجاوزة للميزانية', 'Budgets > Lines over budget', 'x_odo20_budget:read'),
+    (1206, 'rep_r_budgets_list', 'report', 'custom', 'الميزانيات التقديرية ← الميزانيات ونسب التنفيذ', 'Budgets > Budgets and achievement', 'x_odo20_budget:read')
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_501_reports_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

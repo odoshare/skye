@@ -282,4 +282,34 @@
     <record id="g_rep_r_account_analysis" model="res.groups">
         <field name="name">1196 - Reports: Accounting &gt; Accounts analysis</field>
     </record>
+    <record id="g_rep_sec_assets" model="res.groups">
+        <field name="name">1116 - Reports: Fixed assets reports section</field>
+    </record>
+    <record id="g_rep_sec_budgets" model="res.groups">
+        <field name="name">1117 - Reports: Budgets reports section</field>
+    </record>
+    <record id="g_rep_r_asset_register" model="res.groups">
+        <field name="name">1199 - Reports: Fixed assets &gt; Fixed asset register</field>
+    </record>
+    <record id="g_rep_r_asset_by_category" model="res.groups">
+        <field name="name">1200 - Reports: Fixed assets &gt; Assets by category</field>
+    </record>
+    <record id="g_rep_r_asset_depreciation" model="res.groups">
+        <field name="name">1201 - Reports: Fixed assets &gt; Depreciation of the period</field>
+    </record>
+    <record id="g_rep_r_asset_board" model="res.groups">
+        <field name="name">1202 - Reports: Fixed assets &gt; Upcoming depreciation</field>
+    </record>
+    <record id="g_rep_r_asset_disposals" model="res.groups">
+        <field name="name">1203 - Reports: Fixed assets &gt; Sold and disposed assets</field>
+    </record>
+    <record id="g_rep_r_budget_vs_actual" model="res.groups">
+        <field name="name">1204 - Reports: Budgets &gt; Planned vs actual</field>
+    </record>
+    <record id="g_rep_r_budget_over" model="res.groups">
+        <field name="name">1205 - Reports: Budgets &gt; Lines over budget</field>
+    </record>
+    <record id="g_rep_r_budgets_list" model="res.groups">
+        <field name="name">1206 - Reports: Budgets &gt; Budgets and achievement</field>
+    </record>
 </odoo>

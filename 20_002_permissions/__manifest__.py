@@ -12,7 +12,7 @@ rules refuse any operation that is not allowed (the message shows the permission
 
 Data-only module (no Python): can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.4.1',
+    'version': '20.0.1.4.2',
     'category': 'Skye/Base',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

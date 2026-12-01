@@ -78,9 +78,12 @@ for u in enabled_users:
     if add:
         vals['x_odo20_perm_ids'] = [(4, p.id) for p in add]
     u.write(vals)
-# permissions of these sections that are not in the list any more (split / renamed) are removed
+# permissions of THIS module (its hidden groups) that are not in the list any more (split / renamed) are removed;
+# a section can have permissions of several modules (e.g. Accounts: 451, 454 fixed assets, 455 budgets), those of
+# the other modules stay
 codes = [spec[1] for spec in specs]
-Perm.search([('x_section', 'in', sections), ('x_code', 'not in', codes)]).unlink()
+own_groups = env['ir.model.data'].sudo().search([('module', '=', module), ('model', '=', 'res.groups')]).mapped('res_id')
+Perm.search([('x_section', 'in', sections), ('x_code', 'not in', codes), ('x_group_id', 'in', own_groups)]).unlink()
 env.ref('20_002_permissions.action_sync_all_users').sudo().run()
 ]]></field>
     </record>
