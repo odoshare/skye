@@ -55,12 +55,15 @@
             /* wkhtmltopdf: mixed Arabic / Latin text in narrow cells needs its direction set on the cell itself */
             .st[dir="rtl"] .dt td, .st[dir="rtl"] .lines td.desc, .st[dir="rtl"] .lines td.det { direction: rtl; }
             .st[dir="rtl"] .dt td.dq, .st[dir="rtl"] .dt td.da { direction: ltr; }
-            .st .lines td.docno { direction: rtl; white-space: normal; }
+            .st .lines td.docno { direction: rtl; white-space: normal; text-align: right; padding-right: 2px; padding-left: 2px; }
+            .st .vat-inline { font-size: <t t-out="'%.1f' % (12 * (fc or 1))"/>px; font-weight: normal; color: #4a5561; }
+            .st .per-l { font-size: <t t-out="'%.1f' % (12 * (fl or 1))"/>px; font-weight: normal; color: #6b7785; }
             .st .lines td .doc-type { font-weight: bold; color: #1f2933; margin-bottom: 1px; }
             .st .lines td .doc-ref { color: #6b7785; font-size: <t t-out="'%.1f' % (11 * (fc or 1))"/>px; margin-top: 2px; }
             /* wkhtmltopdf draws Arabic a little wider than it measures it: room on both sides of the detail texts */
             .st .dt td { padding: 1px 9px; }
-            .st .lines td.det { padding: 5px 4px; }
+            .st .lines td.det { padding: 5px 0; }
+            .st .lines td.det .dt td:first-child { padding-right: 3px; }
             .st .lines td.desc { padding-left: 10px; padding-right: 10px; }
             .st .dt td.dq, .st .dt td.da { white-space: nowrap; direction: ltr; text-align: center; color: #1f2933; }
             .st .dt td.da { font-weight: bold; }
@@ -96,7 +99,7 @@
         <t t-if="mv.is_invoice(include_receipts=True)">
             <t t-set="ilines" t-value="mv.invoice_line_ids.filtered(lambda l: l.display_type in ('product', 'line_section', 'line_subsection', 'line_note')).sorted(lambda l: (l.sequence, l.id))"/>
             <table class="dt" t-if="ilines">
-                <colgroup><col style="width: 62%;"/><col style="width: 15%;"/><col style="width: 23%;"/></colgroup>
+                <colgroup><col style="width: 74%;"/><col style="width: 11%;"/><col style="width: 15%;"/></colgroup>
                 <tr class="dt-h">
                     <td t-out="'البند' if rtl else 'Item'"/>
                     <td class="dq" t-out="'الكمية' if rtl else 'Qty'"/>
@@ -115,7 +118,7 @@
         </t>
         <t t-elif="pay">
             <table class="dt">
-                <colgroup><col style="width: 34%;"/><col style="width: 66%;"/></colgroup>
+                <colgroup><col style="width: 20%;"/><col style="width: 80%;"/></colgroup>
                 <tr t-if="pay.memo or mv.ref"><td class="dk" t-out="'البيان' if rtl else 'Memo'"/><td t-out="pay.memo or mv.ref"/></tr>
                 <tr><td class="dk" t-out="(('جهة القبض' if pay.payment_type == 'inbound' else 'جهة الصرف') if rtl else ('Receive In' if pay.payment_type == 'inbound' else 'Pay From'))"/><td t-out="pay.journal_id.name"/></tr>
                 <tr t-if="pay.payment_method_line_id"><td class="dk" t-out="'طريقة الدفع' if rtl else 'Method'"/><td t-out="pay.payment_method_line_id.name"/></tr>
@@ -125,7 +128,7 @@
         <t t-else="">
             <t t-set="elines" t-value="mv.line_ids.sorted(lambda l: (l.sequence, l.id))"/>
             <table class="dt" t-if="elines">
-                <colgroup><col style="width: 27%;"/><col style="width: 45%;"/><col style="width: 14%;"/><col style="width: 14%;"/></colgroup>
+                <colgroup><col style="width: 30%;"/><col style="width: 48%;"/><col style="width: 11%;"/><col style="width: 11%;"/></colgroup>
                 <tr class="dt-h">
                     <td t-out="'الحساب' if rtl else 'Account'"/>
                     <td t-out="'البيان' if rtl else 'Label'"/>
@@ -141,7 +144,7 @@
             </table>
         </t>
         <table class="dt" t-if="note" style="margin-top: 2px;">
-            <colgroup><col style="width: 34%;"/><col style="width: 66%;"/></colgroup>
+            <colgroup><col style="width: 20%;"/><col style="width: 80%;"/></colgroup>
             <tr class="dn"><td class="dk" t-out="'ملاحظات' if rtl else 'Notes'"/><td t-out="note"/></tr>
         </table>
     </template>
@@ -195,21 +198,28 @@
                         <table class="kv" dir="ltr">
                             <tr>
                                 <td class="k">Name</td>
-                                <td class="v hl" t-out="partner.name"/>
+                                <td t-if="o.x_detailed" class="v hl" dir="rtl"><t t-out="partner.name"/><t t-if="partner.vat">&#160;&#160;<span class="vat-inline">الرقم الضريبي <span style="direction: ltr; unicode-bidi: embed;" t-out="partner.vat"/></span></t></td>
+                                <td t-else="" class="v hl" t-out="partner.name"/>
                                 <td class="ka">الاسم</td>
                             </tr>
-                            <t t-set="company_ids" t-value="' - '.join(x for x in [partner.vat, ('company_registry' in partner and partner.company_registry)] if x)"/>
+                            <!-- detailed (Wael 2026-12-01): the VAT number beside the name, the period on one line -->
+                            <t t-set="company_ids" t-value="' - '.join(x for x in [(not o.x_detailed) and partner.vat, ('company_registry' in partner and partner.company_registry)] if x)"/>
                             <tr t-if="company_ids">
                                 <td class="k">Company ID</td>
                                 <td class="v" style="direction: ltr;" t-out="company_ids"/>
                                 <td class="ka">معرف الشركة</td>
                             </tr>
-                            <tr>
+                            <tr t-if="o.x_detailed">
+                                <td class="k">Period</td>
+                                <td class="v hl" dir="rtl"><span class="per-l">من تاريخ</span> <span dir="ltr" style="unicode-bidi: embed; direction: ltr;" t-out="o.x_date_from and o.x_date_from.strftime('%Y-%m-%d') or '-'"/> &#160;&#160;<span class="per-l">إلى تاريخ</span> <span dir="ltr" style="unicode-bidi: embed; direction: ltr;" t-out="o.x_date_to and o.x_date_to.strftime('%Y-%m-%d') or '-'"/></td>
+                                <td class="ka">الفترة</td>
+                            </tr>
+                            <tr t-if="not o.x_detailed">
                                 <td class="k">From Date</td>
                                 <td class="v hl" t-out="o.x_date_from and o.x_date_from.strftime('%Y-%m-%d') or '-'"/>
                                 <td class="ka">من تاريخ</td>
                             </tr>
-                            <tr>
+                            <tr t-if="not o.x_detailed">
                                 <td class="k">To Date</td>
                                 <td class="v hl" t-out="o.x_date_to and o.x_date_to.strftime('%Y-%m-%d') or '-'"/>
                                 <td class="ka">إلى تاريخ</td>
@@ -230,13 +240,13 @@
                 <t t-set="ncol" t-value="6"/>
                 <table class="lines">
                     <colgroup t-if="det and (landscape or screen)">
-                        <col style="width: 8%;"/><col style="width: 15%;"/><col style="width: 47%;"/>
-                        <col style="width: 10%;"/><col style="width: 10%;"/><col style="width: 10%;"/>
+                        <col style="width: 7%;"/><col style="width: 11%;"/><col style="width: 55%;"/>
+                        <col style="width: 9%;"/><col style="width: 9%;"/><col style="width: 9%;"/>
                     </colgroup>
                     <!-- detailed, portrait: the document a little wider, the amounts a little narrower -->
                     <colgroup t-elif="det">
-                        <col style="width: 10%;"/><col style="width: 17%;"/><col style="width: 43%;"/>
-                        <col style="width: 10%;"/><col style="width: 10%;"/><col style="width: 10%;"/>
+                        <col style="width: 8%;"/><col style="width: 15%;"/><col style="width: 50%;"/>
+                        <col style="width: 9%;"/><col style="width: 9%;"/><col style="width: 9%;"/>
                     </colgroup>
                     <colgroup t-else="">
                         <col style="width: 12%;"/><col style="width: 17%;"/><col style="width: 29%;"/>
