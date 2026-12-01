@@ -182,6 +182,10 @@
             <xpath expr="//page[@name='purchase_delivery_invoice']" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>
+            <!-- the lines in the order of the sales invoice: quantity, price, discount, taxes (Wael 2026-12-01) -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='tax_ids']" position="before">
+                <xpath expr="//field[@name='order_line']/list/field[@name='discount']" position="move"/>
+            </xpath>
         </field>
     </record>
 </odoo>

@@ -760,3 +760,18 @@ html body.o_web_client .o_odo20_s250_sheet .o_odo20_s250_notes {
         padding: 0;
     }
 }
+
+// the lines: no column of buttons after the quantity (purchase_stock's "Forecast Report" chart icon, usually empty),
+// so quantity, price and discount stand side by side as on the sales invoice (Wael 2026-12-01)
+// (width 0, not display: none: with table-layout fixed a hidden cell left its space blank)
+html body.o_web_client .o_odo20_s250_sheet .o_field_widget[name="order_line"] .o_list_renderer :is(th, td).o_list_button {
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden;
+    > * {
+        display: none !important;
+    }
+}

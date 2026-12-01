@@ -65,7 +65,7 @@
 41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.9.0)
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.3)
 43. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.6)
-44. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.5)
+44. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.6)
 45. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.5.0)
 46. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.3)
 47. `20_253_purchase_discount` — 253 · Purchase Discount (20.0.1.0.2) **جديد**
