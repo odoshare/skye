@@ -29,3 +29,28 @@ html body.o_web_client .o_form_view .o_form_statusbar.o_odo20_sb_up {
         margin: 0 !important;
     }
 }
+
+// not enough room for the bar in the line (form_bar.js, class o_odo20_cp_compact on the control panel line): the smart
+// buttons of the record without their icon and with less padding, the buttons of the bar a little tighter
+html body.o_web_client .o_control_panel_main.o_odo20_cp_compact {
+    .o_control_panel_actions .oe_stat_button {
+        padding-inline: 8px !important;
+        min-width: 0 !important;
+        width: auto !important;
+        > .o_button_icon,
+        > i.fa,
+        > .o_stat_icon,
+        > .material-symbols-outlined,
+        > .oi {
+            display: none !important;
+        }
+    }
+}
+html body.o_web_client .o_form_view:has(.o_control_panel_main.o_odo20_cp_compact) .o_form_statusbar.o_odo20_sb_up > .o_statusbar_buttons .btn {
+    padding: 3px 7px;
+}
+// compact: the smart buttons moved next to the pager (form_bar.js: translateX), the bar in the middle of the line
+html body.o_web_client .o_control_panel_main .o_control_panel_actions.o_odo20_cp_packed {
+    position: relative;
+    z-index: 21;
+}

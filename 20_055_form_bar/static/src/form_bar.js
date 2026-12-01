@@ -33,6 +33,16 @@ function contentBox(el) {
 }
 
 const END = "o_odo20_sb_status_end";
+const CMP = "o_odo20_cp_compact";
+const PACK = "o_odo20_cp_packed";
+
+function resetActions(main) {
+    const act = main.querySelector(`.o_control_panel_actions.${PACK}`);
+    if (act) {
+        act.classList.remove(PACK);
+        act.style.removeProperty("transform");
+    }
+}
 
 function resetStatus(sb) {
     const st = sb.querySelector(`.${END}`);
@@ -60,22 +70,60 @@ function layout(root) {
     const bc = main && main.querySelector(".o_control_panel_breadcrumbs");
     const nav = main && main.querySelector(".o_control_panel_navigation");
     if (!main || !bc || !nav || window.innerWidth < 992 || !root.isConnected) {
+        if (main) {
+            main.classList.remove(CMP);
+            resetActions(main);
+        }
         reset(sb);
         return;
     }
+    // first the normal size; when the bar does not fit and smart buttons of the record stand in the line, try again
+    // with them (and the buttons of the bar) compact (CMP: no icon of the smart buttons, smaller padding)
+    main.classList.remove(CMP);
+    resetActions(main);
+    if (place(main, bc, nav, sb)) {
+        return;
+    }
+    const actions = main.querySelector(".o_control_panel_actions");
+    if (actions && contentBox(actions)) {
+        main.classList.add(CMP);
+        if (place(main, bc, nav, sb, actions)) {
+            return;
+        }
+        main.classList.remove(CMP);
+        resetActions(main);
+        place(main, bc, nav, sb);
+    }
+}
+
+// the bar in the line of the control panel; false (and the bar in its own line) when it does not fit
+// compact: the smart buttons (actions) are moved next to the pager, at the end of the line, so the bar starts right
+// after the breadcrumb ("New") and has the whole middle of the line
+function place(main, bc, nav, sb, packed = null) {
     const a = contentBox(bc);
     const b = contentBox(nav);
+    let packBox = null;
+    if (packed) {
+        const pb = contentBox(packed);
+        const mb = main.getBoundingClientRect();
+        const rtl0 = a && a.left > mb.left + mb.width / 2;
+        if (pb) {
+            const w = pb.right - pb.left;
+            const left = rtl0 ? (b ? b.right : mb.left) + GAP : (b ? b.left : mb.right) - GAP - w;
+            packBox = { left, right: left + w, dx: left - pb.left };
+        }
+    }
     if (!a) {
         reset(sb);
-        return;
+        return false;
     }
     // free space between the breadcrumb and the nearest of the pager and the smart buttons of the record
     // (.o_control_panel_actions: "Journal Entry", "Purchases"...), either side, for Arabic and English
     let start;
     let end;
     const mainBox = main.getBoundingClientRect();
-    const actions = main.querySelector(".o_control_panel_actions");
-    const others = [b, actions && contentBox(actions)].filter(Boolean);
+    const actions = packed ? null : main.querySelector(".o_control_panel_actions");
+    const others = [b, actions && contentBox(actions), packBox].filter(Boolean);
     if (a.left > mainBox.left + mainBox.width / 2) {
         // breadcrumb on the right (Arabic): up to the nearest box on its left
         const left = others.filter((o) => o.right <= a.left).map((o) => o.right);
@@ -108,19 +156,25 @@ function layout(root) {
     const need = sb.getBoundingClientRect().width;
     const free = end - start;
     if (free < need || free < 120) {
+        resetStatus(sb);
         sb.style.removeProperty("width");
         sb.classList.remove(UP);
-        return; // stays in its own line
+        return false; // stays in its own line
     }
     const h = sb.getBoundingClientRect().height || 30;
     const top = mainBox.top + Math.max(0, (Math.min(mainBox.height, 40) - Math.min(h, 34)) / 2);
     sb.style.width = free + "px";
     sb.style.left = start + "px";
     sb.style.top = top + "px";
+    if (packed && packBox) {
+        packed.classList.add(PACK);
+        packed.style.transform = `translateX(${Math.round(packBox.dx)}px)`;
+    }
     if (statusEnd) {
         statusEnd.el.style.left = statusEnd.left + "px";
         statusEnd.el.style.top = top + "px";
     }
+    return true;
 }
 
 patch(FormController.prototype, {
@@ -155,7 +209,7 @@ patch(FormController.prototype, {
             }
             // buttons shown / hidden, status changed, record name or pager changed
             mutationObs = new MutationObserver((records) => {
-                if (records.some((r) => !(r.type === "attributes" && r.target.classList && r.target.classList.contains("o_form_statusbar")))) {
+                if (records.some((r) => !(r.type === "attributes" && r.target.classList && (r.target.classList.contains("o_form_statusbar") || r.target.classList.contains("o_control_panel_main") || r.target.classList.contains("o_control_panel_actions") || r.target.classList.contains("o_field_statusbar"))))) {
                     schedule();
                 }
             });
