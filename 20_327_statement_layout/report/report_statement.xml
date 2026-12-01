@@ -56,6 +56,8 @@
             .st[dir="rtl"] .dt td, .st[dir="rtl"] .lines td.desc, .st[dir="rtl"] .lines td.det { direction: rtl; }
             .st[dir="rtl"] .dt td.dq, .st[dir="rtl"] .dt td.da { direction: ltr; }
             .st .lines td.docno { direction: rtl; white-space: normal; }
+            .st .lines td .doc-type { font-weight: bold; color: #1f2933; margin-bottom: 1px; }
+            .st .lines td .doc-ref { color: #6b7785; font-size: <t t-out="'%.1f' % (11 * (fc or 1))"/>px; margin-top: 2px; }
             /* wkhtmltopdf draws Arabic a little wider than it measures it: room on both sides of the detail texts */
             .st .dt td { padding: 1px 9px; }
             .st .lines td.det { padding: 5px 4px; }
@@ -223,15 +225,17 @@
                 </t>
 
                 <t t-set="det" t-value="o.x_detailed"/>
-                <t t-set="ncol" t-value="7 if det else 6"/>
+                <!-- detailed (Wael 2026-12-01): no "Description" column; "Document" holds the type, the number and the
+                     reference, the details get the room -->
+                <t t-set="ncol" t-value="6"/>
                 <table class="lines">
                     <colgroup t-if="det and (landscape or screen)">
-                        <col style="width: 8%;"/><col style="width: 13%;"/><col style="width: 18%;"/><col style="width: 31%;"/>
+                        <col style="width: 8%;"/><col style="width: 15%;"/><col style="width: 47%;"/>
                         <col style="width: 10%;"/><col style="width: 10%;"/><col style="width: 10%;"/>
                     </colgroup>
-                    <!-- detailed, portrait: the document number and the details get more room, the amounts less -->
+                    <!-- detailed, portrait: the document a little wider, the amounts a little narrower -->
                     <colgroup t-elif="det">
-                        <col style="width: 10%;"/><col style="width: 15%;"/><col style="width: 15%;"/><col style="width: 30%;"/>
+                        <col style="width: 10%;"/><col style="width: 17%;"/><col style="width: 43%;"/>
                         <col style="width: 10%;"/><col style="width: 10%;"/><col style="width: 10%;"/>
                     </colgroup>
                     <colgroup t-else="">
@@ -241,8 +245,9 @@
                     <thead>
                         <tr t-attf-style="background: #{color};">
                             <th><span class="th-ar">التاريخ</span><span class="th-en">Date</span></th>
-                            <th><span class="th-ar">رقم المستند</span><span class="th-en">Document No.</span></th>
-                            <th><span class="th-ar">البيان</span><span class="th-en">Description</span></th>
+                            <th t-if="det"><span class="th-ar">المستند</span><span class="th-en">Document</span></th>
+                            <th t-else=""><span class="th-ar">رقم المستند</span><span class="th-en">Document No.</span></th>
+                            <th t-if="not det"><span class="th-ar">البيان</span><span class="th-en">Description</span></th>
                             <th t-if="det"><span class="th-ar">التفاصيل</span><span class="th-en">Details</span></th>
                             <th><span class="th-ar">مدين</span><span class="th-en">Debit</span></th>
                             <th><span class="th-ar">دائن</span><span class="th-en">Credit</span></th>
@@ -254,7 +259,6 @@
                             <td class="num" t-out="o.x_date_from and o.x_date_from.strftime('%Y-%m-%d') or ''"/>
                             <td/>
                             <td class="desc" t-att-style="'text-align: right;' if rtl else 'text-align: left;'">رصيد افتتاحي · Opening Balance</td>
-                            <td t-if="det"/>
                             <td/>
                             <td/>
                             <td class="num" t-out="opening" t-options="{'widget': 'float', 'precision': prec}"/>
@@ -270,12 +274,14 @@
                             <tr t-att-class="'odd' if ml_index % 2 == 1 else ''" t-att-style="'page-break-inside: auto;' if det else None">
                                 <td class="num" t-out="ml.date.strftime('%Y-%m-%d')"/>
                                 <td t-att-class="'num docno' if det and rtl else 'num'">
+                                    <div t-if="det" class="doc-type" t-out="ml_type"/>
                                     <a t-if="screen" class="st-link" target="_blank" t-att-title="'فتح المستند' if rtl else 'Open document'"
                                        t-att-href="('/web#id=%s&amp;model=account.payment&amp;view_type=form' % mv.origin_payment_id.id) if mv.origin_payment_id else ('/web#id=%s&amp;model=account.move&amp;view_type=form' % mv.id)"
                                        t-out="ml.move_name"/>
                                     <t t-else="" t-out="ml.move_name"/>
+                                    <div t-if="det and ml_ref and not mv.origin_payment_id" class="doc-ref" t-out="ml_ref"/>
                                 </td>
-                                <td class="desc" t-att-dir="'rtl' if rtl else 'ltr'" t-att-style="'text-align: right;' if rtl else 'text-align: left;'"><span t-out="ml_desc"/></td>
+                                <td t-if="not det" class="desc" t-att-dir="'rtl' if rtl else 'ltr'" t-att-style="'text-align: right;' if rtl else 'text-align: left;'"><span t-out="ml_desc"/></td>
                                 <td t-if="det" class="det" t-att-dir="'rtl' if rtl else 'ltr'" t-att-style="'text-align: right;' if rtl else 'text-align: left;'">
                                     <t t-if="mv.id not in shown_moves">
                                         <t t-call="20_327_statement_layout.statement_details"/>
@@ -294,7 +300,6 @@
                             <td/>
                             <td/>
                             <td class="desc" t-att-style="'text-align: right;' if rtl else 'text-align: left;'">الإجمالي · Total</td>
-                            <td t-if="det"/>
                             <td class="num" t-out="total_debit" t-options="{'widget': 'float', 'precision': prec}"/>
                             <td class="num" t-out="total_credit" t-options="{'widget': 'float', 'precision': prec}"/>
                             <td class="num" t-out="closing" t-options="{'widget': 'float', 'precision': prec}"/>
