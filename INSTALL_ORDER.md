@@ -101,5 +101,5 @@
 69. `20_203_invoice_options` — 203 · Sales Invoice Options (20.0.1.1.0) — after 134 and 201
 70. `20_278_bill_options` — 278 · Vendor Bill Options (20.0.1.1.0) — after 134 and 276
 71. `20_378_voucher_options` — 378 · Voucher Options (20.0.1.0.0) — after 134 and 376
-72. `20_427_product_form` — 427 · Product Form (20.0.1.1.0) — after 426
+72. `20_427_product_form` — 427 · Product Form (20.0.1.2.0) — after 426
 73. `20_139_invoice_stock` — 139 · Stock from Invoices (20.0.1.1.0) — after 134, 201 and 276 (needs stock, sale_stock, purchase_stock)

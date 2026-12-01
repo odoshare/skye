@@ -41,3 +41,13 @@ msgstr "الرقم المرجعي"
 #: model_terms:ir.ui.view,arch_db:20_427_product_form.view_product_template_form_skye
 msgid "Invoicing and Inventory"
 msgstr "الفوترة والمخزون"
+
+#. module: 20_427_product_form
+#: model_terms:ir.ui.view,arch_db:20_427_product_form.view_product_template_form_skye
+msgid "Stock and Category"
+msgstr "المخزون والتصنيف"
+
+#. module: 20_427_product_form
+#: model_terms:ir.ui.view,arch_db:20_427_product_form.view_product_template_form_skye
+msgid "Current Stock Quantity"
+msgstr "الكمية الحالية في المخزن"

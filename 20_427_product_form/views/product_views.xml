@@ -18,19 +18,6 @@
                 <field name="x_odo20_can_prod_policy" invisible="1"/>
                 <div class="o_odo20_prodform">
                     <div class="o_odo20_prsec">
-                        <div class="o_odo20_prsec_title">Invoicing and Inventory</div>
-                        <div class="o_odo20_prrow">
-                            <div class="o_odo20_prc o_odo20_prc_type" name="prc_type"><label for="type" string="Product Type"/></div>
-                            <div class="o_odo20_prc o_odo20_prc_policy" name="prc_policy" invisible="not sale_ok or type == 'combo' or not x_odo20_can_prod_policy"><label for="invoice_policy"/></div>
-                            <div class="o_odo20_prc o_odo20_prc_service" name="prc_service" invisible="type != 'service' or not sale_ok"><label for="service_tracking"/></div>
-                            <!-- «تتبّع المخزون»: not shown (Wael 2026-12-01), the field keeps its value -->
-                            <div class="o_odo20_prc o_odo20_prc_storable" name="prc_storable" invisible="1"><label for="is_storable" string="Track Inventory"/></div>
-                            <div class="o_odo20_prc o_odo20_prc_qty" name="prc_qty" invisible="store_by == 'untracked'"/>
-                            <div class="o_odo20_prc o_odo20_prc_combo" name="prc_combo" invisible="type != 'combo'"><label for="combo_ids"/></div>
-                        </div>
-                        <div class="o_odo20_prnote" name="prc_tooltip"/>
-                    </div>
-                    <div class="o_odo20_prsec">
                         <div class="o_odo20_prsec_title">Prices and Taxes</div>
                         <div class="o_odo20_prrow o_odo20_prrow_one">
                             <div class="o_odo20_prc o_odo20_prc_price" name="prc_price"><label for="list_price"/></div>
@@ -40,13 +27,21 @@
                         </div>
                     </div>
                     <div class="o_odo20_prsec">
-                        <div class="o_odo20_prsec_title">Category and Reference</div>
+                        <!-- Wael 2026-12-01: no card «الفوترة والمخزون»; its boxes here, the stock quantity first -->
+                        <div class="o_odo20_prsec_title">Stock and Category</div>
                         <div class="o_odo20_prrow">
+                            <div class="o_odo20_prc o_odo20_prc_type" name="prc_type"><label for="type" string="Product Type"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_qty" name="prc_qty" invisible="store_by == 'untracked'"><label for="qty_available" string="Current Stock Quantity"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_policy" name="prc_policy" invisible="not sale_ok or type == 'combo' or not x_odo20_can_prod_policy"><label for="invoice_policy"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_service" name="prc_service" invisible="type != 'service' or not sale_ok"><label for="service_tracking"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_storable" name="prc_storable" invisible="1"><label for="is_storable" string="Track Inventory"/></div>
+                            <div class="o_odo20_prc o_odo20_prc_combo" name="prc_combo" invisible="type != 'combo'"><label for="combo_ids"/></div>
                             <div class="o_odo20_prc o_odo20_prc_categ" name="prc_categ"><label for="categ_id" string="Product Category"/></div>
                             <div class="o_odo20_prc o_odo20_prc_ref" name="prc_ref"><label for="default_code" string="Internal Reference"/></div>
                             <div class="o_odo20_prc o_odo20_prc_barcode" name="prc_barcode" invisible="type in ['service', 'combo']"><label for="barcode"/></div>
                             <div class="o_odo20_prc o_odo20_prc_tags" name="prc_tags"><label for="product_tag_ids"/></div>
                         </div>
+                        <div class="o_odo20_prnote" name="prc_tooltip"/>
                     </div>
                 </div>
             </xpath>
@@ -60,7 +55,6 @@
             <xpath expr="//div[@name='prc_service']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='service_tracking']" position="move"/></xpath>
             <xpath expr="//div[@name='prc_storable']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='is_storable']" position="move"/></xpath>
             <xpath expr="//div[@name='prc_qty']" position="inside">
-                <xpath expr="//page[@name='general_information']//label[@for='qty_available']" position="move"/>
                 <xpath expr="//page[@name='general_information']//div[@name='qty_available_with_stock']" position="move"/>
             </xpath>
             <xpath expr="//div[@name='prc_combo']" position="inside"><xpath expr="//page[@name='general_information']//field[@name='combo_ids']" position="move"/></xpath>
