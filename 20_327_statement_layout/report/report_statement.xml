@@ -51,7 +51,7 @@
             .st .lines td.det { padding: 4px 6px; font-size: <t t-out="'%.1f' % (11.5 * (fc or 1))"/>px; color: #3d4852; }
             .st .dt { width: 100%; border-collapse: collapse; table-layout: fixed; }
             .st .dt td { padding: 1px 3px; border: none; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
-            .st .dt td.dk { font-weight: bold; color: #4a5561; white-space: nowrap; }
+            .st .dt td.dk { font-weight: bold; color: #4a5561; }
             /* wkhtmltopdf: mixed Arabic / Latin text in narrow cells needs its direction set on the cell itself */
             .st[dir="rtl"] .dt td, .st[dir="rtl"] .lines td.desc, .st[dir="rtl"] .lines td.det { direction: rtl; }
             .st[dir="rtl"] .dt td.dq, .st[dir="rtl"] .dt td.da { direction: ltr; }
@@ -113,7 +113,7 @@
         </t>
         <t t-elif="pay">
             <table class="dt">
-                <colgroup><col style="width: 22%;"/><col style="width: 78%;"/></colgroup>
+                <colgroup><col style="width: 34%;"/><col style="width: 66%;"/></colgroup>
                 <tr t-if="pay.memo or mv.ref"><td class="dk" t-out="'البيان' if rtl else 'Memo'"/><td t-out="pay.memo or mv.ref"/></tr>
                 <tr><td class="dk" t-out="(('جهة القبض' if pay.payment_type == 'inbound' else 'جهة الصرف') if rtl else ('Receive In' if pay.payment_type == 'inbound' else 'Pay From'))"/><td t-out="pay.journal_id.name"/></tr>
                 <tr t-if="pay.payment_method_line_id"><td class="dk" t-out="'طريقة الدفع' if rtl else 'Method'"/><td t-out="pay.payment_method_line_id.name"/></tr>
@@ -139,7 +139,7 @@
             </table>
         </t>
         <table class="dt" t-if="note" style="margin-top: 2px;">
-            <colgroup><col style="width: 22%;"/><col style="width: 78%;"/></colgroup>
+            <colgroup><col style="width: 34%;"/><col style="width: 66%;"/></colgroup>
             <tr class="dn"><td class="dk" t-out="'ملاحظات' if rtl else 'Notes'"/><td t-out="note"/></tr>
         </table>
     </template>
@@ -183,7 +183,7 @@
                     <table dir="ltr">
                         <tr>
                             <td style="width: 50%;"><div class="title-en" t-out="'Detailed Statement of Account' if o.x_detailed else 'Statement of Account'"/></td>
-                            <td class="r" style="width: 50%;"><div class="title-ar" dir="rtl" t-out="'كشف حساب مفصل' if o.x_detailed else 'كشف حساب'"/></td>
+                            <td class="r" style="width: 50%;"><div class="title-ar" dir="rtl" t-out="'كشف حساب تفصيلي' if o.x_detailed else 'كشف حساب'"/></td>
                         </tr>
                     </table>
                 </div>
@@ -225,8 +225,13 @@
                 <t t-set="det" t-value="o.x_detailed"/>
                 <t t-set="ncol" t-value="7 if det else 6"/>
                 <table class="lines">
-                    <colgroup t-if="det">
+                    <colgroup t-if="det and (landscape or screen)">
                         <col style="width: 8%;"/><col style="width: 13%;"/><col style="width: 18%;"/><col style="width: 31%;"/>
+                        <col style="width: 10%;"/><col style="width: 10%;"/><col style="width: 10%;"/>
+                    </colgroup>
+                    <!-- detailed, portrait: the document number and the details get more room, the amounts less -->
+                    <colgroup t-elif="det">
+                        <col style="width: 10%;"/><col style="width: 15%;"/><col style="width: 15%;"/><col style="width: 30%;"/>
                         <col style="width: 10%;"/><col style="width: 10%;"/><col style="width: 10%;"/>
                     </colgroup>
                     <colgroup t-else="">
@@ -440,6 +445,16 @@
             <t t-call="20_327_statement_layout.statement_styles"/>
             <t t-call="20_327_statement_layout.statement_body" screen="True"/>
         </div>
+    </template>
+
+    <!-- the detailed statement printed landscape: wider columns (landscape=True) -->
+    <template id="report_partner_statement_landscape">
+        <t t-call="web.html_container">
+            <t t-set="landscape" t-value="True"/>
+            <t t-foreach="docs" t-as="o">
+                <t t-call="20_327_statement_layout.report_partner_statement_document"/>
+            </t>
+        </t>
     </template>
 
     <template id="report_partner_statement">

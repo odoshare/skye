@@ -49,8 +49,8 @@
 28. `20_132_list_export` — 132 · List Export (20.0.1.1.1)
 29. `20_133_list_filters` — 133 · List Filters (20.0.1.1.1)
 30. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.10)
-31. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.1.1)
-32. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.5.6)
+31. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.2.0)
+32. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.5.7)
 33. `20_136_bilingual_search` — 136 · Bilingual Search (20.0.1.0.0)
 34. `20_137_no_duplicates` — 137 · No Duplicate Names (20.0.1.0.1)
 
@@ -83,15 +83,15 @@
 59. `20_400_payment_dashboard` — 400 · Payment Dashboard (20.0.1.0.6)
 60. `20_425_products_dashboard` — 425 · Products Dashboard (20.0.1.0.2)
 61. `20_426_products_permissions` — 426 · Permissions: Products (20.0.1.1.1)
-62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.0.2)
+62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.0.3)
 63. `20_451_accounting_permissions` — 451 · Permissions: Accounts (20.0.1.0.1)
 64. `20_452_journal_entry_layout` — 452 · Journal Entry Print (20.0.1.0.1)
 65. `20_453_accounting_menus` — 453 · Accounting Menus (20.0.1.0.1)
 
 ## الجزء 4: التقارير (500–501) (`SKYE20_4_reports.zip`)
 
-66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.2.0)
-67. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.1.0)
+66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.2.1)
+67. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.1.1)
 68. `20_138_currency` — 138 · Currency (20.0.1.1.0) — after the sections (depends on 134, 150, 250 and the permissions 151 / 201 / 251 / 276 / 376)
 
 **ملاحظات:**

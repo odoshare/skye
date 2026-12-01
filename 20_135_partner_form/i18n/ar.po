@@ -231,4 +231,4 @@ msgstr "جهة اتصال"
 #. module: 20_135_partner_form
 #: model_terms:ir.ui.view,arch_db:20_135_partner_form.view_partner_form_partner_form
 msgid "Detailed Statement"
-msgstr "كشف حساب مفصل"
+msgstr "كشف حساب تفصيلي"

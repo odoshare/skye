@@ -60,7 +60,7 @@ const TEXTS = {
         },
         budget: { title: "الميزانيات التقديرية", planned: "المخطط", actual: "الفعلي", achieved: "نسبة التحقق", over: "بنود تجاوزت المخطط", none: "لا توجد ميزانية معتمدة", noModule: "ثبّت وحدة «الميزانيات التقديرية» لمقارنة المخطط بالفعلي." },
         links: {
-            title: "روابط سريعة", detailedStatement: "كشف حساب مفصل", newEntry: "قيد يومية جديد", coa: "دليل الحسابات", journals: "دفاتر اليومية", moves: "القيود اليومية",
+            title: "روابط سريعة", detailedStatement: "كشف حساب تفصيلي", newEntry: "قيد يومية جديد", coa: "دليل الحسابات", journals: "دفاتر اليومية", moves: "القيود اليومية",
             receipt: "سند قبض", payment: "سند صرف", reports: "التقارير", trial: "ميزان المراجعة", ledger: "الأستاذ العام", pnl: "قائمة الدخل",
             bs: "الميزانية العمومية", assets: "الأصول الثابتة", budgets: "الميزانيات التقديرية", taxes: "الضرائب",
         },
@@ -760,7 +760,7 @@ const SIDE_LINKS = [
     ["ledger", 70, "الأستاذ العام", "General ledger", "fa-book", { requires: "20_500_reports_dashboard", report: "general_ledger", action: REPORT("general_ledger", "الأستاذ العام") }],
     ["pnl", 80, "قائمة الدخل", "Profit and loss", "fa-line-chart", { requires: "20_500_reports_dashboard", report: "pnl", action: REPORT("pnl", "قائمة الدخل") }],
     ["bs", 90, "الميزانية العمومية", "Balance sheet", "fa-balance-scale", { requires: "20_500_reports_dashboard", report: "balance_sheet", action: REPORT("balance_sheet", "الميزانية العمومية") }],
-    ["detailed_statement", 95, "كشف حساب مفصل", "Detailed statement", "fa-file-text-o", { requires: "20_327_statement_layout", action: "20_327_statement_layout.action_server_statement_detailed_new" }],
+    ["detailed_statement", 95, "كشف حساب تفصيلي", "Detailed statement", "fa-file-text-o", { requires: "20_327_statement_layout", action: "20_327_statement_layout.action_server_statement_detailed_new" }],
 ];
 for (const [key, sequence, ar, en, icon, extra] of SIDE_LINKS) {
     registry.category("odo20_side_links").add(`accounts_${key}`, { sequence, name: { ar, en }, icon, ...extra });

@@ -58,7 +58,7 @@ num_fmt = '#,##0' + ('.' + '0' * prec if prec else '')
 
 # ---- rows: list of (row_height or None, [cells]); cell = (kind, value, style) ----
 rows = []
-rows.append((24, [('s', 'كشف حساب مفصل - Detailed Statement of Account' if det else 'كشف حساب - Statement of Account', 1)]))
+rows.append((24, [('s', 'كشف حساب تفصيلي - Detailed Statement of Account' if det else 'كشف حساب - Statement of Account', 1)]))
 rows.append((None, [('s', company.name or '', 7)]))
 rows.append((None, []))
 rows.append((None, [('s', 'الاسم / Name', 7), ('s', partner.name or '', 0)]))
@@ -245,7 +245,7 @@ central = b''.join(central_parts)
 eocd = b'PK\x05\x06' + le2(0) + le2(0) + le2(len(files)) + le2(len(files)) + le4(len(central)) + le4(offset) + le2(0)
 xlsx = b''.join(local_parts) + central + eocd
 
-fname = (('كشف حساب مفصل - %s - %s إلى %s.xlsx' if det else 'كشف حساب - %s - %s إلى %s.xlsx') % (partner.name or '', w.x_date_from or '', w.x_date_to or '')).replace('/', '-')
+fname = (('كشف حساب تفصيلي - %s - %s إلى %s.xlsx' if det else 'كشف حساب - %s - %s إلى %s.xlsx') % (partner.name or '', w.x_date_from or '', w.x_date_to or '')).replace('/', '-')
 att = env['ir.attachment'].create({
     'name': fname,
     'raw': xlsx,  # Odoo 20: no 'datas' field, the content is given as bytes

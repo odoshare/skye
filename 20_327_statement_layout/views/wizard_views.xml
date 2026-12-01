@@ -9,7 +9,8 @@
                 <header>
                     <button string="Show / Refresh" type="action" name="%(action_server_partner_statement_refresh)d" class="btn-primary" icon="refresh"/>
                     <button string="Export PDF" type="action" name="%(action_report_partner_statement)d" class="btn-secondary" icon="picture_as_pdf" invisible="x_detailed or not x_partner_id"/>
-                    <button string="Export PDF" type="action" name="%(action_report_partner_statement_detailed)d" class="btn-secondary" icon="picture_as_pdf" invisible="not x_detailed or not x_partner_id"/>
+                    <button string="PDF Portrait" type="action" name="%(action_report_partner_statement_detailed_portrait)d" class="btn-secondary" icon="picture_as_pdf" invisible="not x_detailed or not x_partner_id"/>
+                    <button string="PDF Landscape" type="action" name="%(action_report_partner_statement_detailed)d" class="btn-secondary" icon="picture_as_pdf" invisible="not x_detailed or not x_partner_id"/>
                     <button string="Export Excel" type="action" name="%(action_server_partner_statement_xlsx)d" class="btn-secondary" icon="table" invisible="not x_partner_id"/>
                 </header>
                 <sheet>

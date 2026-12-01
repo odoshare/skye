@@ -244,21 +244,40 @@ msgstr "كشف حساب العميل والمورد لفترة محددة، مع
 #. module: 20_327_statement_layout
 #: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_partner_form_statement_button
 msgid "Detailed Statement"
-msgstr "كشف حساب مفصل"
+msgstr "كشف حساب تفصيلي"
 
 #. module: 20_327_statement_layout
-#: model:ir.actions.report,name:20_327_statement_layout.action_report_partner_statement_detailed
 #: model:ir.actions.server,name:20_327_statement_layout.action_server_partner_statement_detailed_open
 #: model:ir.actions.server,name:20_327_statement_layout.action_server_statement_detailed_new
 msgid "Detailed Statement of Account"
-msgstr "كشف حساب مفصل"
+msgstr "كشف حساب تفصيلي"
 
 #. module: 20_327_statement_layout
 #: model:ir.model.fields,field_description:20_327_statement_layout.field_x_detailed
 msgid "Detailed"
-msgstr "مفصل"
+msgstr "تفصيلي"
 
 #. module: 20_327_statement_layout
 #: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_partner_form_statement_button
 msgid "<span class=\"o_stat_text\">Detailed Statement</span>"
-msgstr "<span class=\"o_stat_text\">كشف حساب مفصل</span>"
+msgstr "<span class=\"o_stat_text\">كشف حساب تفصيلي</span>"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_partner_statement_form
+msgid "PDF Portrait"
+msgstr "PDF طولي"
+
+#. module: 20_327_statement_layout
+#: model_terms:ir.ui.view,arch_db:20_327_statement_layout.view_x_odo20_partner_statement_form
+msgid "PDF Landscape"
+msgstr "PDF عرضي"
+
+#. module: 20_327_statement_layout
+#: model:ir.actions.report,name:20_327_statement_layout.action_report_partner_statement_detailed
+msgid "Detailed Statement of Account (landscape)"
+msgstr "كشف حساب تفصيلي (عرضي)"
+
+#. module: 20_327_statement_layout
+#: model:ir.actions.report,name:20_327_statement_layout.action_report_partner_statement_detailed_portrait
+msgid "Detailed Statement of Account (portrait)"
+msgstr "كشف حساب تفصيلي (طولي)"
