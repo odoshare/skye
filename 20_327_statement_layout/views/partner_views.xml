@@ -19,7 +19,7 @@
                         class="oe_stat_button" icon="receipt_long"
                         groups="account.group_account_invoice,account.group_account_readonly">
                     <div class="o_stat_info">
-                        <span class="o_stat_text">Detailed Statement</span>
+                        <span class="o_stat_text">Itemized Statement</span>
                     </div>
                 </button>
             </xpath>

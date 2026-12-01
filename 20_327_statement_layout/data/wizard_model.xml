@@ -60,7 +60,7 @@
     <record id="field_x_detailed" model="ir.model.fields">
         <field name="model_id" ref="model_x_odo20_partner_statement"/>
         <field name="name">x_detailed</field>
-        <field name="field_description">Detailed</field>
+        <field name="field_description">Itemized</field>
         <field name="ttype">boolean</field>
         <field name="state">manual</field>
     </record>

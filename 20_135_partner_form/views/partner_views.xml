@@ -29,7 +29,7 @@
                             class="oe_stat_button o_odo20_pbtn" icon="receipt"
                             groups="account.group_account_invoice,account.group_account_readonly">
                         <div class="o_stat_info">
-                            <div class="o_stat_text">Detailed Statement</div>
+                            <div class="o_stat_text">Itemized Statement</div>
                         </div>
                     </button>
                     <button name="%(action_partner_quotations)d" type="action" class="oe_stat_button o_odo20_pbtn" icon="contract">

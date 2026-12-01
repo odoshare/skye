@@ -25,7 +25,7 @@
 
     <!-- the detailed statement: landscape (Wael 2026-12-01), same template (the details follow x_detailed) -->
     <record id="paperformat_statement_a4_landscape" model="report.paperformat">
-        <field name="name">A4 Landscape - Detailed Statement of Account</field>
+        <field name="name">A4 Landscape - Itemized Statement of Account</field>
         <field name="default" eval="False"/>
         <field name="format">A4</field>
         <field name="orientation">Landscape</field>
@@ -40,7 +40,7 @@
 
     <!-- landscape (Wael 2026-12-01: two choices, portrait and landscape) -->
     <record id="action_report_partner_statement_detailed" model="ir.actions.report">
-        <field name="name">Detailed Statement of Account (landscape)</field>
+        <field name="name">Itemized Statement of Account (landscape)</field>
         <field name="model">x_odo20_partner_statement</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">20_327_statement_layout.report_partner_statement_landscape</field>
@@ -51,7 +51,7 @@
 
     <!-- portrait -->
     <record id="action_report_partner_statement_detailed_portrait" model="ir.actions.report">
-        <field name="name">Detailed Statement of Account (portrait)</field>
+        <field name="name">Itemized Statement of Account (portrait)</field>
         <field name="model">x_odo20_partner_statement</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">20_327_statement_layout.report_partner_statement</field>

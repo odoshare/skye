@@ -18,7 +18,7 @@ L = lambda ar, en: ar if ((env.user.lang or '').startswith('ar')) else en
 tz = timezone(env.user.tz or 'Asia/Riyadh')
 issue_date = datetime.datetime.now(tz).strftime('%Y-%m-%d')
 for w in records:
-    title = L('كشف حساب تفصيلي - %s', 'Detailed Statement of Account - %s') if w.x_detailed else L('كشف حساب - %s', 'Statement of Account - %s')
+    title = L('كشف حساب تفصيلي - %s', 'Itemized Statement of Account - %s') if w.x_detailed else L('كشف حساب - %s', 'Statement of Account - %s')
     if not w.x_partner_id:
         # opened from the accounts section: no customer / vendor chosen yet
         w.write({'x_preview': '<div style="padding: 40px; text-align: center; color: #6b7785; font-size: 15px;">%s</div>' % L('اختر العميل أو المورد ثم اضغط «عرض / تحديث».', 'Choose the customer or vendor, then press "Show / Refresh".'),
@@ -61,7 +61,7 @@ action = {
 
     <!-- the detailed statement (Wael 2026-12-01): from the customer / vendor form (button after «كشف حساب») -->
     <record id="action_server_partner_statement_detailed_open" model="ir.actions.server">
-        <field name="name">Detailed Statement of Account</field>
+        <field name="name">Itemized Statement of Account</field>
         <field name="model_id" ref="base.model_res_partner"/>
         <field name="state">code</field>
         <field name="code"><![CDATA[
@@ -70,7 +70,7 @@ today = datetime.date.today()
 w = env['x_odo20_partner_statement'].create({
     'x_partner_id': record.id,
     'x_detailed': True,
-    'x_name': (L('كشف حساب تفصيلي - %s', 'Detailed Statement of Account - %s')) % (record.commercial_partner_id.name or ''),
+    'x_name': (L('كشف حساب تفصيلي - %s', 'Itemized Statement of Account - %s')) % (record.commercial_partner_id.name or ''),
     'x_account_type': 'both',
     'x_hide_reversed': True,
     'x_date_from': today.replace(month=1, day=1),
@@ -91,7 +91,7 @@ action = {
 
     <!-- the detailed statement from the accounts section: no customer / vendor yet, chosen on the page -->
     <record id="action_server_statement_detailed_new" model="ir.actions.server">
-        <field name="name">Detailed Statement of Account</field>
+        <field name="name">Itemized Statement of Account</field>
         <field name="model_id" ref="model_x_odo20_partner_statement"/>
         <field name="state">code</field>
         <field name="code"><![CDATA[
@@ -99,7 +99,7 @@ L = lambda ar, en: ar if ((env.user.lang or '').startswith('ar')) else en
 today = datetime.date.today()
 w = env['x_odo20_partner_statement'].create({
     'x_detailed': True,
-    'x_name': L('كشف حساب تفصيلي', 'Detailed Statement of Account'),
+    'x_name': L('كشف حساب تفصيلي', 'Itemized Statement of Account'),
     'x_account_type': env.context.get('odo20_account_type') if env.context.get('odo20_account_type') in ('receivable', 'payable') else 'both',
     'x_hide_reversed': True,
     'x_date_from': today.replace(month=1, day=1),
@@ -108,7 +108,7 @@ w = env['x_odo20_partner_statement'].create({
 env.ref('20_327_statement_layout.action_server_partner_statement_refresh').with_context(active_model='x_odo20_partner_statement', active_id=w.id, active_ids=[w.id]).run()
 action = {
     'type': 'ir.actions.act_window',
-    'name': L('كشف حساب تفصيلي', 'Detailed Statement of Account'),
+    'name': L('كشف حساب تفصيلي', 'Itemized Statement of Account'),
     'res_model': 'x_odo20_partner_statement',
     'res_id': w.id,
     'view_mode': 'form',

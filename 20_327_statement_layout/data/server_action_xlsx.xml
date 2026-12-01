@@ -58,7 +58,7 @@ num_fmt = '#,##0' + ('.' + '0' * prec if prec else '')
 
 # ---- rows: list of (row_height or None, [cells]); cell = (kind, value, style) ----
 rows = []
-rows.append((24, [('s', 'كشف حساب تفصيلي - Detailed Statement of Account' if det else 'كشف حساب - Statement of Account', 1)]))
+rows.append((24, [('s', 'كشف حساب تفصيلي - Itemized Statement of Account' if det else 'كشف حساب - Statement of Account', 1)]))
 rows.append((None, [('s', company.name or '', 7)]))
 rows.append((None, []))
 rows.append((None, [('s', 'الاسم / Name', 7), ('s', partner.name or '', 0)]))
