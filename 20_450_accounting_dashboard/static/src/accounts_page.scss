@@ -4,8 +4,8 @@ $odo20-accp-line: #E3EAF3;
 
 .o_odo20_accp_page { height: 100%; overflow: hidden; }
 .o_odo20_accp {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     height: 100%;
     overflow: hidden;
     background: #F3F6FA;
@@ -28,56 +28,47 @@ $odo20-accp-line: #E3EAF3;
     }
     .o_odo20_n { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
 
-    // ---------- side menu ----------
-    .o_odo20_accp_side {
-        background: #fff;
-        border-inline-end: 1px solid $odo20-accp-line;
-        padding: 16px 12px;
-        overflow-y: auto;
-    }
-    .o_odo20_accp_side_title {
-        font-size: 12px;
-        font-weight: 700;
-        color: #8B5A2B;
-        padding: 12px 10px 6px;
-        &:first-child { padding-top: 0; }
-    }
-    .o_odo20_accp_side_item {
+    // ---------- sections bar ----------
+    .o_odo20_accp_bar {
+        flex: none;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 10px;
-        padding: 7px 10px;
-        border-radius: 10px;
+        gap: 6px;
+        background: #fff;
+        border-bottom: 1px solid $odo20-accp-line;
+        padding: 8px 28px;
+    }
+    .o_odo20_accp_tab_btn {
+        --c: #{$odo20-accp-blue};
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid $odo20-accp-line;
+        background: #fff;
         color: #3B4A5C;
-        font-weight: 500;
-        margin-bottom: 3px;
-        text-decoration: none;
-        border-inline-start: 3px solid transparent;
-        // icon in a rounded chip of its colour (as the icons of the dashboard cards)
-        .o_odo20_accp_chip {
-            flex: none;
-            width: 30px;
-            height: 30px;
-            border-radius: 9px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: color-mix(in srgb, var(--c) 13%, #fff);
-            .o_odo20_mi { color: var(--c); font-size: 18px; vertical-align: 0; }
-        }
-        &:hover { background: color-mix(in srgb, var(--c) 7%, #fff); color: var(--c); }
+        border-radius: 8px;
+        padding: 4px 11px;
+        line-height: 1.5;
+        font-weight: 700;
+        font-size: 13px;
+        white-space: nowrap;
+        transition: border-color .15s, background .15s;
+        .o_odo20_mi { color: var(--c); font-size: 18px; vertical-align: 0; }
+        .o_odo20_accp_caret { color: #8795A6; font-size: 18px; margin-inline-start: -2px; }
+        &:hover { border-color: color-mix(in srgb, var(--c) 45%, #fff); background: color-mix(in srgb, var(--c) 6%, #fff); color: var(--c); }
         &.o_active {
-            background: color-mix(in srgb, var(--c) 11%, #fff);
-            border-inline-start-color: var(--c);
-            color: var(--c);
-            font-weight: 700;
-            .o_odo20_accp_chip { background: var(--c); .o_odo20_mi { color: #fff; } }
+            background: var(--c);
+            border-color: var(--c);
+            color: #fff;
+            .o_odo20_mi, .o_odo20_accp_caret { color: #fff; }
         }
     }
 
     // ---------- main ----------
     .o_odo20_accp_main {
-        padding: 22px 28px;
+        flex: 1 1 auto;
+        padding: 18px 28px 22px;
         overflow-y: auto;
         min-width: 0;
     }
@@ -233,5 +224,48 @@ $odo20-accp-line: #E3EAF3;
     .o_odo20_accp_overview {
         margin: -22px -28px;
         > * { height: auto; }
+    }
+}
+
+// the lists of the sections bar (shown outside the page)
+.o_odo20_accp_menu {
+    min-width: 210px;
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid #E3EAF3;
+    box-shadow: 0 6px 18px rgba(16, 24, 40, .1);
+    .o_odo20_mi {
+        font-family: var(--icon-font-family, 'Material Symbols Outlined') !important;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        white-space: nowrap;
+        direction: ltr;
+        display: inline-block;
+        -webkit-font-smoothing: antialiased;
+    }
+    .o_odo20_accp_menu_item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        border-radius: 7px;
+        padding: 5px 8px;
+        font-weight: 600;
+        color: #3B4A5C;
+        .o_odo20_accp_chip {
+            flex: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: color-mix(in srgb, var(--c) 13%, #fff);
+            .o_odo20_mi { color: var(--c); font-size: 16px; }
+        }
+        .o_odo20_accp_ext { margin-inline-start: auto; color: #A5B1BF; font-size: 15px; }
+        &.o_active { background: #EEF4FB; color: #1971C2; }
     }
 }

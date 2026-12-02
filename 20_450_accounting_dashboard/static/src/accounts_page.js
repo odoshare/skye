@@ -1,7 +1,8 @@
 /**
  * Accounts page (client action "20_450_accounting_page"), opened by the "Accounts" tile.
  *
- * A side menu with the accounting sections and, beside it, the chosen section:
+ * A sections bar on top (the main sections as buttons, the financial settings and the reports as lists) and,
+ * under it, the chosen section:
  *  - "Overview" (the home of the page): the accounts dashboard of this module, inside the page;
  *  - "Journal entries": summary cards of the month, status tabs, and the Odoo list of
  *    journal entries shown inside the page (search, filters, grouping, new entry... stay as in Odoo);
@@ -19,6 +20,8 @@ import { standardActionServiceProps } from "@web/webclient/actions/action_plugin
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { View } from "@web/views/view";
+import { Dropdown } from "@web/core/dropdown/dropdown";
+import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { Odo20AccountsDashboard } from "./dashboard";
 
 const { DateTime } = luxon;
@@ -30,7 +33,7 @@ const TEXTS = {
     ar: {
         title: "الحسابات",
         setup: "الإعدادات المالية",
-        reports: "التقارير المالية",
+        reports: "التقارير",
         entriesSub: "قيود اليومية لكل المستندات: الفواتير والسندات والقيود اليدوية",
         newEntry: "قيد يومية جديد",
         refresh: "تحديث",
@@ -73,7 +76,7 @@ const TEXTS = {
     en: {
         title: "Accounts",
         setup: "Financial Settings",
-        reports: "Financial Reports",
+        reports: "Reports",
         entriesSub: "The journal entries of all documents: invoices, vouchers and manual entries",
         newEntry: "New Journal Entry",
         refresh: "Refresh",
@@ -121,21 +124,21 @@ const REPORT = (key) => ({
     context: { odo20_section: "accounting", odo20_report: key },
 });
 
-// side menu: { group, key, color (of its icon, as the dashboard cards), icon, xmlid (embedded Odoo screen) | action (opened as a page) | own, group (required
+// sections bar: { group ("" = a button of the bar, setup / reports = an item of that list), key, color (of its icon, as the dashboard cards), icon, xmlid (embedded Odoo screen) | action (opened as a page) | own, group (required
 // user group), model (shown only when the user can read it), tag (shown only when that client action exists) }
 const MENU = [
     { group: "", key: "overview", color: "#1971C2", icon: "bar_chart", own: true },
     { group: "", key: "entries", color: "#364FC7", icon: "receipt_long", own: true, xmlid: "account.action_move_journal_line" },
-    { group: "", key: "coa", color: "#2B8A3E", icon: "account_tree", xmlid: "account.action_account_form" },
     { group: "", key: "journals", color: "#0C8599", icon: "book", xmlid: "account.action_account_journal_form" },
     { group: "", key: "items", color: "#5C7CFA", icon: "format_list_bulleted", xmlid: "account.action_account_moves_all" },
+    { group: "", key: "coa", color: "#2B8A3E", icon: "account_tree", xmlid: "account.action_account_form" },
     { group: "", key: "assets", color: "#8B5A2B", icon: "business", xmlid: "20_454_fixed_assets.action_assets", model: "x_odo20_asset" },
     { group: "", key: "budgets", color: "#7048E8", icon: "calculate", xmlid: "20_455_budgets.action_budgets", model: "x_odo20_budget" },
-    { group: "setup", key: "asset_cats", color: "#8B5A2B", icon: "list_alt", xmlid: "20_454_fixed_assets.action_asset_cats", model: "x_odo20_asset_cat" },
     { group: "setup", key: "taxes", color: "#7048E8", icon: "percent", xmlid: "account.action_tax_form" },
-    { group: "setup", key: "analytic", color: "#C2255C", icon: "pie_chart", xmlid: "analytic.action_account_analytic_account_form", userGroup: "analytic.group_analytic_accounting" },
     { group: "setup", key: "currencies", color: "#F08C00", icon: "attach_money", xmlid: "base.action_currency_form", userGroup: "base.group_multi_currency" },
     { group: "setup", key: "terms", color: "#E8590C", icon: "event_available", xmlid: "account.action_payment_term_form" },
+    { group: "setup", key: "asset_cats", color: "#8B5A2B", icon: "list_alt", xmlid: "20_454_fixed_assets.action_asset_cats", model: "x_odo20_asset_cat" },
+    { group: "setup", key: "analytic", color: "#C2255C", icon: "pie_chart", xmlid: "analytic.action_account_analytic_account_form", userGroup: "analytic.group_analytic_accounting" },
     { group: "setup", key: "settings", color: "#868E96", icon: "settings", action: "account.action_account_config", userGroup: "base.group_system" },
     { group: "reports", key: "trial", color: "#1971C2", icon: "balance", action: REPORT("trial_balance"), tag: "20_500_reports_dashboard" },
     { group: "reports", key: "ledger", color: "#0C8599", icon: "book", action: REPORT("general_ledger"), tag: "20_500_reports_dashboard" },
@@ -146,6 +149,12 @@ const MENU = [
     { group: "reports", key: "cashflow", color: "#0C8599", icon: "table_chart", xmlid: "account.action_account_cashflow_analysis" },
     { group: "reports", key: "audit", color: "#868E96", icon: "history", xmlid: "account.action_account_audit_trail_report", userGroup: "base.group_system" },
 ];
+
+// the lists of the sections bar
+const GROUPS = {
+    setup: { color: "#868E96", icon: "settings" },
+    reports: { color: "#1971C2", icon: "bar_chart" },
+};
 
 const TABS = {
     all: [],
@@ -162,7 +171,7 @@ let lastTab = "all";
 export class Odo20AccountsPage extends Component {
     static template = "20_450_accounting_dashboard.AccountsPage";
     props = useProps(standardActionServiceProps);
-    static components = { View, Odo20AccountsDashboard };
+    static components = { View, Odo20AccountsDashboard, Dropdown, DropdownItem };
 
     setup() {
         this.orm = useService("orm");
@@ -194,7 +203,7 @@ export class Odo20AccountsPage extends Component {
         });
     }
 
-    // ---------------- side menu ----------------
+    // ---------------- sections bar ----------------
     async loadMenu() {
         const checks = {};
         await Promise.all(
@@ -219,7 +228,7 @@ export class Odo20AccountsPage extends Component {
             }
             let g = menu.find((x) => x.group === m.group);
             if (!g) {
-                g = { group: m.group, title: m.group ? this.t[m.group] : this.t.title, items: [] };
+                g = { group: m.group, title: m.group ? this.t[m.group] : this.t.title, ...(GROUPS[m.group] || {}), items: [] };
                 menu.push(g);
             }
             g.items.push({ ...m, label: this.t.sections[m.key], inPage: !m.action });

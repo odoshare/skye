@@ -4,21 +4,39 @@
     <t t-name="20_450_accounting_dashboard.AccountsPage">
         <div class="o_odo20_accp_page o_action"><div class="o_odo20_accp" t-att-dir="this.isArabic ? 'rtl' : 'ltr'">
 
-            <!-- Side menu -->
-            <aside class="o_odo20_accp_side">
+            <!-- Sections bar: the main sections as buttons, the settings and the reports as lists -->
+            <nav class="o_odo20_accp_bar">
                 <t t-foreach="this.state.menu" t-as="g" t-key="g.group or 'main'">
-                    <div class="o_odo20_accp_side_title" t-out="g.title"/>
-                    <t t-foreach="g.items" t-as="i" t-key="i.key">
-                        <a href="#" t-att-class="'o_odo20_accp_side_item' + (this.state.section === i.key ? ' o_active' : '')"
-                           t-att-style="'--c: ' + (i.color or '#1971C2')"
-                           t-on-click.prevent="() => this.openSection(i.key)">
-                            <span class="o_odo20_accp_chip"><i class="o_odo20_mi" t-out="i.icon"/></span>
-                            <span t-out="i.label"/>
-                            <i t-if="!i.inPage" class="o_odo20_mi o_odo20_accp_ext" t-out="'open_in_new'"/>
-                        </a>
+                    <t t-if="!g.group">
+                        <t t-foreach="g.items" t-as="i" t-key="i.key">
+                            <button t-att-class="'o_odo20_accp_tab_btn' + (this.state.section === i.key ? ' o_active' : '')"
+                                    t-att-style="'--c: ' + (i.color or '#1971C2')"
+                                    t-on-click="() => this.openSection(i.key)">
+                                <i class="o_odo20_mi" t-out="i.icon"/><span t-out="i.label"/>
+                            </button>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <Dropdown position="this.isArabic ? 'bottom-end' : 'bottom-start'" menuClass="'o_odo20_accp_menu'">
+                            <button t-att-class="'o_odo20_accp_tab_btn' + (g.items.some((x) => x.key === this.state.section) ? ' o_active' : '')"
+                                    t-att-style="'--c: ' + g.color">
+                                <i class="o_odo20_mi" t-out="g.icon"/><span t-out="g.title"/><i class="o_odo20_mi o_odo20_accp_caret" t-out="'expand_more'"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <div t-att-dir="this.isArabic ? 'rtl' : 'ltr'">
+                                    <t t-foreach="g.items" t-as="i" t-key="i.key">
+                                        <DropdownItem class="'o_odo20_accp_menu_item' + (this.state.section === i.key ? ' o_active' : '')" onSelected="() => this.openSection(i.key)">
+                                            <span class="o_odo20_accp_chip" t-att-style="'--c: ' + (i.color or '#1971C2')"><i class="o_odo20_mi" t-out="i.icon"/></span>
+                                            <span t-out="i.label"/>
+                                            <i t-if="!i.inPage" class="o_odo20_mi o_odo20_accp_ext" t-out="'open_in_new'"/>
+                                        </DropdownItem>
+                                    </t>
+                                </div>
+                            </t>
+                        </Dropdown>
                     </t>
                 </t>
-            </aside>
+            </nav>
 
             <section class="o_odo20_accp_main">
                 <!-- Journal entries (home) -->
