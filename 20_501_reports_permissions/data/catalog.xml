@@ -83,7 +83,7 @@ SPECS = [
     (1179, 'rep_r_stock_on_hand', 'report', 'custom', 'المخازن ← المخزون الحالي', 'Inventory > Stock on hand', 'stock.quant:read'),
     (1180, 'rep_r_stock_by_location', 'report', 'custom', 'المخازن ← المخزون حسب الموقع', 'Inventory > Stock by location', 'stock.quant:read'),
     (1181, 'rep_r_stock_valuation', 'report', 'custom', 'المخازن / المخزون المحاسبية ← تقييم المخزون', 'Inventory / Inventory accounting > Stock valuation', 'stock.quant:read'),
-    (1182, 'rep_r_product_movement', 'report', 'custom', 'المخازن ← حركة صنف', 'Inventory > Product movement', 'stock.quant:read'),
+    (1182, 'rep_r_product_movement', 'report', 'custom', 'المخازن ← كارت الصنف', 'Inventory > Item card', 'stock.quant:read'),
     (1183, 'rep_r_stock_moves', 'report', 'custom', 'المخازن ← سجل حركات المخزون', 'Inventory > Stock moves history', 'stock.quant:read'),
     (1184, 'rep_r_moves_analysis', 'report', 'custom', 'المخازن ← تحليل الحركات', 'Inventory > Moves analysis', 'stock.quant:read'),
     (1185, 'rep_r_receipts', 'report', 'custom', 'المخازن ← الاستلامات', 'Inventory > Receipts', 'stock.quant:read'),
@@ -127,6 +127,8 @@ SPECS = [
     (1221, 'rep_r_profitability', 'report', 'custom', 'التحليل المالي ← تحليل الربحية', 'Financial analysis > Profitability analysis', 'account.move.line:read'),
     (1222, 'rep_r_period_compare', 'report', 'custom', 'التحليل المالي ← مقارنة الفترات المالية', 'Financial analysis > Period comparison', 'account.move.line:read'),
     (1223, 'rep_r_ratios', 'report', 'custom', 'المؤشرات المالية ← المؤشرات المالية', 'Financial ratios > Financial ratios', 'account.move.line:read'),
+    (1224, 'rep_r_lot_tracking', 'report', 'custom', 'المخازن ← تتبع التشغيلات والأرقام التسلسلية', 'Inventory > Lot and serial number traceability', 'stock.quant:read'),
+    (1225, 'rep_r_expiry_dates', 'report', 'custom', 'المخازن ← تواريخ الصلاحية', 'Inventory > Expiration dates', 'stock.quant:read'),
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_501_reports_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

@@ -363,4 +363,10 @@
     <record id="g_rep_r_ratios" model="res.groups">
         <field name="name">1223 - Reports: Financial ratios &gt; Financial ratios</field>
     </record>
+    <record id="g_rep_r_lot_tracking" model="res.groups">
+        <field name="name">1224 - Reports: Inventory &gt; Lot and serial number traceability</field>
+    </record>
+    <record id="g_rep_r_expiry_dates" model="res.groups">
+        <field name="name">1225 - Reports: Inventory &gt; Expiration dates</field>
+    </record>
 </odoo>

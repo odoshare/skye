@@ -325,12 +325,23 @@ const BY_SECTION = [
             { key: "stock_on_hand", name: L("المخزون الحالي", "Stock on hand"), desc: L("الكميات المتاحة والمحجوزة في المواقع الداخلية الآن", "Available and reserved quantities in internal locations now"), icon: "fa-cubes", kind: "analysis", model: "stock.quant", dateMode: "none", domain: [["location_id.usage", "=", "internal"]], measures: [{ field: "quantity", label: L("الكمية المتاحة", "On hand"), type: "qty" }, { field: "reserved_quantity", label: L("الكمية المحجوزة", "Reserved"), type: "qty" }], groupbys: [G.product, G.location, G.lot], groupby: "product_id", product: "product_id" },
             { key: "stock_by_location", name: L("المخزون حسب الموقع", "Stock by location"), desc: L("الكميات في كل مستودع وموقع", "Quantities in each warehouse location"), icon: "fa-map-marker", kind: "analysis", model: "stock.quant", dateMode: "none", domain: [["location_id.usage", "=", "internal"]], measures: [{ field: "quantity", label: L("الكمية المتاحة", "On hand"), type: "qty" }, { field: "reserved_quantity", label: L("الكمية المحجوزة", "Reserved"), type: "qty" }], groupbys: [G.location, G.product, G.lot], groupby: "location_id", product: "product_id" },
             { key: "stock_valuation", name: L("تقييم المخزون", "Stock valuation"), desc: L("كمية كل منتج وتكلفته وقيمته حتى تاريخ معيّن، حسب فئة المنتج", "Quantity, cost and value of each product up to a date, by product category"), icon: "fa-money", kind: "valuation", dateMode: "upto", period: "today", product: "product_id" },
-            { key: "product_movement", name: L("حركة صنف", "Product movement"), desc: L("رصيد أول المدة والوارد والصادر والرصيد بعد كل حركة؛ وبلا منتج: ملخص كل المنتجات", "Opening quantity, in, out and running balance; without a product: summary of all products"), icon: "fa-exchange", kind: "movement", product: "product_id" },
+            { key: "product_movement", name: L("كارت الصنف", "Item card"), desc: L("رصيد أول المدة والوارد والصادر والرصيد بعد كل حركة؛ وبلا منتج: ملخص كل المنتجات", "Opening quantity, in, out and running balance; without a product: summary of all products"), icon: "fa-exchange", kind: "movement", product: "product_id" },
             { key: "stock_moves", name: L("سجل حركات المخزون", "Stock moves history"), desc: L("كل الحركات المنفّذة: من، إلى، الكمية", "All done moves: from, to, quantity"), icon: "fa-history", kind: "docs", model: "stock.move.line", dateField: "date", datetime: true, domain: [["state", "=", "done"]], product: "product_id", columns: [{ field: "date", label: L("التاريخ", "Date"), type: "date" }, { field: "reference", label: L("المرجع", "Reference"), type: "text" }, { field: "product_id", label: L("المنتج", "Product"), type: "m2o" }, { field: "lot_id", label: L("التشغيلة / التسلسل", "Lot / serial"), type: "m2o" }, { field: "location_id", label: L("من", "From"), type: "m2o" }, { field: "location_dest_id", label: L("إلى", "To"), type: "m2o" }, { field: "quantity", label: L("الكمية", "Quantity"), type: "qty" }, { field: "product_uom_id", label: L("الوحدة", "Unit"), type: "m2o" }], groupbys: [G.product, G.location, G.destination, G.month("date")], order: "date desc, id desc" },
             { key: "moves_analysis", name: L("تحليل الحركات", "Moves analysis"), desc: L("الكميات المنفّذة حسب المنتج ونوع العملية والشهر", "Done quantities by product, operation type and month"), icon: "fa-bar-chart", kind: "analysis", model: "stock.move", dateField: "date", datetime: true, domain: [["state", "=", "done"]], measures: [{ field: "product_qty", label: L("الكمية", "Quantity"), type: "qty" }], groupbys: [G.pickingType, G.product, G.destination, G.month("date")], groupby: "picking_type_id", product: "product_id", partner: "partner_id" },
             pickingDocs("receipts", L("الاستلامات", "Receipts"), L("عمليات استلام البضاعة من الموردين", "Goods received from vendors"), "fa-download", "incoming"),
             pickingDocs("deliveries", L("التسليمات", "Deliveries"), L("عمليات تسليم البضاعة للعملاء", "Goods delivered to customers"), "fa-upload", "outgoing"),
             pickingDocs("internal_transfers", L("التحويلات الداخلية", "Internal transfers"), L("التحويلات بين المواقع والمستودعات", "Transfers between locations and warehouses"), "fa-random", "internal"),
+            { key: "lot_tracking", name: L("تتبع التشغيلات والأرقام التسلسلية", "Lot and serial number traceability"), desc: L("كل حركة لكل تشغيلة أو رقم تسلسلي: التاريخ والمستند ومن أين وإلى أين والكمية", "Every move of each lot or serial number: date, document, from, to and quantity"), icon: "fa-random", kind: "docs", model: "stock.move.line", requires: ["stock.lot"], userGroup: "stock.group_production_lot",
+                dateField: "date", datetime: true, domain: [["state", "=", "done"], ["lot_id", "!=", false]], product: "product_id", partner: "picking_partner_id",
+                columns: [{ field: "date", label: L("التاريخ", "Date"), type: "date" }, { field: "reference", label: L("المرجع", "Reference"), type: "text" }, { field: "product_id", label: L("المنتج", "Product"), type: "m2o" },
+                    { field: "lot_id", label: L("التشغيلة / الرقم التسلسلي", "Lot / serial number"), type: "m2o" }, { field: "location_id", label: L("من", "From"), type: "m2o" }, { field: "location_dest_id", label: L("إلى", "To"), type: "m2o" },
+                    { field: "quantity", label: L("الكمية", "Quantity"), type: "qty" }],
+                groupbys: [G.lot, G.product, G.month("date")], groupby: "lot_id", order: "date, id" },
+            { key: "expiry_dates", name: L("تواريخ الصلاحية", "Expiration dates"), desc: L("الكميات الموجودة لكل تشغيلة بتاريخ انتهاء صلاحيتها وتاريخ سحبها، الأقرب انتهاءً أولاً", "Quantities on hand of each lot with its expiration and removal dates, the soonest first"), icon: "fa-hourglass-half", kind: "docs", model: "stock.quant", requiresFields: ["expiration_date"], dateMode: "none", product: "product_id",
+                domain: [["location_id.usage", "=", "internal"], ["quantity", ">", 0], ["expiration_date", "!=", false]],
+                columns: [{ field: "product_id", label: L("المنتج", "Product"), type: "m2o" }, { field: "lot_id", label: L("التشغيلة", "Lot"), type: "m2o" }, { field: "location_id", label: L("الموقع", "Location"), type: "m2o" },
+                    { field: "quantity", label: L("الكمية", "Quantity"), type: "qty" }, { field: "expiration_date", label: L("تاريخ انتهاء الصلاحية", "Expiration date"), type: "date" }, { field: "removal_date", label: L("تاريخ السحب", "Removal date"), type: "date" }],
+                groupbys: [G.product, G.location, G.month("expiration_date")], order: "expiration_date, id" },
             { key: "negative_stock", name: L("أصناف بالسالب", "Negative stock"), desc: L("المنتجات التي رصيدها سالب في أي موقع داخلي", "Products with a negative quantity in an internal location"), icon: "fa-minus-circle", kind: "docs", model: "stock.quant", dateMode: "none", domain: [["location_id.usage", "=", "internal"], ["quantity", "<", 0]], product: "product_id", columns: [{ field: "product_id", label: L("المنتج", "Product"), type: "m2o" }, { field: "location_id", label: L("الموقع", "Location"), type: "m2o" }, { field: "lot_id", label: L("التشغيلة / التسلسل", "Lot / serial"), type: "m2o" }, { field: "quantity", label: L("الكمية", "Quantity"), type: "qty" }], groupbys: [G.location], order: "quantity" },
         ],
     },
@@ -460,7 +471,7 @@ function take(from, keys) {
     return keys.map((k) => sec.reports.find((r) => r.key === k)).filter(Boolean)
         .map((r) => ({ ...r, sec: r.sec || from, requires: [...(sec.requires || []), ...(r.requires || [])] }));
 }
-const grp = (key, name, reports) => ({ key, name, reports });
+const grp = (key, name, reports, num) => ({ key, name, reports, num });
 const ACCOUNTING_REPORTS = {
     key: "accounting", icon: "fa-book", color: "#495057", name: L("التقارير المحاسبية", "Accounting reports"),
     groups: [
@@ -492,7 +503,7 @@ const FINANCIAL_REPORTS = {
 };
 const flat = (sec) => {
     const { groups, ...rest } = sec;
-    return { ...rest, groups: groups.map((g) => ({ key: g.key, name: g.name })), reports: groups.flatMap((g) => g.reports.map((r) => ({ ...r, group: g.key }))) };
+    return { ...rest, groups: groups.map((g, i) => ({ key: g.key, name: g.name, num: rest.numbered ? String(i + 1).padStart(2, "0") : false })), reports: groups.flatMap((g) => g.reports.map((r) => ({ ...r, group: g.key }))) };
 };
 const own = (key) => ({ ...BASE[key], reports: BASE[key].reports.map((r) => ({ ...r, sec: key })) });
 
@@ -504,7 +515,18 @@ export const SECTIONS = [
     own("pos"),
     own("sales_invoices"),
     own("purchase_invoices"),
-    own("stock"),
+    flat({
+        ...BASE.stock,
+        // numbered groups (01, 02...)
+        numbered: true,
+        groups: [
+                grp("balances", L("الأرصدة والتتبع", "Stock balance and traceability"), take("stock", ["stock_on_hand", "stock_by_location", "lot_tracking", "expiry_dates"])),
+                grp("movements", L("الحركة والعمليات", "Stock movements"), take("stock", ["product_movement", "stock_moves", "moves_analysis", "receipts", "deliveries", "internal_transfers"])),
+                grp("valuation", L("التقييم والتكلفة", "Inventory valuation"), [
+                    ...take("stock", ["stock_valuation"]), ...take("stock_accounting", ["stock_moves_value", "cogs", "stock_diff"])]),
+                grp("audit", L("الجرد والرقابة", "Audit and adjustments"), take("stock", ["negative_stock"])),
+        ],
+    }),
 ];
 
 /** Section of a report opened directly (odo20_report), and the new section of the old ones (odo20_section). */

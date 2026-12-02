@@ -247,8 +247,21 @@ export class Odo20Reports extends Component {
         const readable = await Promise.all(models.map((m) => user.checkAccessRight(m, "read").catch(() => false)));
         const ok = new Set(models.filter((m, i) => readable[i]));
         const has = (list) => (list || []).every((m) => ok.has(m));
+        // reports shown only with a user group (e.g. lots and serial numbers) or with fields of an optional module
+        const hidden = new Set();
+        await Promise.all(SECTIONS.flatMap((sec) => sec.reports).map(async (r) => {
+            if (r.userGroup && !(await user.hasGroup(r.userGroup))) {
+                hidden.add(r.key);
+            }
+            if (r.requiresFields && r.model && ok.has(r.model)) {
+                const fields = await this.orm.call(r.model, "fields_get", [r.requiresFields], { attributes: ["type"] }).catch(() => ({}));
+                if (r.requiresFields.some((f) => !fields[f])) {
+                    hidden.add(r.key);
+                }
+            }
+        }));
         this.sections = SECTIONS.filter((s) => has(s.requires)).map((s) => ({
-            ...s, reports: s.reports.filter((r) => has(r.requires) && (!r.model || ok.has(r.model))),
+            ...s, reports: s.reports.filter((r) => !hidden.has(r.key) && has(r.requires) && (!r.model || ok.has(r.model))),
         })).filter((s) => s.reports.length);
         // a report opened directly is found in its section; the old sections (VAT, financial, assets, budgets) are now groups
         if (this.state.report) {

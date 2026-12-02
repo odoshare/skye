@@ -419,6 +419,18 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_acc_reports {
         background: color-mix(in srgb, var(--sec) 25%, #fff);
     }
 }
+.o_odo20_rep_group_num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 7px;
+    background: var(--sec);
+    color: #fff;
+    font-size: 0.82rem;
+}
 .o_odo20_rep_groups > .o_odo20_rep_group_title:first-child {
     margin-top: 2px;
 }

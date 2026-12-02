@@ -75,7 +75,7 @@
                 <t t-elif="this.currentSection">
                     <div class="o_odo20_rep_groups" t-att-style="'--sec: ' + this.currentSection.color">
                         <t t-foreach="this.groupsOf(this.currentSection)" t-as="grp" t-key="grp.key">
-                            <h3 t-if="grp.name" class="o_odo20_rep_group_title" t-out="this.label(grp.name)"/>
+                            <h3 t-if="grp.name" class="o_odo20_rep_group_title"><span t-if="grp.num" class="o_odo20_rep_group_num o_odo20_n" t-out="grp.num"/><t t-out="this.label(grp.name)"/></h3>
                             <div class="o_odo20_rep_catalog" t-att-style="'--sec: ' + this.currentSection.color">
                                 <t t-foreach="grp.reports" t-as="rep" t-key="rep.key">
                                     <a href="#" class="o_odo20_rep_catcard" t-on-click.prevent="() => this.openReport(rep.key)">
