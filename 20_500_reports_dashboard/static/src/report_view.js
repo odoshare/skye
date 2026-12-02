@@ -268,6 +268,20 @@ const TEXTS = {
                 invTurn: "تكلفة البضاعة المباعة ÷ متوسط المخزون", invDays: "أيام الفترة ÷ معدل دوران المخزون", arTurn: "الإيرادات ÷ متوسط ذمم العملاء", arDays: "أيام الفترة ÷ معدل دوران الذمم المدينة", apTurn: "المشتريات ÷ متوسط ذمم الموردين", apDays: "أيام الفترة ÷ معدل دوران الذمم الدائنة" },
             times: "مرة", days: "يوم", previous: "الفترة السابقة", formula: "المعادلة", value: "القيمة", name: "المؤشر",
             note: "الأرصدة في آخر يوم من الفترة، والإيرادات والمصروفات عن الفترة كلها. المتوسطات = (أول المدة + آخر المدة) ÷ 2. «—» تعني أن المقام صفر." },
+        si: { product: "المنتج / الفئة", item: "البند", location: "الموقع / المنتج", date: "التاريخ", systemQty: "الكمية في النظام", counted: "الكمية المعدودة", diffQty: "فرق الكمية", diffValue: "قيمة الفرق",
+            pending: "جرد مسجَّل لم يُطبَّق بعد", applied: "جرد مطبَّق في الفترة", incQty: "زيادة (كمية)", incValue: "زيادة (قيمة)", decQty: "نقص (كمية)", decValue: "نقص (قيمة)", netValue: "صافي القيمة",
+            qty: "الكمية", value: "القيمة", buckets: ["حتى 30 يوماً", "31–60 يوماً", "61–90 يوماً", "91–180 يوماً", "أكثر من 180 يوماً"],
+            onHand: "الرصيد الحالي", outQty: "الكمية الصادرة", outCount: "عدد مرات الصرف", lastOut: "آخر صرف", daysSince: "أيام منذ آخر صرف", fast: "أصناف سريعة الحركة (80% من الصادر)", slow: "أصناف بطيئة الحركة", dead: "أصناف راكدة (بلا صادر في الفترة)",
+            incoming: "وارد متوقع", outgoing: "صادر متوقع", forecast: "الرصيد المتوقع", free: "المتاح للاستخدام",
+            min: "الحد الأدنى", max: "الحد الأقصى", toOrder: "الكمية المطلوب طلبها", below: "تحت الحد الأدنى (يحتاج طلب)", ok: "ضمن الحدود", shortage: "نواقص بدون قاعدة إعادة طلب (الرصيد المتوقع بالسالب)",
+            openV: "قيمة أول المدة", closeV: "قيمة آخر المدة", avgV: "متوسط المخزون", cogs: "تكلفة البضاعة المباعة", turnover: "معدل الدوران (مرة)", daysInStock: "أيام بقاء المخزون",
+            countNote: "الجرد غير المطبَّق من الكميات المعدودة المسجَّلة على المواقع، والمطبَّق من حركات تسوية الجرد المنفّذة في الفترة.",
+            adjNote: "كل حركة من أو إلى مواقع التسوية (تسوية الجرد والإتلاف والفاقد) في الفترة، بقيمتها.",
+            agingNote: "عمر الكمية من تاريخ دخولها المخزن، والقيمة حسب تكلفة المنتج.",
+            moveNote: "السريعة: الأصناف الأعلى صرفاً التي تمثل معاً 80% من الكميات الصادرة في الفترة؛ البطيئة: باقي الأصناف التي صُرف منها؛ الراكدة: لها رصيد ولم يُصرف منها شيء في الفترة.",
+            forecastNote: "الوارد والصادر المتوقع من الاستلامات والتسليمات وأوامر التحويل المؤكدة التي لم تُنفّذ بعد.",
+            reorderNote: "من قواعد إعادة الطلب: الرصيد المتوقع مقابل الحد الأدنى والأقصى، والنواقص للأصناف التي ليس لها قاعدة ورصيدها المتوقع بالسالب.",
+            turnNote: "معدل الدوران = تكلفة البضاعة المباعة ÷ متوسط قيمة المخزون؛ أيام البقاء = أيام الفترة ÷ معدل الدوران." },
         months: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
         quarters: ["الربع الأول", "الربع الثاني", "الربع الثالث", "الربع الرابع"],
         countSuffix: (n) => `(${n})`,
@@ -315,6 +329,20 @@ const TEXTS = {
                 invTurn: "Cost of goods sold ÷ average inventory", invDays: "Days of the period ÷ inventory turnover", arTurn: "Revenue ÷ average receivables", arDays: "Days of the period ÷ receivables turnover", apTurn: "Purchases ÷ average payables", apDays: "Days of the period ÷ payables turnover" },
             times: "times", days: "days", previous: "Previous period", formula: "Formula", value: "Value", name: "Ratio",
             note: "Balances at the last day of the period; income and expenses for the whole period. Averages = (opening + closing) ÷ 2. \"—\" means the denominator is zero." },
+        si: { product: "Product / category", item: "Item", location: "Location / product", date: "Date", systemQty: "System quantity", counted: "Counted quantity", diffQty: "Quantity difference", diffValue: "Difference value",
+            pending: "Counts recorded, not applied yet", applied: "Counts applied in the period", incQty: "Increase (qty)", incValue: "Increase (value)", decQty: "Decrease (qty)", decValue: "Decrease (value)", netValue: "Net value",
+            qty: "Quantity", value: "Value", buckets: ["Up to 30 days", "31–60 days", "61–90 days", "91–180 days", "Over 180 days"],
+            onHand: "On hand", outQty: "Quantity out", outCount: "Times issued", lastOut: "Last issue", daysSince: "Days since last issue", fast: "Fast-moving items (80% of the outgoing)", slow: "Slow-moving items", dead: "Non-moving items (nothing out in the period)",
+            incoming: "Incoming", outgoing: "Outgoing", forecast: "Forecast", free: "Free to use",
+            min: "Minimum", max: "Maximum", toOrder: "To order", below: "Below minimum (to order)", ok: "Within limits", shortage: "Shortages without a reordering rule (negative forecast)",
+            openV: "Opening value", closeV: "Closing value", avgV: "Average inventory", cogs: "Cost of goods sold", turnover: "Turnover (times)", daysInStock: "Days in stock",
+            countNote: "Counts not applied come from the counted quantities recorded on the locations; applied counts from the inventory adjustment moves done in the period.",
+            adjNote: "Every move from or to the adjustment locations (inventory adjustment, scrap, loss) in the period, with its value.",
+            agingNote: "Age of the quantity since it entered the stock; value by the product cost.",
+            moveNote: "Fast: the most issued items that together make 80% of the quantities out in the period; slow: the other items issued; non-moving: in stock with nothing out in the period.",
+            forecastNote: "Incoming and outgoing from the confirmed receipts, deliveries and transfers not done yet.",
+            reorderNote: "From the reordering rules: forecast against the minimum and maximum; shortages for the items without a rule and a negative forecast.",
+            turnNote: "Turnover = cost of goods sold ÷ average inventory value; days in stock = days of the period ÷ turnover." },
         months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         quarters: ["Q1", "Q2", "Q3", "Q4"],
         countSuffix: (n) => `(${n})`,
@@ -1768,6 +1796,214 @@ export class ReportView extends Component {
         return {
             columns: [{ label: t.name, type: "text" }, { label: t.value, type: "text" }, { label: t.previous, type: "text" }, { label: t.formula, type: "text" }],
             rows, cards, totals: null, note: t.note,
+        };
+    }
+
+    // ---------------------------------------------------------------- inventory: audit, aging, movement, forecast, reordering, turnover
+    /** Rows grouped under a title row (children given) */
+    titled(id, label, children, width, numIndexes) {
+        const cells = [label];
+        for (let i = 1; i < width; i++) {
+            cells.push(numIndexes.includes(i) ? round2(children.reduce((x, r) => x + (typeof r.cells[i] === "number" ? r.cells[i] : 0), 0)) : "");
+        }
+        return { id, level: 0, bold: true, cls: "o_odo20_rv_group", expanded: true, children, cells };
+    }
+    productDomain() {
+        return this.state.productId ? [["product_id", "=", this.state.productId]] : [];
+    }
+    async build_inventory_count() {
+        const t = this.t.si;
+        const base = [["company_id", "=", this.companyId], ...this.productDomain()];
+        const [pending, moves] = await Promise.all([
+            this.orm.searchRead("stock.quant", [...base, ["location_id.usage", "=", "internal"], ["inventory_quantity_set", "=", true]],
+                ["product_id", "location_id", "lot_id", "quantity", "inventory_quantity", "inventory_diff_quantity", "inventory_date"], { limit: LINES_LIMIT }),
+            this.orm.searchRead("stock.move", [...base, ["state", "=", "done"], ["is_inventory", "=", true], ...this.dateDomain("date", true)],
+                ["product_id", "location_id", "location_dest_id", "location_dest_usage", "quantity", "value", "date"], { order: "date desc, id desc", limit: LINES_LIMIT }),
+        ]);
+        const pendRows = pending.map((q) => ({
+            id: `q${q.id}`, level: 1, cells: [`${q.location_id[1]} — ${q.product_id[1]}${q.lot_id ? ` (${q.lot_id[1]})` : ""}`, q.inventory_date || "", q.quantity, q.inventory_quantity, round2(q.inventory_diff_quantity), ""],
+        }));
+        const appRows = moves.map((m) => {
+            const into = m.location_dest_usage === "internal";
+            return { id: `m${m.id}`, level: 1, cells: [`${(into ? m.location_dest_id : m.location_id)[1]} — ${m.product_id[1]}`, m.date, "", "", round2((into ? 1 : -1) * m.quantity), round2((into ? 1 : -1) * Math.abs(m.value || 0))],
+                open: () => this.openRecord("stock.move", m.id) };
+        });
+        const rows = [];
+        if (pendRows.length) {
+            rows.push(this.titled("pending", t.pending, pendRows, 6, [4]));
+        }
+        rows.push(this.titled("applied", t.applied, appRows, 6, [4, 5]));
+        return {
+            columns: [{ label: t.location, type: "text" }, { label: t.date, type: "date" }, { label: t.systemQty, type: "qty" }, { label: t.counted, type: "qty" }, { label: t.diffQty, type: "qty" }, { label: t.diffValue, type: "num" }],
+            rows, totals: null, note: t.countNote,
+        };
+    }
+    async build_stock_adjustments() {
+        const t = this.t.si;
+        const base = [["company_id", "=", this.companyId], ["state", "=", "done"], ...this.productDomain(), ...this.dateDomain("date", true)];
+        const [gains, losses] = await Promise.all([
+            readGroup(this.orm, "stock.move", [...base, ["location_id.usage", "=", "inventory"], ["location_dest_id.usage", "=", "internal"]], ["quantity:sum", "value:sum"], ["location_id", "product_id"], { lazy: false }),
+            readGroup(this.orm, "stock.move", [...base, ["location_id.usage", "=", "internal"], ["location_dest_id.usage", "=", "inventory"]], ["quantity:sum", "value:sum"], ["location_dest_id", "product_id"], { lazy: false }),
+        ]);
+        const byLoc = new Map();
+        const add = (loc, prod, qtyI, qtyD, valI, valD) => {
+            const key = loc ? loc[0] : 0;
+            if (!byLoc.has(key)) {
+                byLoc.set(key, { label: loc ? loc[1] : "", products: new Map() });
+            }
+            const pm = byLoc.get(key).products;
+            const e = pm.get(prod[0]) || { name: prod[1], qi: 0, qd: 0, vi: 0, vd: 0 };
+            Object.assign(e, { qi: e.qi + qtyI, qd: e.qd + qtyD, vi: e.vi + valI, vd: e.vd + valD });
+            pm.set(prod[0], e);
+        };
+        gains.filter((g) => g.product_id).forEach((g) => add(g.location_id, g.product_id, g.quantity || 0, 0, Math.abs(g.value || 0), 0));
+        losses.filter((g) => g.product_id).forEach((g) => add(g.location_dest_id, g.product_id, 0, g.quantity || 0, 0, Math.abs(g.value || 0)));
+        const rows = [...byLoc.entries()].map(([key, l]) => this.titled(`l${key}`, l.label, [...l.products.entries()].map(([pid, e]) => ({
+            id: `l${key}_${pid}`, level: 1, cells: [e.name, round2(e.qi), round2(e.vi), round2(e.qd), round2(e.vd), round2(e.vi - e.vd)],
+            open: () => this.openMoves({ id: pid, display_name: e.name }, [...this.dateDomain("date", true), "|", ["location_id", "=", key], ["location_dest_id", "=", key]]),
+        })), 6, [2, 4, 5]));
+        return {
+            columns: [{ label: t.location, type: "text" }, { label: t.incQty, type: "qty" }, { label: t.incValue, type: "num" }, { label: t.decQty, type: "qty" }, { label: t.decValue, type: "num" }, { label: t.netValue, type: "num" }],
+            rows, totals: this.totalsOf(rows, 6, [2, 4, 5]), note: t.adjNote,
+        };
+    }
+    async build_stock_aging() {
+        const t = this.t.si;
+        const quants = await this.orm.searchRead("stock.quant", [["company_id", "=", this.companyId], ["location_id.usage", "=", "internal"], ["quantity", ">", 0], ...this.productDomain()],
+            ["product_id", "quantity", "value", "in_date"], { limit: 20000 });
+        const today = DateTime.local().startOf("day");
+        const limits = [30, 60, 90, 180];
+        const data = {};
+        for (const q of quants) {
+            const days = q.in_date ? Math.floor(today.diff(DateTime.fromSQL(q.in_date, { zone: "utc" }).toLocal().startOf("day"), "days").days) : 0;
+            let b = limits.findIndex((l) => days <= l);
+            b = b < 0 ? 4 : b;
+            const e = (data[q.product_id[0]] = data[q.product_id[0]] || { qty: 0, v: [0, 0, 0, 0, 0] });
+            e.qty += q.quantity;
+            e.v[b] += q.value || 0;
+        }
+        const ids = Object.keys(data).map(Number);
+        const products = ids.length ? await this.orm.read("product.product", ids, ["display_name", "categ_id"], { context: { active_test: false } }) : [];
+        const rows = this.byCategory(products, (id) => {
+            const e = data[id];
+            return [round2(e.qty), ...e.v.map(round2), round2(e.v.reduce((a, b) => a + b, 0))];
+        }, [2, 3, 4, 5, 6, 7], (p) => this.openList("stock.quant", [["product_id", "=", p.id], ["location_id.usage", "=", "internal"]], p.display_name));
+        return {
+            columns: [{ label: t.product, type: "text" }, { label: t.qty, type: "qty" }, ...t.buckets.map((b) => ({ label: b, type: "num" })), { label: t.value, type: "num" }],
+            rows, totals: this.totalsOf(rows, 8, [2, 3, 4, 5, 6, 7]), note: t.agingNote,
+        };
+    }
+    async build_item_movement() {
+        const t = this.t.si;
+        const outDomain = [["company_id", "=", this.companyId], ["state", "=", "done"], ["location_id.usage", "=", "internal"], ["location_dest_id.usage", "not in", ["internal", "transit"]],
+            ...this.productDomain(), ...this.dateDomain("date", true)];
+        const [outs, products] = await Promise.all([
+            readGroup(this.orm, "stock.move", outDomain, ["quantity:sum", "date:max"], ["product_id"], { lazy: false }),
+            this.orm.searchRead("product.product", [["is_storable", "=", true], ...(this.state.productId ? [["id", "=", this.state.productId]] : [])], ["display_name", "qty_available"],
+                { context: { active_test: false, allowed_company_ids: [this.companyId] } }),
+        ]);
+        const out = Object.fromEntries(outs.filter((g) => g.product_id).map((g) => [g.product_id[0], g]));
+        const today = DateTime.local().startOf("day");
+        const total = outs.reduce((a, g) => a + (g.quantity || 0), 0);
+        const moving = products.filter((p) => out[p.id]).sort((a, b) => (out[b.id].quantity || 0) - (out[a.id].quantity || 0));
+        const row = (p) => {
+            const g = out[p.id];
+            const last = g && g.date ? DateTime.fromSQL(String(g.date), { zone: "utc" }).toLocal() : null;
+            return {
+                id: `i${p.id}`, level: 1,
+                cells: [p.display_name, round2(p.qty_available), g ? round2(g.quantity) : 0, g ? g.__count : 0, last ? last.toISODate() : "", last ? Math.max(0, Math.floor(today.diff(last.startOf("day"), "days").days)) : ""],
+                open: () => this.openMoves(p, outDomain.filter((d) => d[0] !== "product_id")),
+            };
+        };
+        const fast = [];
+        const slow = [];
+        let cum = 0;
+        for (const p of moving) {
+            (cum < total * 0.8 ? fast : slow).push(row(p));
+            cum += out[p.id].quantity || 0;
+        }
+        const dead = products.filter((p) => !out[p.id] && p.qty_available > 0).map(row);
+        const rows = [["fast", t.fast, fast], ["slow", t.slow, slow], ["dead", t.dead, dead]].filter(([, , c]) => c.length).map(([k, l, c]) => this.titled(k, `${l} (${c.length})`, c, 6, [1, 2, 3]));
+        return {
+            columns: [{ label: t.product, type: "text" }, { label: t.onHand, type: "qty" }, { label: t.outQty, type: "qty" }, { label: t.outCount, type: "qty" }, { label: t.lastOut, type: "date" }, { label: t.daysSince, type: "qty" }],
+            rows, totals: null, note: t.moveNote,
+        };
+    }
+    async build_forecast() {
+        const t = this.t.si;
+        const recs = await this.orm.searchRead("product.product", [["is_storable", "=", true], ...(this.state.productId ? [["id", "=", this.state.productId]] : [])],
+            ["display_name", "categ_id", "qty_available", "incoming_qty", "outgoing_qty", "virtual_available", "free_qty"], { context: { allowed_company_ids: [this.companyId] } });
+        const vals = Object.fromEntries(recs.map((r) => [r.id, r]));
+        const rows = this.byCategory(recs, (id) => {
+            const r = vals[id];
+            return [round2(r.qty_available), round2(r.incoming_qty), round2(r.outgoing_qty), round2(r.virtual_available), round2(r.free_qty)];
+        }, [], (p) => this.openMoves(p, [["state", "not in", ["done", "cancel", "draft"]]]));
+        return {
+            columns: [{ label: t.product, type: "text" }, { label: t.onHand, type: "qty" }, { label: t.incoming, type: "qty" }, { label: t.outgoing, type: "qty" }, { label: t.forecast, type: "qty" }, { label: t.free, type: "qty" }],
+            rows, totals: null, note: t.forecastNote,
+        };
+    }
+    async build_reorder() {
+        const t = this.t.si;
+        const [ops, products] = await Promise.all([
+            this.orm.searchRead("stock.warehouse.orderpoint", [["company_id", "=", this.companyId], ["trigger", "!=", false], ...this.productDomain()],
+                ["product_id", "location_id", "product_min_qty", "product_max_qty", "qty_on_hand", "qty_forecast", "qty_to_order"], { limit: LINES_LIMIT }),
+            this.orm.searchRead("product.product", [["is_storable", "=", true], ["virtual_available", "<", 0], ...(this.state.productId ? [["id", "=", this.state.productId]] : [])],
+                ["display_name", "qty_available", "virtual_available"], { context: { allowed_company_ids: [this.companyId] } }),
+        ]);
+        const withRule = new Set(ops.map((o) => o.product_id[0]));
+        const opRow = (o) => ({
+            id: `o${o.id}`, level: 1, cells: [`${o.product_id[1]} — ${o.location_id[1]}`, o.product_min_qty, o.product_max_qty, round2(o.qty_on_hand), round2(o.qty_forecast), round2(o.qty_to_order)],
+            open: () => this.openRecord("stock.warehouse.orderpoint", o.id),
+        });
+        const below = ops.filter((o) => o.qty_forecast < o.product_min_qty).map(opRow);
+        const ok = ops.filter((o) => o.qty_forecast >= o.product_min_qty).map(opRow);
+        const short = products.filter((p) => !withRule.has(p.id)).map((p) => ({
+            id: `s${p.id}`, level: 1, cells: [p.display_name, "", "", round2(p.qty_available), round2(p.virtual_available), round2(-p.virtual_available)],
+            open: () => this.openMoves(p, [["state", "not in", ["done", "cancel", "draft"]]]),
+        }));
+        const rows = [["below", t.below, below], ["short", t.shortage, short], ["ok", t.ok, ok]].filter(([, , c]) => c.length)
+            .map(([k, l, c]) => ({ ...this.titled(k, `${l} (${c.length})`, c, 6, []), expanded: k !== "ok" }));
+        return {
+            columns: [{ label: t.product, type: "text" }, { label: t.min, type: "qty" }, { label: t.max, type: "qty" }, { label: t.onHand, type: "qty" }, { label: t.forecast, type: "qty" }, { label: t.toOrder, type: "qty" }],
+            rows, totals: null, note: t.reorderNote,
+        };
+    }
+    async build_inventory_turnover() {
+        const t = this.t.si;
+        const dayBefore = DateTime.fromISO(this.state.from).minus({ days: 1 }).toISODate();
+        const moveDomain = [["company_id", "=", this.companyId], ["state", "=", "done"], ...this.productDomain(), ...this.dateDomain("date", true)];
+        const [open, close, outs, rets] = await Promise.all([
+            this.productValues(dayBefore),
+            this.productValues(this.state.to),
+            readGroup(this.orm, "stock.move", [...moveDomain, ["is_out", "=", true], ["location_dest_id.usage", "=", "customer"]], ["value:sum"], ["product_id"], { lazy: false }),
+            readGroup(this.orm, "stock.move", [...moveDomain, ["is_in", "=", true], ["location_id.usage", "=", "customer"]], ["value:sum"], ["product_id"], { lazy: false }),
+        ]);
+        const cogs = {};
+        outs.filter((g) => g.product_id).forEach((g) => (cogs[g.product_id[0]] = (cogs[g.product_id[0]] || 0) + Math.abs(g.value || 0)));
+        rets.filter((g) => g.product_id).forEach((g) => (cogs[g.product_id[0]] = (cogs[g.product_id[0]] || 0) - Math.abs(g.value || 0)));
+        const days = Math.round(DateTime.fromISO(this.state.to).diff(DateTime.fromISO(this.state.from), "days").days) + 1;
+        const ratio = (c, a) => (a > 0.005 ? round2(c / a) : "");
+        const daysOf = (r) => (r ? Math.round(days / r) : "");
+        const rows = this.byCategory(Object.values(close), (id) => {
+            const o = (open[id] && open[id].total_value) || 0;
+            const c = close[id].total_value || 0;
+            const avg = (o + c) / 2;
+            const cg = cogs[id] || 0;
+            const r = ratio(cg, avg);
+            return [round2(o), round2(c), round2(avg), round2(cg), r, daysOf(r)];
+        }, [1, 2, 3, 4], (p) => this.openMoves(p, this.dateDomain("date", true)));
+        for (const r of rows) {
+            r.cells[5] = ratio(r.cells[4], r.cells[3]);
+            r.cells[6] = daysOf(r.cells[5]);
+        }
+        const totals = this.totalsOf(rows, 7, [1, 2, 3, 4]);
+        totals[5] = ratio(totals[4], totals[3]);
+        totals[6] = daysOf(totals[5]);
+        return {
+            columns: [{ label: t.product, type: "text" }, { label: t.openV, type: "num" }, { label: t.closeV, type: "num" }, { label: t.avgV, type: "num" }, { label: t.cogs, type: "num" },
+                { label: t.turnover, type: "qty" }, { label: t.daysInStock, type: "qty" }],
+            rows, totals, note: t.turnNote,
         };
     }
 

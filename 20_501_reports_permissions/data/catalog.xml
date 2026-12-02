@@ -129,6 +129,13 @@ SPECS = [
     (1223, 'rep_r_ratios', 'report', 'custom', 'المؤشرات المالية ← المؤشرات المالية', 'Financial ratios > Financial ratios', 'account.move.line:read'),
     (1224, 'rep_r_lot_tracking', 'report', 'custom', 'المخازن ← تتبع التشغيلات والأرقام التسلسلية', 'Inventory > Lot and serial number traceability', 'stock.quant:read'),
     (1225, 'rep_r_expiry_dates', 'report', 'custom', 'المخازن ← تواريخ الصلاحية', 'Inventory > Expiration dates', 'stock.quant:read'),
+    (1226, 'rep_r_inventory_count', 'report', 'custom', 'المخازن ← الجرد الفعلي والفروقات', 'Inventory > Physical count and differences', 'stock.quant:read'),
+    (1227, 'rep_r_stock_adjustments', 'report', 'custom', 'المخازن ← التسويات المخزنية', 'Inventory > Stock adjustments', 'stock.quant:read'),
+    (1228, 'rep_r_stock_aging', 'report', 'custom', 'المخازن ← أعمار المخزون', 'Inventory > Stock aging', 'stock.quant:read'),
+    (1229, 'rep_r_item_movement', 'report', 'custom', 'المخازن ← تحليل حركة الأصناف', 'Inventory > Item movement analysis', 'stock.quant:read'),
+    (1230, 'rep_r_stock_forecast', 'report', 'custom', 'المخازن ← الكميات المتوقعة', 'Inventory > Forecasted quantities', 'stock.quant:read'),
+    (1231, 'rep_r_reorder', 'report', 'custom', 'المخازن ← إعادة الطلب والنواقص', 'Inventory > Reordering and shortages', 'stock.quant:read'),
+    (1232, 'rep_r_inventory_turnover', 'report', 'custom', 'المخازن ← تحليل معدل دوران المخزون', 'Inventory > Inventory turnover analysis', 'stock.quant:read'),
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_501_reports_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

@@ -369,4 +369,25 @@
     <record id="g_rep_r_expiry_dates" model="res.groups">
         <field name="name">1225 - Reports: Inventory &gt; Expiration dates</field>
     </record>
+    <record id="g_rep_r_inventory_count" model="res.groups">
+        <field name="name">1226 - Reports: Inventory &gt; Physical count and differences</field>
+    </record>
+    <record id="g_rep_r_stock_adjustments" model="res.groups">
+        <field name="name">1227 - Reports: Inventory &gt; Stock adjustments</field>
+    </record>
+    <record id="g_rep_r_stock_aging" model="res.groups">
+        <field name="name">1228 - Reports: Inventory &gt; Stock aging</field>
+    </record>
+    <record id="g_rep_r_item_movement" model="res.groups">
+        <field name="name">1229 - Reports: Inventory &gt; Item movement analysis</field>
+    </record>
+    <record id="g_rep_r_stock_forecast" model="res.groups">
+        <field name="name">1230 - Reports: Inventory &gt; Forecasted quantities</field>
+    </record>
+    <record id="g_rep_r_reorder" model="res.groups">
+        <field name="name">1231 - Reports: Inventory &gt; Reordering and shortages</field>
+    </record>
+    <record id="g_rep_r_inventory_turnover" model="res.groups">
+        <field name="name">1232 - Reports: Inventory &gt; Inventory turnover analysis</field>
+    </record>
 </odoo>

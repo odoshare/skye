@@ -90,8 +90,8 @@
 
 ## الجزء 4: التقارير (500–501) (`SKYE20_4_reports.zip`)
 
-66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.9.0)
-67. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.7.0)
+66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.10.0)
+67. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.8.0)
 68. `20_138_currency` — 138 · Currency (20.0.1.1.0) — after the sections (depends on 134, 150, 250 and the permissions 151 / 201 / 251 / 276 / 376)
 
 **ملاحظات:**

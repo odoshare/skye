@@ -414,6 +414,19 @@ const BY_SECTION = [
         ],
     },
     {
+        // inventory audit and analysis (groups 04 and 05 of the inventory section; permission 1109)
+        key: "stock_analysis", requires: ["stock.quant", "stock.move"],
+        reports: [
+            { key: "inventory_count", sec: "stock", name: L("الجرد الفعلي والفروقات", "Physical count and differences"), desc: L("الكميات المعدودة مقابل الكميات في النظام: الجرد المسجَّل الذي لم يُطبَّق، والجرد المطبَّق في الفترة بفروقه وقيمتها", "Counted against system quantities: counts recorded not applied yet, and counts applied in the period with their differences and value"), icon: "fa-list-ol", kind: "inventory_count", period: "this_month", product: "product_id" },
+            { key: "stock_adjustments", sec: "stock", name: L("التسويات المخزنية", "Stock adjustments"), desc: L("الزيادة والنقص بالكمية والقيمة من تسويات الجرد والإتلاف والفاقد، لكل موقع تسوية ومنتج", "Increases and decreases in quantity and value from inventory adjustments, scrap and loss, by adjustment location and product"), icon: "fa-random", kind: "stock_adjustments", period: "this_month", product: "product_id" },
+            { key: "stock_aging", sec: "stock", name: L("أعمار المخزون", "Stock aging"), desc: L("قيمة المخزون الحالي موزّعة حسب مدة بقائه في المخزن: حتى 30 يوماً وحتى أكثر من 180 يوماً", "Current stock value by how long it has been in stock: up to 30 days to over 180 days"), icon: "fa-hourglass-end", kind: "stock_aging", dateMode: "none", product: "product_id" },
+            { key: "item_movement", sec: "stock", name: L("تحليل حركة الأصناف", "Item movement analysis"), desc: L("الأصناف سريعة الحركة والبطيئة والراكدة في الفترة، بالكمية الصادرة وآخر صرف", "Fast, slow and non-moving items of the period, with the quantity out and the last issue"), icon: "fa-bar-chart", kind: "item_movement", period: "this_year", product: "product_id" },
+            { key: "stock_forecast", sec: "stock", name: L("الكميات المتوقعة", "Forecasted quantities"), desc: L("الرصيد الحالي والوارد والصادر المتوقع والرصيد المتوقع والمتاح للاستخدام لكل منتج", "On hand, incoming, outgoing, forecast and free quantity of each product"), icon: "fa-line-chart", kind: "forecast", dateMode: "none", product: "product_id" },
+            { key: "reorder", sec: "stock", name: L("إعادة الطلب والنواقص", "Reordering and shortages"), desc: L("الأصناف تحت الحد الأدنى في قواعد إعادة الطلب والكمية المطلوب طلبها، والنواقص بلا قاعدة", "Items below the minimum of their reordering rule with the quantity to order, and shortages without a rule"), icon: "fa-exclamation-triangle", kind: "reorder", dateMode: "none", product: "product_id", requires: ["stock.warehouse.orderpoint"] },
+            { key: "inventory_turnover", sec: "stock", name: L("تحليل معدل دوران المخزون", "Inventory turnover analysis"), desc: L("لكل منتج: متوسط قيمة المخزون وتكلفة البضاعة المباعة ومعدل الدوران وعدد أيام بقاء المخزون", "For each product: average inventory value, cost of goods sold, turnover and days in stock"), icon: "fa-refresh", kind: "inventory_turnover", period: "this_year", product: "product_id" },
+        ],
+    },
+    {
         // analytic reports (group E of the accounting reports; permission of the accounting section 1110)
         key: "analytic", requires: ["account.analytic.line"],
         reports: [
@@ -524,7 +537,8 @@ export const SECTIONS = [
                 grp("movements", L("الحركة والعمليات", "Stock movements"), take("stock", ["product_movement", "stock_moves", "moves_analysis", "receipts", "deliveries", "internal_transfers"])),
                 grp("valuation", L("التقييم والتكلفة", "Inventory valuation"), [
                     ...take("stock", ["stock_valuation"]), ...take("stock_accounting", ["stock_moves_value", "cogs", "stock_diff"])]),
-                grp("audit", L("الجرد والرقابة", "Audit and adjustments"), take("stock", ["negative_stock"])),
+                grp("audit", L("الجرد والرقابة", "Audit and adjustments"), [...take("stock_analysis", ["inventory_count", "stock_adjustments"]), ...take("stock", ["negative_stock"])]),
+            grp("analysis", L("التحليل وإعادة الطلب", "Analysis and replenishment"), take("stock_analysis", ["stock_aging", "item_movement", "stock_forecast", "reorder", "inventory_turnover"])),
         ],
     }),
 ];
