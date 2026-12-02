@@ -83,15 +83,15 @@
 59. `20_400_payment_dashboard` — 400 · Payment Dashboard (20.0.1.0.6)
 60. `20_425_products_dashboard` — 425 · Products Dashboard (20.0.1.0.2)
 61. `20_426_products_permissions` — 426 · Permissions: Products (20.0.1.1.1)
-62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.6.0)
+62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.6.1)
 63. `20_451_accounting_permissions` — 451 · Permissions: Accounts (20.0.1.0.2)
 64. `20_452_journal_entry_layout` — 452 · Journal Entry Print (20.0.1.0.1)
 65. `20_453_accounting_menus` — 453 · Accounting Menus (20.0.1.0.1)
 
 ## الجزء 4: التقارير (500–501) (`SKYE20_4_reports.zip`)
 
-66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.5.0)
-67. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.3.0)
+66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.6.0)
+67. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.4.0)
 68. `20_138_currency` — 138 · Currency (20.0.1.1.0) — after the sections (depends on 134, 150, 250 and the permissions 151 / 201 / 251 / 276 / 376)
 
 **ملاحظات:**

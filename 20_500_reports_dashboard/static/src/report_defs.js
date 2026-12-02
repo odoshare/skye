@@ -229,6 +229,7 @@ const BY_SECTION = [
             taxDocs("tax_purchases", L("فواتير المشتريات", "Purchase invoices"), L("فواتير الموردين المرحّلة بالرقم الضريبي للمورد والضريبة", "Posted vendor bills with the vendor's VAT number and VAT"), "fa-file-text", "in_invoice", "vendor"),
             taxDocs("tax_purchase_refunds", L("مرتجع المشتريات", "Purchase returns"), L("الإشعارات الدائنة من الموردين وضريبتها", "Vendor credit notes and their VAT"), "fa-reply", "in_refund", "vendor"),
             { key: "tax_return", name: L("تقرير ضريبة القيمة المضافة", "VAT return"), desc: L("إقرار ضريبة القيمة المضافة بنفس جدول بوابة هيئة الزكاة والضريبة والجمارك (البنود 1–16)", "VAT return in the same table as the ZATCA portal (lines 1–16)"), icon: "fa-university", kind: "zatca", period: "last_quarter" },
+            { key: "vat_summary", name: L("ملخص الإقرارات الضريبية", "VAT returns summary"), desc: L("كل ربع: المبيعات والمشتريات وضريبتها وصافي الضريبة المستحقة أو المستردة وآخر موعد للتقديم", "Each quarter: sales, purchases, their VAT, the net VAT due or claimed and the filing deadline"), icon: "fa-calendar", kind: "vat_summary", period: "this_year" },
         ],
     },
     {
@@ -345,6 +346,14 @@ const BY_SECTION = [
                 amlDomain: ["|", ["account_id.account_type", "=", "asset_cash"], "&", ["journal_id.type", "in", ["bank", "cash"]], ["account_id.account_type", "not in", ["asset_receivable", "liability_payable"]]] },
             { key: "partner_ledger", name: L("كشف حساب الأطراف", "Partner ledger"), desc: L("حركة العملاء والموردين على حسابات الذمم", "Customers' and vendors' movements on receivable and payable accounts"), icon: "fa-address-book-o", kind: "ledger", groupField: "partner_id", accountTypes: ["asset_receivable", "liability_payable"], partner: "partner_id" },
             { key: "journal_audit", name: L("تقرير القيود اليومية", "Journal entries report"), desc: L("القيود المرحّلة بأسطرها: الحساب والمدين والدائن", "Posted journal entries with their lines: account, debit and credit"), icon: "fa-list-alt", kind: "docs", model: "account.move.line", dateField: "date", domain: [["parent_state", "=", "posted"], ["display_type", "not in", ["line_section", "line_note"]]], partner: "partner_id", columns: [{ field: "date", label: L("التاريخ", "Date"), type: "date" }, { field: "move_name", label: L("القيد", "Entry"), type: "text" }, { field: "account_id", label: L("الحساب", "Account"), type: "m2o" }, { field: "partner_id", label: L("الشريك", "Partner"), type: "m2o" }, { field: "name", label: L("البيان", "Label"), type: "text" }, { field: "debit", label: L("مدين", "Debit"), type: "num" }, { field: "credit", label: L("دائن", "Credit"), type: "num" }], groupbys: [G.move, G.journal, G.account, G.month("date")], groupby: "move_id", order: "date desc, move_name desc, id", openField: "move_id" },
+            { key: "unposted", name: L("تقرير القيود غير المرحّلة", "Unposted entries"), desc: L("الفواتير والسندات والقيود اليدوية التي ما زالت مسودة، فلا تدخل في الأرصدة ولا التقارير", "Invoices, vouchers and manual entries still in draft, so missing from the balances and the reports"), icon: "fa-exclamation-circle", kind: "docs", model: "account.move", dateField: "date", domain: [["state", "=", "draft"]], partner: "partner_id",
+                columns: [{ field: "display_name", label: L("المستند", "Document"), type: "text" }, { field: "date", label: L("التاريخ", "Date"), type: "date" }, { field: "journal_id", label: L("دفتر اليومية", "Journal"), type: "m2o" },
+                    { field: "move_type", label: L("النوع", "Type"), type: "sel" }, { field: "partner_id", label: L("الشريك", "Partner"), type: "m2o" }, { field: "ref", label: L("المرجع", "Reference"), type: "text" },
+                    { field: "amount_total_signed", label: L("الإجمالي", "Total"), type: "num", abs: true }],
+                groupbys: [G.journal, { key: "move_type", label: L("النوع", "Type") }, G.month("date")], order: "date desc, id desc" },
+            { key: "audit_trail", name: L("تقرير التدقيق وتتبع التعديلات", "Audit trail"), desc: L("سجل التعديلات على القيود والفواتير: من عدّل، ومتى، والقيمة قبل التعديل وبعده", "Changes made to entries and invoices: who, when, and the values before and after"), icon: "fa-history", kind: "action", requires: ["mail.message"], action: "account.action_account_audit_trail_report" },
+            { key: "cash_flow", name: L("قائمة التدفقات النقدية", "Cash flow statement"), desc: L("النقدية الداخلة والخارجة من الأنشطة التشغيلية والاستثمارية والتمويلية، ورصيد النقدية أول المدة وآخرها", "Cash in and out from operating, investing and financing activities, with the opening and closing cash"), icon: "fa-exchange", kind: "cashflow", period: "this_year" },
+            { key: "equity_changes", name: L("قائمة التغيرات في حقوق الملكية", "Statement of changes in equity"), desc: L("رصيد كل بند من حقوق الملكية أول المدة، وصافي الربح، والزيادات والتخفيضات، والرصيد آخر المدة", "Each equity item: opening balance, net profit, increases, decreases and closing balance"), icon: "fa-pie-chart", kind: "equity", period: "this_year" },
             { key: "account_analysis", name: L("تحليل الحسابات", "Accounts analysis"), desc: L("المدين والدائن والرصيد حسب الحساب أو دفتر اليومية أو الشريك أو الشهر", "Debit, credit and balance by account, journal, partner or month"), icon: "fa-pie-chart", kind: "analysis", model: "account.move.line", dateField: "date", domain: [["parent_state", "=", "posted"]], measures: [{ field: "debit", label: L("مدين", "Debit"), type: "num" }, { field: "credit", label: L("دائن", "Credit"), type: "num" }, { field: "balance", label: L("الرصيد", "Balance"), type: "num" }], groupbys: [G.account, G.journal, G.partner, G.month("date")], groupby: "account_id", partner: "partner_id", noSort: true },
         ],
     },
@@ -403,14 +412,14 @@ const ACCOUNTING_REPORTS = {
     key: "accounting", icon: "fa-book", color: "#495057", name: L("التقارير المحاسبية", "Accounting reports"),
     groups: [
         grp("ledger", L("أ. تقارير الأستاذ والقيود", "A. Ledgers and entries"),
-            take("accounting", ["general_ledger", "trial_balance", "journal_audit", "cash_book", "account_analysis"])),
+            take("accounting", ["general_ledger", "trial_balance", "journal_audit", "audit_trail", "unposted", "cash_book", "account_analysis"])),
         grp("partners", L("ب. تقارير العملاء والموردين", "B. Customers and vendors"), [
             ...take("finance", ["customer_statement", "vendor_statement", "customer_statement_detailed", "vendor_statement_detailed"]),
             ...take("accounting", ["partner_ledger"]),
             ...take("finance", ["aged_receivable", "aged_payable", "customer_balances", "vendor_balances", "customer_payments", "vendor_payments", "collections"]),
         ]),
         grp("tax", L("ج. التقارير الضريبية", "C. Tax reports"),
-            take("tax", ["tax_return", "tax_sales", "tax_sales_refunds", "tax_purchases", "tax_purchase_refunds"])),
+            take("tax", ["tax_return", "vat_summary", "tax_sales", "tax_sales_refunds", "tax_purchases", "tax_purchase_refunds"])),
         grp("stock", L("د. تقارير المخزون المحاسبية", "D. Inventory accounting"), take("stock", ["stock_valuation"])),
         grp("assets", L("هـ. الأصول الثابتة", "E. Fixed assets"),
             take("assets", ["asset_register", "asset_by_category", "asset_depreciation", "asset_board", "asset_disposals"])),
@@ -420,7 +429,7 @@ const ACCOUNTING_REPORTS = {
 const FINANCIAL_REPORTS = {
     key: "financial", icon: "fa-line-chart", color: "#5F3DC4", name: L("التقارير المالية", "Financial reports"),
     groups: [
-        grp("statements", L("أ. القوائم المالية", "A. Financial statements"), take("accounting", ["balance_sheet", "pnl"])),
+        grp("statements", L("أ. القوائم المالية", "A. Financial statements"), take("accounting", ["balance_sheet", "pnl", "cash_flow", "equity_changes"])),
     ],
 };
 const flat = (sec) => {

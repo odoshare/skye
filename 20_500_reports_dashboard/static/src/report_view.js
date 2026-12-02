@@ -243,6 +243,9 @@ const TEXTS = {
         zatca: { line: "البند", amount: "المبلغ (ريال سعودي)", adjust: "مبلغ التعديل (ريال سعودي)", vat: "مبلغ ضريبة القيمة المضافة (ريال سعودي)", noTags: "لا توجد في قاعدة البيانات شبكات ضريبة القيمة المضافة السعودية (حزمة المحاسبة السعودية l10n_sa).", manual: "البندان 14 و15 يُكتبان يدوياً للحساب فقط ولا يُحفظان." },
         pnl: { item: "البند", amount: "المبلغ", income: "الإيرادات", cost: "تكلفة الإيرادات", gross: "مجمل الربح", otherIncome: "إيرادات أخرى", expenses: "المصروفات", depreciation: "الإهلاك", net: "صافي الربح (الخسارة)" },
         bs: { item: "البند", amount: "المبلغ", assets: "الأصول", currentAssets: "الأصول المتداولة", fixedAssets: "الأصول الثابتة", nonCurrentAssets: "الأصول غير المتداولة الأخرى", liabilities: "الالتزامات", currentLiabilities: "الالتزامات المتداولة", nonCurrentLiabilities: "الالتزامات غير المتداولة", equity: "حقوق الملكية", currentEarnings: "أرباح (خسائر) السنة الحالية", previousEarnings: "أرباح (خسائر) سنوات سابقة غير موزعة", totalLE: "إجمالي الالتزامات وحقوق الملكية" },
+        cf: { item: "البند", amount: "المبلغ", operating: "التدفقات النقدية من الأنشطة التشغيلية", investing: "التدفقات النقدية من الأنشطة الاستثمارية", financing: "التدفقات النقدية من الأنشطة التمويلية", net: "صافي التغير في النقدية", opening: "النقدية وما في حكمها أول المدة", closing: "النقدية وما في حكمها آخر المدة", note: "الطريقة المباشرة: حركة حسابات النقدية والبنوك مصنّفة حسب الحساب المقابل في القيد. الحساب الذي عليه وسم الأنشطة (تشغيلية / استثمارية / تمويلية) يتبع وسمه، وغيره حسب نوعه: الأصول الثابتة وغير المتداولة استثمارية، وحقوق الملكية والالتزامات غير المتداولة تمويلية، والباقي تشغيلية." },
+        eq: { item: "البند", opening: "الرصيد أول المدة", profit: "صافي ربح (خسارة) الفترة", increase: "الزيادات", decrease: "التخفيضات والتوزيعات", closing: "الرصيد آخر المدة", earnings: "الأرباح (الخسائر) المبقاة", total: "إجمالي حقوق الملكية", note: "الأرباح المبقاة = كل الإيرادات ناقص المصروفات حتى التاريخ مع حساب الأرباح غير الموزعة؛ ورصيد آخر المدة يساوي حقوق الملكية في قائمة المركز المالي." },
+        vs: { quarter: "الربع", period: "الفترة", sales: "إجمالي المبيعات", salesTax: "ضريبة المبيعات", purchases: "إجمالي المشتريات", purchTax: "ضريبة المشتريات", net: "صافي الضريبة (مستحقة + / مستردة −)", deadline: "آخر موعد للتقديم", status: "الحالة", notYet: "لم ينته الربع", due: "مطلوب تقديمه", passed: "انتهى موعد التقديم", note: "الأرقام من شبكات ضريبة القيمة المضافة السعودية للقيود المرحّلة، بعد خصم المرتجعات. «انتهى موعد التقديم» تعني مرور الموعد فقط، ولا تعني أن الإقرار لم يُقدَّم." },
         months: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
         quarters: ["الربع الأول", "الربع الثاني", "الربع الثالث", "الربع الرابع"],
         countSuffix: (n) => `(${n})`,
@@ -265,12 +268,20 @@ const TEXTS = {
         zatca: { line: "Line", amount: "Amount (SAR)", adjust: "Adjustment (SAR)", vat: "VAT amount (SAR)", noTags: "The Saudi VAT tax grids (Saudi accounting package l10n_sa) are not in the database.", manual: "Lines 14 and 15 are typed for the calculation only and are not saved." },
         pnl: { item: "Item", amount: "Amount", income: "Revenue", cost: "Cost of revenue", gross: "Gross profit", otherIncome: "Other income", expenses: "Expenses", depreciation: "Depreciation", net: "Net profit (loss)" },
         bs: { item: "Item", amount: "Amount", assets: "Assets", currentAssets: "Current assets", fixedAssets: "Fixed assets", nonCurrentAssets: "Other non-current assets", liabilities: "Liabilities", currentLiabilities: "Current liabilities", nonCurrentLiabilities: "Non-current liabilities", equity: "Equity", currentEarnings: "Current year earnings", previousEarnings: "Previous years unallocated earnings", totalLE: "Total liabilities and equity" },
+        cf: { item: "Item", amount: "Amount", operating: "Cash flows from operating activities", investing: "Cash flows from investing activities", financing: "Cash flows from financing activities", net: "Net change in cash", opening: "Cash and cash equivalents, opening", closing: "Cash and cash equivalents, closing", note: "Direct method: the movements of the cash and bank accounts classified by the counterpart account of each entry. An account tagged with an activity (operating / investing / financing) follows its tag; others follow their type: fixed and non-current assets are investing, equity and non-current liabilities are financing, the rest is operating." },
+        eq: { item: "Item", opening: "Opening balance", profit: "Net profit (loss) of the period", increase: "Increases", decrease: "Decreases and distributions", closing: "Closing balance", earnings: "Retained earnings", total: "Total equity", note: "Retained earnings = all income minus expenses up to the date, with the undistributed profits account; the closing balance equals the equity of the balance sheet." },
+        vs: { quarter: "Quarter", period: "Period", sales: "Total sales", salesTax: "Sales VAT", purchases: "Total purchases", purchTax: "Purchase VAT", net: "Net VAT (due + / claimed −)", deadline: "Filing deadline", status: "Status", notYet: "Quarter not over", due: "To file", passed: "Deadline passed", note: "Figures from the Saudi VAT tax grids of posted entries, net of returns. \"Deadline passed\" only means the date is past, not that the return was not filed." },
         months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         quarters: ["Q1", "Q2", "Q3", "Q4"],
         countSuffix: (n) => `(${n})`,
     },
 };
 
+// cash lines: cash and bank accounts, and the outstanding receipts / payments accounts of the cash and bank journals
+// (as the cash and bank book)
+const CASH_DOMAIN = ["|", ["account_id.account_type", "=", "asset_cash"], "&", ["journal_id.type", "in", ["bank", "cash"]], ["account_id.account_type", "not in", ["asset_receivable", "liability_payable"]]];
+const CF_INVESTING = ["asset_fixed", "asset_non_current"];
+const CF_FINANCING = ["equity", "equity_unaffected", "liability_non_current"];
 const PNL_TYPES = ["income", "income_other", "expense", "expense_depreciation", "expense_direct_cost"];
 
 export class ReportView extends Component {
@@ -1221,6 +1232,157 @@ export class ReportView extends Component {
         const le = round2(liabilities.cells[1] + equity.cells[1]);
         const rows = [assets, liabilities, equity, { id: "le", level: 0, bold: true, cls: "o_odo20_rv_total", cells: [t.totalLE, le] }];
         return { columns: [{ label: t.item, type: "text" }, { label: `${t.amount} (${this.periodText()})`, type: "num" }], rows, totals: null };
+    }
+
+    // ---------------------------------------------------------------- cash flow statement (direct method)
+    async build_cashflow() {
+        const t = this.t.cf;
+        const base = this.amlBase(null);
+        const period = [["date", ">=", this.state.from], ["date", "<=", this.state.to]];
+        const [openG, closeG, moves, accounts, tags] = await Promise.all([
+            readGroup(this.orm, "account.move.line", [...base, ...CASH_DOMAIN, ["date", "<", this.state.from]], ["balance:sum"], [], { lazy: false }),
+            readGroup(this.orm, "account.move.line", [...base, ...CASH_DOMAIN, ["date", "<=", this.state.to]], ["balance:sum"], [], { lazy: false }),
+            readGroup(this.orm, "account.move.line", [...base, ...CASH_DOMAIN, ...period], ["balance:sum"], ["move_id"], { lazy: false }),
+            this.orm.searchRead("account.account", [], ["account_type", "tag_ids"], { context: { active_test: false } }),
+            this.orm.searchRead("account.account.tag", [["applicability", "=", "accounts"]], ["name"], { context: { lang: "en_US", active_test: false } }),
+        ]);
+        const moveIds = moves.map((g) => g.move_id && g.move_id[0]).filter(Boolean);
+        const tagKind = {};
+        for (const tag of tags) {
+            const n = (tag.name || "").toLowerCase();
+            tagKind[tag.id] = n.startsWith("operating") ? "operating" : n.startsWith("investing") ? "investing" : n.startsWith("financing") ? "financing" : false;
+        }
+        const kindOf = {};
+        for (const a of accounts) {
+            const byTag = (a.tag_ids || []).map((id) => tagKind[id]).find(Boolean);
+            kindOf[a.id] = byTag || (CF_INVESTING.includes(a.account_type) ? "investing" : CF_FINANCING.includes(a.account_type) ? "financing" : "operating");
+        }
+        // the other lines of the entries that move the cash: what the cash came from or went to
+        const counterDomain = [...base, ["move_id", "in", moveIds], "!", ...CASH_DOMAIN];
+        const counter = moveIds.length ? await this.balancesByAccount(counterDomain) : [];
+        const groups = { operating: [], investing: [], financing: [] };
+        for (const a of counter) {
+            const value = round2(-a.balance);
+            if (value) {
+                groups[kindOf[a.id] || "operating"].push({
+                    id: `c${a.id}`, level: 1, sort: a.info.sort, cells: [a.info.label, value],
+                    open: () => this.openList("account.move.line", [...counterDomain, ["account_id", "=", a.id]], a.info.label),
+                });
+            }
+        }
+        const group = (key) => {
+            const children = groups[key].sort((a, b) => String(a.sort).localeCompare(String(b.sort), undefined, { numeric: true }));
+            return { id: key, level: 0, bold: true, cls: "o_odo20_rv_group", expanded: true, children, cells: [t[key], round2(children.reduce((x, r) => x + r.cells[1], 0))] };
+        };
+        const rows = [group("operating"), group("investing"), group("financing")];
+        const net = round2(rows.reduce((x, r) => x + r.cells[1], 0));
+        const opening = round2((openG[0] && openG[0].balance) || 0);
+        const closing = round2((closeG[0] && closeG[0].balance) || 0);
+        rows.push(
+            { id: "net", level: 0, bold: true, cls: "o_odo20_rv_subtotal", cells: [t.net, net] },
+            { id: "opening", level: 0, cells: [t.opening, opening], open: () => this.openList("account.move.line", [...base, ...CASH_DOMAIN, ["date", "<", this.state.from]], t.opening) },
+            { id: "closing", level: 0, bold: true, cls: "o_odo20_rv_total", cells: [t.closing, closing], open: () => this.openList("account.move.line", [...base, ...CASH_DOMAIN, ["date", "<=", this.state.to]], t.closing) },
+        );
+        return { columns: [{ label: t.item, type: "text" }, { label: `${t.amount} (${this.periodText()})`, type: "num" }], rows, totals: null, note: t.note };
+    }
+
+    // ---------------------------------------------------------------- statement of changes in equity
+    async build_equity() {
+        const t = this.t.eq;
+        const fields = await this.fieldsOf("account.move.line");
+        const period = [["date", ">=", this.state.from], ["date", "<=", this.state.to]];
+        const before = [["date", "<", this.state.from]];
+        const eq = this.amlBase(["equity"]);
+        const unaff = this.amlBase(["equity_unaffected"]);
+        const pnl = this.amlBase(PNL_TYPES);
+        const one = async (domain, f) => {
+            const [g] = await readGroup(this.orm, "account.move.line", domain, f, [], { lazy: false });
+            return g || {};
+        };
+        const [eqOpen, eqPeriod, pnlBefore, pnlPeriod, unaffBefore, unaffPeriod] = await Promise.all([
+            readGroup(this.orm, "account.move.line", [...eq, ...before], ["balance:sum"], ["account_id"], { lazy: false }),
+            readGroup(this.orm, "account.move.line", [...eq, ...period], ["debit:sum", "credit:sum"], ["account_id"], { lazy: false }),
+            one([...pnl, ...before], ["balance:sum"]),
+            one([...pnl, ...period], ["balance:sum"]),
+            one([...unaff, ...before], ["balance:sum"]),
+            one([...unaff, ...period], ["debit:sum", "credit:sum"]),
+        ]);
+        const map = new Map();
+        const get = (g) => {
+            const info = this.groupLabel(g, "account_id", fields);
+            if (!map.has(info.key)) {
+                map.set(info.key, { info, id: g.account_id && g.account_id[0], opening: 0, debit: 0, credit: 0 });
+            }
+            return map.get(info.key);
+        };
+        eqOpen.forEach((g) => (get(g).opening += -(g.balance || 0)));
+        eqPeriod.forEach((g) => Object.assign(get(g), { debit: g.debit || 0, credit: g.credit || 0 }));
+        const row = (id, label, opening, profit, inc, dec, open) => ({
+            id, level: 0, cells: [label, round2(opening), round2(profit), round2(inc), round2(dec), round2(opening + profit + inc - dec)], open,
+        });
+        const rows = [...map.values()].filter((e) => round2(e.opening) || round2(e.debit) || round2(e.credit))
+            .sort((a, b) => String(a.info.sort).localeCompare(String(b.info.sort), undefined, { numeric: true }))
+            .map((e) => row(`e${e.info.key}`, e.info.label, e.opening, 0, e.credit, e.debit,
+                () => this.openList("account.move.line", [...eq, ["account_id", "=", e.id], ["date", "<=", this.state.to]], e.info.label)));
+        rows.push(row("earnings", t.earnings, -(pnlBefore.balance || 0) - (unaffBefore.balance || 0), -(pnlPeriod.balance || 0),
+            unaffPeriod.credit || 0, unaffPeriod.debit || 0));
+        const totals = [t.total];
+        for (let i = 1; i <= 5; i++) {
+            totals.push(round2(rows.reduce((x, r) => x + r.cells[i], 0)));
+        }
+        return {
+            columns: [{ label: t.item, type: "text" }, { label: t.opening, type: "num" }, { label: t.profit, type: "num" },
+                { label: t.increase, type: "num" }, { label: t.decrease, type: "num" }, { label: t.closing, type: "num" }],
+            rows, totals, note: t.note,
+        };
+    }
+
+    // ---------------------------------------------------------------- VAT returns by quarter
+    async build_vat_summary() {
+        const t = this.t.vs;
+        const tagInfo = await loadVatTags(this.orm);
+        this.tagInfo = tagInfo;
+        if (!Object.keys(tagInfo).length) {
+            return { columns: [], rows: [], totals: null, note: this.t.zatca.noTags };
+        }
+        const qStart = (d) => d.startOf("quarter");
+        const first = qStart(DateTime.fromISO(this.state.from));
+        const last = qStart(DateTime.fromISO(this.state.to));
+        const domain = [["company_id", "=", this.companyId], ["date", ">=", first.toISODate()], ["date", "<=", last.endOf("quarter").toISODate()]];
+        const data = {};
+        await readVat(this.orm, tagInfo, domain, ["date:quarter"], (g, line, key, value) => {
+            const range = g.__range && g.__range["date:quarter"];
+            if (!range || !range.from) {
+                return;
+            }
+            const qk = qStart(DateTime.fromISO(range.from)).toISODate();
+            const q = (data[qk] = data[qk] || {});
+            const l = (q[line] = q[line] || { base: 0, tax: 0 });
+            l[key.startsWith("base") ? "base" : "tax"] += value;
+        });
+        const today = DateTime.local().startOf("day");
+        const rows = [];
+        for (let q = first; q <= last; q = q.plus({ months: 3 })) {
+            const raw = data[q.toISODate()] || {};
+            const total = (lines, k) => round2(lines.reduce((a, n) => a + ((raw[n] && raw[n][k]) || 0), 0));
+            const salesTax = total(SALES, "tax");
+            const purchTax = total(PURCHASES, "tax");
+            const end = q.endOf("quarter").startOf("day");
+            const deadline = end.plus({ months: 1 }).endOf("month").startOf("day");
+            const status = today <= end ? t.notYet : today <= deadline ? t.due : t.passed;
+            rows.push({
+                id: `q${q.toISODate()}`, level: 0,
+                cls: status === t.due ? "o_odo20_rv_subtotal" : "",
+                cells: [`${this.t.quarters[q.quarter - 1]} ${q.year}`,
+                    total(SALES, "base"), salesTax, total(PURCHASES, "base"), purchTax, round2(salesTax - purchTax), deadline.toISODate(), status],
+            });
+        }
+        const sum = (i) => round2(rows.reduce((a, r) => a + r.cells[i], 0));
+        return {
+            columns: [{ label: t.quarter, type: "text" }, { label: t.sales, type: "num" }, { label: t.salesTax, type: "num" },
+                { label: t.purchases, type: "num" }, { label: t.purchTax, type: "num" }, { label: t.net, type: "num" }, { label: t.deadline, type: "date" }, { label: t.status, type: "text" }],
+            rows, totals: [this.t.total, sum(1), sum(2), sum(3), sum(4), sum(5), "", ""], note: t.note,
+        };
     }
 
     // ---------------------------------------------------------------- product movement

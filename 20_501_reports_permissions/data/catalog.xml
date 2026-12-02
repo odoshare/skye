@@ -109,7 +109,12 @@ SPECS = [
     (1203, 'rep_r_asset_disposals', 'report', 'custom', 'الأصول الثابتة ← الأصول المباعة والمستبعدة', 'Fixed assets > Sold and disposed assets', 'x_odo20_asset:read'),
     (1204, 'rep_r_budget_vs_actual', 'report', 'custom', 'الميزانيات التقديرية ← المخطط مقابل الفعلي', 'Budgets > Planned vs actual', 'x_odo20_budget:read'),
     (1205, 'rep_r_budget_over', 'report', 'custom', 'الميزانيات التقديرية ← البنود المتجاوزة للميزانية', 'Budgets > Lines over budget', 'x_odo20_budget:read'),
-    (1206, 'rep_r_budgets_list', 'report', 'custom', 'الميزانيات التقديرية ← الميزانيات ونسب التنفيذ', 'Budgets > Budgets and achievement', 'x_odo20_budget:read')
+    (1206, 'rep_r_budgets_list', 'report', 'custom', 'الميزانيات التقديرية ← الميزانيات ونسب التنفيذ', 'Budgets > Budgets and achievement', 'x_odo20_budget:read'),
+    (1207, 'rep_r_unposted', 'report', 'custom', 'الأستاذ والقيود ← تقرير القيود غير المرحّلة', 'Ledgers and entries > Unposted entries', 'account.move:read'),
+    (1208, 'rep_r_audit_trail', 'report', 'custom', 'الأستاذ والقيود ← تقرير التدقيق وتتبع التعديلات', 'Ledgers and entries > Audit trail', 'account.move.line:read'),
+    (1209, 'rep_r_vat_summary', 'report', 'custom', 'التقارير الضريبية ← ملخص الإقرارات الضريبية', 'Tax reports > VAT returns summary', 'account.move:read'),
+    (1210, 'rep_r_cash_flow', 'report', 'custom', 'التقارير المالية ← قائمة التدفقات النقدية', 'Financial reports > Cash flow statement', 'account.move.line:read'),
+    (1211, 'rep_r_equity_changes', 'report', 'custom', 'التقارير المالية ← قائمة التغيرات في حقوق الملكية', 'Financial reports > Statement of changes in equity', 'account.move.line:read'),
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_501_reports_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

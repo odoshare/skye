@@ -312,4 +312,19 @@
     <record id="g_rep_r_budgets_list" model="res.groups">
         <field name="name">1206 - Reports: Budgets &gt; Budgets and achievement</field>
     </record>
+    <record id="g_rep_r_unposted" model="res.groups">
+        <field name="name">1207 - Reports: Ledgers and entries &gt; Unposted entries</field>
+    </record>
+    <record id="g_rep_r_audit_trail" model="res.groups">
+        <field name="name">1208 - Reports: Ledgers and entries &gt; Audit trail</field>
+    </record>
+    <record id="g_rep_r_vat_summary" model="res.groups">
+        <field name="name">1209 - Reports: Tax reports &gt; VAT returns summary</field>
+    </record>
+    <record id="g_rep_r_cash_flow" model="res.groups">
+        <field name="name">1210 - Reports: Financial reports &gt; Cash flow statement</field>
+    </record>
+    <record id="g_rep_r_equity_changes" model="res.groups">
+        <field name="name">1211 - Reports: Financial reports &gt; Statement of changes in equity</field>
+    </record>
 </odoo>
