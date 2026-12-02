@@ -53,6 +53,7 @@
 32. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.5.8)
 33. `20_136_bilingual_search` — 136 · Bilingual Search (20.0.1.0.0)
 34. `20_137_no_duplicates` — 137 · No Duplicate Names (20.0.1.0.1)
+- `20_140_entry_form` — 140 · Journal Entry Form (20.0.1.0.0) — after 134
 
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 

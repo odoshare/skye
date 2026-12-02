@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Journal entry screen (move type "entry"). Applied after 20_134_invoice_form (priority 110). -->
+    <record id="view_move_form_entry_form" model="ir.ui.view">
+        <field name="name">account.move.form.20_140_entry_form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="priority">110</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="attributes">
+                <attribute name="class" add="o_odo20_entryform" separator=" "/>
+            </xpath>
+
+            <!-- the lines of the entry: for every invoicing user on journal entries (Odoo: accountants only) -->
+            <xpath expr="//page[@id='aml_tab']" position="attributes">
+                <attribute name="groups">account.group_account_invoice,account.group_account_readonly</attribute>
+                <attribute name="invisible">not x_odo20_show_aml</attribute>
+            </xpath>
+            <xpath expr="//page[@id='aml_tab']" position="inside">
+                <field name="x_odo20_show_aml" invisible="1"/>
+            </xpath>
+
+            <!-- top line: number | Total Debit, Total Credit, Difference -->
+            <xpath expr="//div[@name='odo20_ig_top']" position="inside">
+                <div class="o_odo20_eg_totals" invisible="move_type != 'entry'">
+                    <field name="x_odo20_entry_balanced" invisible="1"/>
+                    <div class="o_odo20_eg_total">
+                        <div class="o_odo20_eg_tlabel">Total Debit</div>
+                        <field name="x_odo20_total_debit" widget="monetary" options="{'currency_field': 'company_currency_id'}" readonly="1"/>
+                    </div>
+                    <div class="o_odo20_eg_total">
+                        <div class="o_odo20_eg_tlabel">Total Credit</div>
+                        <field name="x_odo20_total_credit" widget="monetary" options="{'currency_field': 'company_currency_id'}" readonly="1"/>
+                    </div>
+                    <div class="o_odo20_eg_total o_odo20_eg_ok" invisible="not x_odo20_entry_balanced">
+                        <div class="o_odo20_eg_tlabel">Difference</div>
+                        <div class="o_odo20_eg_status">Balanced</div>
+                    </div>
+                    <div class="o_odo20_eg_total o_odo20_eg_bad" invisible="x_odo20_entry_balanced">
+                        <div class="o_odo20_eg_tlabel">Not balanced</div>
+                        <field name="x_odo20_entry_diff" widget="monetary" options="{'currency_field': 'company_currency_id'}" readonly="1"/>
+                    </div>
+                </div>
+            </xpath>
+
+            <!-- Odoo's two columns of fields: hidden on journal entries too (replaced by the row below) -->
+            <xpath expr="//group[@id='header_left_group']/.." position="attributes">
+                <attribute name="invisible">move_type in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund', 'entry')</attribute>
+            </xpath>
+
+            <!-- the fields of the entry in one row (label above), as the invoices -->
+            <xpath expr="//group[@id='header_left_group']/.." position="after">
+                <div class="o_odo20_ig o_odo20_eg" invisible="move_type != 'entry'">
+                    <div name="odo20_eg_date" class="o_odo20_ig_cell">
+                        <label for="date" string="Entry Date"/>
+                        <field name="date" readonly="state != 'draft'"/>
+                    </div>
+                    <div name="odo20_eg_journal" class="o_odo20_ig_cell">
+                        <label for="journal_id" string="Journal"/>
+                        <field name="journal_id" options="{'no_create': True, 'no_open': True}" readonly="state != 'draft'"/>
+                    </div>
+                    <div name="odo20_eg_ref" class="o_odo20_ig_cell o_odo20_ig_wide">
+                        <label for="ref" string="Reference / Description"/>
+                        <field name="ref" readonly="state != 'draft'" placeholder="e.g. Rent of December"/>
+                    </div>
+                    <div name="odo20_eg_reversed" class="o_odo20_ig_cell" invisible="not reversed_entry_id">
+                        <label for="reversed_entry_id" string="Reversal of"/>
+                        <field name="reversed_entry_id" readonly="1"/>
+                    </div>
+                </div>
+            </xpath>
+
+            <!-- lines: the label column named as a description of the line ("Label" is translated as a tag) -->
+            <xpath expr="//page[@id='aml_tab']//field[@name='line_ids']/list/field[@name='label']" position="attributes">
+                <attribute name="string">Line Description</attribute>
+            </xpath>
+            <!-- lines: the tax grids column is rarely needed on a manual entry -->
+            <xpath expr="//page[@id='aml_tab']//field[@name='line_ids']/list/field[@name='tax_tag_ids']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,76 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_140_entry_form
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_140_entry_form
+#: model:ir.model.fields,field_description:20_140_entry_form.field_account_move__x_odo20_show_aml
+msgid "Show Journal Items"
+msgstr "إظهار بنود القيد"
+
+#. module: 20_140_entry_form
+#: model:ir.model.fields,field_description:20_140_entry_form.field_account_move__x_odo20_total_debit
+#: model_terms:ir.ui.view,arch_db:20_140_entry_form.view_move_form_entry_form
+msgid "Total Debit"
+msgstr "إجمالي المدين"
+
+#. module: 20_140_entry_form
+#: model:ir.model.fields,field_description:20_140_entry_form.field_account_move__x_odo20_total_credit
+#: model_terms:ir.ui.view,arch_db:20_140_entry_form.view_move_form_entry_form
+msgid "Total Credit"
+msgstr "إجمالي الدائن"
+
+#. module: 20_140_entry_form
+#: model:ir.model.fields,field_description:20_140_entry_form.field_account_move__x_odo20_entry_diff
+#: model_terms:ir.ui.view,arch_db:20_140_entry_form.view_move_form_entry_form
+msgid "Difference"
+msgstr "الفرق"
+
+#. module: 20_140_entry_form
+#: model:ir.model.fields,field_description:20_140_entry_form.field_account_move__x_odo20_entry_balanced
+#: model_terms:ir.ui.view,arch_db:20_140_entry_form.view_move_form_entry_form
+msgid "Balanced"
+msgstr "متوازن"
+
+#. module: 20_140_entry_form
+#: model_terms:ir.ui.view,arch_db:20_140_entry_form.view_move_form_entry_form
+msgid "Not balanced"
+msgstr "غير متوازن"
+
+#. module: 20_140_entry_form
+#: model_terms:ir.ui.view,arch_db:20_140_entry_form.view_move_form_entry_form
+msgid "Entry Date"
+msgstr "تاريخ القيد"
+
+#. module: 20_140_entry_form
+#: model_terms:ir.ui.view,arch_db:20_140_entry_form.view_move_form_entry_form
+msgid "Journal"
+msgstr "دفتر اليومية"
+
+#. module: 20_140_entry_form
+#: model_terms:ir.ui.view,arch_db:20_140_entry_form.view_move_form_entry_form
+msgid "Reference / Description"
+msgstr "المرجع / البيان"
+
+#. module: 20_140_entry_form
+#: model_terms:ir.ui.view,arch_db:20_140_entry_form.view_move_form_entry_form
+msgid "e.g. Rent of December"
+msgstr "مثال: إيجار شهر ديسمبر"
+
+#. module: 20_140_entry_form
+#: model_terms:ir.ui.view,arch_db:20_140_entry_form.view_move_form_entry_form
+msgid "Reversal of"
+msgstr "عكس القيد"
+
+#. module: 20_140_entry_form
+#: model_terms:ir.ui.view,arch_db:20_140_entry_form.view_move_form_entry_form
+msgid "Line Description"
+msgstr "البيان"

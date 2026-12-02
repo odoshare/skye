@@ -1,0 +1,60 @@
+// Journal entry screen (20_140_entry_form)
+
+// totals at the top: Total Debit, Total Credit, Balanced / Not balanced
+.o_odo20_invform .o_odo20_eg_totals {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+.o_odo20_invform .o_odo20_eg_total {
+    min-width: 130px;
+    padding: 7px 14px;
+    border: 1px solid #E3EAF3;
+    border-radius: 10px;
+    background: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    .o_odo20_eg_tlabel {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #6B7785;
+    }
+    .o_field_widget, .o_odo20_eg_status {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #1F2D3D;
+        font-variant-numeric: tabular-nums;
+    }
+    &.o_odo20_eg_ok {
+        border-color: #B2F2BB;
+        background: #EBFBEE;
+        .o_odo20_eg_status { color: #2B8A3E; }
+    }
+    &.o_odo20_eg_bad {
+        border-color: #FFC9C9;
+        background: #FFF5F5;
+        .o_odo20_eg_tlabel, .o_field_widget { color: #C92A2A; }
+    }
+}
+
+// the row of fields: date and journal at their width, the reference wider
+.o_odo20_invform .o_odo20_eg {
+    > [name="odo20_eg_date"] { flex-basis: 125px; }
+    > [name="odo20_eg_journal"] { flex-basis: 220px; }
+    > [name="odo20_eg_ref"] { flex-basis: 420px; }
+    > [name="odo20_eg_reversed"] { flex-basis: 200px; }
+}
+
+// the lines of the entry: a clear table
+.o_odo20_entryform .o_notebook .o_field_widget[name="line_ids"] .o_list_renderer {
+    thead th {
+        background: #F3F6FA;
+        font-weight: 700;
+    }
+    tfoot td {
+        font-weight: 800;
+        background: #F8FAFC;
+    }
+}

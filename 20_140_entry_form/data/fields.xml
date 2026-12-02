@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The "Journal Items" tab: shown on journal entries to every user, on the other documents as in Odoo
+         (accountants: "Show full accounting features") -->
+    <record id="field_account_move__x_odo20_show_aml" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_show_aml</field>
+        <field name="field_description">Show Journal Items</field>
+        <field name="ttype">boolean</field>
+        <field name="depends">move_type</field>
+        <field name="compute"><![CDATA[readonly = self.env.user.has_group('account.group_account_readonly')
+for move in self:
+    move['x_odo20_show_aml'] = move.move_type == 'entry' or readonly]]></field>
+        <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- Totals of the entry (float, shown with the monetary widget; each computed from the lines: a manual field
+         cannot depend on another manual computed field when installed from the server addons path) -->
+    <record id="field_account_move__x_odo20_total_debit" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_total_debit</field>
+        <field name="field_description">Total Debit</field>
+        <field name="ttype">float</field>
+        <field name="depends">line_ids.debit</field>
+        <field name="compute"><![CDATA[for move in self:
+    move['x_odo20_total_debit'] = sum(move.line_ids.mapped('debit'))]]></field>
+        <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_total_credit" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_total_credit</field>
+        <field name="field_description">Total Credit</field>
+        <field name="ttype">float</field>
+        <field name="depends">line_ids.credit</field>
+        <field name="compute"><![CDATA[for move in self:
+    move['x_odo20_total_credit'] = sum(move.line_ids.mapped('credit'))]]></field>
+        <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_entry_diff" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_entry_diff</field>
+        <field name="field_description">Difference</field>
+        <field name="ttype">float</field>
+        <field name="depends">line_ids.debit,line_ids.credit</field>
+        <field name="compute"><![CDATA[for move in self:
+    move['x_odo20_entry_diff'] = move.company_id.currency_id.round(sum(move.line_ids.mapped('debit')) - sum(move.line_ids.mapped('credit')))]]></field>
+        <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_account_move__x_odo20_entry_balanced" model="ir.model.fields">
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="name">x_odo20_entry_balanced</field>
+        <field name="field_description">Balanced</field>
+        <field name="ttype">boolean</field>
+        <field name="depends">line_ids.debit,line_ids.credit</field>
+        <field name="compute"><![CDATA[for move in self:
+    move['x_odo20_entry_balanced'] = move.company_id.currency_id.is_zero(sum(move.line_ids.mapped('debit')) - sum(move.line_ids.mapped('credit')))]]></field>
+        <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+</odoo>
