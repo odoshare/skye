@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- User page, "Permissions" tab: the general permissions (section "general") -->
+    <record id="view_users_form_odo20_perm_general" model="ir.ui.view">
+        <field name="name">res.users.form.20_002_permissions.general</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="20_002_permissions.view_users_form_odo20_permissions"/>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook[@name='odo20_perm_notebook']" position="inside">
+                <page string="General" name="20_002_permissions_general">
+                    <field name="x_odo20_perm_ids" widget="many2many_checkboxes" nolabel="1" class="o_odo20_perm_list" domain="[('x_section', '=', 'general')]" groups="base.group_system"/>
+                    <field name="x_odo20_perm_ids" widget="many2many_checkboxes" nolabel="1" class="o_odo20_perm_list" domain="[('x_section', '=', 'general'), ('x_hidden', '=', False)]" groups="!base.group_system"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

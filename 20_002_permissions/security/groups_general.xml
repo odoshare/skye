@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Permission 1 (tab «عامة»): import data in every screen ("Import records" of the gear menu, upload buttons).
+         The administrators always may; the other users only with their permissions enabled and 1 ticked.
+         group_data_import is given / removed by rule_data_import (data/general_catalog.xml), not by the sync of the
+         permission groups (that one gives every group to the users whose permissions are not enabled). -->
+    <record id="group_data_import" model="res.groups">
+        <field name="name">Skye: import data (permission 1)</field>
+    </record>
+    <record id="g_data_import" model="res.groups">
+        <field name="name">1 - General: Import data in every screen</field>
+    </record>
+</odoo>

@@ -308,6 +308,7 @@ msgstr "تنفيذ الكود"
 
 #. module: 20_002_permissions
 #: model_terms:ir.ui.view,arch_db:20_002_permissions.view_perm_search
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_users_form_odo20_perm_general
 msgid "General"
 msgstr "عامة"
 

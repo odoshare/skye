@@ -43,7 +43,7 @@
         <field name="name">x_section</field>
         <field name="field_description">Section</field>
         <field name="ttype">selection</field>
-        <field name="selection">[('sale', 'Sales'), ('purchase', 'Purchases'), ('si', 'Sales Invoices'), ('pb', 'Purchase Invoices'), ('product', 'Products'), ('customer', 'Customers'), ('vendor', 'Vendors'), ('pay', 'Payments'), ('account', 'Accounts'), ('pos', 'Point of Sale'), ('report', 'Reports')]</field>
+        <field name="selection">[('general', 'General'), ('sale', 'Sales'), ('purchase', 'Purchases'), ('si', 'Sales Invoices'), ('pb', 'Purchase Invoices'), ('product', 'Products'), ('customer', 'Customers'), ('vendor', 'Vendors'), ('pay', 'Payments'), ('account', 'Accounts'), ('pos', 'Point of Sale'), ('report', 'Reports')]</field>
         <field name="state">manual</field>
     </record>
     <record id="perm_field_x_level" model="ir.model.fields">

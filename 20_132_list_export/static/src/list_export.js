@@ -305,7 +305,7 @@ const PERM_GROUPS = {
     pb: "20_276_bill_permissions.g_pb_list_",
     pay: "20_376_voucher_permissions.g_pay_list_",
 };
-const PERMS = { ready: false, enabled: false, groups: {} }; // xml id -> true / false / null (unknown group)
+const PERMS = { ready: false, enabled: false, importAll: false, groups: {} }; // xml id -> true / false / null (unknown group)
 
 export function odo20ListSection(env) {
     const sm = env && env.searchModel;
@@ -324,6 +324,10 @@ export function odo20ListSection(env) {
 }
 /** "export" / "import" allowed on this screen */
 export function odo20ListAllowed(env, what) {
+    // import: in every screen, only the administrators and the users with the general permission 1 (20_002)
+    if (what === "import" && PERMS.ready && !PERMS.importAll) {
+        return false;
+    }
     const sec = odo20ListSection(env);
     if (!sec || !PERMS.enabled) {
         return true;
@@ -335,15 +339,18 @@ export function odo20ListAllowed(env, what) {
 registry.category("services").add("odo20_list_perms", {
     dependencies: ["orm"],
     start(env, { orm }) {
-        (async () => {
+        PERMS.loaded = (async () => {
             const ids = [];
             for (const p of Object.values(PERM_GROUPS)) {
                 ids.push(p + "export", p + "import");
             }
-            const [rec, ...flags] = await Promise.all([
+            const [rec, isAdmin, canImport, ...flags] = await Promise.all([
                 orm.read("res.users", [user.userId], ["x_odo20_perm_enabled"]).catch(() => null),
+                user.hasGroup("base.group_system").catch(() => false),
+                user.hasGroup("20_002_permissions.group_data_import").catch(() => false),
                 ...ids.map((x) => user.hasGroup(x).catch(() => null)),
             ]);
+            PERMS.importAll = !!(isAdmin || canImport);
             PERMS.enabled = !!(rec && rec[0] && rec[0].x_odo20_perm_enabled);
             ids.forEach((x, i) => (PERMS.groups[x] = flags[i]));
             PERMS.ready = true;
@@ -367,9 +374,16 @@ patch(ControlPanel.prototype, {
         super.setup(...arguments);
         // upload buttons of the documents lists: hidden without the import permission
         onMounted(() => {
-            const el = this.root && this.root();
-            if (el && !odo20ListAllowed(this.env, "import")) {
-                el.classList.add("o_odo20_no_import");
+            const check = () => {
+                const el = this.root && this.root();
+                if (el && !odo20ListAllowed(this.env, "import")) {
+                    el.classList.add("o_odo20_no_import");
+                }
+            };
+            check();
+            // the permissions are read once at start: check again when they are known
+            if (!PERMS.ready && PERMS.loaded) {
+                PERMS.loaded.then(check);
             }
         });
     },

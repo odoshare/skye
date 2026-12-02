@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- General permissions (tab «عامة»). 1 is never ticked automatically (probe none:none). -->
+    <record id="action_catalog_general" model="ir.actions.server">
+        <field name="name">Permissions: general definitions</field>
+        <field name="model_id" ref="model_x_odo20_perm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+SPECS = [
+    (1, 'data_import', 'general', 'custom', 'استيراد البيانات في كل الشاشات (استيراد سجلات ورفع ملفات) — للمدير دائمًا، ولغيره بهذه الصلاحية فقط', 'Import data in every screen (import records, upload files) — always for the administrators, for the others only with this permission', 'none:none'),
+]
+env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_002_permissions', odo20_perm_specs=SPECS).sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_catalog_general')]"/>
+
+    <!-- 1: the group "import data" follows the permission (enabled AND ticked), for every user -->
+    <record id="rule_data_import" model="base.automation">
+        <field name="name">Permissions: users who may import data (permission 1)</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('field_res_users__x_odo20_perm_enabled'), ref('field_res_users__x_odo20_perm_ids')])]"/>
+    </record>
+    <record id="action_data_import_users" model="ir.actions.server">
+        <field name="name">Permissions: users who may import data (permission 1)</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="base_automation_id" ref="rule_data_import"/>
+        <field name="usage">base_automation</field>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+g = env.ref('20_002_permissions.group_data_import')
+users = records if records else env['res.users'].sudo().with_context(active_test=False).search([('share', '=', False)])
+for u in users.sudo():
+    if u.share:
+        continue
+    on = bool(u.x_odo20_perm_enabled) and 'data_import' in u.x_odo20_perm_ids.mapped('x_code')
+    has = g in u.group_ids
+    if on and not has:
+        u.write({'group_ids': [(4, g.id)]})
+    elif has and not on:
+        u.write({'group_ids': [(3, g.id)]})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_data_import_users')]"/>
+</odoo>
