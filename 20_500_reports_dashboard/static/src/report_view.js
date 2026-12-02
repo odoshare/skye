@@ -246,6 +246,11 @@ const TEXTS = {
         cf: { item: "البند", amount: "المبلغ", operating: "التدفقات النقدية من الأنشطة التشغيلية", investing: "التدفقات النقدية من الأنشطة الاستثمارية", financing: "التدفقات النقدية من الأنشطة التمويلية", net: "صافي التغير في النقدية", opening: "النقدية وما في حكمها أول المدة", closing: "النقدية وما في حكمها آخر المدة", note: "الطريقة المباشرة: حركة حسابات النقدية والبنوك مصنّفة حسب الحساب المقابل في القيد. الحساب الذي عليه وسم الأنشطة (تشغيلية / استثمارية / تمويلية) يتبع وسمه، وغيره حسب نوعه: الأصول الثابتة وغير المتداولة استثمارية، وحقوق الملكية والالتزامات غير المتداولة تمويلية، والباقي تشغيلية." },
         eq: { item: "البند", opening: "الرصيد أول المدة", profit: "صافي ربح (خسارة) الفترة", increase: "الزيادات", decrease: "التخفيضات والتوزيعات", closing: "الرصيد آخر المدة", earnings: "الأرباح (الخسائر) المبقاة", total: "إجمالي حقوق الملكية", note: "الأرباح المبقاة = كل الإيرادات ناقص المصروفات حتى التاريخ مع حساب الأرباح غير الموزعة؛ ورصيد آخر المدة يساوي حقوق الملكية في قائمة المركز المالي." },
         vs: { quarter: "الربع", period: "الفترة", sales: "إجمالي المبيعات", salesTax: "ضريبة المبيعات", purchases: "إجمالي المشتريات", purchTax: "ضريبة المشتريات", net: "صافي الضريبة (مستحقة + / مستردة −)", deadline: "آخر موعد للتقديم", status: "الحالة", notYet: "لم ينته الربع", due: "مطلوب تقديمه", passed: "انتهى موعد التقديم", note: "الأرقام من شبكات ضريبة القيمة المضافة السعودية للقيود المرحّلة، بعد خصم المرتجعات. «انتهى موعد التقديم» تعني مرور الموعد فقط، ولا تعني أن الإقرار لم يُقدَّم." },
+        sv: { product: "المنتج / الفئة", qty: "الكمية", cost: "متوسط التكلفة", value: "القيمة", noCateg: "بدون فئة", opening: "قيمة أول المدة", in: "الوارد", out: "الصادر (التكلفة)", adjust: "تعديلات التقييم", closing: "قيمة آخر المدة", qtySold: "الكمية المباعة", sales: "صافي المبيعات", cogs: "تكلفة البضاعة المباعة", gross: "مجمل الربح", margin: "هامش الربح %", account: "حساب تقييم المخزون / الفئة", stockValue: "قيمة المخزون (المخازن)", glValue: "رصيد الحساب (الحسابات)", diff: "الفرق",
+            valNote: "قيمة المخزون حسب طريقة التكلفة لكل منتج (قياسية / متوسط / الوارد أولاً) حتى التاريخ المختار.",
+            movesNote: "الوارد والصادر من حركات المخزون المنفّذة بقيمتها؛ تعديلات التقييم = آخر المدة − أول المدة − الوارد + الصادر (تغيير التكلفة وإعادة التقييم).",
+            cogsNote: "التكلفة من قيمة البضاعة المسلّمة للعملاء ناقص المرتجعات منهم في الفترة؛ المبيعات من بنود فواتير العملاء المرحّلة بعد خصم الإشعارات الدائنة.",
+            diffNote: "مقارنة قيمة المخزون في المخازن برصيد حساب تقييم المخزون في الحسابات حتى التاريخ. في التقييم الدوري (periodic) يظهر الفرق حتى يُرحَّل قيد إقفال المخزون، وفي التقييم الآلي (real time) يجب أن يكون الفرق صفراً." },
         months: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
         quarters: ["الربع الأول", "الربع الثاني", "الربع الثالث", "الربع الرابع"],
         countSuffix: (n) => `(${n})`,
@@ -271,6 +276,11 @@ const TEXTS = {
         cf: { item: "Item", amount: "Amount", operating: "Cash flows from operating activities", investing: "Cash flows from investing activities", financing: "Cash flows from financing activities", net: "Net change in cash", opening: "Cash and cash equivalents, opening", closing: "Cash and cash equivalents, closing", note: "Direct method: the movements of the cash and bank accounts classified by the counterpart account of each entry. An account tagged with an activity (operating / investing / financing) follows its tag; others follow their type: fixed and non-current assets are investing, equity and non-current liabilities are financing, the rest is operating." },
         eq: { item: "Item", opening: "Opening balance", profit: "Net profit (loss) of the period", increase: "Increases", decrease: "Decreases and distributions", closing: "Closing balance", earnings: "Retained earnings", total: "Total equity", note: "Retained earnings = all income minus expenses up to the date, with the undistributed profits account; the closing balance equals the equity of the balance sheet." },
         vs: { quarter: "Quarter", period: "Period", sales: "Total sales", salesTax: "Sales VAT", purchases: "Total purchases", purchTax: "Purchase VAT", net: "Net VAT (due + / claimed −)", deadline: "Filing deadline", status: "Status", notYet: "Quarter not over", due: "To file", passed: "Deadline passed", note: "Figures from the Saudi VAT tax grids of posted entries, net of returns. \"Deadline passed\" only means the date is past, not that the return was not filed." },
+        sv: { product: "Product / category", qty: "Quantity", cost: "Average cost", value: "Value", noCateg: "No category", opening: "Opening value", in: "In", out: "Out (cost)", adjust: "Valuation adjustments", closing: "Closing value", qtySold: "Quantity sold", sales: "Net sales", cogs: "Cost of goods sold", gross: "Gross profit", margin: "Margin %", account: "Stock valuation account / category", stockValue: "Stock value (inventory)", glValue: "Account balance (accounting)", diff: "Difference",
+            valNote: "Stock value by the cost method of each product (standard / average / FIFO) up to the chosen date.",
+            movesNote: "In and out from the done stock moves at their value; adjustments = closing − opening − in + out (cost changes and revaluations).",
+            cogsNote: "Cost from the value of the goods delivered to customers less their returns in the period; sales from the posted customer invoice lines net of credit notes.",
+            diffNote: "Stock value in the inventory compared with the balance of the stock valuation account up to the date. With periodic valuation the difference stays until the inventory closing entry is posted; with real-time valuation it should be zero." },
         months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         quarters: ["Q1", "Q2", "Q3", "Q4"],
         countSuffix: (n) => `(${n})`,
@@ -1382,6 +1392,173 @@ export class ReportView extends Component {
             columns: [{ label: t.quarter, type: "text" }, { label: t.sales, type: "num" }, { label: t.salesTax, type: "num" },
                 { label: t.purchases, type: "num" }, { label: t.purchTax, type: "num" }, { label: t.net, type: "num" }, { label: t.deadline, type: "date" }, { label: t.status, type: "text" }],
             rows, totals: [this.t.total, sum(1), sum(2), sum(3), sum(4), sum(5), "", ""], note: t.note,
+        };
+    }
+
+    // ---------------------------------------------------------------- inventory accounting
+    /** Storable products with their quantity and value at a date (Odoo 20: product.product.total_value with to_date) */
+    async productValues(date) {
+        const domain = [["is_storable", "=", true]];
+        if (this.state.productId) {
+            domain.push(["id", "=", this.state.productId]);
+        }
+        const recs = await this.orm.searchRead("product.product", domain, ["display_name", "categ_id", "qty_available", "total_value"],
+            { context: { to_date: date, active_test: false, allowed_company_ids: [this.companyId] } });
+        return Object.fromEntries(recs.map((r) => [r.id, r]));
+    }
+    /** Rows by category (expanded to their products): values(product id) gives the numbers of a product */
+    byCategory(products, values, numIndexes, open) {
+        const t = this.t.sv;
+        const cats = new Map();
+        for (const p of products) {
+            const v = values(p.id);
+            if (!v.some((x) => typeof x === "number" && round2(x))) {
+                continue;
+            }
+            const key = p.categ_id ? p.categ_id[0] : 0;
+            if (!cats.has(key)) {
+                cats.set(key, { label: p.categ_id ? p.categ_id[1] : t.noCateg, children: [] });
+            }
+            cats.get(key).children.push({ id: `p${p.id}`, level: 1, cells: [p.display_name, ...v], open: open ? () => open(p) : undefined });
+        }
+        return [...cats.entries()].sort((a, b) => String(a[1].label).localeCompare(String(b[1].label))).map(([key, c]) => {
+            c.children.sort((a, b) => String(a.cells[0]).localeCompare(String(b.cells[0])));
+            const cells = [c.label];
+            const width = c.children[0].cells.length;
+            for (let i = 1; i < width; i++) {
+                cells.push(numIndexes.includes(i) ? round2(c.children.reduce((x, r) => x + (r.cells[i] || 0), 0)) : "");
+            }
+            return { id: `c${key}`, level: 0, bold: true, cls: "o_odo20_rv_group", expanded: true, children: c.children, cells };
+        });
+    }
+    totalsOf(rows, width, numIndexes) {
+        const totals = [this.t.total];
+        for (let i = 1; i < width; i++) {
+            totals.push(numIndexes.includes(i) ? round2(rows.reduce((x, r) => x + (r.cells[i] || 0), 0)) : "");
+        }
+        return totals;
+    }
+    openMoves(p, extra) {
+        this.openList("stock.move", [["product_id", "=", p.id], ["state", "=", "done"], ...(extra || [])], p.display_name);
+    }
+    async build_valuation() {
+        const t = this.t.sv;
+        const vals = await this.productValues(this.state.to);
+        const products = Object.values(vals);
+        const rows = this.byCategory(products, (id) => {
+            const p = vals[id];
+            return [round2(p.qty_available), p.qty_available ? round2(p.total_value / p.qty_available) : 0, round2(p.total_value)];
+        }, [3], (p) => this.openMoves(p, [["date", "<=", this.dt(this.state.to, true)]]));
+        return {
+            columns: [{ label: t.product, type: "text" }, { label: t.qty, type: "qty" }, { label: t.cost, type: "num" }, { label: t.value, type: "num" }],
+            rows, totals: this.totalsOf(rows, 4, [3]), note: t.valNote,
+        };
+    }
+    async build_stock_moves_value() {
+        const t = this.t.sv;
+        const dayBefore = DateTime.fromISO(this.state.from).minus({ days: 1 }).toISODate();
+        const moveDomain = [["company_id", "=", this.companyId], ["state", "=", "done"], ...this.dateDomain("date", true)];
+        if (this.state.productId) {
+            moveDomain.push(["product_id", "=", this.state.productId]);
+        }
+        const [open, close, ins, outs] = await Promise.all([
+            this.productValues(dayBefore),
+            this.productValues(this.state.to),
+            readGroup(this.orm, "stock.move", [...moveDomain, ["is_in", "=", true]], ["value:sum"], ["product_id"], { lazy: false }),
+            readGroup(this.orm, "stock.move", [...moveDomain, ["is_out", "=", true]], ["value:sum"], ["product_id"], { lazy: false }),
+        ]);
+        const sumBy = (groups) => Object.fromEntries(groups.filter((g) => g.product_id).map((g) => [g.product_id[0], Math.abs(g.value || 0)]));
+        const inV = sumBy(ins);
+        const outV = sumBy(outs);
+        const rows = this.byCategory(Object.values(close), (id) => {
+            const o = round2((open[id] && open[id].total_value) || 0);
+            const c = round2(close[id].total_value || 0);
+            const i = round2(inV[id] || 0);
+            const x = round2(outV[id] || 0);
+            return [o, i, x, round2(c - o - i + x), c];
+        }, [1, 2, 3, 4, 5], (p) => this.openMoves(p, this.dateDomain("date", true)));
+        return {
+            columns: [{ label: t.product, type: "text" }, { label: t.opening, type: "num" }, { label: t.in, type: "num" }, { label: t.out, type: "num" },
+                { label: t.adjust, type: "num" }, { label: t.closing, type: "num" }],
+            rows, totals: this.totalsOf(rows, 6, [1, 2, 3, 4, 5]), note: t.movesNote,
+        };
+    }
+    async build_cogs() {
+        const t = this.t.sv;
+        const moveDomain = [["company_id", "=", this.companyId], ["state", "=", "done"], ...this.dateDomain("date", true)];
+        const amlDomain = [["company_id", "=", this.companyId], ["parent_state", "=", "posted"], ["move_id.move_type", "in", ["out_invoice", "out_refund"]],
+            ["display_type", "=", "product"], ["product_id", "!=", false], ...this.dateDomain("date", false)];
+        if (this.state.productId) {
+            moveDomain.push(["product_id", "=", this.state.productId]);
+            amlDomain.push(["product_id", "=", this.state.productId]);
+        }
+        const [outs, rets, sales] = await Promise.all([
+            readGroup(this.orm, "stock.move", [...moveDomain, ["is_out", "=", true], ["location_dest_id.usage", "=", "customer"]], ["value:sum", "quantity:sum"], ["product_id"], { lazy: false }),
+            readGroup(this.orm, "stock.move", [...moveDomain, ["is_in", "=", true], ["location_id.usage", "=", "customer"]], ["value:sum", "quantity:sum"], ["product_id"], { lazy: false }),
+            readGroup(this.orm, "account.move.line", amlDomain, ["balance:sum"], ["product_id"], { lazy: false }),
+        ]);
+        const data = {};
+        const get = (g) => {
+            const id = g.product_id[0];
+            return (data[id] = data[id] || { id, name: g.product_id[1], qty: 0, cost: 0, sales: 0 });
+        };
+        outs.filter((g) => g.product_id).forEach((g) => Object.assign(get(g), { qty: get(g).qty + (g.quantity || 0), cost: get(g).cost + Math.abs(g.value || 0) }));
+        rets.filter((g) => g.product_id).forEach((g) => Object.assign(get(g), { qty: get(g).qty - (g.quantity || 0), cost: get(g).cost - Math.abs(g.value || 0) }));
+        sales.filter((g) => g.product_id).forEach((g) => (get(g).sales += -(g.balance || 0)));
+        const ids = Object.keys(data).map(Number);
+        const products = ids.length ? await this.orm.read("product.product", ids, ["display_name", "categ_id"], { context: { active_test: false } }) : [];
+        const rows = this.byCategory(products, (id) => {
+            const d = data[id];
+            const gross = round2(d.sales - d.cost);
+            return [round2(d.qty), round2(d.sales), round2(d.cost), gross, d.sales ? round2((gross / d.sales) * 100) : ""];
+        }, [1, 2, 3, 4], (p) => this.openMoves(p, [...this.dateDomain("date", true), "|", ["location_dest_id.usage", "=", "customer"], ["location_id.usage", "=", "customer"]]));
+        for (const r of rows) {
+            r.cells[5] = r.cells[2] ? round2((r.cells[4] / r.cells[2]) * 100) : "";
+        }
+        const totals = this.totalsOf(rows, 6, [1, 2, 3, 4]);
+        totals[5] = totals[2] ? round2((totals[4] / totals[2]) * 100) : "";
+        return {
+            columns: [{ label: t.product, type: "text" }, { label: t.qtySold, type: "qty" }, { label: t.sales, type: "num" }, { label: t.cogs, type: "num" },
+                { label: t.gross, type: "num" }, { label: t.margin, type: "pct" }],
+            rows, totals, note: t.cogsNote,
+        };
+    }
+    async build_stock_diff() {
+        const t = this.t.sv;
+        const [vals, [company], categs] = await Promise.all([
+            this.productValues(this.state.to),
+            this.orm.read("res.company", [this.companyId], ["account_stock_valuation_id"]),
+            this.orm.searchRead("product.category", [], ["display_name", "property_stock_valuation_account_id"], { context: { allowed_company_ids: [this.companyId] } }),
+        ]);
+        const defaultAcc = company && company.account_stock_valuation_id;
+        const accOfCateg = Object.fromEntries(categs.map((c) => [c.id, c.property_stock_valuation_account_id || defaultAcc]));
+        const byAcc = new Map();
+        for (const p of Object.values(vals)) {
+            const acc = (p.categ_id && accOfCateg[p.categ_id[0]]) || defaultAcc;
+            const key = acc ? acc[0] : 0;
+            if (!byAcc.has(key)) {
+                byAcc.set(key, { acc, cats: new Map() });
+            }
+            const ck = p.categ_id ? p.categ_id[0] : 0;
+            const cats = byAcc.get(key).cats;
+            cats.set(ck, { label: p.categ_id ? p.categ_id[1] : t.noCateg, value: ((cats.get(ck) && cats.get(ck).value) || 0) + (p.total_value || 0) });
+        }
+        const accIds = [...byAcc.keys()].filter(Boolean);
+        const gl = accIds.length ? await readGroup(this.orm, "account.move.line", [...this.amlBase(null), ["account_id", "in", accIds], ["date", "<=", this.state.to]], ["balance:sum"], ["account_id"], { lazy: false }) : [];
+        const glOf = Object.fromEntries(gl.filter((g) => g.account_id).map((g) => [g.account_id[0], g.balance || 0]));
+        const rows = [...byAcc.entries()].map(([key, a]) => {
+            const children = [...a.cats.entries()].filter(([, c]) => round2(c.value)).map(([ck, c]) => ({ id: `d${key}_${ck}`, level: 1, cells: [c.label, round2(c.value), "", ""] }));
+            const stock = round2(children.reduce((x, r) => x + r.cells[1], 0));
+            const balance = round2(glOf[key] || 0);
+            return {
+                id: `d${key}`, level: 0, bold: true, cls: "o_odo20_rv_group", expanded: true, children,
+                cells: [a.acc ? a.acc[1] : t.noCateg, stock, balance, round2(stock - balance)],
+                open: key ? () => this.openList("account.move.line", [...this.amlBase(null), ["account_id", "=", key], ["date", "<=", this.state.to]], a.acc[1]) : undefined,
+            };
+        });
+        return {
+            columns: [{ label: t.account, type: "text" }, { label: t.stockValue, type: "num" }, { label: t.glValue, type: "num" }, { label: t.diff, type: "num" }],
+            rows, totals: this.totalsOf(rows, 4, [1, 2, 3]), note: t.diffNote,
         };
     }
 

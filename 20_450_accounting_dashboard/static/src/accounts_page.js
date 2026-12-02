@@ -52,7 +52,7 @@ const TEXTS = {
         // groups of the reports list (as the reports page)
         acc: "التقارير المحاسبية",
         fin: "التقارير المالية",
-        sub: { ledger: "أ. الأستاذ والقيود", partners: "ب. العملاء والموردون", tax: "ج. التقارير الضريبية", budgets: "و. الميزانيات التقديرية", statements: "أ. القوائم المالية" },
+        sub: { ledger: "أ. الأستاذ والقيود", partners: "ب. العملاء والموردون", tax: "ج. التقارير الضريبية", budgets: "ز. الميزانيات التقديرية", statements: "أ. القوائم المالية" },
         sections: {
             entries: "القيود اليومية",
             overview: "نظرة عامة",
@@ -107,7 +107,7 @@ const TEXTS = {
         none: "—",
         acc: "Accounting Reports",
         fin: "Financial Reports",
-        sub: { ledger: "A. Ledgers and entries", partners: "B. Customers and vendors", tax: "C. Tax reports", budgets: "F. Budgets", statements: "A. Financial statements" },
+        sub: { ledger: "A. Ledgers and entries", partners: "B. Customers and vendors", tax: "C. Tax reports", budgets: "G. Budgets", statements: "A. Financial statements" },
         sections: {
             entries: "Journal Entries",
             overview: "Overview",

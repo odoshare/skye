@@ -82,7 +82,7 @@ SPECS = [
     (1178, 'rep_r_vendor_balances', 'report', 'custom', 'العملاء والموردين ← أرصدة الموردين', 'Customers and vendors > Vendor balances', 'account.payment:read'),
     (1179, 'rep_r_stock_on_hand', 'report', 'custom', 'المخازن ← المخزون الحالي', 'Inventory > Stock on hand', 'stock.quant:read'),
     (1180, 'rep_r_stock_by_location', 'report', 'custom', 'المخازن ← المخزون حسب الموقع', 'Inventory > Stock by location', 'stock.quant:read'),
-    (1181, 'rep_r_stock_valuation', 'report', 'custom', 'المخازن ← تقييم المخزون', 'Inventory > Stock valuation', 'stock.quant:read'),
+    (1181, 'rep_r_stock_valuation', 'report', 'custom', 'المخازن / المخزون المحاسبية ← تقييم المخزون', 'Inventory / Inventory accounting > Stock valuation', 'stock.quant:read'),
     (1182, 'rep_r_product_movement', 'report', 'custom', 'المخازن ← حركة صنف', 'Inventory > Product movement', 'stock.quant:read'),
     (1183, 'rep_r_stock_moves', 'report', 'custom', 'المخازن ← سجل حركات المخزون', 'Inventory > Stock moves history', 'stock.quant:read'),
     (1184, 'rep_r_moves_analysis', 'report', 'custom', 'المخازن ← تحليل الحركات', 'Inventory > Moves analysis', 'stock.quant:read'),
@@ -115,6 +115,13 @@ SPECS = [
     (1209, 'rep_r_vat_summary', 'report', 'custom', 'التقارير الضريبية ← ملخص الإقرارات الضريبية', 'Tax reports > VAT returns summary', 'account.move:read'),
     (1210, 'rep_r_cash_flow', 'report', 'custom', 'التقارير المالية ← قائمة التدفقات النقدية', 'Financial reports > Cash flow statement', 'account.move.line:read'),
     (1211, 'rep_r_equity_changes', 'report', 'custom', 'التقارير المالية ← قائمة التغيرات في حقوق الملكية', 'Financial reports > Statement of changes in equity', 'account.move.line:read'),
+    (1212, 'rep_r_reconciliation', 'report', 'custom', 'العملاء والموردين ← تقرير التسويات والمطابقات', 'Customers and vendors > Reconciliation report', 'account.move.line:read'),
+    (1213, 'rep_r_stock_moves_value', 'report', 'custom', 'المخزون المحاسبية ← حركة المخزون المحاسبية', 'Inventory accounting > Inventory accounting movement', 'stock.quant:read'),
+    (1214, 'rep_r_cogs', 'report', 'custom', 'المخزون المحاسبية ← تحليل تكلفة البضاعة المباعة', 'Inventory accounting > Cost of goods sold analysis', 'stock.quant:read'),
+    (1215, 'rep_r_stock_diff', 'report', 'custom', 'المخزون المحاسبية ← فروقات تقييم المخزون', 'Inventory accounting > Stock valuation differences', 'stock.quant:read'),
+    (1216, 'rep_r_analytic_accounts', 'report', 'custom', 'التقارير التحليلية ← تقرير الحسابات التحليلية', 'Analytic reports > Analytic accounts report', 'account.move.line:read'),
+    (1217, 'rep_r_cost_centers', 'report', 'custom', 'التقارير التحليلية ← تقرير مراكز التكلفة', 'Analytic reports > Cost centers report', 'account.move.line:read'),
+    (1218, 'rep_r_analytic_distribution', 'report', 'custom', 'التقارير التحليلية ← توزيع المصروفات والإيرادات', 'Analytic reports > Distribution of income and expenses', 'account.move.line:read'),
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_501_reports_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

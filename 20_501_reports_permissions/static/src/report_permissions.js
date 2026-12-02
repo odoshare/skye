@@ -36,7 +36,7 @@ const OWN = {
     "x_odo20_budget": "create_uid", "x_odo20_budget_line": "x_budget_id.create_uid",
 };
 const MARGIN_FIELDS = ["margin", "price_margin"];
-const COST_REPORTS = ["stock_valuation"];
+const COST_REPORTS = ["stock_valuation", "stock_moves_value", "cogs", "stock_diff"];
 
 let PERMS = { all: true, codes: new Set() };
 const can = (code) => PERMS.all || PERMS.codes.has(code);

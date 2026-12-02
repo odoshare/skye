@@ -324,7 +324,7 @@ const BY_SECTION = [
         reports: [
             { key: "stock_on_hand", name: L("المخزون الحالي", "Stock on hand"), desc: L("الكميات المتاحة والمحجوزة في المواقع الداخلية الآن", "Available and reserved quantities in internal locations now"), icon: "fa-cubes", kind: "analysis", model: "stock.quant", dateMode: "none", domain: [["location_id.usage", "=", "internal"]], measures: [{ field: "quantity", label: L("الكمية المتاحة", "On hand"), type: "qty" }, { field: "reserved_quantity", label: L("الكمية المحجوزة", "Reserved"), type: "qty" }], groupbys: [G.product, G.location, G.lot], groupby: "product_id", product: "product_id" },
             { key: "stock_by_location", name: L("المخزون حسب الموقع", "Stock by location"), desc: L("الكميات في كل مستودع وموقع", "Quantities in each warehouse location"), icon: "fa-map-marker", kind: "analysis", model: "stock.quant", dateMode: "none", domain: [["location_id.usage", "=", "internal"]], measures: [{ field: "quantity", label: L("الكمية المتاحة", "On hand"), type: "qty" }, { field: "reserved_quantity", label: L("الكمية المحجوزة", "Reserved"), type: "qty" }], groupbys: [G.location, G.product, G.lot], groupby: "location_id", product: "product_id" },
-            { key: "stock_valuation", name: L("تقييم المخزون", "Stock valuation"), desc: L("كمية المخزون وقيمته حتى تاريخ معيّن لكل منتج", "Stock quantity and value up to a date, per product"), icon: "fa-money", kind: "analysis", model: "stock.valuation.layer", requires: ["stock.valuation.layer"], dateField: "create_date", datetime: true, dateMode: "upto", period: "today", measures: [{ field: "quantity", label: L("الكمية", "Quantity"), type: "qty" }, { field: "value", label: L("القيمة", "Value"), type: "num" }], groupbys: [G.product, G.categ("categ_id")], groupby: "product_id", product: "product_id" },
+            { key: "stock_valuation", name: L("تقييم المخزون", "Stock valuation"), desc: L("كمية كل منتج وتكلفته وقيمته حتى تاريخ معيّن، حسب فئة المنتج", "Quantity, cost and value of each product up to a date, by product category"), icon: "fa-money", kind: "valuation", dateMode: "upto", period: "today", product: "product_id" },
             { key: "product_movement", name: L("حركة صنف", "Product movement"), desc: L("رصيد أول المدة والوارد والصادر والرصيد بعد كل حركة؛ وبلا منتج: ملخص كل المنتجات", "Opening quantity, in, out and running balance; without a product: summary of all products"), icon: "fa-exchange", kind: "movement", product: "product_id" },
             { key: "stock_moves", name: L("سجل حركات المخزون", "Stock moves history"), desc: L("كل الحركات المنفّذة: من، إلى، الكمية", "All done moves: from, to, quantity"), icon: "fa-history", kind: "docs", model: "stock.move.line", dateField: "date", datetime: true, domain: [["state", "=", "done"]], product: "product_id", columns: [{ field: "date", label: L("التاريخ", "Date"), type: "date" }, { field: "reference", label: L("المرجع", "Reference"), type: "text" }, { field: "product_id", label: L("المنتج", "Product"), type: "m2o" }, { field: "lot_id", label: L("التشغيلة / التسلسل", "Lot / serial"), type: "m2o" }, { field: "location_id", label: L("من", "From"), type: "m2o" }, { field: "location_dest_id", label: L("إلى", "To"), type: "m2o" }, { field: "quantity", label: L("الكمية", "Quantity"), type: "qty" }, { field: "product_uom_id", label: L("الوحدة", "Unit"), type: "m2o" }], groupbys: [G.product, G.location, G.destination, G.month("date")], order: "date desc, id desc" },
             { key: "moves_analysis", name: L("تحليل الحركات", "Moves analysis"), desc: L("الكميات المنفّذة حسب المنتج ونوع العملية والشهر", "Done quantities by product, operation type and month"), icon: "fa-bar-chart", kind: "analysis", model: "stock.move", dateField: "date", datetime: true, domain: [["state", "=", "done"]], measures: [{ field: "product_qty", label: L("الكمية", "Quantity"), type: "qty" }], groupbys: [G.pickingType, G.product, G.destination, G.month("date")], groupby: "picking_type_id", product: "product_id", partner: "partner_id" },
@@ -393,6 +393,42 @@ const BY_SECTION = [
                 groupbys: [{ key: "x_state", label: L("الحالة", "Status") }], order: "x_date_from desc" },
         ],
     },
+    {
+        // inventory accounting reports (group D of the accounting reports; permission of the inventory section 1109)
+        key: "stock_accounting", requires: ["stock.quant", "stock.move"],
+        reports: [
+            { key: "stock_moves_value", sec: "stock", name: L("حركة المخزون المحاسبية", "Inventory accounting movement"), desc: L("قيمة المخزون أول المدة والوارد والصادر وتعديلات التقييم وقيمة آخر المدة لكل منتج", "Opening value, in, out, valuation adjustments and closing value of each product"), icon: "fa-exchange", kind: "stock_moves_value", period: "this_month", product: "product_id" },
+            { key: "cogs", sec: "stock", name: L("تحليل تكلفة البضاعة المباعة", "Cost of goods sold analysis"), desc: L("لكل منتج: الكمية المباعة وصافي المبيعات وتكلفتها ومجمل الربح والهامش", "For each product: quantity sold, net sales, their cost, gross profit and margin"), icon: "fa-line-chart", kind: "cogs", period: "this_month", product: "product_id" },
+            { key: "stock_diff", sec: "stock", name: L("فروقات تقييم المخزون", "Stock valuation differences"), desc: L("قيمة المخزون في المخازن مقابل رصيد حساب تقييم المخزون في الحسابات، والفرق بينهما", "Stock value in the inventory against the stock valuation account balance, and the difference"), icon: "fa-balance-scale", kind: "stock_diff", dateMode: "upto", period: "today" },
+        ],
+    },
+    {
+        // analytic reports (group E of the accounting reports; permission of the accounting section 1110)
+        key: "analytic", requires: ["account.analytic.line"],
+        reports: [
+            { key: "analytic_accounts", sec: "accounting", name: L("تقرير الحسابات التحليلية", "Analytic accounts report"), desc: L("الإيرادات والمصروفات على كل حساب تحليلي، وتفصيلها حسب الحساب المالي أو الشهر أو الشريك", "Income and expenses of each analytic account, detailed by financial account, month or partner"), icon: "fa-sitemap", kind: "analysis", model: "account.analytic.line", dateField: "date", partner: "partner_id",
+                measures: [{ field: "amount", label: L("المبلغ (إيراد + / مصروف −)", "Amount (income + / expense −)"), type: "num" }],
+                groupbys: [{ key: "account_id", label: L("الحساب التحليلي", "Analytic account") }, { key: "general_account_id", label: L("الحساب المالي", "Financial account") }, G.month("date"), G.partner], groupby: "account_id" },
+            { key: "cost_centers", sec: "accounting", name: L("تقرير مراكز التكلفة", "Cost centers report"), desc: L("تكاليف كل مركز تكلفة، وتفصيلها حسب حساب المصروف أو الشهر", "The costs of each cost center, detailed by expense account or month"), icon: "fa-pie-chart", kind: "analysis", model: "account.analytic.line", dateField: "date", domain: [["amount", "<", 0]], partner: "partner_id",
+                measures: [{ field: "amount", label: L("التكلفة", "Cost"), type: "num", sign: -1 }],
+                groupbys: [{ key: "account_id", label: L("مركز التكلفة", "Cost center") }, { key: "general_account_id", label: L("حساب المصروف", "Expense account") }, G.month("date"), G.partner], groupby: "account_id" },
+            { key: "analytic_distribution", sec: "accounting", name: L("توزيع المصروفات والإيرادات", "Distribution of income and expenses"), desc: L("كل حساب إيراد أو مصروف وتوزيعه على الحسابات التحليلية ومراكز التكلفة", "Each income or expense account and its distribution on the analytic accounts and cost centers"), icon: "fa-random", kind: "analysis", model: "account.analytic.line", dateField: "date", partner: "partner_id",
+                measures: [{ field: "amount", label: L("المبلغ (إيراد + / مصروف −)", "Amount (income + / expense −)"), type: "num" }],
+                groupbys: [{ key: "general_account_id", label: L("الحساب المالي", "Financial account") }, { key: "account_id", label: L("الحساب التحليلي", "Analytic account") }, G.month("date")], groupby: "general_account_id" },
+        ],
+    },
+    {
+        // reconciliation (group B of the accounting reports; permission of the customers and vendors section 1108)
+        key: "reconcile", requires: ["account.move.line"],
+        reports: [
+            { key: "reconciliation", sec: "finance", name: L("تقرير التسويات والمطابقات", "Reconciliation report"), desc: L("الحركات المفتوحة غير المسوّاة على حسابات العملاء والموردين والحسابات الوسيطة للبنوك، بالمبلغ المتبقي", "Open items not reconciled yet on the customer, vendor and bank transit accounts, with their remaining amount"), icon: "fa-handshake-o", kind: "docs", model: "account.move.line", dateField: "date", dateMode: "upto", period: "today",
+                domain: [["parent_state", "=", "posted"], ["account_id.reconcile", "=", true], ["reconciled", "=", false], ["amount_residual", "!=", 0]], partner: "partner_id",
+                columns: [{ field: "date", label: L("التاريخ", "Date"), type: "date" }, { field: "move_name", label: L("القيد", "Entry"), type: "text" }, { field: "account_id", label: L("الحساب", "Account"), type: "m2o" },
+                    { field: "partner_id", label: L("الشريك", "Partner"), type: "m2o" }, { field: "name", label: L("البيان", "Label"), type: "text" }, { field: "debit", label: L("مدين", "Debit"), type: "num" },
+                    { field: "credit", label: L("دائن", "Credit"), type: "num" }, { field: "amount_residual", label: L("المتبقي غير المسوّى", "Unreconciled amount"), type: "num" }],
+                groupbys: [G.account, G.partner, G.month("date")], groupby: "account_id", order: "date, id", openField: "move_id" },
+        ],
+    },
 ];
 
 // ---------------------------------------------------------------- sections (buttons) of the page
@@ -405,7 +441,7 @@ function take(from, keys) {
         return [];
     }
     return keys.map((k) => sec.reports.find((r) => r.key === k)).filter(Boolean)
-        .map((r) => ({ ...r, sec: from, requires: [...(sec.requires || []), ...(r.requires || [])] }));
+        .map((r) => ({ ...r, sec: r.sec || from, requires: [...(sec.requires || []), ...(r.requires || [])] }));
 }
 const grp = (key, name, reports) => ({ key, name, reports });
 const ACCOUNTING_REPORTS = {
@@ -417,13 +453,16 @@ const ACCOUNTING_REPORTS = {
             ...take("finance", ["customer_statement", "vendor_statement", "customer_statement_detailed", "vendor_statement_detailed"]),
             ...take("accounting", ["partner_ledger"]),
             ...take("finance", ["aged_receivable", "aged_payable", "customer_balances", "vendor_balances", "customer_payments", "vendor_payments", "collections"]),
+            ...take("reconcile", ["reconciliation"]),
         ]),
         grp("tax", L("ج. التقارير الضريبية", "C. Tax reports"),
             take("tax", ["tax_return", "vat_summary", "tax_sales", "tax_sales_refunds", "tax_purchases", "tax_purchase_refunds"])),
-        grp("stock", L("د. تقارير المخزون المحاسبية", "D. Inventory accounting"), take("stock", ["stock_valuation"])),
-        grp("assets", L("هـ. الأصول الثابتة", "E. Fixed assets"),
+        grp("stock", L("د. تقارير المخزون المحاسبية", "D. Inventory accounting"), [
+            ...take("stock", ["stock_valuation"]), ...take("stock_accounting", ["stock_moves_value", "cogs", "stock_diff"])]),
+        grp("analytic", L("هـ. التقارير التحليلية", "E. Analytic reports"), take("analytic", ["analytic_accounts", "cost_centers", "analytic_distribution"])),
+        grp("assets", L("و. الأصول الثابتة", "F. Fixed assets"),
             take("assets", ["asset_register", "asset_by_category", "asset_depreciation", "asset_board", "asset_disposals"])),
-        grp("budgets", L("و. الميزانيات التقديرية", "F. Budgets"), take("budgets", ["budget_vs_actual", "budget_over", "budgets_list"])),
+        grp("budgets", L("ز. الميزانيات التقديرية", "G. Budgets"), take("budgets", ["budget_vs_actual", "budget_over", "budgets_list"])),
     ],
 };
 const FINANCIAL_REPORTS = {

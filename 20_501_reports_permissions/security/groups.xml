@@ -327,4 +327,25 @@
     <record id="g_rep_r_equity_changes" model="res.groups">
         <field name="name">1211 - Reports: Financial reports &gt; Statement of changes in equity</field>
     </record>
+    <record id="g_rep_r_reconciliation" model="res.groups">
+        <field name="name">1212 - Reports: Customers and vendors &gt; Reconciliation report</field>
+    </record>
+    <record id="g_rep_r_stock_moves_value" model="res.groups">
+        <field name="name">1213 - Reports: Inventory accounting &gt; Inventory accounting movement</field>
+    </record>
+    <record id="g_rep_r_cogs" model="res.groups">
+        <field name="name">1214 - Reports: Inventory accounting &gt; Cost of goods sold analysis</field>
+    </record>
+    <record id="g_rep_r_stock_diff" model="res.groups">
+        <field name="name">1215 - Reports: Inventory accounting &gt; Stock valuation differences</field>
+    </record>
+    <record id="g_rep_r_analytic_accounts" model="res.groups">
+        <field name="name">1216 - Reports: Analytic reports &gt; Analytic accounts report</field>
+    </record>
+    <record id="g_rep_r_cost_centers" model="res.groups">
+        <field name="name">1217 - Reports: Analytic reports &gt; Cost centers report</field>
+    </record>
+    <record id="g_rep_r_analytic_distribution" model="res.groups">
+        <field name="name">1218 - Reports: Analytic reports &gt; Distribution of income and expenses</field>
+    </record>
 </odoo>
