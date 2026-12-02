@@ -92,7 +92,45 @@
                     </div>
                 </section>
 
-                <!-- 3. Chart + rings -->
+                <!-- 3. Posted invoices / ZATCA -->
+                <div class="o_odo20_minis" t-if="this.miniCards.length">
+                    <t t-foreach="this.miniCards" t-as="m" t-key="m.key">
+                        <section t-att-class="'o_odo20_mini' + (m.alert ? ' o_odo20_mini_alert' : '')" t-att-style="'--odo20-c:' + m.color">
+                            <i t-att-class="'fa ' + m.icon + ' o_odo20_mini_watermark'"/>
+                            <div class="o_odo20_mini_main" t-on-click="() => this.open(m.open)">
+                                <span class="o_odo20_mini_icon"><i t-att-class="'fa ' + m.icon"/></span>
+                                <div class="o_odo20_mini_text">
+                                    <div class="o_odo20_mini_title" t-out="m.title"/>
+                                    <t t-if="m.message">
+                                        <div class="o_odo20_mini_message" t-out="m.message"/>
+                                        <div class="o_odo20_mini_sub" t-if="m.hint" t-out="m.hint"/>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="o_odo20_mini_value o_odo20_num" t-out="m.value"/>
+                                        <div class="o_odo20_mini_sub"><span class="o_odo20_num" t-out="m.sub"/></div>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="o_odo20_mini_progress" t-if="m.progress">
+                                <div class="o_odo20_mini_progress_head">
+                                    <span t-out="m.progress.label"/>
+                                    <b t-out="m.progress.percent + '%'"/>
+                                </div>
+                                <div class="o_odo20_mini_bar"><div t-att-style="'width:' + m.progress.percent + '%'"/></div>
+                            </div>
+                            <div class="o_odo20_mini_rows" t-if="m.rows.length">
+                                <t t-foreach="m.rows" t-as="row" t-key="row_index">
+                                    <div t-att-class="'o_odo20_mini_row' + (row.open ? ' o_odo20_clickable' : '')" t-on-click="() => this.open(row.open)">
+                                        <span t-out="row.label"/>
+                                        <b class="o_odo20_num" t-out="row.value"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </section>
+                    </t>
+                </div>
+
+                <!-- 4. Chart + rings -->
                 <div class="o_odo20_row" t-if="this.chart or this.rings.length">
                     <section class="o_odo20_panel o_odo20_chart_panel" t-if="this.chart">
                         <header class="o_odo20_panel_head">
@@ -153,44 +191,6 @@
                             </div>
                         </t>
                     </section>
-                </div>
-
-                <!-- 4. Posted invoices / ZATCA -->
-                <div class="o_odo20_minis" t-if="this.miniCards.length">
-                    <t t-foreach="this.miniCards" t-as="m" t-key="m.key">
-                        <section t-att-class="'o_odo20_mini' + (m.alert ? ' o_odo20_mini_alert' : '')" t-att-style="'--odo20-c:' + m.color">
-                            <i t-att-class="'fa ' + m.icon + ' o_odo20_mini_watermark'"/>
-                            <div class="o_odo20_mini_main" t-on-click="() => this.open(m.open)">
-                                <span class="o_odo20_mini_icon"><i t-att-class="'fa ' + m.icon"/></span>
-                                <div class="o_odo20_mini_text">
-                                    <div class="o_odo20_mini_title" t-out="m.title"/>
-                                    <t t-if="m.message">
-                                        <div class="o_odo20_mini_message" t-out="m.message"/>
-                                        <div class="o_odo20_mini_sub" t-if="m.hint" t-out="m.hint"/>
-                                    </t>
-                                    <t t-else="">
-                                        <div class="o_odo20_mini_value o_odo20_num" t-out="m.value"/>
-                                        <div class="o_odo20_mini_sub"><span class="o_odo20_num" t-out="m.sub"/></div>
-                                    </t>
-                                </div>
-                            </div>
-                            <div class="o_odo20_mini_progress" t-if="m.progress">
-                                <div class="o_odo20_mini_progress_head">
-                                    <span t-out="m.progress.label"/>
-                                    <b t-out="m.progress.percent + '%'"/>
-                                </div>
-                                <div class="o_odo20_mini_bar"><div t-att-style="'width:' + m.progress.percent + '%'"/></div>
-                            </div>
-                            <div class="o_odo20_mini_rows" t-if="m.rows.length">
-                                <t t-foreach="m.rows" t-as="row" t-key="row_index">
-                                    <div t-att-class="'o_odo20_mini_row' + (row.open ? ' o_odo20_clickable' : '')" t-on-click="() => this.open(row.open)">
-                                        <span t-out="row.label"/>
-                                        <b class="o_odo20_num" t-out="row.value"/>
-                                    </div>
-                                </t>
-                            </div>
-                        </section>
-                    </t>
                 </div>
 
                 <div class="o_odo20_empty" t-if="this.isEmpty" t-out="this.tx.empty"/>
