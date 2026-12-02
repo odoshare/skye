@@ -29,30 +29,6 @@
 
     <t t-name="20_500_reports_dashboard.Page">
         <div class="o_odo20_acc_reports o_action" t-att-dir="this.isArabic ? 'rtl' : 'ltr'">
-            <div class="o_odo20_rep_layout">
-            <!-- Side menu: home, then each section (coloured icon) with its reports under the open section -->
-            <aside t-if="this.state.available" class="o_odo20_rep_side o_odo20_no_print">
-                <div class="o_odo20_rep_side_title" t-out="this.t.title"/>
-                <a href="#" t-att-class="'o_odo20_rep_side_item' + (!this.state.section ? ' o_active' : '')" style="--c: #1971C2" t-on-click.prevent="this.goHome">
-                    <span class="o_odo20_rep_chip"><i class="fa fa-home"/></span>
-                    <span class="o_odo20_rep_side_label" t-out="this.t.home"/>
-                </a>
-                <t t-foreach="this.sections" t-as="sec" t-key="sec.key">
-                    <a href="#" t-att-class="'o_odo20_rep_side_item' + (this.state.section === sec.key ? ' o_active' : '')" t-att-style="'--c: ' + sec.color" t-on-click.prevent="() => this.openSection(sec.key)">
-                        <span class="o_odo20_rep_chip"><i t-att-class="'fa ' + sec.icon"/></span>
-                        <span class="o_odo20_rep_side_label" t-out="this.label(sec.name)"/>
-                        <span class="o_odo20_rep_side_count o_odo20_n" t-out="sec.reports.length"/>
-                    </a>
-                    <div t-if="this.state.section === sec.key" class="o_odo20_rep_side_sub" t-att-style="'--c: ' + sec.color">
-                        <t t-foreach="sec.reports" t-as="rep" t-key="rep.key">
-                            <a href="#" t-att-class="'o_odo20_rep_side_rep' + (this.state.report === rep.key ? ' o_active' : '')" t-on-click.prevent="() => this.openReport(rep.key)">
-                                <i t-att-class="'fa ' + rep.icon"/>
-                                <span t-out="this.label(rep.name)"/>
-                            </a>
-                        </t>
-                    </div>
-                </t>
-            </aside>
             <div class="o_odo20_rep_inner">
 
                 <!-- Header -->
@@ -63,6 +39,17 @@
                             <h1><a href="#" class="o_odo20_rep_home_link" t-on-click.prevent="this.goHome" t-out="this.t.title"/></h1>
                         </div>
                     </div>
+                    <!-- Section buttons, on the line of the title -->
+                    <nav t-if="this.state.available" class="o_odo20_rep_nav o_odo20_no_print">
+                        <button t-att-class="'o_odo20_rep_navbtn' + (!this.state.section ? ' active' : '')" t-on-click="this.goHome" style="--btn: #1971C2">
+                            <i class="fa fa-home"/><span t-out="this.t.home"/>
+                        </button>
+                        <t t-foreach="this.sections" t-as="sec" t-key="sec.key">
+                            <button t-att-class="'o_odo20_rep_navbtn' + (this.state.section === sec.key ? ' active' : '')" t-att-style="'--btn: ' + sec.color" t-on-click="() => this.openSection(sec.key)">
+                                <i t-att-class="'fa ' + sec.icon"/><span t-out="this.label(sec.name)"/>
+                            </button>
+                        </t>
+                    </nav>
                     <div t-if="!this.state.section" class="o_odo20_rep_actions o_odo20_no_print">
                         <button class="btn o_odo20_rep_btn" t-on-click="() => this.load()" t-att-disabled="this.state.loading">
                             <i t-att-class="'fa fa-refresh' + (this.state.loading ? ' fa-spin' : '')"/> <t t-out="this.t.refresh"/>
@@ -198,7 +185,7 @@
                     <p class="o_odo20_rep_notes"><i class="fa fa-info-circle"/> <t t-out="this.t.notes"/></p>
                 </t>
                 </t>
-            </div></div>
+            </div>
         </div>
     </t>
 
