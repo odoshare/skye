@@ -153,3 +153,40 @@ html body.o_web_client .o_form_view .oe_title:has(> .o_odo20_prc_type) {
 html body.o_web_client .o_form_view .o_odo20_prodform .o_odo20_prsec:not(:has(.o_odo20_prc)) {
     display: none;
 }
+
+// Sales / Purchase / Point of Sale under the product name (Wael 2026-12-02): aligned with the name box (after the
+// favourite star), on one row, each option a light chip
+html body.o_web_client .o_form_view .w-100:has(> .oe_title > .o_odo20_prc_type) > div[name="options"] {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px !important;
+    margin-top: 10px;
+    padding-inline-start: 36px;
+    > span {
+        align-items: center;
+        gap: 7px;
+        padding: 4px 12px 4px 10px;
+        border: 1px solid #E3EAF3;
+        border-radius: 20px;
+        background: #F8FAFC;
+        transition: background 0.15s, border-color 0.15s;
+        &:has(input:checked) {
+            background: #EEF5FC;
+            border-color: #C5DCF2;
+        }
+        .o_field_boolean, .o_field_widget { margin: 0 !important; }
+        .form-check { margin: 0; padding: 0; min-height: 0; display: flex; }
+        .form-check-input { margin: 0; float: none; }
+        label, .o_form_label {
+            margin: 0 !important;
+            font-weight: 600 !important;
+            color: #3B4A5C !important;
+            white-space: nowrap;
+        }
+        sup { margin-inline-start: 2px; }
+    }
+    @media (max-width: 767.98px) {
+        padding-inline-start: 0;
+    }
+}
