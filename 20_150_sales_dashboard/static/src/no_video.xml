@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Empty quotations list: Odoo shows its promotional video (a picture that opens a YouTube video of Odoo).
+         Removed: only the text of the empty list stays. -->
+    <t t-name="20_150_sales_dashboard.SaleActionHelperNoVideo" t-inherit="sale.SaleActionHelper" t-inherit-mode="extension">
+        <xpath expr="//a[hasclass('o_sale_action_preview')]" position="replace"/>
+    </t>
+</templates>
