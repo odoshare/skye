@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo asks for the password of the signed-in user (not of the user being created or edited) before a
+         password is set, at most once every 10 minutes. Clearer text (Odoo's own is not translated into Arabic). -->
+    <record id="view_identitycheck_odo20" model="ir.ui.view">
+        <field name="name">res.users.identitycheck.form.odo20</field>
+        <field name="model">res.users.identitycheck</field>
+        <field name="inherit_id" ref="base.res_users_identitycheck_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//h3" position="replace">
+                <h3 class="fw-normal">For security, confirm it is you first: enter <span class="fw-bolder">your own password</span>, the one you signed in with.</h3>
+                <p class="text-muted mb-2">This is not the password of the new user: you set that one after this step. It is asked at most once every 10 minutes.</p>
+            </xpath>
+            <xpath expr="//field[@name='password']" position="attributes">
+                <attribute name="placeholder">Your own password</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

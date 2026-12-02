@@ -17,7 +17,7 @@
 ## الجزء 1: الأساس والشكل والحماية (001–077) (`SKYE20_1_base_look_protection.zip`)
 
 1. `20_001_base` — 001 · Base (20.0.1.1.0)
-2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.4.2)
+2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.4.3)
 3. `20_004_update` — 004 · Skye Update (20.0.1.1.1) **جديد**
 4. `20_005_backup` — 005 · Backup (20.0.1.0.0) — the one module with Python: from the server addons folder only
 5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.0.1)

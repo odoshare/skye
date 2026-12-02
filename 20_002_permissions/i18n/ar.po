@@ -780,3 +780,18 @@ msgstr ""
 #: model:ir.actions.server,name:20_002_permissions.action_fill_from_rights
 msgid "Tick all the permissions"
 msgstr "تعليم كل الصلاحيات"
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_identitycheck_odo20
+msgid "For security, confirm it is you first: enter <span class=\"fw-bolder\">your own password</span>, the one you signed in with."
+msgstr "للأمان، أكِّد هويتك أولًا: اكتب <span class=\"fw-bolder\">كلمة مرورك أنت</span>، التي سجّلت بها الدخول."
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_identitycheck_odo20
+msgid "This is not the password of the new user: you set that one after this step. It is asked at most once every 10 minutes."
+msgstr "هذه ليست كلمة مرور المستخدم الجديد، فتلك تكتبها بعد هذه الخطوة. ولا تُطلب أكثر من مرة كل 10 دقائق."
+
+#. module: 20_002_permissions
+#: model_terms:ir.ui.view,arch_db:20_002_permissions.view_identitycheck_odo20
+msgid "Your own password"
+msgstr "كلمة مرورك أنت"

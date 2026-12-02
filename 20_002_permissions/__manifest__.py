@@ -12,7 +12,7 @@ rules refuse any operation that is not allowed (the message shows the permission
 
 Data-only module (no Python): can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.4.2',
+    'version': '20.0.1.4.3',
     'category': 'Skye/Base',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -28,6 +28,7 @@ Data-only module (no Python): can be uploaded via Apps > Import Module.
         'data/guard_rules.xml',
         'views/res_users_views.xml',
         'views/perm_views.xml',
+        'views/identity_check.xml',
     ],
     'assets': {
         'web.assets_backend': [
