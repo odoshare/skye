@@ -22,7 +22,7 @@ import { registry } from "@web/core/registry";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { useService } from "@web/core/utils/hooks";
-import { SECTIONS } from "./report_defs";
+import { SECTIONS, OLD_SECTIONS } from "./report_defs";
 import { ReportView, loadVatTags, readVat, exportTableExcel, exportTablePdf, SALES, PURCHASES, REFUND_TYPES } from "./report_view";
 
 const { DateTime } = luxon;
@@ -250,7 +250,23 @@ export class Odo20Reports extends Component {
         this.sections = SECTIONS.filter((s) => has(s.requires)).map((s) => ({
             ...s, reports: s.reports.filter((r) => has(r.requires) && (!r.model || ok.has(r.model))),
         })).filter((s) => s.reports.length);
+        // a report opened directly is found in its section; the old sections (VAT, financial, assets, budgets) are now groups
+        if (this.state.report) {
+            const sec = this.sections.find((s) => s.reports.some((r) => r.key === this.state.report));
+            if (sec) {
+                this.state.section = sec.key;
+            }
+        } else if (this.state.section && OLD_SECTIONS[this.state.section]) {
+            this.state.section = OLD_SECTIONS[this.state.section];
+        }
         this.state.available = true;
+    }
+    /** The groups of a section with their reports (a section without groups: one group without a title). */
+    groupsOf(section) {
+        if (!section.groups) {
+            return [{ key: "all", name: false, reports: section.reports }];
+        }
+        return section.groups.map((g) => ({ ...g, reports: section.reports.filter((r) => r.group === g.key) })).filter((g) => g.reports.length);
     }
     label(l) {
         return l ? l[this.isArabic ? "ar" : "en"] : "";

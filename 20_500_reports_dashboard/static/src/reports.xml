@@ -73,16 +73,21 @@
                 </t>
                 <!-- The reports of a section -->
                 <t t-elif="this.currentSection">
-                    <div class="o_odo20_rep_catalog" t-att-style="'--sec: ' + this.currentSection.color">
-                        <t t-foreach="this.currentSection.reports" t-as="rep" t-key="rep.key">
-                            <a href="#" class="o_odo20_rep_catcard" t-on-click.prevent="() => this.openReport(rep.key)">
-                                <span class="o_odo20_rep_caticon"><i t-att-class="'fa ' + rep.icon"/></span>
-                                <span class="o_odo20_rep_cattext">
-                                    <span class="o_odo20_rep_catname" t-out="this.label(rep.name)"/>
-                                    <span class="o_odo20_rep_catdesc" t-out="this.label(rep.desc)"/>
-                                </span>
-                                <i class="fa fa-chevron-right o_odo20_rep_catgo"/>
-                            </a>
+                    <div class="o_odo20_rep_groups" t-att-style="'--sec: ' + this.currentSection.color">
+                        <t t-foreach="this.groupsOf(this.currentSection)" t-as="grp" t-key="grp.key">
+                            <h3 t-if="grp.name" class="o_odo20_rep_group_title" t-out="this.label(grp.name)"/>
+                            <div class="o_odo20_rep_catalog" t-att-style="'--sec: ' + this.currentSection.color">
+                                <t t-foreach="grp.reports" t-as="rep" t-key="rep.key">
+                                    <a href="#" class="o_odo20_rep_catcard" t-on-click.prevent="() => this.openReport(rep.key)">
+                                        <span class="o_odo20_rep_caticon"><i t-att-class="'fa ' + rep.icon"/></span>
+                                        <span class="o_odo20_rep_cattext">
+                                            <span class="o_odo20_rep_catname" t-out="this.label(rep.name)"/>
+                                            <span class="o_odo20_rep_catdesc" t-out="this.label(rep.desc)"/>
+                                        </span>
+                                        <i class="fa fa-chevron-right o_odo20_rep_catgo"/>
+                                    </a>
+                                </t>
+                            </div>
                         </t>
                     </div>
                 </t>

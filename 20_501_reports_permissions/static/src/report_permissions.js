@@ -83,9 +83,12 @@ patch(Odo20Reports.prototype, {
         }
         const margin = can("rep_margin");
         const all = can("rep_all_users");
-        this.sections = this.sections.filter((s) => can("rep_sec_" + s.key)).map((s) => ({
+        // each report follows the permission of its section (r.sec: the section it came from, e.g. the VAT reports
+        // in the group "Tax reports" of the accounting reports still need 1102)
+        this.sections = this.sections.map((s) => ({
             ...s,
             reports: s.reports
+                .filter((r) => can("rep_sec_" + (r.sec || s.key)))
                 .filter((r) => can("rep_r_" + r.key))
                 .filter((r) => margin || !COST_REPORTS.includes(r.key))
                 .filter((r) => all || ((r.kind === "docs" || r.kind === "analysis") && OWN[r.model]))

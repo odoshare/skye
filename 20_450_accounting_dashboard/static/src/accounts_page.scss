@@ -269,3 +269,18 @@ $odo20-accp-line: #E3EAF3;
         &.o_active { background: #EEF4FB; color: #1971C2; }
     }
 }
+.o_odo20_accp_menu_reports {
+    max-height: calc(100vh - 190px);
+    overflow-y: auto;
+    .o_odo20_accp_cols { display: flex; gap: 6px; align-items: flex-start; }
+    .o_odo20_accp_col { min-width: 230px; padding: 2px; }
+    .o_odo20_accp_col + .o_odo20_accp_col { border-inline-start: 1px solid #E3EAF3; padding-inline-start: 8px; }
+    .o_odo20_accp_col_title { font-weight: 800; font-size: 14px; color: #1F2D3D; padding: 6px 8px 2px; }
+    .o_odo20_accp_sub_title { font-weight: 700; font-size: 12px; color: #8B5A2B; padding: 8px 8px 3px; }
+    .o_odo20_accp_all {
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        margin-top: 6px; border-top: 1px solid #E3EAF3; border-radius: 0 0 7px 7px;
+        padding: 8px; font-weight: 700; color: #1971C2;
+        .o_odo20_mi { font-size: 17px; }
+    }
+}

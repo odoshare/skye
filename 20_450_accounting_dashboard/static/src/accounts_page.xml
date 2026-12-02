@@ -17,19 +17,32 @@
                         </t>
                     </t>
                     <t t-else="">
-                        <Dropdown position="this.isArabic ? 'bottom-end' : 'bottom-start'" menuClass="'o_odo20_accp_menu'">
+                        <Dropdown position="this.isArabic ? 'bottom-end' : 'bottom-start'" menuClass="'o_odo20_accp_menu' + (g.group === 'reports' ? ' o_odo20_accp_menu_reports' : '')">
                             <button t-att-class="'o_odo20_accp_tab_btn' + (g.items.some((x) => x.key === this.state.section) ? ' o_active' : '')"
                                     t-att-style="'--c: ' + g.color">
                                 <i class="o_odo20_mi" t-out="g.icon"/><span t-out="g.title"/><i class="o_odo20_mi o_odo20_accp_caret" t-out="'expand_more'"/>
                             </button>
                             <t t-set-slot="content">
-                                <div t-att-dir="this.isArabic ? 'rtl' : 'ltr'">
+                                <!-- the reports: two columns (accounting / financial) with their groups, as the reports page -->
+                                <div t-if="g.group === 'reports'" t-att-dir="this.isArabic ? 'rtl' : 'ltr'">
+                                    <div class="o_odo20_accp_cols">
+                                        <div t-foreach="this.reportCols(g)" t-as="col" t-key="col.key" class="o_odo20_accp_col">
+                                            <div class="o_odo20_accp_col_title" t-out="col.title"/>
+                                            <t t-foreach="col.subs" t-as="sub" t-key="sub.key">
+                                                <div class="o_odo20_accp_sub_title" t-out="sub.title"/>
+                                                <t t-foreach="sub.items" t-as="i" t-key="i.key">
+                                                    <t t-call="20_450_accounting_dashboard.AccountsMenuItem"/>
+                                                </t>
+                                            </t>
+                                        </div>
+                                    </div>
+                                    <DropdownItem t-if="this.hasReportsPage" class="'o_odo20_accp_all'" onSelected="() => this.openAllReports()">
+                                        <i class="o_odo20_mi" t-out="'apps'"/><span t-out="this.t.sections.allReports"/>
+                                    </DropdownItem>
+                                </div>
+                                <div t-else="" t-att-dir="this.isArabic ? 'rtl' : 'ltr'">
                                     <t t-foreach="g.items" t-as="i" t-key="i.key">
-                                        <DropdownItem class="'o_odo20_accp_menu_item' + (this.state.section === i.key ? ' o_active' : '')" onSelected="() => this.openSection(i.key)">
-                                            <span class="o_odo20_accp_chip" t-att-style="'--c: ' + (i.color or '#1971C2')"><i class="o_odo20_mi" t-out="i.icon"/></span>
-                                            <span t-out="i.label"/>
-                                            <i t-if="!i.inPage" class="o_odo20_mi o_odo20_accp_ext" t-out="'open_in_new'"/>
-                                        </DropdownItem>
+                                        <t t-call="20_450_accounting_dashboard.AccountsMenuItem"/>
                                     </t>
                                 </div>
                             </t>
@@ -90,5 +103,14 @@
                 </t>
             </section>
         </div></div>
+    </t>
+
+    <!-- An item of a list of the sections bar -->
+    <t t-name="20_450_accounting_dashboard.AccountsMenuItem">
+        <DropdownItem class="'o_odo20_accp_menu_item' + (this.state.section === i.key ? ' o_active' : '')" onSelected="() => this.openSection(i.key)">
+            <span class="o_odo20_accp_chip" t-att-style="'--c: ' + (i.color or '#1971C2')"><i class="o_odo20_mi" t-out="i.icon"/></span>
+            <span t-out="i.label"/>
+            <i t-if="!i.inPage" class="o_odo20_mi o_odo20_accp_ext" t-out="'open_in_new'"/>
+        </DropdownItem>
     </t>
 </templates>

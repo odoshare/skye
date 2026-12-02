@@ -17,7 +17,7 @@
 ## الجزء 1: الأساس والشكل والحماية (001–077) (`SKYE20_1_base_look_protection.zip`)
 
 1. `20_001_base` — 001 · Base (20.0.1.1.0)
-2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.5.0)
+2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.6.0)
 3. `20_004_update` — 004 · Skye Update (20.0.1.1.1) **جديد**
 4. `20_005_backup` — 005 · Backup (20.0.1.0.0) — the one module with Python: from the server addons folder only
 5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.0.1)
@@ -57,7 +57,7 @@
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 
 35. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.2.4)
-36. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.5.0)
+36. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.6.0)
 37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.1.3)
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)
 39. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.0.2)
@@ -66,7 +66,7 @@
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.3)
 43. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.6)
 44. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.6)
-45. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.5.0)
+45. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.6.0)
 46. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.3)
 47. `20_253_purchase_discount` — 253 · Purchase Discount (20.0.1.0.2) **جديد**
 48. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.3)
@@ -83,15 +83,15 @@
 59. `20_400_payment_dashboard` — 400 · Payment Dashboard (20.0.1.0.6)
 60. `20_425_products_dashboard` — 425 · Products Dashboard (20.0.1.0.2)
 61. `20_426_products_permissions` — 426 · Permissions: Products (20.0.1.1.1)
-62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.5.0)
+62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.6.0)
 63. `20_451_accounting_permissions` — 451 · Permissions: Accounts (20.0.1.0.2)
 64. `20_452_journal_entry_layout` — 452 · Journal Entry Print (20.0.1.0.1)
 65. `20_453_accounting_menus` — 453 · Accounting Menus (20.0.1.0.1)
 
 ## الجزء 4: التقارير (500–501) (`SKYE20_4_reports.zip`)
 
-66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.4.1)
-67. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.2.2)
+66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.5.0)
+67. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.3.0)
 68. `20_138_currency` — 138 · Currency (20.0.1.1.0) — after the sections (depends on 134, 150, 250 and the permissions 151 / 201 / 251 / 276 / 376)
 
 **ملاحظات:**

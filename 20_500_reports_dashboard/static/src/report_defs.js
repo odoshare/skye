@@ -218,8 +218,9 @@ const paymentDocs = (key, name, desc, icon, paymentType, partnerType) => ({
 const AGED_RECEIVABLE = { key: "aged_receivable", name: L("أعمار ديون العملاء", "Aged receivables"), desc: L("المبالغ المستحقة على العملاء موزّعة حسب مدة التأخير", "Amounts due from customers by days overdue"), icon: "fa-hourglass-end", kind: "aged", accountType: "asset_receivable", dateMode: "upto", period: "today", partner: "partner_id", partnerLabel: L("العميل", "Customer") };
 const AGED_PAYABLE = { key: "aged_payable", name: L("أعمار ديون الموردين", "Aged payables"), desc: L("المبالغ المستحقة للموردين موزّعة حسب مدة التأخير", "Amounts due to vendors by days overdue"), icon: "fa-hourglass-start", kind: "aged", accountType: "liability_payable", dateMode: "upto", period: "today", partner: "partner_id", partnerLabel: L("المورد", "Vendor") };
 
-// ---------------------------------------------------------------- sections
-export const SECTIONS = [
+// ---------------------------------------------------------------- reports by their first section
+// (the key of the section is also the permission of its reports: 20_501 "rep_sec_<key>")
+const BY_SECTION = [
     {
         key: "tax", icon: "fa-percent", color: "#0C8599", name: L("تقرير الضريبة", "VAT report"),
         reports: [
@@ -227,7 +228,7 @@ export const SECTIONS = [
             taxDocs("tax_sales_refunds", L("مرتجع المبيعات", "Sales returns"), L("الإشعارات الدائنة للعملاء وضريبتها", "Customer credit notes and their VAT"), "fa-undo", "out_refund", "customer"),
             taxDocs("tax_purchases", L("فواتير المشتريات", "Purchase invoices"), L("فواتير الموردين المرحّلة بالرقم الضريبي للمورد والضريبة", "Posted vendor bills with the vendor's VAT number and VAT"), "fa-file-text", "in_invoice", "vendor"),
             taxDocs("tax_purchase_refunds", L("مرتجع المشتريات", "Purchase returns"), L("الإشعارات الدائنة من الموردين وضريبتها", "Vendor credit notes and their VAT"), "fa-reply", "in_refund", "vendor"),
-            { key: "tax_return", name: L("تقرير الضريبة", "VAT return"), desc: L("إقرار ضريبة القيمة المضافة بنفس جدول بوابة هيئة الزكاة والضريبة والجمارك (البنود 1–16)", "VAT return in the same table as the ZATCA portal (lines 1–16)"), icon: "fa-university", kind: "zatca", period: "last_quarter" },
+            { key: "tax_return", name: L("تقرير ضريبة القيمة المضافة", "VAT return"), desc: L("إقرار ضريبة القيمة المضافة بنفس جدول بوابة هيئة الزكاة والضريبة والجمارك (البنود 1–16)", "VAT return in the same table as the ZATCA portal (lines 1–16)"), icon: "fa-university", kind: "zatca", period: "last_quarter" },
         ],
     },
     {
@@ -335,15 +336,15 @@ export const SECTIONS = [
     {
         key: "accounting", icon: "fa-book", color: "#495057", name: L("الحسابات", "Accounting"),
         reports: [
-            { key: "pnl", name: L("قائمة الدخل (الأرباح والخسائر)", "Profit and loss"), desc: L("الإيرادات والتكاليف والمصروفات ومجمل الربح وصافي الربح", "Income, costs, expenses, gross profit and net profit"), icon: "fa-line-chart", kind: "pnl", period: "this_year" },
-            { key: "balance_sheet", name: L("الميزانية العمومية", "Balance sheet"), desc: L("الأصول والالتزامات وحقوق الملكية في تاريخ معيّن", "Assets, liabilities and equity at a date"), icon: "fa-balance-scale", kind: "balance", dateMode: "upto", period: "today" },
+            { key: "pnl", name: L("قائمة الدخل", "Income statement"), desc: L("الإيرادات والتكاليف والمصروفات ومجمل الربح وصافي الربح", "Income, costs, expenses, gross profit and net profit"), icon: "fa-line-chart", kind: "pnl", period: "this_year" },
+            { key: "balance_sheet", name: L("قائمة المركز المالي", "Balance sheet"), desc: L("الأصول والالتزامات وحقوق الملكية في تاريخ معيّن", "Assets, liabilities and equity at a date"), icon: "fa-balance-scale", kind: "balance", dateMode: "upto", period: "today" },
             { key: "trial_balance", name: L("ميزان المراجعة", "Trial balance"), desc: L("رصيد أول المدة وحركة الفترة ورصيد آخر المدة لكل حساب، مدين ودائن", "Opening, period and closing balances per account, debit and credit"), icon: "fa-th-list", kind: "trial", period: "this_year" },
-            { key: "general_ledger", name: L("الأستاذ العام", "General ledger"), desc: L("أرصدة الحسابات، وكل حساب يُفتح على قيوده بالرصيد بعد كل قيد", "Account balances; each account opens on its journal items with a running balance"), icon: "fa-book", kind: "ledger", groupField: "account_id", period: "this_year", partner: "partner_id" },
+            { key: "general_ledger", name: L("دفتر الأستاذ العام", "General ledger"), desc: L("أرصدة الحسابات، وكل حساب يُفتح على قيوده بالرصيد بعد كل قيد", "Account balances; each account opens on its journal items with a running balance"), icon: "fa-book", kind: "ledger", groupField: "account_id", period: "this_year", partner: "partner_id" },
             { key: "cash_book", name: L("دفتر النقدية والبنوك", "Cash and bank book"), desc: L("حركة الخزائن والبنوك وأرصدتها", "Movements and balances of cash and bank accounts"), icon: "fa-university", kind: "ledger", groupField: "account_id", partner: "partner_id",
                 // cash and bank accounts, and the outstanding receipts / payments accounts of the cash and bank journals
                 amlDomain: ["|", ["account_id.account_type", "=", "asset_cash"], "&", ["journal_id.type", "in", ["bank", "cash"]], ["account_id.account_type", "not in", ["asset_receivable", "liability_payable"]]] },
-            { key: "partner_ledger", name: L("دفتر أستاذ الشركاء", "Partner ledger"), desc: L("حركة العملاء والموردين على حسابات الذمم", "Customers' and vendors' movements on receivable and payable accounts"), icon: "fa-address-book-o", kind: "ledger", groupField: "partner_id", accountTypes: ["asset_receivable", "liability_payable"], partner: "partner_id" },
-            { key: "journal_audit", name: L("دفتر اليومية", "Journal audit"), desc: L("القيود المرحّلة بأسطرها: الحساب والمدين والدائن", "Posted journal entries with their lines: account, debit and credit"), icon: "fa-list-alt", kind: "docs", model: "account.move.line", dateField: "date", domain: [["parent_state", "=", "posted"], ["display_type", "not in", ["line_section", "line_note"]]], partner: "partner_id", columns: [{ field: "date", label: L("التاريخ", "Date"), type: "date" }, { field: "move_name", label: L("القيد", "Entry"), type: "text" }, { field: "account_id", label: L("الحساب", "Account"), type: "m2o" }, { field: "partner_id", label: L("الشريك", "Partner"), type: "m2o" }, { field: "name", label: L("البيان", "Label"), type: "text" }, { field: "debit", label: L("مدين", "Debit"), type: "num" }, { field: "credit", label: L("دائن", "Credit"), type: "num" }], groupbys: [G.move, G.journal, G.account, G.month("date")], groupby: "move_id", order: "date desc, move_name desc, id", openField: "move_id" },
+            { key: "partner_ledger", name: L("كشف حساب الأطراف", "Partner ledger"), desc: L("حركة العملاء والموردين على حسابات الذمم", "Customers' and vendors' movements on receivable and payable accounts"), icon: "fa-address-book-o", kind: "ledger", groupField: "partner_id", accountTypes: ["asset_receivable", "liability_payable"], partner: "partner_id" },
+            { key: "journal_audit", name: L("تقرير القيود اليومية", "Journal entries report"), desc: L("القيود المرحّلة بأسطرها: الحساب والمدين والدائن", "Posted journal entries with their lines: account, debit and credit"), icon: "fa-list-alt", kind: "docs", model: "account.move.line", dateField: "date", domain: [["parent_state", "=", "posted"], ["display_type", "not in", ["line_section", "line_note"]]], partner: "partner_id", columns: [{ field: "date", label: L("التاريخ", "Date"), type: "date" }, { field: "move_name", label: L("القيد", "Entry"), type: "text" }, { field: "account_id", label: L("الحساب", "Account"), type: "m2o" }, { field: "partner_id", label: L("الشريك", "Partner"), type: "m2o" }, { field: "name", label: L("البيان", "Label"), type: "text" }, { field: "debit", label: L("مدين", "Debit"), type: "num" }, { field: "credit", label: L("دائن", "Credit"), type: "num" }], groupbys: [G.move, G.journal, G.account, G.month("date")], groupby: "move_id", order: "date desc, move_name desc, id", openField: "move_id" },
             { key: "account_analysis", name: L("تحليل الحسابات", "Accounts analysis"), desc: L("المدين والدائن والرصيد حسب الحساب أو دفتر اليومية أو الشريك أو الشهر", "Debit, credit and balance by account, journal, partner or month"), icon: "fa-pie-chart", kind: "analysis", model: "account.move.line", dateField: "date", domain: [["parent_state", "=", "posted"]], measures: [{ field: "debit", label: L("مدين", "Debit"), type: "num" }, { field: "credit", label: L("دائن", "Credit"), type: "num" }, { field: "balance", label: L("الرصيد", "Balance"), type: "num" }], groupbys: [G.account, G.journal, G.partner, G.month("date")], groupby: "account_id", partner: "partner_id", noSort: true },
         ],
     },
@@ -363,7 +364,7 @@ export const SECTIONS = [
             { key: "asset_board", name: L("جدول الإهلاك القادم", "Upcoming depreciation"), desc: L("أقساط الإهلاك التي لم تُرحّل بعد، شهرًا بشهر", "Depreciation not posted yet, month by month"), icon: "fa-calendar", kind: "docs", model: "x_odo20_asset_line", dateField: "x_date", period: "this_year", domain: [["x_move_id", "=", false], ["x_asset_id.x_state", "in", ["open", "paused"]]],
                 columns: [{ field: "x_date", label: L("التاريخ", "Date"), type: "date" }, { field: "x_asset_id", label: L("الأصل", "Asset"), type: "m2o" }, { field: "x_amount", label: L("الإهلاك", "Depreciation"), type: "num" }, { field: "x_cumulative", label: L("المجمع", "Accumulated"), type: "num" }, { field: "x_remaining", label: L("القيمة الدفترية", "Book value"), type: "num" }],
                 groupbys: [{ key: "x_asset_id", label: L("الأصل", "Asset") }, G.month("x_date")], order: "x_date, id" },
-            { key: "asset_disposals", name: L("الأصول المباعة والمستبعدة", "Sold and disposed assets"), desc: L("الأصول المباعة أو المستبعدة في الفترة بمبلغ البيع وقيدها", "Assets sold or disposed of in the period, with the sale amount and the entry"), icon: "fa-sign-out", kind: "docs", model: "x_odo20_asset", dateField: "x_disposal_date", domain: [["x_state", "=", "disposed"]],
+            { key: "asset_disposals", name: L("الأصول المباعة والمستبعدة", "Sold and disposed assets"), desc: L("الأصول المباعة أو المستبعدة في الفترة بمبلغ البيع وقيدها", "Assets sold or disposed of in the period, with the sale amount and the entry"), icon: "fa-minus-circle", kind: "docs", model: "x_odo20_asset", dateField: "x_disposal_date", domain: [["x_state", "=", "disposed"]],
                 columns: [{ field: "x_code", label: L("الرمز", "Reference"), type: "text" }, { field: "x_name", label: L("الأصل", "Asset"), type: "text" }, { field: "x_category_id", label: L("الفئة", "Category"), type: "m2o" }, { field: "x_disposal_date", label: L("التاريخ", "Date"), type: "date" }, { field: "x_value", label: L("التكلفة", "Cost"), type: "num" }, { field: "x_depreciated", label: L("مجمع الإهلاك", "Accumulated depreciation"), type: "num" }, { field: "x_disposal_amount", label: L("مبلغ البيع", "Sale amount"), type: "num" }, { field: "x_disposal_move_id", label: L("القيد", "Entry"), type: "m2o" }],
                 groupbys: [{ key: "x_category_id", label: L("الفئة", "Category") }, G.month("x_disposal_date")], order: "x_disposal_date desc" },
         ],
@@ -378,9 +379,67 @@ export const SECTIONS = [
             { key: "budget_over", name: L("البنود المتجاوزة للميزانية", "Lines over budget"), desc: L("بنود المصروفات التي تجاوز فيها الفعلي أو الملتزم به المبلغ المخطط", "Expense lines whose actual or committed amount is above the planned one"), icon: "fa-exclamation-triangle", kind: "docs", model: "x_odo20_budget_line", dateField: "x_date_from", domain: [["x_over", "=", true], ["x_budget_id.x_state", "in", ["confirm", "done"]]],
                 columns: [{ field: "x_budget_id", label: L("الميزانية", "Budget"), type: "m2o" }, { field: "x_account_id", label: L("الحساب", "Account"), type: "m2o" }, { field: "x_analytic_id", label: L("مركز التكلفة", "Cost center"), type: "m2o" }, { field: "x_date_from", label: L("من", "From"), type: "date" }, { field: "x_date_to", label: L("إلى", "To"), type: "date" }, { field: "x_planned", label: L("المخطط", "Planned"), type: "num" }, { field: "x_actual", label: L("الفعلي", "Actual"), type: "num" }, { field: "x_committed", label: L("الملتزم به", "Committed"), type: "num" }, { field: "x_variance", label: L("المتبقي", "Remaining"), type: "num" }, { field: "x_progress", label: L("نسبة التنفيذ", "Achieved"), type: "pct" }],
                 groupbys: [{ key: "x_budget_id", label: L("الميزانية", "Budget") }, { key: "x_account_id", label: L("الحساب", "Account") }], order: "x_progress desc" },
-            { key: "budgets_list", name: L("الميزانيات ونسب التنفيذ", "Budgets and achievement"), desc: L("كل ميزانية بالمخطط والفعلي ونسبة التنفيذ وعدد البنود المتجاوزة", "Every budget with its planned and actual amounts, achievement and lines over budget"), icon: "fa-list", kind: "docs", model: "x_odo20_budget", dateField: "x_date_from", dateMode: "none", domain: [["x_state", "!=", "cancel"]],
+            { key: "budgets_list", name: L("الميزانيات ونسب التنفيذ", "Budgets and achievement"), desc: L("كل ميزانية بالمخطط والفعلي ونسبة التنفيذ وعدد البنود المتجاوزة", "Every budget with its planned and actual amounts, achievement and lines over budget"), icon: "fa-list-alt", kind: "docs", model: "x_odo20_budget", dateField: "x_date_from", dateMode: "none", domain: [["x_state", "!=", "cancel"]],
                 columns: [{ field: "x_name", label: L("الميزانية", "Budget"), type: "text" }, { field: "x_date_from", label: L("من", "From"), type: "date" }, { field: "x_date_to", label: L("إلى", "To"), type: "date" }, { field: "x_planned_total", label: L("المخطط", "Planned"), type: "num" }, { field: "x_actual_total", label: L("الفعلي", "Actual"), type: "num" }, { field: "x_progress", label: L("نسبة التنفيذ", "Achieved"), type: "pct" }, { field: "x_over_count", label: L("بنود متجاوزة", "Lines over budget"), type: "qty" }, { field: "x_state", label: L("الحالة", "Status"), type: "sel" }],
                 groupbys: [{ key: "x_state", label: L("الحالة", "Status") }], order: "x_date_from desc" },
         ],
     },
 ];
+
+// ---------------------------------------------------------------- sections (buttons) of the page
+const BASE = Object.fromEntries(BY_SECTION.map((sec) => [sec.key, sec]));
+/** The reports "keys" of the section "from", in that order, with the section of their permission (sec) and the
+ *  models the section requires. */
+function take(from, keys) {
+    const sec = BASE[from];
+    if (!sec) {
+        return [];
+    }
+    return keys.map((k) => sec.reports.find((r) => r.key === k)).filter(Boolean)
+        .map((r) => ({ ...r, sec: from, requires: [...(sec.requires || []), ...(r.requires || [])] }));
+}
+const grp = (key, name, reports) => ({ key, name, reports });
+const ACCOUNTING_REPORTS = {
+    key: "accounting", icon: "fa-book", color: "#495057", name: L("التقارير المحاسبية", "Accounting reports"),
+    groups: [
+        grp("ledger", L("أ. تقارير الأستاذ والقيود", "A. Ledgers and entries"),
+            take("accounting", ["general_ledger", "trial_balance", "journal_audit", "cash_book", "account_analysis"])),
+        grp("partners", L("ب. تقارير العملاء والموردين", "B. Customers and vendors"), [
+            ...take("finance", ["customer_statement", "vendor_statement", "customer_statement_detailed", "vendor_statement_detailed"]),
+            ...take("accounting", ["partner_ledger"]),
+            ...take("finance", ["aged_receivable", "aged_payable", "customer_balances", "vendor_balances", "customer_payments", "vendor_payments", "collections"]),
+        ]),
+        grp("tax", L("ج. التقارير الضريبية", "C. Tax reports"),
+            take("tax", ["tax_return", "tax_sales", "tax_sales_refunds", "tax_purchases", "tax_purchase_refunds"])),
+        grp("stock", L("د. تقارير المخزون المحاسبية", "D. Inventory accounting"), take("stock", ["stock_valuation"])),
+        grp("assets", L("هـ. الأصول الثابتة", "E. Fixed assets"),
+            take("assets", ["asset_register", "asset_by_category", "asset_depreciation", "asset_board", "asset_disposals"])),
+        grp("budgets", L("و. الميزانيات التقديرية", "F. Budgets"), take("budgets", ["budget_vs_actual", "budget_over", "budgets_list"])),
+    ],
+};
+const FINANCIAL_REPORTS = {
+    key: "financial", icon: "fa-line-chart", color: "#5F3DC4", name: L("التقارير المالية", "Financial reports"),
+    groups: [
+        grp("statements", L("أ. القوائم المالية", "A. Financial statements"), take("accounting", ["balance_sheet", "pnl"])),
+    ],
+};
+const flat = (sec) => {
+    const { groups, ...rest } = sec;
+    return { ...rest, groups: groups.map((g) => ({ key: g.key, name: g.name })), reports: groups.flatMap((g) => g.reports.map((r) => ({ ...r, group: g.key }))) };
+};
+const own = (key) => ({ ...BASE[key], reports: BASE[key].reports.map((r) => ({ ...r, sec: key })) });
+
+export const SECTIONS = [
+    flat(ACCOUNTING_REPORTS),
+    flat(FINANCIAL_REPORTS),
+    own("sales"),
+    own("purchases"),
+    own("pos"),
+    own("sales_invoices"),
+    own("purchase_invoices"),
+    own("stock"),
+];
+
+/** Section of a report opened directly (odo20_report), and the new section of the old ones (odo20_section). */
+export const OLD_SECTIONS = { tax: "accounting", finance: "accounting", assets: "accounting", budgets: "accounting" };
+

@@ -696,9 +696,9 @@ export class Odo20AccountsDashboard extends Component {
             case "ledger":
                 return reports && openReport("accounting", "general_ledger");
             case "pnl":
-                return reports && openReport("accounting", "pnl");
+                return reports && openReport("financial", "pnl");
             case "bs":
-                return reports && openReport("accounting", "balance_sheet");
+                return reports && openReport("financial", "balance_sheet");
             case "assets":
                 return this.go("20_454_fixed_assets.action_assets");
             case "budgets":

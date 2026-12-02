@@ -49,6 +49,10 @@ const TEXTS = {
         manualTab: "القيود اليدوية",
         noAccess: "لا يمكن فتح هذه الصفحة: لا تملك الصلاحية اللازمة.",
         none: "—",
+        // groups of the reports list (as the reports page)
+        acc: "التقارير المحاسبية",
+        fin: "التقارير المالية",
+        sub: { ledger: "أ. الأستاذ والقيود", partners: "ب. العملاء والموردون", tax: "ج. التقارير الضريبية", budgets: "و. الميزانيات التقديرية", statements: "أ. القوائم المالية" },
         sections: {
             entries: "القيود اليومية",
             overview: "نظرة عامة",
@@ -65,10 +69,16 @@ const TEXTS = {
             terms: "شروط السداد",
             settings: "إعدادات المحاسبة",
             trial: "ميزان المراجعة",
-            ledger: "الأستاذ العام",
+            ledger: "دفتر الأستاذ العام",
             pnl: "قائمة الدخل",
-            bs: "الميزانية العمومية",
+            bs: "قائمة المركز المالي",
+            journal_rep: "تقرير القيود اليومية",
+            partner_ledger: "كشف حساب الأطراف",
+            aged_r: "أعمار ديون العملاء",
+            aged_p: "أعمار ديون الموردين",
+            vat: "تقرير ضريبة القيمة المضافة",
             statement: "كشف حساب تفصيلي",
+            allReports: "كل التقارير",
             cashflow: "تحليل التدفقات النقدية",
             audit: "سجل المراجعة",
         },
@@ -92,6 +102,9 @@ const TEXTS = {
         manualTab: "Manual Entries",
         noAccess: "This page cannot be opened: you do not have the required access.",
         none: "—",
+        acc: "Accounting Reports",
+        fin: "Financial Reports",
+        sub: { ledger: "A. Ledgers and entries", partners: "B. Customers and vendors", tax: "C. Tax reports", budgets: "F. Budgets", statements: "A. Financial statements" },
         sections: {
             entries: "Journal Entries",
             overview: "Overview",
@@ -111,17 +124,23 @@ const TEXTS = {
             ledger: "General Ledger",
             pnl: "Profit and Loss",
             bs: "Balance Sheet",
+            journal_rep: "Journal Entries Report",
+            partner_ledger: "Partner Ledger",
+            aged_r: "Aged Receivables",
+            aged_p: "Aged Payables",
+            vat: "VAT Return",
             statement: "Detailed Statement",
+            allReports: "All Reports",
             cashflow: "Cash Flow Analysis",
             audit: "Audit Trail",
         },
     },
 };
 
-const REPORT = (key) => ({
+const REPORT = (key, section = "accounting") => ({
     type: "ir.actions.client",
     tag: "20_500_reports_dashboard",
-    context: { odo20_section: "accounting", odo20_report: key },
+    context: { odo20_section: section, odo20_report: key },
 });
 
 // sections bar: { group ("" = a button of the bar, setup / reports = an item of that list), key, color (of its icon, as the dashboard cards), icon, xmlid (embedded Odoo screen) | action (opened as a page) | own, group (required
@@ -140,14 +159,20 @@ const MENU = [
     { group: "setup", key: "asset_cats", color: "#8B5A2B", icon: "list_alt", xmlid: "20_454_fixed_assets.action_asset_cats", model: "x_odo20_asset_cat" },
     { group: "setup", key: "analytic", color: "#C2255C", icon: "pie_chart", xmlid: "analytic.action_account_analytic_account_form", userGroup: "analytic.group_analytic_accounting" },
     { group: "setup", key: "settings", color: "#868E96", icon: "settings", action: "account.action_account_config", userGroup: "base.group_system" },
-    { group: "reports", key: "trial", color: "#1971C2", icon: "balance", action: REPORT("trial_balance"), tag: "20_500_reports_dashboard" },
-    { group: "reports", key: "ledger", color: "#0C8599", icon: "book", action: REPORT("general_ledger"), tag: "20_500_reports_dashboard" },
-    { group: "reports", key: "pnl", color: "#2B8A3E", icon: "show_chart", action: REPORT("pnl"), tag: "20_500_reports_dashboard" },
-    { group: "reports", key: "bs", color: "#7048E8", icon: "account_balance", action: REPORT("balance_sheet"), tag: "20_500_reports_dashboard" },
-    { group: "reports", key: "statement", color: "#E8590C", icon: "description", action: "20_327_statement_layout.action_server_statement_detailed_new", model: "x_odo20_partner_statement" },
-    { group: "reports", key: "budget_lines", color: "#7048E8", icon: "view_list", xmlid: "20_455_budgets.action_budget_lines", model: "x_odo20_budget_line" },
-    { group: "reports", key: "cashflow", color: "#0C8599", icon: "table_chart", xmlid: "account.action_account_cashflow_analysis" },
-    { group: "reports", key: "audit", color: "#868E96", icon: "history", xmlid: "account.action_account_audit_trail_report", userGroup: "base.group_system" },
+    // reports: col (acc = accounting reports, fin = financial reports) and sub (its group), as the reports page
+    { group: "reports", col: "acc", sub: "ledger", key: "ledger", color: "#0C8599", icon: "book", action: REPORT("general_ledger"), tag: "20_500_reports_dashboard" },
+    { group: "reports", col: "acc", sub: "ledger", key: "trial", color: "#1971C2", icon: "balance", action: REPORT("trial_balance"), tag: "20_500_reports_dashboard" },
+    { group: "reports", col: "acc", sub: "ledger", key: "journal_rep", color: "#364FC7", icon: "receipt_long", action: REPORT("journal_audit"), tag: "20_500_reports_dashboard" },
+    { group: "reports", col: "acc", sub: "ledger", key: "audit", color: "#868E96", icon: "history", xmlid: "account.action_account_audit_trail_report", userGroup: "base.group_system" },
+    { group: "reports", col: "acc", sub: "partners", key: "statement", color: "#E8590C", icon: "description", action: "20_327_statement_layout.action_server_statement_detailed_new", model: "x_odo20_partner_statement" },
+    { group: "reports", col: "acc", sub: "partners", key: "partner_ledger", color: "#5F3DC4", icon: "group", action: REPORT("partner_ledger"), tag: "20_500_reports_dashboard" },
+    { group: "reports", col: "acc", sub: "partners", key: "aged_r", color: "#2B8A3E", icon: "hourglass_empty", action: REPORT("aged_receivable"), tag: "20_500_reports_dashboard" },
+    { group: "reports", col: "acc", sub: "partners", key: "aged_p", color: "#C2255C", icon: "hourglass_empty", action: REPORT("aged_payable"), tag: "20_500_reports_dashboard" },
+    { group: "reports", col: "acc", sub: "tax", key: "vat", color: "#0C8599", icon: "percent", action: REPORT("tax_return"), tag: "20_500_reports_dashboard" },
+    { group: "reports", col: "acc", sub: "budgets", key: "budget_lines", color: "#7048E8", icon: "view_list", xmlid: "20_455_budgets.action_budget_lines", model: "x_odo20_budget_line" },
+    { group: "reports", col: "fin", sub: "statements", key: "bs", color: "#7048E8", icon: "account_balance", action: REPORT("balance_sheet", "financial"), tag: "20_500_reports_dashboard" },
+    { group: "reports", col: "fin", sub: "statements", key: "pnl", color: "#2B8A3E", icon: "show_chart", action: REPORT("pnl", "financial"), tag: "20_500_reports_dashboard" },
+    { group: "reports", col: "fin", sub: "statements", key: "cashflow", color: "#0C8599", icon: "table_chart", xmlid: "account.action_account_cashflow_analysis" },
 ];
 
 // the lists of the sections bar
@@ -234,6 +259,34 @@ export class Odo20AccountsPage extends Component {
             g.items.push({ ...m, label: this.t.sections[m.key], inPage: !m.action });
         }
         this.state.menu = menu;
+    }
+
+    /** The reports list in two columns (accounting / financial), each with its groups. */
+    reportCols(g) {
+        const cols = [];
+        for (const col of ["acc", "fin"]) {
+            const subs = [];
+            for (const i of g.items.filter((x) => x.col === col)) {
+                let sub = subs.find((x) => x.key === i.sub);
+                if (!sub) {
+                    sub = { key: i.sub, title: this.t.sub[i.sub], items: [] };
+                    subs.push(sub);
+                }
+                sub.items.push(i);
+            }
+            if (subs.length) {
+                cols.push({ key: col, title: this.t[col], subs });
+            }
+        }
+        return cols;
+    }
+
+    openAllReports() {
+        return this.action.doAction({ type: "ir.actions.client", tag: "20_500_reports_dashboard", context: { odo20_section: "accounting" } });
+    }
+
+    get hasReportsPage() {
+        return registry.category("actions").contains("20_500_reports_dashboard");
     }
 
     menuItem(key) {
