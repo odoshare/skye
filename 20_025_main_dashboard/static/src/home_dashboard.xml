@@ -68,7 +68,28 @@
                     </div>
                 </section>
 
-                <!-- 2. Chart + rings -->
+                <!-- 2. Sales journey (second, after the hero) -->
+                <section class="o_odo20_panel o_odo20_pipeline_panel" t-if="this.pipelineSteps">
+                    <header class="o_odo20_panel_head">
+                        <div>
+                            <h3 t-out="this.tx.pipelineTitle"/>
+                            <small t-out="this.tx.pipelineSub"/>
+                        </div>
+                    </header>
+                    <div class="o_odo20_pipeline">
+                        <t t-foreach="this.pipelineSteps" t-as="s" t-key="s.key">
+                            <div t-att-class="'o_odo20_step o_odo20_step_' + s.key + (s_first ? ' o_odo20_step_first' : '') + (s_last ? ' o_odo20_step_last' : '')" t-on-click="() => this.open(s.open)">
+                                <div class="o_odo20_step_icon"><i t-att-class="'fa ' + s.icon"/></div>
+                                <div class="o_odo20_step_label" t-out="s.label"/>
+                                <div class="o_odo20_step_count" t-out="s.count"/>
+                                <div class="o_odo20_step_amount o_odo20_num" t-out="s.amount"/>
+                                <div class="o_odo20_step_bar"><div t-att-style="'width:' + s.pct + '%'"/></div>
+                            </div>
+                        </t>
+                    </div>
+                </section>
+
+                <!-- 3. Chart + rings -->
                 <div class="o_odo20_row" t-if="this.chart or this.rings.length">
                     <section class="o_odo20_panel o_odo20_chart_panel" t-if="this.chart">
                         <header class="o_odo20_panel_head">
@@ -130,27 +151,6 @@
                         </t>
                     </section>
                 </div>
-
-                <!-- 3. Sales journey -->
-                <section class="o_odo20_panel o_odo20_pipeline_panel" t-if="this.pipelineSteps">
-                    <header class="o_odo20_panel_head">
-                        <div>
-                            <h3 t-out="this.tx.pipelineTitle"/>
-                            <small t-out="this.tx.pipelineSub"/>
-                        </div>
-                    </header>
-                    <div class="o_odo20_pipeline">
-                        <t t-foreach="this.pipelineSteps" t-as="s" t-key="s.key">
-                            <div t-att-class="'o_odo20_step o_odo20_step_' + s.key + (s_first ? ' o_odo20_step_first' : '') + (s_last ? ' o_odo20_step_last' : '')" t-on-click="() => this.open(s.open)">
-                                <div class="o_odo20_step_icon"><i t-att-class="'fa ' + s.icon"/></div>
-                                <div class="o_odo20_step_label" t-out="s.label"/>
-                                <div class="o_odo20_step_count" t-out="s.count"/>
-                                <div class="o_odo20_step_amount o_odo20_num" t-out="s.amount"/>
-                                <div class="o_odo20_step_bar"><div t-att-style="'width:' + s.pct + '%'"/></div>
-                            </div>
-                        </t>
-                    </div>
-                </section>
 
                 <!-- 4. Posted invoices / ZATCA -->
                 <div class="o_odo20_minis" t-if="this.miniCards.length">
