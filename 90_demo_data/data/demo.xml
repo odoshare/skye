@@ -274,6 +274,42 @@ if not ICP.get_str('skye.demo_data_done'):
             pk.action_confirm()
 
     ICP.set_str('skye.demo_data_done', str(datetime.date.today()))
+
+# ------------------------------------------------------------------ point of sale: 22 paid orders in the open session
+# (runs when a session is open and this part was not added yet: install, or update the module after opening one)
+pos_session = env['pos.session'].search([('state', '=', 'opened')], limit=1) if 'pos.session' in env else False
+if pos_session and not ICP.get_str('skye.demo_pos_done'):
+    P = env(context=dict(env.context, tracking_disable=True, mail_notrack=True, lang='ar_001'))
+    pos_products = P['product.product'].search([('default_code', '=like', 'DMO-P%')])
+    if 'available_in_pos' in pos_products._fields:
+        pos_products.write({'available_in_pos': True})
+    pos_customers = P['res.partner'].search([('customer_rank', '>', 0)], limit=22)
+    # cash and card (not "customer account": it needs a customer on every order)
+    methods = pos_session.config_id.payment_method_ids.filtered(lambda m: m.type != 'pay_later')
+    currency = P.company.currency_id
+    now = datetime.datetime.now()
+    for i in range(22 if pos_products and methods else 0):
+        order_lines = []
+        excluded = 0.0
+        included = 0.0
+        for k in range(1 + i % 3):
+            pp = pos_products[(i * 4 + k * 3) % len(pos_products)]
+            qty = 1 + (i + k) % 4
+            taxes = pp.taxes_id.filtered(lambda t: t.company_id == P.company)
+            res = taxes.compute_all(pp.lst_price, currency, qty, product=pp)
+            excluded += res['total_excluded']
+            included += res['total_included']
+            order_lines.append((0, 0, {'product_id': pp.id, 'qty': qty, 'price_unit': pp.lst_price, 'tax_ids': [(6, 0, taxes.ids)],
+                                       'price_subtotal': res['total_excluded'], 'price_subtotal_incl': res['total_included'],
+                                       'full_product_name': pp.display_name}))
+        order = P['pos.order'].create({
+            'session_id': pos_session.id, 'partner_id': pos_customers[i % len(pos_customers)].id if (pos_customers and i % 3 == 0) else False,
+            'lines': order_lines, 'amount_tax': included - excluded, 'amount_total': included, 'amount_paid': 0, 'amount_return': 0,
+            'date_order': now - datetime.timedelta(minutes=25 * (22 - i)),
+        })
+        order.add_payment({'pos_order_id': order.id, 'amount': included, 'payment_method_id': methods[i % len(methods)].id})
+        order.action_pos_order_paid()
+    ICP.set_str('skye.demo_pos_done', str(datetime.date.today()))
 ]]></field>
     </record>
     <function model="ir.actions.server" name="run" eval="[ref('action_demo_data')]"/>
