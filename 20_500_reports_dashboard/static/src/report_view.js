@@ -251,6 +251,23 @@ const TEXTS = {
             movesNote: "الوارد والصادر من حركات المخزون المنفّذة بقيمتها؛ تعديلات التقييم = آخر المدة − أول المدة − الوارد + الصادر (تغيير التكلفة وإعادة التقييم).",
             cogsNote: "التكلفة من قيمة البضاعة المسلّمة للعملاء ناقص المرتجعات منهم في الفترة؛ المبيعات من بنود فواتير العملاء المرحّلة بعد خصم الإشعارات الدائنة.",
             diffNote: "مقارنة قيمة المخزون في المخازن برصيد حساب تقييم المخزون في الحسابات حتى التاريخ. في التقييم الدوري (periodic) يظهر الفرق حتى يُرحَّل قيد إقفال المخزون، وفي التقييم الآلي (real time) يجب أن يكون الفرق صفراً." },
+        fa: { month: "الشهر", revenue: "الإيرادات", cost: "تكلفة الإيرادات", gross: "مجمل الربح", grossM: "هامش مجمل الربح %", other: "إيرادات أخرى", expenses: "المصروفات", dep: "الإهلاك", net: "صافي الربح", netM: "هامش صافي الربح %",
+            item: "البند", current: "الفترة الحالية", previous: "الفترة السابقة", change: "التغير", changeP: "التغير %", pnl: "قائمة الدخل", position: "المركز المالي (في آخر يوم من كل فترة)",
+            assets: "إجمالي الأصول", liabilities: "إجمالي الالتزامات", equity: "حقوق الملكية", cash: "النقدية والبنوك", receivables: "ذمم العملاء", payables: "ذمم الموردين",
+            profNote: "الإيرادات والتكاليف من القيود المرحّلة لكل شهر في الفترة.", compNote: "الفترة السابقة بنفس طول الفترة المختارة وقبلها مباشرة." },
+        kpi: { groups: { liquidity: "مؤشرات السيولة", profitability: "مؤشرات الربحية", leverage: "مؤشرات المديونية", efficiency: "مؤشرات الكفاءة التشغيلية", turnover: "معدلات الدوران" },
+            current: "نسبة التداول", quick: "نسبة السيولة السريعة", cashRatio: "نسبة النقدية", wc: "رأس المال العامل",
+            grossM: "هامش مجمل الربح", netM: "هامش صافي الربح", roa: "العائد على الأصول", roe: "العائد على حقوق الملكية",
+            debt: "نسبة المديونية", de: "الديون إلى حقوق الملكية", eqRatio: "نسبة الملكية",
+            assetTurn: "معدل دوران الأصول", opex: "نسبة المصروفات التشغيلية", costRatio: "نسبة تكلفة الإيرادات",
+            invTurn: "معدل دوران المخزون", invDays: "متوسط فترة بقاء المخزون", arTurn: "معدل دوران الذمم المدينة", arDays: "متوسط فترة التحصيل", apTurn: "معدل دوران الذمم الدائنة", apDays: "متوسط فترة السداد",
+            f: { current: "الأصول المتداولة ÷ الالتزامات المتداولة", quick: "(النقدية + ذمم العملاء) ÷ الالتزامات المتداولة", cashRatio: "النقدية ÷ الالتزامات المتداولة", wc: "الأصول المتداولة − الالتزامات المتداولة",
+                grossM: "مجمل الربح ÷ الإيرادات", netM: "صافي الربح ÷ الإيرادات", roa: "صافي الربح ÷ إجمالي الأصول", roe: "صافي الربح ÷ حقوق الملكية",
+                debt: "إجمالي الالتزامات ÷ إجمالي الأصول", de: "إجمالي الالتزامات ÷ حقوق الملكية", eqRatio: "حقوق الملكية ÷ إجمالي الأصول",
+                assetTurn: "الإيرادات ÷ إجمالي الأصول", opex: "(المصروفات + الإهلاك) ÷ الإيرادات", costRatio: "تكلفة الإيرادات ÷ الإيرادات",
+                invTurn: "تكلفة البضاعة المباعة ÷ متوسط المخزون", invDays: "أيام الفترة ÷ معدل دوران المخزون", arTurn: "الإيرادات ÷ متوسط ذمم العملاء", arDays: "أيام الفترة ÷ معدل دوران الذمم المدينة", apTurn: "المشتريات ÷ متوسط ذمم الموردين", apDays: "أيام الفترة ÷ معدل دوران الذمم الدائنة" },
+            times: "مرة", days: "يوم", previous: "الفترة السابقة", formula: "المعادلة", value: "القيمة", name: "المؤشر",
+            note: "الأرصدة في آخر يوم من الفترة، والإيرادات والمصروفات عن الفترة كلها. المتوسطات = (أول المدة + آخر المدة) ÷ 2. «—» تعني أن المقام صفر." },
         months: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
         quarters: ["الربع الأول", "الربع الثاني", "الربع الثالث", "الربع الرابع"],
         countSuffix: (n) => `(${n})`,
@@ -281,6 +298,23 @@ const TEXTS = {
             movesNote: "In and out from the done stock moves at their value; adjustments = closing − opening − in + out (cost changes and revaluations).",
             cogsNote: "Cost from the value of the goods delivered to customers less their returns in the period; sales from the posted customer invoice lines net of credit notes.",
             diffNote: "Stock value in the inventory compared with the balance of the stock valuation account up to the date. With periodic valuation the difference stays until the inventory closing entry is posted; with real-time valuation it should be zero." },
+        fa: { month: "Month", revenue: "Revenue", cost: "Cost of revenue", gross: "Gross profit", grossM: "Gross margin %", other: "Other income", expenses: "Expenses", dep: "Depreciation", net: "Net profit", netM: "Net margin %",
+            item: "Item", current: "Current period", previous: "Previous period", change: "Change", changeP: "Change %", pnl: "Income statement", position: "Financial position (at the last day of each period)",
+            assets: "Total assets", liabilities: "Total liabilities", equity: "Equity", cash: "Cash and banks", receivables: "Receivables", payables: "Payables",
+            profNote: "Income and costs from the posted entries of each month of the period.", compNote: "The previous period has the length of the chosen period and ends just before it." },
+        kpi: { groups: { liquidity: "Liquidity ratios", profitability: "Profitability ratios", leverage: "Leverage ratios", efficiency: "Operating efficiency", turnover: "Turnover ratios" },
+            current: "Current ratio", quick: "Quick ratio", cashRatio: "Cash ratio", wc: "Working capital",
+            grossM: "Gross margin", netM: "Net margin", roa: "Return on assets", roe: "Return on equity",
+            debt: "Debt ratio", de: "Debt to equity", eqRatio: "Equity ratio",
+            assetTurn: "Asset turnover", opex: "Operating expense ratio", costRatio: "Cost of revenue ratio",
+            invTurn: "Inventory turnover", invDays: "Days inventory outstanding", arTurn: "Receivables turnover", arDays: "Days sales outstanding", apTurn: "Payables turnover", apDays: "Days payables outstanding",
+            f: { current: "Current assets ÷ current liabilities", quick: "(Cash + receivables) ÷ current liabilities", cashRatio: "Cash ÷ current liabilities", wc: "Current assets − current liabilities",
+                grossM: "Gross profit ÷ revenue", netM: "Net profit ÷ revenue", roa: "Net profit ÷ total assets", roe: "Net profit ÷ equity",
+                debt: "Total liabilities ÷ total assets", de: "Total liabilities ÷ equity", eqRatio: "Equity ÷ total assets",
+                assetTurn: "Revenue ÷ total assets", opex: "(Expenses + depreciation) ÷ revenue", costRatio: "Cost of revenue ÷ revenue",
+                invTurn: "Cost of goods sold ÷ average inventory", invDays: "Days of the period ÷ inventory turnover", arTurn: "Revenue ÷ average receivables", arDays: "Days of the period ÷ receivables turnover", apTurn: "Purchases ÷ average payables", apDays: "Days of the period ÷ payables turnover" },
+            times: "times", days: "days", previous: "Previous period", formula: "Formula", value: "Value", name: "Ratio",
+            note: "Balances at the last day of the period; income and expenses for the whole period. Averages = (opening + closing) ÷ 2. \"—\" means the denominator is zero." },
         months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         quarters: ["Q1", "Q2", "Q3", "Q4"],
         countSuffix: (n) => `(${n})`,
@@ -461,6 +495,10 @@ export class ReportView extends Component {
     }
     get canCompare() {
         return ["analysis", "pnl"].includes(this.def.kind) && this.dateMode === "range";
+    }
+    get previousText() {
+        const r = this.previousRange;
+        return `${DateTime.fromISO(r.from).toFormat("dd/MM/yyyy")} – ${DateTime.fromISO(r.to).toFormat("dd/MM/yyyy")}`;
     }
 
     // ---------------------------------------------------------------- data helpers
@@ -1559,6 +1597,177 @@ export class ReportView extends Component {
         return {
             columns: [{ label: t.account, type: "text" }, { label: t.stockValue, type: "num" }, { label: t.glValue, type: "num" }, { label: t.diff, type: "num" }],
             rows, totals: this.totalsOf(rows, 4, [1, 2, 3]), note: t.diffNote,
+        };
+    }
+
+    // ---------------------------------------------------------------- financial analysis and ratios
+    /** Figures of a period (income statement) and of its last day (financial position); withStock: inventory and purchases too */
+    async finFigures(from, to, withStock) {
+        const sum = async (accTypes, dates) => {
+            const [g] = await readGroup(this.orm, "account.move.line", [...this.amlBase(accTypes), ...dates], ["balance:sum"], [], { lazy: false });
+            return (g && g.balance) || 0;
+        };
+        const before = DateTime.fromISO(from).minus({ days: 1 }).toISODate();
+        const per = [["date", ">=", from], ["date", "<=", to]];
+        const upto = (d) => [["date", "<=", d]];
+        const CA = ["asset_receivable", "asset_cash", "asset_current", "asset_prepayments"];
+        const CL = ["liability_payable", "liability_credit_card", "liability_current"];
+        const [revenue, other, cost, expenses, dep, ca, cl, cash, recv, recv0, pay, pay0, nca, ncl] = await Promise.all([
+            sum(["income"], per), sum(["income_other"], per), sum(["expense_direct_cost"], per), sum(["expense"], per), sum(["expense_depreciation"], per),
+            sum(CA, upto(to)), sum(CL, upto(to)), sum(["asset_cash"], upto(to)), sum(["asset_receivable"], upto(to)), sum(["asset_receivable"], upto(before)),
+            sum(["liability_payable"], upto(to)), sum(["liability_payable"], upto(before)), sum(["asset_fixed", "asset_non_current"], upto(to)), sum(["liability_non_current"], upto(to)),
+        ]);
+        const f = {
+            revenue: -revenue, other: -other, cost, expenses, dep, ca, cl: -cl, cash, recv, recv0, pay: -pay, pay0: -pay0,
+            assets: ca + nca, liabilities: -(cl + ncl), days: Math.round(DateTime.fromISO(to).diff(DateTime.fromISO(from), "days").days) + 1,
+        };
+        f.gross = f.revenue - f.cost;
+        f.net = f.gross + f.other - f.expenses - f.dep;
+        f.equity = f.assets - f.liabilities;
+        if (withStock) {
+            const stockValue = async (date) => {
+                const recs = await this.orm.searchRead("product.product", [["is_storable", "=", true]], ["total_value"],
+                    { context: { to_date: date, active_test: false, allowed_company_ids: [this.companyId] } });
+                return recs.reduce((x, r) => x + (r.total_value || 0), 0);
+            };
+            const [inv, inv0, bills, outs, rets] = await Promise.all([
+                stockValue(to).catch(() => 0), stockValue(before).catch(() => 0),
+                readGroup(this.orm, "account.move", [["company_id", "=", this.companyId], ["state", "=", "posted"], ["move_type", "in", ["in_invoice", "in_refund"]], ["date", ">=", from], ["date", "<=", to]], ["amount_untaxed_signed:sum"], [], { lazy: false }),
+                readGroup(this.orm, "stock.move", [["company_id", "=", this.companyId], ["state", "=", "done"], ["is_out", "=", true], ["location_dest_id.usage", "=", "customer"], ["date", ">=", this.dt(from)], ["date", "<=", this.dt(to, true)]], ["value:sum"], [], { lazy: false }).catch(() => []),
+                readGroup(this.orm, "stock.move", [["company_id", "=", this.companyId], ["state", "=", "done"], ["is_in", "=", true], ["location_id.usage", "=", "customer"], ["date", ">=", this.dt(from)], ["date", "<=", this.dt(to, true)]], ["value:sum"], [], { lazy: false }).catch(() => []),
+            ]);
+            f.inv = inv;
+            f.inv0 = inv0;
+            f.purchases = -((bills[0] && bills[0].amount_untaxed_signed) || 0);
+            // cost of goods sold: the cost of revenue of the accounts, or (periodic valuation) the cost of the goods delivered
+            f.cogs = f.cost || Math.abs((outs[0] && outs[0].value) || 0) - Math.abs((rets[0] && rets[0].value) || 0);
+        }
+        return f;
+    }
+    async build_profitability() {
+        const t = this.t.fa;
+        const types = await this.accountsByType();
+        const groups = await readGroup(this.orm, "account.move.line", [...this.amlBase(PNL_TYPES), ["date", ">=", this.state.from], ["date", "<=", this.state.to]],
+            ["balance:sum"], ["date:month", "account_id"], { lazy: false });
+        const months = new Map();
+        for (let m = DateTime.fromISO(this.state.from).startOf("month"); m <= DateTime.fromISO(this.state.to); m = m.plus({ months: 1 })) {
+            months.set(m.toFormat("yyyy-MM"), { m, revenue: 0, cost: 0, other: 0, expenses: 0 });
+        }
+        for (const g of groups) {
+            const range = g.__range["date:month"];
+            const e = range && range.from && months.get(String(range.from).slice(0, 7));
+            const type = g.account_id && types[g.account_id[0]];
+            if (!e || !type) {
+                continue;
+            }
+            const b = g.balance || 0;
+            if (type === "income") {
+                e.revenue -= b;
+            } else if (type === "income_other") {
+                e.other -= b;
+            } else if (type === "expense_direct_cost") {
+                e.cost += b;
+            } else {
+                e.expenses += b;
+            }
+        }
+        const pct = (a, b) => (b ? round2((a / b) * 100) : "");
+        const line = (label, e) => {
+            const gross = e.revenue - e.cost;
+            const net = gross + e.other - e.expenses;
+            return [label, round2(e.revenue), round2(e.cost), round2(gross), pct(gross, e.revenue), round2(e.other), round2(e.expenses), round2(net), pct(net, e.revenue)];
+        };
+        const rows = [...months.values()].map((e) => ({
+            id: e.m.toFormat("yyyy-MM"), level: 0, cells: line(`${this.t.months[e.m.month - 1]} ${e.m.year}`, e),
+            open: () => this.openList("account.move.line", [...this.amlBase(PNL_TYPES), ["date", ">=", e.m.toISODate()], ["date", "<=", e.m.endOf("month").toISODate()]], `${this.t.months[e.m.month - 1]} ${e.m.year}`),
+        }));
+        const all = [...months.values()].reduce((a, e) => ({ revenue: a.revenue + e.revenue, cost: a.cost + e.cost, other: a.other + e.other, expenses: a.expenses + e.expenses }), { revenue: 0, cost: 0, other: 0, expenses: 0 });
+        const totals = line(this.t.total, all);
+        return {
+            columns: [{ label: t.month, type: "text" }, { label: t.revenue, type: "num" }, { label: t.cost, type: "num" }, { label: t.gross, type: "num" }, { label: t.grossM, type: "pct" },
+                { label: t.other, type: "num" }, { label: `${t.expenses} + ${t.dep}`, type: "num" }, { label: t.net, type: "num" }, { label: t.netM, type: "pct" }],
+            rows, totals, note: t.profNote,
+        };
+    }
+    async build_period_compare() {
+        const t = this.t.fa;
+        const p = this.previousRange;
+        const [cur, prev] = await Promise.all([this.finFigures(this.state.from, this.state.to), this.finFigures(p.from, p.to)]);
+        const change = (a, b) => (b ? round2(((a - b) / Math.abs(b)) * 100) : "");
+        const row = (id, label, key, bold) => ({ id, level: 1, bold: !!bold, cls: bold ? "o_odo20_rv_subtotal" : "", cells: [label, round2(cur[key]), round2(prev[key]), round2(cur[key] - prev[key]), change(cur[key], prev[key])] });
+        const head = (id, label, children) => ({ id, level: 0, bold: true, cls: "o_odo20_rv_group", expanded: true, children, cells: [label, "", "", "", ""] });
+        const rows = [
+            head("pnl", t.pnl, [row("rev", t.revenue, "revenue"), row("cost", t.cost, "cost"), row("gross", t.gross, "gross", true), row("other", t.other, "other"),
+                row("exp", t.expenses, "expenses"), row("dep", t.dep, "dep"), row("net", t.net, "net", true)]),
+            head("pos", t.position, [row("assets", t.assets, "assets"), row("liab", t.liabilities, "liabilities"), row("equity", t.equity, "equity", true),
+                row("cash", t.cash, "cash"), row("recv", t.receivables, "recv"), row("pay", t.payables, "pay")]),
+        ];
+        const fmt = (r) => `\u2066${DateTime.fromISO(r.from).toFormat("dd/MM/yyyy")} – ${DateTime.fromISO(r.to).toFormat("dd/MM/yyyy")}\u2069`;
+        return {
+            columns: [{ label: t.item, type: "text" }, { label: `${t.current} (${fmt({ from: this.state.from, to: this.state.to })})`, type: "num" },
+                { label: `${t.previous} (${fmt(p)})`, type: "num" }, { label: t.change, type: "num" }, { label: t.changeP, type: "pct" }],
+            rows, totals: null, note: t.compNote,
+        };
+    }
+    async build_ratios() {
+        const t = this.t.kpi;
+        const p = this.previousRange;
+        const [cur, prev] = await Promise.all([this.finFigures(this.state.from, this.state.to, true), this.finFigures(p.from, p.to, true)]);
+        const div = (a, b) => (b && Math.abs(b) > 0.005 ? a / b : null);
+        const avg = (a, b) => (a + b) / 2;
+        const calc = (f) => {
+            const invTurn = div(f.cogs, avg(f.inv, f.inv0));
+            const arTurn = div(f.revenue, avg(f.recv, f.recv0));
+            const apTurn = div(f.purchases, avg(f.pay, f.pay0));
+            return {
+                current: div(f.ca, f.cl), quick: div(f.cash + f.recv, f.cl), cashRatio: div(f.cash, f.cl), wc: f.ca - f.cl,
+                grossM: div(f.gross, f.revenue), netM: div(f.net, f.revenue), roa: div(f.net, f.assets), roe: div(f.net, f.equity),
+                debt: div(f.liabilities, f.assets), de: div(f.liabilities, f.equity), eqRatio: div(f.equity, f.assets),
+                assetTurn: div(f.revenue, f.assets), opex: div(f.expenses + f.dep, f.revenue), costRatio: div(f.cost, f.revenue),
+                invTurn, invDays: invTurn ? f.days / invTurn : null, arTurn, arDays: arTurn ? f.days / arTurn : null, apTurn, apDays: apTurn ? f.days / apTurn : null,
+            };
+        };
+        const c = calc(cur);
+        const o = calc(prev);
+        const KIND = { wc: "amount", grossM: "pct", netM: "pct", roa: "pct", roe: "pct", debt: "pct", eqRatio: "pct", opex: "pct", costRatio: "pct", invDays: "days", arDays: "days", apDays: "days" };
+        const show = (key, v) => {
+            if (v === null || v === undefined || !isFinite(v)) {
+                return "—";
+            }
+            const kind = KIND[key] || "times";
+            if (kind === "pct") {
+                return `${formatCell("num", round2(v * 100))}%`;
+            }
+            if (kind === "amount") {
+                return formatCell("num", round2(v));
+            }
+            if (kind === "days") {
+                return `${Math.round(v)} ${t.days}`;
+            }
+            return `${formatCell("num", round2(v))} ${t.times}`;
+        };
+        const GROUPS = {
+            liquidity: ["current", "quick", "cashRatio", "wc"],
+            profitability: ["grossM", "netM", "roa", "roe"],
+            leverage: ["debt", "de", "eqRatio"],
+            efficiency: ["assetTurn", "opex", "costRatio"],
+            turnover: ["invTurn", "invDays", "arTurn", "arDays", "apTurn", "apDays"],
+        };
+        const cards = Object.entries(GROUPS).map(([g, keys]) => ({
+            key: g, title: t.groups[g],
+            items: keys.map((k) => {
+                const up = c[k] !== null && o[k] !== null && isFinite(c[k]) && isFinite(o[k]) ? (c[k] > o[k] + 1e-9 ? 1 : c[k] < o[k] - 1e-9 ? -1 : 0) : 0;
+                return { key: k, name: t[k], value: show(k, c[k]), prev: show(k, o[k]), formula: t.f[k], trend: up, neg: c[k] !== null && c[k] < 0 };
+            }),
+        }));
+        // rows for the exports (Excel / PDF)
+        const rows = cards.flatMap((g) => [
+            { id: g.key, level: 0, bold: true, cls: "o_odo20_rv_group", cells: [g.title, "", "", ""] },
+            ...g.items.map((i) => ({ id: `${g.key}_${i.key}`, level: 1, cells: [i.name, i.value, i.prev, i.formula] })),
+        ]);
+        return {
+            columns: [{ label: t.name, type: "text" }, { label: t.value, type: "text" }, { label: t.previous, type: "text" }, { label: t.formula, type: "text" }],
+            rows, cards, totals: null, note: t.note,
         };
     }
 

@@ -301,7 +301,24 @@
                 <div t-elif="this.state.error" class="o_odo20_rep_msg o_odo20_rep_msg_error"><i class="fa fa-exclamation-triangle"/> <t t-out="this.state.error"/></div>
                 <t t-elif="this.state.table">
                     <t t-set="table" t-value="this.state.table"/>
-                    <div t-if="!table.rows.length" class="o_odo20_rep_msg"><i class="fa fa-info-circle"/> <t t-out="table.note or this.t.noData"/></div>
+                    <!-- ratio cards (financial ratios) -->
+                    <div t-if="table.cards" class="o_odo20_rv_kpis">
+                        <section t-foreach="table.cards" t-as="g" t-key="g.key" class="o_odo20_rv_kpigroup">
+                            <h3 t-out="g.title"/>
+                            <div class="o_odo20_rv_kpigrid">
+                                <div t-foreach="g.items" t-as="k" t-key="k.key" class="o_odo20_rv_kpi">
+                                    <div class="o_odo20_rv_kpiname" t-out="k.name"/>
+                                    <div t-att-class="'o_odo20_rv_kpival o_odo20_n' + (k.neg ? ' o_odo20_rv_neg' : '')" t-out="k.value"/>
+                                    <div class="o_odo20_rv_kpiprev">
+                                        <i t-if="k.trend" t-att-class="'fa ' + (k.trend > 0 ? 'fa-arrow-up' : 'fa-arrow-down')"/>
+                                        <span t-out="this.t.previous"/>: <span class="o_odo20_n" t-out="k.prev"/> <span class="o_odo20_rv_kpiper o_odo20_n" t-out="'(' + this.previousText + ')'"/>
+                                    </div>
+                                    <div class="o_odo20_rv_kpiformula" t-out="k.formula"/>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div t-elif="!table.rows.length" class="o_odo20_rep_msg"><i class="fa fa-info-circle"/> <t t-out="table.note or this.t.noData"/></div>
                     <div t-else="" class="o_odo20_rv_scroll">
                         <table t-att-class="'o_odo20_rv_table' + (this.state.loading ? ' o_odo20_rv_busy' : '')">
                             <thead>

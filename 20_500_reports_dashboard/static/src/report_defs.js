@@ -418,6 +418,23 @@ const BY_SECTION = [
         ],
     },
     {
+        // financial analysis and ratios (groups B and C of the financial reports; permission of the accounting section 1110)
+        key: "fin_analysis", requires: ["account.move.line"],
+        reports: [
+            { key: "revenue_analysis", sec: "accounting", name: L("تحليل الإيرادات", "Revenue analysis"), desc: L("الإيرادات حسب الحساب أو العميل أو المنتج أو الشهر، مع المقارنة بالفترة السابقة", "Revenue by account, customer, product or month, compared with the previous period"), icon: "fa-arrow-up", kind: "analysis", model: "account.move.line", dateField: "date", partner: "partner_id",
+                domain: [["parent_state", "=", "posted"], ["account_id.account_type", "in", ["income", "income_other"]]],
+                measures: [{ field: "balance", label: L("الإيراد", "Revenue"), type: "num", sign: -1 }],
+                groupbys: [G.account, G.partner, G.product, G.month("date")], groupby: "account_id" },
+            { key: "expense_analysis", sec: "accounting", name: L("تحليل المصروفات", "Expense analysis"), desc: L("المصروفات والتكاليف حسب الحساب أو المورد أو الشهر، مع المقارنة بالفترة السابقة", "Expenses and costs by account, vendor or month, compared with the previous period"), icon: "fa-arrow-down", kind: "analysis", model: "account.move.line", dateField: "date", partner: "partner_id",
+                domain: [["parent_state", "=", "posted"], ["account_id.account_type", "in", ["expense", "expense_depreciation", "expense_direct_cost"]]],
+                measures: [{ field: "balance", label: L("المصروف", "Expense"), type: "num" }],
+                groupbys: [G.account, G.partner, G.month("date")], groupby: "account_id" },
+            { key: "profitability", sec: "accounting", name: L("تحليل الربحية", "Profitability analysis"), desc: L("كل شهر: الإيرادات والتكلفة ومجمل الربح وصافي الربح وهوامشهما", "Each month: revenue, cost, gross profit, net profit and their margins"), icon: "fa-line-chart", kind: "profitability", period: "this_year" },
+            { key: "period_compare", sec: "accounting", name: L("مقارنة الفترات المالية", "Period comparison"), desc: L("بنود قائمة الدخل والمركز المالي للفترة المختارة مقابل الفترة السابقة، والتغير ونسبته", "Income statement and financial position items of the chosen period against the previous one, with the change"), icon: "fa-exchange", kind: "period_compare", period: "this_year" },
+            { key: "ratios", sec: "accounting", name: L("المؤشرات المالية", "Financial ratios"), desc: L("السيولة والربحية والمديونية والكفاءة التشغيلية ومعدلات دوران المخزون والذمم، مع الفترة السابقة", "Liquidity, profitability, leverage, efficiency, inventory and receivables / payables turnover, with the previous period"), icon: "fa-bar-chart", kind: "ratios", period: "this_year" },
+        ],
+    },
+    {
         // reconciliation (group B of the accounting reports; permission of the customers and vendors section 1108)
         key: "reconcile", requires: ["account.move.line"],
         reports: [
@@ -469,6 +486,8 @@ const FINANCIAL_REPORTS = {
     key: "financial", icon: "fa-line-chart", color: "#5F3DC4", name: L("التقارير المالية", "Financial reports"),
     groups: [
         grp("statements", L("أ. القوائم المالية", "A. Financial statements"), take("accounting", ["balance_sheet", "pnl", "cash_flow", "equity_changes"])),
+        grp("analysis", L("ب. التحليل المالي", "B. Financial analysis"), take("fin_analysis", ["revenue_analysis", "expense_analysis", "profitability", "period_compare"])),
+        grp("ratios", L("ج. المؤشرات المالية", "C. Financial ratios"), take("fin_analysis", ["ratios"])),
     ],
 };
 const flat = (sec) => {

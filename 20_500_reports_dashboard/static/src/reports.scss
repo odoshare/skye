@@ -937,3 +937,43 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_acc_reports {
 :is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-spin { animation: o_odo20_rep_spin 1s linear infinite; }
 :is(.o_odo20_acc_reports, .o_odo20_rep_export_menu) .fa-rotate-90 { transform: rotate(90deg); }
 @keyframes o_odo20_rep_spin { to { transform: rotate(360deg); } }
+
+// financial ratios: cards by group
+.o_odo20_rv_kpis {
+    padding: 14px 16px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.o_odo20_rv_kpigroup h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--sec, #5F3DC4);
+}
+.o_odo20_rv_kpigrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+}
+.o_odo20_rv_kpi {
+    border: 1px solid #E3E8EE;
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #fff;
+    border-inline-start: 4px solid var(--sec, #5F3DC4);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.o_odo20_rv_kpiname { font-weight: 700; color: #3B4A5C; }
+.o_odo20_rv_kpival { font-size: 1.45rem; font-weight: 800; color: #1F2D3D; &.o_odo20_rv_neg { color: #C92A2A; } }
+.o_odo20_rv_kpiprev {
+    font-size: 0.8rem;
+    color: #6B7A8C;
+    .fa { font-size: 1em; vertical-align: -0.12em; }
+    .fa-arrow-up { color: #2B8A3E; }
+    .fa-arrow-down { color: #E8590C; }
+}
+.o_odo20_rv_kpiper { color: #98A4B3; }
+.o_odo20_rv_kpiformula { font-size: 0.76rem; color: #98A4B3; border-top: 1px dashed #E3E8EE; padding-top: 5px; margin-top: 2px; }

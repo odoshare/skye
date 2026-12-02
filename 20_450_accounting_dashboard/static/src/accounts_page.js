@@ -52,7 +52,7 @@ const TEXTS = {
         // groups of the reports list (as the reports page)
         acc: "التقارير المحاسبية",
         fin: "التقارير المالية",
-        sub: { ledger: "أ. الأستاذ والقيود", partners: "ب. العملاء والموردون", tax: "ج. التقارير الضريبية", budgets: "ز. الميزانيات التقديرية", statements: "أ. القوائم المالية" },
+        sub: { ledger: "أ. الأستاذ والقيود", partners: "ب. العملاء والموردون", tax: "ج. التقارير الضريبية", budgets: "ز. الميزانيات التقديرية", statements: "أ. القوائم المالية", analysis: "ب. التحليل المالي", ratios: "ج. المؤشرات المالية" },
         sections: {
             entries: "القيود اليومية",
             overview: "نظرة عامة",
@@ -81,6 +81,9 @@ const TEXTS = {
             allReports: "كل التقارير",
             cashflow: "قائمة التدفقات النقدية",
             equity: "قائمة التغيرات في حقوق الملكية",
+            profitability: "تحليل الربحية",
+            period_compare: "مقارنة الفترات المالية",
+            ratios: "المؤشرات المالية",
             unposted: "تقرير القيود غير المرحّلة",
             vat_summary: "ملخص الإقرارات الضريبية",
             audit: "سجل المراجعة",
@@ -107,7 +110,7 @@ const TEXTS = {
         none: "—",
         acc: "Accounting Reports",
         fin: "Financial Reports",
-        sub: { ledger: "A. Ledgers and entries", partners: "B. Customers and vendors", tax: "C. Tax reports", budgets: "G. Budgets", statements: "A. Financial statements" },
+        sub: { ledger: "A. Ledgers and entries", partners: "B. Customers and vendors", tax: "C. Tax reports", budgets: "G. Budgets", statements: "A. Financial statements", analysis: "B. Financial analysis", ratios: "C. Financial ratios" },
         sections: {
             entries: "Journal Entries",
             overview: "Overview",
@@ -136,6 +139,9 @@ const TEXTS = {
             allReports: "All Reports",
             cashflow: "Cash Flow Statement",
             equity: "Statement of Changes in Equity",
+            profitability: "Profitability Analysis",
+            period_compare: "Period Comparison",
+            ratios: "Financial Ratios",
             unposted: "Unposted Entries",
             vat_summary: "VAT Returns Summary",
             audit: "Audit Trail",
@@ -182,6 +188,9 @@ const MENU = [
     { group: "reports", col: "fin", sub: "statements", key: "pnl", color: "#2B8A3E", icon: "show_chart", action: REPORT("pnl", "financial"), tag: "20_500_reports_dashboard" },
     { group: "reports", col: "fin", sub: "statements", key: "cashflow", color: "#0C8599", icon: "table_chart", action: REPORT("cash_flow", "financial"), tag: "20_500_reports_dashboard" },
     { group: "reports", col: "fin", sub: "statements", key: "equity", color: "#C2255C", icon: "pie_chart", action: REPORT("equity_changes", "financial"), tag: "20_500_reports_dashboard" },
+    { group: "reports", col: "fin", sub: "analysis", key: "profitability", color: "#2B8A3E", icon: "show_chart", action: REPORT("profitability", "financial"), tag: "20_500_reports_dashboard" },
+    { group: "reports", col: "fin", sub: "analysis", key: "period_compare", color: "#1971C2", icon: "swap_horiz", action: REPORT("period_compare", "financial"), tag: "20_500_reports_dashboard" },
+    { group: "reports", col: "fin", sub: "ratios", key: "ratios", color: "#5F3DC4", icon: "bar_chart", action: REPORT("ratios", "financial"), tag: "20_500_reports_dashboard" },
 ];
 
 // the lists of the sections bar

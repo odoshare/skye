@@ -348,4 +348,19 @@
     <record id="g_rep_r_analytic_distribution" model="res.groups">
         <field name="name">1218 - Reports: Analytic reports &gt; Distribution of income and expenses</field>
     </record>
+    <record id="g_rep_r_revenue_analysis" model="res.groups">
+        <field name="name">1219 - Reports: Financial analysis &gt; Revenue analysis</field>
+    </record>
+    <record id="g_rep_r_expense_analysis" model="res.groups">
+        <field name="name">1220 - Reports: Financial analysis &gt; Expense analysis</field>
+    </record>
+    <record id="g_rep_r_profitability" model="res.groups">
+        <field name="name">1221 - Reports: Financial analysis &gt; Profitability analysis</field>
+    </record>
+    <record id="g_rep_r_period_compare" model="res.groups">
+        <field name="name">1222 - Reports: Financial analysis &gt; Period comparison</field>
+    </record>
+    <record id="g_rep_r_ratios" model="res.groups">
+        <field name="name">1223 - Reports: Financial ratios &gt; Financial ratios</field>
+    </record>
 </odoo>
