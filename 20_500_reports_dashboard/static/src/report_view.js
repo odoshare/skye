@@ -282,6 +282,10 @@ const TEXTS = {
             forecastNote: "الوارد والصادر المتوقع من الاستلامات والتسليمات وأوامر التحويل المؤكدة التي لم تُنفّذ بعد.",
             reorderNote: "من قواعد إعادة الطلب: الرصيد المتوقع مقابل الحد الأدنى والأقصى، والنواقص للأصناف التي ليس لها قاعدة ورصيدها المتوقع بالسالب.",
             turnNote: "معدل الدوران = تكلفة البضاعة المباعة ÷ متوسط قيمة المخزون؛ أيام البقاء = أيام الفترة ÷ معدل الدوران." },
+        sp: { person: "مسؤول المبيعات / العميل", quotes: "عروض الأسعار", confirmed: "المؤكدة", cancelled: "الملغاة", conversion: "نسبة التحويل %", quoted: "قيمة العروض", won: "قيمة المؤكد",
+            lastInvoice: "آخر فاتورة", invoices: "عدد الفواتير (12 شهراً قبل الفترة)", amount: "قيمتها", daysSince: "أيام بلا شراء", customers: (n) => (n === 1 ? "عميل واحد" : n === 2 ? "عميلان" : n <= 10 ? `${n} عملاء` : `${n} عميلاً`),
+            convNote: "عروض الأسعار التي أُنشئت في الفترة حسب تاريخ الطلب: المؤكدة منها (أوامر بيع) والملغاة ونسبة التحويل = المؤكدة ÷ كل العروض.",
+            inactiveNote: "العملاء الذين اشتروا في الاثني عشر شهراً السابقة لبداية الفترة ولم تصدر لهم أي فاتورة خلال الفترة، تحت مسؤول المبيعات في آخر فاتورة لهم." },
         months: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
         quarters: ["الربع الأول", "الربع الثاني", "الربع الثالث", "الربع الرابع"],
         countSuffix: (n) => `(${n})`,
@@ -343,6 +347,10 @@ const TEXTS = {
             forecastNote: "Incoming and outgoing from the confirmed receipts, deliveries and transfers not done yet.",
             reorderNote: "From the reordering rules: forecast against the minimum and maximum; shortages for the items without a rule and a negative forecast.",
             turnNote: "Turnover = cost of goods sold ÷ average inventory value; days in stock = days of the period ÷ turnover." },
+        sp: { person: "Salesperson / customer", quotes: "Quotations", confirmed: "Confirmed", cancelled: "Cancelled", conversion: "Conversion %", quoted: "Quoted amount", won: "Confirmed amount",
+            lastInvoice: "Last invoice", invoices: "Invoices (12 months before the period)", amount: "Their amount", daysSince: "Days without buying", customers: (n) => `${n} customer(s)`,
+            convNote: "Quotations created in the period by order date: those confirmed (sales orders), cancelled, and the conversion = confirmed ÷ all quotations.",
+            inactiveNote: "Customers who bought in the twelve months before the start of the period and got no invoice during the period, under the salesperson of their last invoice." },
         months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
         quarters: ["Q1", "Q2", "Q3", "Q4"],
         countSuffix: (n) => `(${n})`,
@@ -1134,6 +1142,12 @@ export class ReportView extends Component {
             ["debit_move_id.move_id.move_type", "=", "out_invoice"], ["credit_move_id.move_id.origin_payment_id", "!=", false]];
         if (this.state.partnerId) {
             domain.push(["debit_move_id.partner_id", "child_of", this.state.partnerId]);
+        }
+        // own invoices only (20_501: the domain of the report holds the salesperson of the invoice)
+        for (const cond of this.def.domain || []) {
+            if (Array.isArray(cond) && cond[0] === "invoice_user_id") {
+                domain.push(["debit_move_id.move_id.invoice_user_id", cond[1], cond[2]]);
+            }
         }
         const partials = await this.orm.searchRead("account.partial.reconcile", domain, ["amount", "max_date", "debit_move_id", "credit_move_id"], { order: "max_date, id", limit: LIMIT });
         const amlIds = [...new Set(partials.flatMap((p) => [p.debit_move_id[0], p.credit_move_id[0]]))];
@@ -2004,6 +2018,93 @@ export class ReportView extends Component {
             columns: [{ label: t.product, type: "text" }, { label: t.openV, type: "num" }, { label: t.closeV, type: "num" }, { label: t.avgV, type: "num" }, { label: t.cogs, type: "num" },
                 { label: t.turnover, type: "qty" }, { label: t.daysInStock, type: "qty" }],
             rows, totals, note: t.turnNote,
+        };
+    }
+
+    // ---------------------------------------------------------------- salespeople
+    async build_quote_conversion() {
+        const t = this.t.sp;
+        const domain = [...(this.def.domain || []), ["company_id", "=", this.companyId], ...this.dateDomain("date_order", true)];
+        if (this.state.partnerId) {
+            domain.push(["partner_id", "child_of", this.state.partnerId]);
+        }
+        const groups = await readGroup(this.orm, "sale.order", domain, ["amount_untaxed:sum"], ["user_id", "state"], { lazy: false });
+        const people = new Map();
+        for (const g of groups) {
+            const key = g.user_id ? g.user_id[0] : 0;
+            if (!people.has(key)) {
+                people.set(key, { label: g.user_id ? g.user_id[1] : this.t.undefined, all: 0, sale: 0, cancel: 0, quoted: 0, won: 0 });
+            }
+            const e = people.get(key);
+            e.all += g.__count;
+            e.quoted += g.amount_untaxed || 0;
+            if (g.state === "sale") {
+                e.sale += g.__count;
+                e.won += g.amount_untaxed || 0;
+            } else if (g.state === "cancel") {
+                e.cancel += g.__count;
+            }
+        }
+        const pct = (a, b) => (b ? round2((a / b) * 100) : "");
+        const rows = [...people.entries()].sort((a, b) => b[1].won - a[1].won).map(([key, e]) => ({
+            id: `u${key}`, level: 0, cells: [e.label, e.all, e.sale, e.cancel, pct(e.sale, e.all), round2(e.quoted), round2(e.won)],
+            open: () => this.openList("sale.order", [...domain, ["user_id", "=", key || false]], e.label),
+        }));
+        const sum = (i) => rows.reduce((a, r) => a + r.cells[i], 0);
+        return {
+            columns: [{ label: t.person, type: "text" }, { label: t.quotes, type: "qty" }, { label: t.confirmed, type: "qty" }, { label: t.cancelled, type: "qty" },
+                { label: t.conversion, type: "pct" }, { label: t.quoted, type: "num" }, { label: t.won, type: "num" }],
+            rows, totals: [this.t.total, sum(1), sum(2), sum(3), pct(sum(2), sum(1)), round2(sum(5)), round2(sum(6))], note: t.convNote,
+        };
+    }
+    async build_inactive_customers() {
+        const t = this.t.sp;
+        const from = DateTime.fromISO(this.state.from);
+        const base = [...(this.def.domain || []), ["company_id", "=", this.companyId], ["state", "=", "posted"], ["move_type", "=", "out_invoice"]];
+        const before = [...base, ["invoice_date", "<", from.toISODate()], ["invoice_date", ">=", from.minus({ months: 12 }).toISODate()]];
+        const [prev, inPeriod] = await Promise.all([
+            this.orm.searchRead("account.move", before, ["partner_id", "invoice_user_id", "invoice_date", "amount_untaxed_signed"], { order: "invoice_date desc, id desc", limit: 20000 }),
+            readGroup(this.orm, "account.move", [["company_id", "=", this.companyId], ["state", "=", "posted"], ["move_type", "=", "out_invoice"],
+                ["invoice_date", ">=", this.state.from], ["invoice_date", "<=", this.state.to]], ["amount_untaxed_signed:sum"], ["commercial_partner_id"], { lazy: false }),
+        ]);
+        const active = new Set(inPeriod.filter((g) => g.commercial_partner_id).map((g) => g.commercial_partner_id[0]));
+        const partnerIds = [...new Set(prev.filter((i) => i.partner_id).map((i) => i.partner_id[0]))];
+        const partners = partnerIds.length ? await this.orm.read("res.partner", partnerIds, ["commercial_partner_id"]) : [];
+        const commercial = Object.fromEntries(partners.map((p) => [p.id, p.commercial_partner_id]));
+        const customers = new Map();
+        for (const inv of prev) {
+            const cp = inv.partner_id && commercial[inv.partner_id[0]];
+            if (!cp || active.has(cp[0])) {
+                continue;
+            }
+            if (!customers.has(cp[0])) {
+                // invoices are newest first: the first one is the last invoice and gives the salesperson
+                customers.set(cp[0], { name: cp[1], user: inv.invoice_user_id, last: inv.invoice_date, count: 0, amount: 0 });
+            }
+            const c = customers.get(cp[0]);
+            c.count += 1;
+            c.amount += inv.amount_untaxed_signed || 0;
+        }
+        const today = DateTime.local().startOf("day");
+        const people = new Map();
+        for (const [id, c] of customers) {
+            const key = c.user ? c.user[0] : 0;
+            if (!people.has(key)) {
+                people.set(key, { label: c.user ? c.user[1] : this.t.undefined, children: [] });
+            }
+            people.get(key).children.push({
+                id: `c${id}`, level: 1, cells: [c.name, c.last, c.count, round2(c.amount), Math.floor(today.diff(DateTime.fromISO(c.last), "days").days)],
+                open: () => this.openList("account.move", [...base, ["commercial_partner_id", "=", id]], c.name),
+            });
+        }
+        const rows = [...people.entries()].sort((a, b) => a[1].label.localeCompare(b[1].label)).map(([key, p]) => {
+            p.children.sort((a, b) => b.cells[3] - a.cells[3]);
+            return { id: `u${key}`, level: 0, bold: true, cls: "o_odo20_rv_group", expanded: true, children: p.children,
+                cells: [`${p.label} — ${t.customers(p.children.length)}`, "", round2(p.children.reduce((a, r) => a + r.cells[2], 0)), round2(p.children.reduce((a, r) => a + r.cells[3], 0)), ""] };
+        });
+        return {
+            columns: [{ label: t.person, type: "text" }, { label: t.lastInvoice, type: "date" }, { label: t.invoices, type: "qty" }, { label: t.amount, type: "num" }, { label: t.daysSince, type: "qty" }],
+            rows, totals: null, note: t.inactiveNote,
         };
     }
 

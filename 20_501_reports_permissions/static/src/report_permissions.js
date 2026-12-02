@@ -91,7 +91,7 @@ patch(Odo20Reports.prototype, {
                 .filter((r) => can("rep_sec_" + (r.sec || s.key)))
                 .filter((r) => can("rep_r_" + r.key))
                 .filter((r) => margin || !COST_REPORTS.includes(r.key))
-                .filter((r) => all || ((r.kind === "docs" || r.kind === "analysis") && OWN[r.model]))
+                .filter((r) => all || ((r.kind === "docs" || r.kind === "analysis" || r.ownable) && OWN[r.model]))
                 .map((r) => adapt(r, margin, all)),
         })).filter((s) => s.reports.length);
         // the home page shows the VAT of the whole company: section 1102 and all users (1114)

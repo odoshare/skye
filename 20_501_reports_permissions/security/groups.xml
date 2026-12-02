@@ -390,4 +390,16 @@
     <record id="g_rep_r_inventory_turnover" model="res.groups">
         <field name="name">1232 - Reports: Inventory &gt; Inventory turnover analysis</field>
     </record>
+    <record id="g_rep_sec_salespeople" model="res.groups">
+        <field name="name">1118 - Reports: Salespeople reports section</field>
+    </record>
+    <record id="g_rep_r_quote_conversion" model="res.groups">
+        <field name="name">1233 - Reports: Salespeople &gt; Quotation conversion rate</field>
+    </record>
+    <record id="g_rep_r_sp_receivables" model="res.groups">
+        <field name="name">1234 - Reports: Salespeople &gt; Receivables by salesperson</field>
+    </record>
+    <record id="g_rep_r_inactive_customers" model="res.groups">
+        <field name="name">1235 - Reports: Salespeople &gt; Inactive customers</field>
+    </record>
 </odoo>

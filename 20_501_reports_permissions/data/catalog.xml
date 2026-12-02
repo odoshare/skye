@@ -136,6 +136,10 @@ SPECS = [
     (1230, 'rep_r_stock_forecast', 'report', 'custom', 'المخازن ← الكميات المتوقعة', 'Inventory > Forecasted quantities', 'stock.quant:read'),
     (1231, 'rep_r_reorder', 'report', 'custom', 'المخازن ← إعادة الطلب والنواقص', 'Inventory > Reordering and shortages', 'stock.quant:read'),
     (1232, 'rep_r_inventory_turnover', 'report', 'custom', 'المخازن ← تحليل معدل دوران المخزون', 'Inventory > Inventory turnover analysis', 'stock.quant:read'),
+    (1118, 'rep_sec_salespeople', 'report', 'general', 'قسم تقارير مسؤولي المبيعات (المبيعات حسب المندوب، التحصيل، المديونية، العملاء)', 'Salespeople reports section (sales by salesperson, collections, receivables, customers)', 'account.move:read'),
+    (1233, 'rep_r_quote_conversion', 'report', 'custom', 'مسؤولو المبيعات ← معدل تحويل عروض الأسعار', 'Salespeople > Quotation conversion rate', 'sale.order:read'),
+    (1234, 'rep_r_sp_receivables', 'report', 'custom', 'مسؤولو المبيعات ← مديونية عملاء المندوب', 'Salespeople > Receivables by salesperson', 'account.move:read'),
+    (1235, 'rep_r_inactive_customers', 'report', 'custom', 'مسؤولو المبيعات ← العملاء غير النشطين', 'Salespeople > Inactive customers', 'account.move:read'),
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_501_reports_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

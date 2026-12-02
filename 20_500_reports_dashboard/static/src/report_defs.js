@@ -312,7 +312,7 @@ const BY_SECTION = [
             { key: "vendor_statement_detailed", name: L("كشف حساب مورد تفصيلي", "Detailed vendor statement"), desc: L("كشف الحساب ومعه تفاصيل كل مستند: بنود فواتير الشراء وبيان سندات الصرف وسطور القيود؛ PDF بالعرض وExcel", "The statement with the details of each document: bill lines, payment memos, journal entry lines; landscape PDF and Excel"), icon: "fa-file-text-o", kind: "action", requires: ["x_odo20_partner_statement"], action: "20_327_statement_layout.action_server_statement_detailed_new", context: { odo20_account_type: "payable" } },
             paymentDocs("customer_payments", L("التحصيلات عن فترة (سندات القبض)", "Receipts for a period"), L("المبالغ المقبوضة من العملاء حسب الخزينة أو البنك", "Amounts received from customers, by cash or bank"), "fa-arrow-down", "inbound", "customer"),
             paymentDocs("vendor_payments", L("المدفوعات عن فترة (سندات الصرف)", "Payments for a period"), L("المبالغ المدفوعة للموردين حسب الخزينة أو البنك", "Amounts paid to vendors, by cash or bank"), "fa-arrow-up", "outbound", "supplier"),
-            { key: "collections", name: L("تحصيلات المناديب", "Collections by salesperson"), desc: L("ما حُصِّل من فواتير المبيعات في الفترة لكل مندوب (مندوب الفاتورة)", "Amounts collected on sales invoices in the period, per salesperson (of the invoice)"), icon: "fa-handshake-o", kind: "collections", partner: "partner_id", partnerLabel: L("العميل", "Customer") },
+            { key: "collections", name: L("تحصيلات المناديب", "Collections by salesperson"), desc: L("ما حُصِّل من فواتير المبيعات في الفترة لكل مندوب (مندوب الفاتورة)", "Amounts collected on sales invoices in the period, per salesperson (of the invoice)"), icon: "fa-handshake-o", kind: "collections", model: "account.move", ownable: true, partner: "partner_id", partnerLabel: L("العميل", "Customer") },
             AGED_RECEIVABLE,
             AGED_PAYABLE,
             { key: "customer_balances", name: L("أرصدة العملاء", "Customer balances"), desc: L("رصيد أول المدة والمدين والدائن والرصيد الختامي لكل عميل", "Opening balance, debit, credit and closing balance per customer"), icon: "fa-list-ol", kind: "ledger", groupField: "partner_id", accountTypes: ["asset_receivable"], partner: "partner_id" },
@@ -427,6 +427,16 @@ const BY_SECTION = [
         ],
     },
     {
+        // reports of the salespeople section
+        key: "salespeople_extra",
+        reports: [
+            { key: "quote_conversion", name: L("معدل تحويل عروض الأسعار", "Quotation conversion rate"), desc: L("لكل مسؤول مبيعات: عدد عروض الأسعار والمؤكد منها والملغى ونسبة التحويل وقيمتها", "For each salesperson: quotations, confirmed, cancelled, conversion rate and amounts"), icon: "fa-exchange", kind: "quote_conversion", model: "sale.order", requires: ["sale.order"], ownable: true, partner: "partner_id", period: "this_month" },
+            invoiceDocs("sp_receivables", L("مديونية عملاء المندوب", "Receivables by salesperson"), L("فواتير المبيعات غير المسددة لكل مسؤول مبيعات، بالمتبقي وتاريخ الاستحقاق", "Unpaid sales invoices of each salesperson, with the amount due and the due date"), "fa-hourglass-half", "out_invoice", "customer",
+                { domain: [["move_type", "=", "out_invoice"], ["state", "=", "posted"], ["payment_state", "in", ["not_paid", "partial"]]], dateMode: "upto", period: "today", groupby: "invoice_user_id", order: "invoice_date_due, name" }),
+            { key: "inactive_customers", name: L("العملاء غير النشطين", "Inactive customers"), desc: L("العملاء الذين اشتروا في الاثني عشر شهراً السابقة ولم يشتروا في الفترة، لكل مسؤول مبيعات", "Customers who bought in the previous twelve months but not in the period, by salesperson"), icon: "fa-user", kind: "inactive_customers", model: "account.move", ownable: true, period: "this_month" },
+        ],
+    },
+    {
         // analytic reports (group E of the accounting reports; permission of the accounting section 1110)
         key: "analytic", requires: ["account.analytic.line"],
         reports: [
@@ -485,6 +495,8 @@ function take(from, keys) {
         .map((r) => ({ ...r, sec: r.sec || from, requires: [...(sec.requires || []), ...(r.requires || [])] }));
 }
 const grp = (key, name, reports, num) => ({ key, name, reports, num });
+/** As take(), with the permission of another section (e.g. the salespeople section 1118) */
+const takeAs = (sec, from, keys) => take(from, keys).map((r) => ({ ...r, sec }));
 const ACCOUNTING_REPORTS = {
     key: "accounting", icon: "fa-book", color: "#495057", name: L("التقارير المحاسبية", "Accounting reports"),
     groups: [
@@ -524,6 +536,18 @@ export const SECTIONS = [
     flat(ACCOUNTING_REPORTS),
     flat(FINANCIAL_REPORTS),
     own("sales"),
+    flat({
+        key: "salespeople", icon: "fa-users", color: "#0B7285", name: L("مسؤولو المبيعات", "Salespeople"),
+        groups: [
+            grp("performance", L("أ. أداء المبيعات", "A. Sales performance"), [
+                ...takeAs("salespeople", "sales", ["sales_by_salesperson"]), ...takeAs("salespeople", "sales_invoices", ["sinv_by_salesperson"]),
+                ...takeAs("salespeople", "salespeople_extra", ["quote_conversion"])]),
+            grp("collection", L("ب. التحصيل والمديونية", "B. Collections and receivables"), [
+                ...takeAs("salespeople", "finance", ["collections"]), ...takeAs("salespeople", "salespeople_extra", ["sp_receivables"]),
+                ...takeAs("salespeople", "sales_invoices", ["sales_overdue"])]),
+            grp("customers", L("ج. العملاء", "C. Customers"), takeAs("salespeople", "salespeople_extra", ["inactive_customers"])),
+        ],
+    }),
     own("purchases"),
     own("pos"),
     own("sales_invoices"),
