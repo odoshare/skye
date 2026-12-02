@@ -14,7 +14,7 @@ Skye Theme
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.3.5',
+    'version': '20.0.1.3.6',
     'category': 'Skye/Look',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

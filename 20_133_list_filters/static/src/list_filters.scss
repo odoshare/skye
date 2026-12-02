@@ -43,25 +43,26 @@ html body.o_web_client .o_control_panel:has(.o_odo20_filters_bar) {
 .o_odo20_inv_dd {
     order: 2;
 }
+// "Filter by" / "Group by": small buttons (20.0.1.1.2)
 .o_odo20_inv_btn {
     display: inline-flex !important;
     align-items: center;
-    gap: 6px;
-    height: 34px;
-    padding: 0 10px !important;
+    gap: 4px;
+    height: 29px;
+    padding: 0 8px !important;
     border: 1px solid #DCE7F3 !important;
-    border-radius: 11px !important;
+    border-radius: 9px !important;
     background: #FFFFFF !important;
     color: #3B4652 !important;
     font-weight: 600;
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     > .oi:first-child {
         color: var(--odo20-inv);
-        --oi-font-size: 17px;
+        --oi-font-size: 15px;
     }
     .o_odo20_caret {
-        --oi-font-size: 16px;
+        --oi-font-size: 13px;
         opacity: 0.6;
         transition: transform 0.15s ease;
     }
