@@ -17,7 +17,7 @@ Added once when the module is installed:
 Not named 20_*: never installed by "Install all" nor by the demo server update. Do not install on client databases.
 Uninstalling the module does not delete the data. Data-only module (no Python).
 """,
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.2.0',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
