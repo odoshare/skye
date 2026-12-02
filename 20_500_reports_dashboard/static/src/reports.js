@@ -369,4 +369,6 @@ registry.category("odo20_theme_extra_tiles").add("reports", {
     tag: "20_500_reports_dashboard",
     replaces: "account.action_account_invoice_report_all",
     replacesNames: ["Reports", "تقارير", "التقارير"],
+    // the page has its own side menu: no app menus row on it
+    ownMenu: true,
 });
