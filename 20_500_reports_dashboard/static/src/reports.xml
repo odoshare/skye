@@ -231,7 +231,7 @@
                     </t>
                     <div t-if="this.def.partner" class="o_odo20_rv_field o_odo20_rv_m2o">
                         <span t-out="this.def.partnerLabel ? this.label(this.def.partnerLabel) : this.t.partner"/>
-                        <RecordSelector resModel="'res.partner'" resId="this.state.partnerId" update="this.setPartner" placeholder="this.t.all"/>
+                        <RecordSelector resModel="'res.partner'" resId="this.state.partnerId" update="this.setPartner" placeholder="this.def.needPartner ? this.t.choose : this.t.all"/>
                     </div>
                     <div t-if="this.def.product" class="o_odo20_rv_field o_odo20_rv_m2o">
                         <span t-out="this.t.product"/>

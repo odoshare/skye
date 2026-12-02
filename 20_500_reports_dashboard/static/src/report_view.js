@@ -231,7 +231,7 @@ const TEXTS = {
         uptoPresets: { today: "اليوم", last_month: "نهاية الشهر الماضي", last_quarter: "نهاية الربع الماضي", last_year: "نهاية السنة الماضية", custom: "تاريخ مخصص" },
         groupby: "التجميع", none: "بدون", sub: "التفصيل", compare: "مقارنة بالفترة السابقة", previous: "الفترة السابقة", change: "التغير %",
         search: "بحث في النتائج…", total: "الإجمالي", excel: "Excel", pdf: "PDF", pdfPortrait: "PDF طولي", pdfLandscape: "PDF عرضي", export: "تصدير", printed: "تاريخ الإصدار", refresh: "تحديث", expandAll: "فتح الكل", collapseAll: "إغلاق الكل",
-        loading: "جارٍ التحميل…", noData: "لا توجد بيانات لهذه الاختيارات", undefined: "غير محدد", all: "الكل", product: "المنتج", partner: "الشريك",
+        loading: "جارٍ التحميل…", noData: "لا توجد بيانات لهذه الاختيارات", choosePartner: (who) => `اختر ${who} من الخانة «${who}» بالأعلى لعرض كشف حسابه.`, undefined: "غير محدد", all: "الكل", choose: "اختر…", product: "المنتج", partner: "الشريك",
         limit: (n) => `تُعرض أول ${n} سطر فقط؛ ضيّق الفترة أو اختر شريكاً لعرض الباقي.`,
         unavailable: "هذا التقرير غير متاح في قاعدة البيانات الحالية.", error: "تعذر تحميل التقرير",
         opening: "رصيد أول المدة", closing: "رصيد آخر المدة", debit: "مدين", credit: "دائن", balance: "الرصيد", date: "التاريخ", document: "المستند / البيان",
@@ -296,7 +296,7 @@ const TEXTS = {
         uptoPresets: { today: "Today", last_month: "End of last month", last_quarter: "End of last quarter", last_year: "End of last year", custom: "Custom date" },
         groupby: "Group by", none: "None", sub: "Details", compare: "Compare with previous period", previous: "Previous period", change: "Change %",
         search: "Search the results…", total: "Total", excel: "Excel", pdf: "PDF", pdfPortrait: "PDF portrait", pdfLandscape: "PDF landscape", export: "Export", printed: "Issued on", refresh: "Refresh", expandAll: "Expand all", collapseAll: "Collapse all",
-        loading: "Loading…", noData: "No data for these choices", undefined: "Undefined", all: "All", product: "Product", partner: "Partner",
+        loading: "Loading…", noData: "No data for these choices", choosePartner: (who) => `Choose the ${who.toLowerCase()} in the «${who}» box above to show the statement.`, undefined: "Undefined", all: "All", choose: "Choose…", product: "Product", partner: "Partner",
         limit: (n) => `Only the first ${n} lines are shown; narrow the period or choose a partner to see the rest.`,
         unavailable: "This report is not available in the current database.", error: "The report could not be loaded",
         opening: "Opening balance", closing: "Closing balance", debit: "Debit", credit: "Credit", balance: "Balance", date: "Date", document: "Document / label",
@@ -639,7 +639,10 @@ export class ReportView extends Component {
                     return;
                 }
             }
-            this.state.table = await this[`build_${this.def.kind}`]();
+            // a statement of one partner: nothing until the customer / vendor is chosen
+            this.state.table = this.def.needPartner && !this.state.partnerId
+                ? { columns: [], rows: [], totals: null, note: this.t.choosePartner(this.label(this.def.partnerLabel) || this.t.partner) }
+                : await this[`build_${this.def.kind}`]();
         } catch (e) {
             this.state.error = (e && e.data && e.data.message) || (e && e.message) || String(e);
             this.state.table = null;
