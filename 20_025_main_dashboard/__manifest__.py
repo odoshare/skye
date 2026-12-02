@@ -13,7 +13,7 @@ has access to. With the odo20 backend theme, a fixed "Home" tile (house icon) is
 
 Data-only module (no Python): can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.0.3',
+    'version': '20.0.1.1.0',
     'category': 'Skye/Home',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

@@ -72,6 +72,8 @@ const TEXTS = {
         pipelineTitle: "رحلة البيع والفوترة",
         pipelineSub: "من عرض السعر حتى التحصيل",
         stepQuotations: "عروض الأسعار",
+        stepOrders: "أوامر البيع",
+        stepDeliveries: "الشحن والتوصيل",
         stepDraftInvoices: "فواتير مسودة",
         stepPostedInvoices: "فواتير معتمدة",
         stepPaidInvoices: "فواتير مدفوعة",
@@ -137,6 +139,8 @@ const TEXTS = {
         pipelineTitle: "Sales and invoicing journey",
         pipelineSub: "From quotation to payment",
         stepQuotations: "Quotations",
+        stepOrders: "Sales orders",
+        stepDeliveries: "Shipping and delivery",
         stepDraftInvoices: "Draft invoices",
         stepPostedInvoices: "Posted invoices",
         stepPaidInvoices: "Paid invoices",
@@ -430,9 +434,10 @@ export class Odo20HomeDashboard extends Component {
     }
 
     /*
-     * Sales journey: open quotations (sale.order, date_order) -> draft invoices (date: accounting date,
-     * always set on drafts) -> posted invoices -> paid invoices (invoice_date). Each step is read on its own:
-     * a step whose app is missing or not readable is left out.
+     * Sales and invoicing journey, always the six steps: quotations (sale.order draft / sent, date_order) ->
+     * sales orders (confirmed) -> shipping and delivery (outgoing transfers done, date_done) -> draft invoices
+     * (date: accounting date, always set on drafts) -> posted invoices -> paid invoices (invoice_date).
+     * A step whose app is not installed (no sales orders, no inventory) or not readable stays at 0.
      */
     async pipeline() {
         const t = this.tx;
@@ -440,23 +445,20 @@ export class Odo20HomeDashboard extends Component {
         const invCtx = { default_move_type: "out_invoice", list_view_ref: TREE_VIEWS.out_invoice };
         const steps = [
             { key: "q", label: t.stepQuotations, icon: "fa-file-text-o", model: "sale.order", field: "amount_total", domain: [["state", "in", ["draft", "sent"]], ...this.datetimeDomain("date_order")], context: { list_view_ref: "sale.view_quotation_tree" } },
+            { key: "o", label: t.stepOrders, icon: "fa-shopping-cart", model: "sale.order", field: "amount_total", domain: [["state", "=", "sale"], ...this.datetimeDomain("date_order")], context: {} },
+            { key: "s", label: t.stepDeliveries, icon: "fa-truck", model: "stock.picking", field: false, domain: [["picking_type_code", "=", "outgoing"], ["state", "=", "done"], ...this.datetimeDomain("date_done")], context: {} },
             { key: "d", label: t.stepDraftInvoices, icon: "fa-pencil-square-o", model: "account.move", field: "amount_total_signed", domain: [...inv, ["state", "=", "draft"], ...this.dateDomain("date")], context: invCtx },
             { key: "p", label: t.stepPostedInvoices, icon: "fa-check-square-o", model: "account.move", field: "amount_total_signed", domain: [...inv, ["state", "=", "posted"], ...this.dateDomain("invoice_date")], context: invCtx },
             { key: "c", label: t.stepPaidInvoices, icon: "fa-money", model: "account.move", field: "amount_total_signed", domain: [...inv, ["state", "=", "posted"], ["payment_state", "in", ["paid", "in_payment"]], ...this.dateDomain("invoice_date")], context: invCtx },
         ];
-        const sums = await Promise.all(steps.map((st) => this.safe(this.sum(st.model, st.domain, [st.field]))));
-        const out = [];
-        steps.forEach((st, i) => {
-            if (sums[i]) {
-                out.push({
-                    ...st,
-                    count: sums[i].count,
-                    amount: this.money(sums[i][st.field]),
-                    open: { name: st.label, model: st.model, domain: st.domain, context: st.context },
-                });
-            }
-        });
-        return out.length ? out : null;
+        const sums = await Promise.all(steps.map((st) => this.safe(this.sum(st.model, st.domain, st.field ? [st.field] : []))));
+        return steps.map((st, i) => ({
+            ...st,
+            count: sums[i] ? sums[i].count : 0,
+            // shipping has no amount
+            amount: st.field ? this.money(sums[i] ? sums[i][st.field] : 0) : "",
+            open: sums[i] ? { name: st.label, model: st.model, domain: st.domain, context: st.context } : false,
+        }));
     }
 
     /*

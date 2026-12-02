@@ -78,8 +78,11 @@
                     </header>
                     <div class="o_odo20_pipeline">
                         <t t-foreach="this.pipelineSteps" t-as="s" t-key="s.key">
-                            <div t-att-class="'o_odo20_step o_odo20_step_' + s.key + (s_first ? ' o_odo20_step_first' : '') + (s_last ? ' o_odo20_step_last' : '')" t-on-click="() => this.open(s.open)">
-                                <div class="o_odo20_step_icon"><i t-att-class="'fa ' + s.icon"/></div>
+                            <div t-att-class="'o_odo20_step o_odo20_step_' + s.key + (s_first ? ' o_odo20_step_first' : '') + (s_last ? ' o_odo20_step_last' : '')" t-on-click="() => s.open and this.open(s.open)">
+                                <div class="o_odo20_step_top">
+                                    <div class="o_odo20_step_icon"><i t-att-class="'fa ' + s.icon"/></div>
+                                    <span class="o_odo20_step_num" t-out="s_index + 1"/>
+                                </div>
                                 <div class="o_odo20_step_label" t-out="s.label"/>
                                 <div class="o_odo20_step_count" t-out="s.count"/>
                                 <div class="o_odo20_step_amount o_odo20_num" t-out="s.amount"/>
