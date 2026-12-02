@@ -106,4 +106,4 @@
 74. `20_475_inventory_dashboard` — 475 · Inventory Dashboard (20.0.1.1.3) — needs stock_account
 75. `20_454_fixed_assets` — 454 · Fixed Assets (20.0.1.0.1) — after 002 and 450 (needs base_automation)
 76. `20_455_budgets` — 455 · Budgets (20.0.1.0.1) — after 002 and 450 (needs base_automation)
-77. `20_204_invoice_side_menu` — 204 · Sales Invoices Side Menu (trial) (20.0.1.0.0) — after 200 and 500
+77. `20_204_invoice_side_menu` — 204 · WITHDRAWN trial, does nothing (20.0.1.1.0) — uninstall it where it is installed

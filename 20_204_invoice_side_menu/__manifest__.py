@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': '204 · Sales Invoices Side Menu (trial)',
-    'summary': 'فواتير المبيعات: a page with a side menu (all, drafts, unpaid, overdue, paid, cancelled) and the reports of the sales invoices; uninstall it to go back to the usual screen',
+    'summary': 'WITHDRAWN TRIAL (does nothing, uninstall it). Was: فواتير المبيعات: a page with a side menu (all, drafts, unpaid, overdue, paid, cancelled) and the reports of the sales invoices; uninstall it to go back to the usual screen',
     'description': """
 Sales Invoices Side Menu (204) — trial design
 =============================================
@@ -16,7 +16,7 @@ Uninstalling this module brings back the usual screen of the tile (nothing else 
 
 Data-only module: Apps > Import Module, or the server addons folder.
 """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -27,13 +27,8 @@ Data-only module: Apps > Import Module, or the server addons folder.
     'data': [
         'views/views.xml',
     ],
-    'assets': {
-        'web.assets_backend': [
-            '20_204_invoice_side_menu/static/src/invoice_page.js',
-            '20_204_invoice_side_menu/static/src/invoice_page.xml',
-            '20_204_invoice_side_menu/static/src/invoice_page.scss',
-        ],
-    },
+    # 20.0.1.1.0: trial withdrawn (Wael kept the usual screen): no assets, the tile opens the usual list again.
+    # The module stays only so that the servers where it is installed update cleanly; uninstall it there.
     'installable': True,
     'application': False,
 }
