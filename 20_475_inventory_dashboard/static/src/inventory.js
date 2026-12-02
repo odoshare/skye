@@ -138,14 +138,15 @@ const TEXTS = {
     },
 };
 
-// side menu: [group, key, icon, action xml id, required group, full screen, model of an optional application]
+// side menu: [group, key, icon, action xml id, required group ("a,b": one of them), full screen, model of an optional application]
 const MENU = [
     ["", "items", "inventory_2", false],
     ["", "warehouses", "business", "stock.action_warehouse_form"],
     ["", "categories", "account_tree", "product.product_category_action_form"],
     ["operations", "receipts", "download", "stock.method_action_picking_tree_incoming"],
     ["operations", "deliveries", "upload", "stock.method_action_picking_tree_outgoing"],
-    ["operations", "internal", "swap_horiz", "stock.method_action_picking_tree_internal", "stock.group_stock_multi_locations"],
+    // internal transfers: with storage locations or with more than one warehouse
+    ["operations", "internal", "swap_horiz", "stock.method_action_picking_tree_internal", "stock.group_stock_multi_locations,stock.group_stock_multi_warehouses"],
     ["operations", "count", "fact_check", "stock.action_view_inventory_tree"],
     ["operations", "scrap", "delete", "stock.stock_scrapped_moves_action"],
     ["operations", "replenish", "autorenew", "stock.action_replenishment"],
@@ -214,7 +215,9 @@ export class Odo20Inventory extends Component {
         const groups = {};
         await Promise.all(
             MENU.filter((m) => m[4]).map(async (m) => {
-                groups[m[4]] = await user.hasGroup(m[4]);
+                // "a,b": one of the groups is enough
+                const results = await Promise.all(m[4].split(",").map((g) => user.hasGroup(g)));
+                groups[m[4]] = results.some(Boolean);
             })
         );
         const menu = [];
