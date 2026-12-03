@@ -38,9 +38,9 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_home {
     border-radius: 22px;
     padding: 26px 28px 24px;
     color: #fff;
-    /* calm, muted steel blue (no bright cyan; white text stays readable) */
-    background: linear-gradient(120deg, #3a5875 0%, #46698b 50%, #57799b 100%);
-    box-shadow: 0 10px 26px rgba(58, 88, 117, 0.18);
+    /* Skye primary colour: dark petrol green #123C38 (gradient around it; white text stays readable) */
+    background: linear-gradient(120deg, #0C2B28 0%, #123C38 50%, #1D5550 100%);
+    box-shadow: 0 10px 26px rgba(18, 60, 56, 0.22);
     h1 {
         margin: 6px 0 4px;
         font-size: 1.85rem;
@@ -243,21 +243,21 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_home {
     }
     &.o_odo20_kpi_featured {
         background: rgba(255, 255, 255, 0.95);
-        color: #0b3a6e;
+        color: #123C38;
         border-color: #fff;
-        box-shadow: 0 8px 22px rgba(11, 58, 110, 0.25);
+        box-shadow: 0 8px 22px rgba(18, 60, 56, 0.25);
         .o_odo20_kpi_icon {
-            background: linear-gradient(135deg, #4dabf7, #1864ab);
+            background: linear-gradient(135deg, #2E7068, #123C38);
             color: #fff;
         }
         .o_odo20_kpi_big {
-            color: #1864ab;
+            color: #123C38;
         }
         .o_odo20_kpi_row {
-            border-color: #e7f0fa;
+            border-color: #E3EEEC;
             color: #52606d;
             b {
-                color: #0b3a6e;
+                color: #123C38;
             }
         }
         .o_odo20_kpi_hint {
@@ -893,7 +893,7 @@ $odo20-lime: #C6D646;
 $odo20-lime-text: #0F3B5F;
 .o_odo20_hero {
     // a lime line along the bottom of the welcome block
-    box-shadow: inset 0 -5px 0 $odo20-lime, 0 10px 26px rgba(58, 88, 117, 0.18);
+    box-shadow: inset 0 -5px 0 $odo20-lime, 0 10px 26px rgba(18, 60, 56, 0.22);
 }
 .o_odo20_hero .o_odo20_period.active,
 .o_odo20_hero.o_odo20_hero_custom .o_odo20_period.active {

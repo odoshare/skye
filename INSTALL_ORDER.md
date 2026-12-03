@@ -20,7 +20,7 @@
 2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.6.0)
 3. `20_004_update` — 004 · Skye Update (20.0.1.1.1) **جديد**
 4. `20_005_backup` — 005 · Backup (20.0.1.0.0) — the one module with Python: from the server addons folder only
-5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.2.2)
+5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.3.0)
 6. `20_050_theme` — 050 · Theme (20.0.1.4.2)
 7. `20_051_tiles` — 051 · Tiles (20.0.1.3.4)
 8. `20_052_app_menus` — 052 · App Menus (20.0.1.2.0)
