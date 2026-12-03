@@ -20,3 +20,14 @@ msgstr "هوية سكاي: القيم الافتراضية"
 #: model_terms:ir.ui.view,arch_db:20_059_branding.res_config_settings_view_form_brand
 msgid "1"
 msgstr "1"
+
+#. module: 20_059_branding
+#: model_terms:ir.ui.view,arch_db:20_059_branding.res_config_settings_view_form_app_link
+#: model_terms:ir.ui.view,arch_db:20_059_branding.view_company_form_app_link
+msgid "Program link"
+msgstr "رابط البرنامج"
+
+#. module: 20_059_branding
+#: model_terms:ir.ui.view,arch_db:20_059_branding.res_config_settings_view_form_app_link
+msgid "The direct link of this program: send it to the users"
+msgstr "الرابط المباشر للبرنامج: أرسله إلى المستخدمين"

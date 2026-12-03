@@ -11,4 +11,33 @@
             </xpath>
         </field>
     </record>
+
+    <!-- Settings > Companies: the direct link of this database, with copy and WhatsApp share (administrators) -->
+    <record id="res_config_settings_view_form_app_link" model="ir.ui.view">
+        <field name="name">res.config.settings.form.odo20.app.link</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='companies_setting_container']/setting[@id='company_details_settings']" position="after">
+                <setting id="skye_app_link_setting" string="Program link" help="The direct link of this program: send it to the users" groups="base.group_system">
+                    <widget name="skye_app_link"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- company form: the same link at the top (administrators) -->
+    <record id="view_company_form_app_link" model="ir.ui.view">
+        <field name="name">res.company.form.odo20.app.link</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <div class="mb-3" groups="base.group_system">
+                    <label for="name" string="Program link" class="fw-bold d-block mb-1"/>
+                    <widget name="skye_app_link"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
 </odoo>

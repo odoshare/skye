@@ -1,0 +1,41 @@
+// 20_059_branding: program link with copy and WhatsApp buttons
+.o_skye_app_link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    width: 100%;
+
+    .o_skye_app_link_url {
+        flex: 1 1 260px;
+        min-width: 0;
+        padding: 6px 10px;
+        border: 1px solid #D6DEEA;
+        border-radius: 6px;
+        background-color: #F8FAFD;
+        font-family: monospace;
+        word-break: break-all;
+        text-align: left;
+    }
+
+    .o_skye_app_link_btns {
+        display: flex;
+        gap: 6px;
+    }
+
+    .o_skye_wa_ic {
+        width: 16px;
+        height: 16px;
+    }
+
+    .o_skye_wa {
+        background-color: #25D366;
+        border-color: #25D366;
+        color: #fff;
+
+        &:hover {
+            background-color: #1EBE5A;
+            color: #fff;
+        }
+    }
+}

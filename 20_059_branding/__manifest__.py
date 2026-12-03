@@ -13,7 +13,7 @@ Settings, and the name and picture of the system bot.
 
 One small controller (the language switch of the login page): install it from the server addons folder.
 """,
-    'version': '20.0.1.2.1',
+    'version': '20.0.1.3.0',
     'category': 'Skye/Look',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -30,6 +30,9 @@ One small controller (the language switch of the login page): install it from th
     'assets': {
         'web.assets_backend': [
             '20_059_branding/static/src/branding.js',
+            '20_059_branding/static/src/app_link.js',
+            '20_059_branding/static/src/app_link.xml',
+            '20_059_branding/static/src/app_link.scss',
         ],
         'web.assets_frontend': [
             '20_059_branding/static/src/login.scss',
