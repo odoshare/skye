@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The flag of the cash customer of the point of sale -->
+    <record id="field_res_partner__x_odo20_cash_customer" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="name">x_odo20_cash_customer</field>
+        <field name="field_description">Cash customer of the point of sale</field>
+        <field name="help">New orders of the point of sale start with this customer.</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- The cash customer (kept as edited by the user) -->
+    <record id="partner_cash_customer" model="res.partner" forcecreate="True">
+        <field name="name">عميل نقدي</field>
+        <field name="is_company" eval="False"/>
+        <field name="customer_rank">1</field>
+        <field name="x_odo20_cash_customer" eval="True"/>
+    </record>
+
+    <!-- On the customer form: the flag, beside the other sales options -->
+    <record id="view_partner_form_cash_customer" model="ir.ui.view">
+        <field name="name">res.partner.form.20_177_pos_cash_customer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']//group[@name='sale']" position="inside">
+                <field name="x_odo20_cash_customer"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Odoo's Arabic translation of the receipt header drops the tag <span name="served_by"> ("تمت الخدمة بواسطة"
+         without the span): the Saudi / Gulf receipt views (l10n_sa_pos, l10n_gcc_pos) then do not find it and the
+         point of sale does not open in Arabic ("Cannot convert undefined or null to object"). The translation keeps
+         the tag. Run at each install / update of this module. -->
+    <record id="action_fix_receipt_translation" model="ir.actions.server">
+        <field name="name">Point of Sale: fix the Arabic translation of the receipt header</field>
+        <field name="model_id" ref="base.model_ir_ui_view"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+view = env.ref('point_of_sale.pos_order_receipt_header', raise_if_not_found=False)
+if view:
+    source = '<span name="served_by">Served by:</span>'
+    fixed = '<span name="served_by">تمت الخدمة بواسطة:</span>'
+    langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+    for term in view.get_field_translations('arch_db')[0]:
+        if term['source'] == source and term['lang'] in langs and 'served_by' not in (term['value'] or ''):
+            view.update_field_translations('arch_db', {term['lang']: {source: fixed}})
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_fix_receipt_translation')]"/>
+</odoo>

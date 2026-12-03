@@ -62,6 +62,7 @@
 37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.1.3)
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)
 39. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.0.2)
+- `20_177_pos_cash_customer` — 177 · Point of Sale: Cash Customer (20.0.1.0.0) — after 176
 40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.4)
 41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.11.0)
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.3)

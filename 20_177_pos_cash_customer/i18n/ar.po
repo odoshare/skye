@@ -1,0 +1,22 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* 20_177_pos_cash_customer
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: 20_177_pos_cash_customer
+#: model:ir.model.fields,field_description:20_177_pos_cash_customer.field_res_partner__x_odo20_cash_customer
+msgid "Cash customer of the point of sale"
+msgstr "العميل النقدي لنقطة البيع"
+
+#. module: 20_177_pos_cash_customer
+#: model:ir.model.fields,help:20_177_pos_cash_customer.field_res_partner__x_odo20_cash_customer
+msgid "New orders of the point of sale start with this customer."
+msgstr "تبدأ طلبات نقطة البيع الجديدة بهذا العميل."
