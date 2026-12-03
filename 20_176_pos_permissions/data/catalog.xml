@@ -18,7 +18,8 @@ SPECS = [
     (1009, 'pos_all_configs', 'pos', 'custom', 'كل نقاط البيع (بدونها: نقاط البيع المخصصة له فقط)', 'All points of sale (without it: only those assigned to him)', 'pos.config:read'),
     (1010, 'pos_direct', 'pos', 'custom', 'الدخول مباشرة لشاشة الكاشير عند تسجيل الدخول', 'Go straight to the register screen at login', 'none:none'),
     (1011, 'pos_all_orders', 'pos', 'custom', 'مشاهدة طلبات وجلسات المستخدمين الآخرين (بدونها: طلباته فقط)', 'See the orders and sessions of other users (without it: only his own)', 'pos.order:read'),
-    (1012, 'pos_config_edit', 'pos', 'custom', 'إنشاء وتعديل إعدادات نقاط البيع', 'Create and edit point of sale settings', 'group:point_of_sale.group_pos_manager')
+    (1012, 'pos_config_edit', 'pos', 'custom', 'إنشاء وتعديل إعدادات نقاط البيع', 'Create and edit point of sale settings', 'group:point_of_sale.group_pos_manager'),
+    (1013, 'pos_send_receipt', 'pos', 'custom', 'إرسال الإيصال (زر «إرسال الإيصال»)', 'Send the receipt ("Send Receipt" button)', 'none:none'),
 ]
 env.ref('20_002_permissions.action_apply_catalog').with_context(odo20_perm_module='20_176_pos_permissions', odo20_perm_specs=SPECS).sudo().run()
 ]]></field>

@@ -2,11 +2,15 @@
  *  The flags are read once at start (user.hasGroup on the hidden groups) and combined with Odoo's own access rights:
  *  discount (1004), returns (1005: refund button, negative quantities), price (1006), cash in / out (1007),
  *  delete / cancel an order (1008), open the register (1002), close the session (1003).
- *  The server refuses the same operations (data/rules.xml). */
+ *  The server refuses the same operations (data/rules.xml).
+ *  Send the receipt (1013): hidden from everyone, administrators included, unless 1013 is ticked on the user himself
+ *  (the administrators get every permission group, so the tick itself is read, not the group). */
 import { patch } from "@web/core/utils/patch";
 import { user } from "@web/core/user";
 import { PosAccessRightPlugin } from "@point_of_sale/app/plugins/access_right_plugin";
 import { TicketScreen } from "@point_of_sale/app/screens/ticket_screen/ticket_screen";
+import { PosStore } from "@point_of_sale/app/services/pos_store";
+import { rpc } from "@web/core/network/rpc";
 import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 
 const CODES = ['pos_open_session', 'pos_close_session', 'pos_discount', 'pos_refund', 'pos_price', 'pos_cash_move', 'pos_order_delete'];
@@ -28,6 +32,22 @@ patch(PosAccessRightPlugin.prototype, {
             }
         } catch (error) {
             console.error("20_176_pos_permissions: permissions not read", error);
+        }
+        this.odo20Perm.pos_send_receipt = false;
+        try {
+            const [me] = await rpc("/web/dataset/call_kw/res.users/read", {
+                model: "res.users", method: "read", args: [[user.userId], ["x_odo20_perm_ids"]], kwargs: {},
+            });
+            const ids = (me && me.x_odo20_perm_ids) || [];
+            if (ids.length) {
+                const n = await rpc("/web/dataset/call_kw/x_odo20_perm/search_count", {
+                    model: "x_odo20_perm", method: "search_count",
+                    args: [[["id", "in", ids], ["x_code", "=", "pos_send_receipt"]]], kwargs: {},
+                });
+                this.odo20Perm.pos_send_receipt = n > 0;
+            }
+        } catch (error) {
+            console.error("20_176_pos_permissions: permission 1013 not read", error);
         }
     },
     get disableLinediscount() {
@@ -70,5 +90,11 @@ patch(TicketScreen.prototype, {
             return;
         }
         return super.onDoRefund(...arguments);
+    },
+});
+
+patch(PosStore.prototype, {
+    get canSendReceipt() {
+        return super.canSendReceipt && !!this.accessRight?.odo20Perm?.pos_send_receipt;
     },
 });

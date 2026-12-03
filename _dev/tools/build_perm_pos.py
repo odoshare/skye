@@ -20,6 +20,7 @@ SPECS = [
     (1010, 'pos_direct', SEC, 'custom', 'الدخول مباشرة لشاشة الكاشير عند تسجيل الدخول', 'Go straight to the register screen at login', 'none:none'),
     (1011, 'pos_all_orders', SEC, 'custom', 'مشاهدة طلبات وجلسات المستخدمين الآخرين (بدونها: طلباته فقط)', 'See the orders and sessions of other users (without it: only his own)', PO + ':read'),
     (1012, 'pos_config_edit', SEC, 'custom', 'إنشاء وتعديل إعدادات نقاط البيع', 'Create and edit point of sale settings', 'group:point_of_sale.group_pos_manager'),
+    (1013, 'pos_send_receipt', SEC, 'custom', 'إرسال الإيصال (زر «إرسال الإيصال»)', 'Send the receipt ("Send Receipt" button)', 'none:none'),
 ]
 JS_CODES = ['pos_open_session', 'pos_close_session', 'pos_discount', 'pos_refund', 'pos_price', 'pos_cash_move', 'pos_order_delete']
 

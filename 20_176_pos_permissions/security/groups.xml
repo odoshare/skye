@@ -37,4 +37,7 @@
     <record id="g_pos_config_edit" model="res.groups">
         <field name="name">1012 - Point of Sale: Create and edit point of sale settings</field>
     </record>
+    <record id="g_pos_send_receipt" model="res.groups">
+        <field name="name">1013 - Point of Sale: Send the receipt (button "Send Receipt")</field>
+    </record>
 </odoo>
