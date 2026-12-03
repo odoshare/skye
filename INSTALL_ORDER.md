@@ -20,17 +20,17 @@
 2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.6.0)
 3. `20_004_update` — 004 · Skye Update (20.0.1.1.1) **جديد**
 4. `20_005_backup` — 005 · Backup (20.0.1.0.0) — the one module with Python: from the server addons folder only
-5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.1.2)
+5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.2.0)
 6. `20_050_theme` — 050 · Theme (20.0.1.4.2)
 7. `20_051_tiles` — 051 · Tiles (20.0.1.3.2)
-8. `20_052_app_menus` — 052 · App Menus (20.0.1.1.2)
+8. `20_052_app_menus` — 052 · App Menus (20.0.1.2.0)
 9. `20_053_company_name` — 053 · Company Name (20.0.1.0.1)
 10. `20_054_footer` — 054 · Footer (20.0.1.0.1)
 11. `20_055_form_bar` — 055 · Form Bar (20.0.1.0.1)
 12. `20_056_user_menu` — 056 · User Menu (20.0.1.0.1)
 13. `20_057_user_avatar` — 057 · User Avatar (20.0.1.1.1)
 14. `20_058_lang_switcher` — 058 · Language Switcher (20.0.1.0.1)
-15. `20_059_branding` — 059 · Branding (20.0.1.3.0)
+15. `20_059_branding` — 059 · Branding (20.0.1.4.0)
 - `20_060_arabic_terms` — 060 · Arabic Terms (20.0.1.0.0) — after 059
 16. `20_075_admin_access` — 075 · Admin Access (20.0.1.0.2)
 17. `20_076_subscription` — 076 · System Subscription (20.0.1.1.0)

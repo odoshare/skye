@@ -1,7 +1,8 @@
 // Skye login, sign-up and password reset pages (web.login_layout): split screen, form + blue Skye panel
-$skye-blue: #0EA5E9;
-$skye-blue-dark: #0284C7;
-$skye-sky: #0EA5E9;
+$skye-blue: #1A90CC;
+$skye-blue-dark: #1580B8;
+$skye-sky: #C6D646;
+$skye-lime-text: #0F3B5F;
 
 html, body {
     height: 100%;
@@ -106,7 +107,7 @@ html, body {
     align-items: center;
     justify-content: center;
     background-color: $skye-sky;
-    color: #fff;
+    color: $skye-lime-text;
     padding: 48px 56px;
 
     .o_skye_login_brand_in {
@@ -120,7 +121,7 @@ html, body {
     }
 
     h2 {
-        color: #fff;
+        color: $skye-lime-text;
         font-size: 1.7rem;
         font-weight: 700;
         line-height: 1.5;
@@ -133,14 +134,14 @@ html, body {
         margin: 0 0 32px;
 
         li {
-            color: #F0FAFF;
+            color: $skye-lime-text;
             font-size: 1.05rem;
             padding: 7px 0;
 
             .o_skye_ic {
                 width: 20px;
                 height: 20px;
-                color: #fff;
+                color: $skye-blue;
                 margin-inline-end: 8px;
                 vertical-align: -4px;
             }
@@ -152,16 +153,16 @@ html, body {
         align-items: center;
         gap: 10px;
         padding: 12px 20px;
-        border: 1px solid rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(15, 59, 95, 0.45);
         border-radius: 10px;
-        color: #fff !important;
+        color: $skye-lime-text !important;
         font-size: 1.1rem;
         text-decoration: none;
 
         .o_skye_ic {
             width: 20px;
             height: 20px;
-            color: #fff;
+            color: $skye-blue;
         }
 
         bdi {
@@ -170,14 +171,14 @@ html, body {
         }
 
         &:hover {
-            background-color: rgba(255, 255, 255, 0.15);
-            color: #fff;
+            background-color: rgba(255, 255, 255, 0.35);
+            color: $skye-lime-text !important;
         }
     }
 
     .o_skye_login_brand_foot {
         margin-top: 40px;
-        color: #E0F5FF;
+        color: #3D5A2A;
         font-size: 0.85rem;
         letter-spacing: 1px;
     }
@@ -234,7 +235,7 @@ html, body {
     .form-control:focus {
         border-color: $skye-blue;
         background-color: #fff;
-        box-shadow: 0 0 0 0.2rem rgba(14, 165, 233, 0.25);
+        box-shadow: 0 0 0 0.2rem rgba(26, 144, 204, 0.25);
     }
 
     .o_skye_powered {
