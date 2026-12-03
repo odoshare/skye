@@ -163,18 +163,19 @@ const TEXTS = {
     },
 };
 
-// Skye palette: blues and sky tones (red is kept only for "overdue")
+// Skye palette: lime touches (i2 colours of the header) with i2 blue; red is kept only for "overdue"
+// sales = lime, purchases = i2 blue (chart bars and rings); ZATCA cards in lime shades
 const C = {
     brand: "#1864AB",
-    sales: "#1C7ED6",
-    purchases: "#228BE6",
+    sales: "#9AAD1F",
+    purchases: "#1A90CC",
     quotations: "#339AF0",
-    zPosted: "#1C7ED6",
-    zSent: "#1971C2",
+    zPosted: "#7A8C17",
+    zSent: "#9AAD1F",
     zNotSent: "#F08C00",
-    zIdle: "#74C0FC",
+    zIdle: "#B8C93A",
     overdue: "#E03131",
-    notDue: "#A5D8FF",
+    notDue: "#DCE59A",
 };
 
 // List views opened from the dashboard
