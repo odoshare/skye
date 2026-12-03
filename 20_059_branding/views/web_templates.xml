@@ -53,4 +53,9 @@
             <a target="_blank" href="https://skyesystem.com" title="Skye"><img src="/20_059_branding/static/img/skye_logo.png" alt="Skye" height="22"/></a>
         </xpath>
     </template>
+    <!-- login page: no "Select" button next to the database (the database pages are reserved to the administrator) -->
+    <template id="login_no_db_select" inherit_id="web.login" name="Skye: login without the database Select button">
+        <xpath expr="//a[@href='/web/database/selector']" position="replace"/>
+    </template>
+
 </odoo>
