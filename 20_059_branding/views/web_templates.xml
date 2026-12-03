@@ -24,17 +24,46 @@
         </xpath>
     </template>
 
-    <!-- Login, sign-up and password reset pages: Skye logo and "Powered by Skye" -->
+    <!-- Login, sign-up and password reset pages: split screen (form + blue Skye panel), Skye logo, "Powered by Skye".
+         Arabic texts when the page is in Arabic, English otherwise. The blue panel is hidden on small screens. -->
     <template id="login_layout_brand" inherit_id="web.login_layout" name="Skye: login page">
-        <!-- Odoo 20: the company logo is shown only when the company has its own logo: the Skye logo always -->
-        <xpath expr="//img[contains(@t-attf-src, '/web/binary/company_logo')]/.." position="replace">
-            <div class="text-center pb-3 border-bottom mb-4">
-                <img src="/20_059_branding/static/img/skye_logo.png" alt="Skye" class="o_skye_login_logo"/>
+        <xpath expr="//div[hasclass('container')]" position="replace">
+            <t t-set="skye_ar" t-value="(request.env.lang or '').startswith('ar')"/>
+            <div class="o_skye_login">
+                <div class="o_skye_login_main">
+                    <div t-attf-class="o_skye_login_box o_database_list {{login_card_classes}}">
+                        <img src="/20_059_branding/static/img/skye_logo.png" alt="Skye" class="o_skye_login_logo"/>
+                        <div class="o_skye_login_welcome">
+                            <h1 t-out="'مرحبًا بك' if skye_ar else 'Welcome'"/>
+                            <p t-out="'سجّل الدخول للمتابعة إلى حسابك' if skye_ar else 'Sign in to continue to your account'"/>
+                        </div>
+                        <t t-out="0"/>
+                        <div class="o_skye_login_footer" t-if="not disable_footer">
+                            <a class="o_skye_login_sales_m" href="tel:+966508000858">
+                                <span t-out="'للمبيعات:' if skye_ar else 'Sales:'"/> <bdi>0508000858</bdi>
+                            </a>
+                            <a href="https://skyesystem.com" target="_blank" class="o_skye_powered">Powered by <span>Skye</span></a>
+                        </div>
+                    </div>
+                </div>
+                <aside class="o_skye_login_brand">
+                    <div class="o_skye_login_brand_in">
+                        <img src="/20_059_branding/static/img/skye_logo_white.png" alt="Skye" class="o_skye_login_brand_logo"/>
+                        <h2 t-out="'نظام محاسبي متكامل لأعمالك' if skye_ar else 'A complete accounting system for your business'"/>
+                        <ul>
+                            <li><svg class="o_skye_ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <t t-out="'فوترة إلكترونية متوافقة مع هيئة الزكاة والضريبة والجمارك' if skye_ar else 'E-invoicing compliant with ZATCA'"/></li>
+                            <li><svg class="o_skye_ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <t t-out="'المبيعات والمشتريات والمخزون' if skye_ar else 'Sales, purchases and inventory'"/></li>
+                            <li><svg class="o_skye_ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <t t-out="'نقاط البيع والتقارير الفورية' if skye_ar else 'Point of sale and instant reports'"/></li>
+                        </ul>
+                        <a class="o_skye_login_sales" href="tel:+966508000858">
+                            <svg class="o_skye_ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+                            <span t-out="'للمبيعات:' if skye_ar else 'Sales:'"/>
+                            <bdi>0508000858</bdi>
+                        </a>
+                        <div class="o_skye_login_brand_foot">Skye Software Solutions</div>
+                    </div>
+                </aside>
             </div>
-        </xpath>
-        <xpath expr="//a[@href='/web/database/manager']" position="replace"/>
-        <xpath expr="//a[@href='https://www.odoo.com?utm_source=db&amp;utm_medium=auth']" position="replace">
-            <a href="https://skyesystem.com" target="_blank" class="o_skye_powered">Powered by <span>Skye</span></a>
         </xpath>
     </template>
 
@@ -53,9 +82,19 @@
             <a target="_blank" href="https://skyesystem.com" title="Skye"><img src="/20_059_branding/static/img/skye_logo.png" alt="Skye" height="22"/></a>
         </xpath>
     </template>
-    <!-- login page: no "Select" button next to the database (the database pages are reserved to the administrator) -->
-    <template id="login_no_db_select" inherit_id="web.login" name="Skye: login without the database Select button">
-        <xpath expr="//a[@href='/web/database/selector']" position="replace"/>
+    <!-- login page: the database is the "company code", kept out of the way: a hidden field, and a small line under the
+         form (only when there are several databases); no "Select" button (the database pages are reserved to the
+         administrator) -->
+    <template id="login_no_db_select" inherit_id="web.login" name="Skye: login with the company code in small">
+        <xpath expr="//div[@t-if='databases and len(databases) &gt; 1']" position="replace">
+            <input t-if="databases and len(databases) &gt; 1" type="hidden" name="db" t-att-value="request.db"/>
+        </xpath>
+        <xpath expr="//form" position="inside">
+            <div class="o_skye_company_code" t-if="databases and len(databases) &gt; 1">
+                <t t-out="'كود الشركة:' if (request.env.lang or '').startswith('ar') else 'Company code:'"/>
+                <bdi t-out="request.db"/>
+            </div>
+        </xpath>
     </template>
 
 </odoo>

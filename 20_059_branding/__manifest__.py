@@ -13,7 +13,7 @@ Settings, and the name and picture of the system bot.
 
 Data-only module (no Python): can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.0.2',
+    'version': '20.0.1.1.0',
     'category': 'Skye/Look',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
