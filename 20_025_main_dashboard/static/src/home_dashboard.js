@@ -863,7 +863,8 @@ registry.category("odo20_theme_extra_tiles").add("home", {
     name: { ar: "الرئيسية", en: "Home" },
     subtitle: { ar: "نظرة سريعة على أعمالك", en: "A quick look at your business" },
     icon: "home",
-    color: "#1971C2",
+    // dark lime: goes with the lime header and the lime frame of the open tile (white icon stays readable)
+    color: "#7A8C17",
     action: "20_025_main_dashboard.action_home",
     tag: "20_025_main_dashboard",
     menu: "20_025_main_dashboard.menu_home_root",
