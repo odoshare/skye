@@ -1,7 +1,7 @@
 // Skye login, sign-up and password reset pages (web.login_layout): split screen, form + blue Skye panel
-$skye-blue: #1971C2;
-$skye-blue-dark: #1864AB;
-$skye-navy: #0B2A6F;
+$skye-blue: #0EA5E9;
+$skye-blue-dark: #0284C7;
+$skye-sky: #0EA5E9;
 
 html, body {
     height: 100%;
@@ -69,7 +69,7 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: $skye-navy;
+    background-color: $skye-sky;
     color: #fff;
     padding: 48px 56px;
 
@@ -97,14 +97,14 @@ html, body {
         margin: 0 0 32px;
 
         li {
-            color: #D6E4FF;
+            color: #F0FAFF;
             font-size: 1.05rem;
             padding: 7px 0;
 
             .o_skye_ic {
                 width: 20px;
                 height: 20px;
-                color: #74C0FC;
+                color: #fff;
                 margin-inline-end: 8px;
                 vertical-align: -4px;
             }
@@ -116,7 +116,7 @@ html, body {
         align-items: center;
         gap: 10px;
         padding: 12px 20px;
-        border: 1px solid rgba(255, 255, 255, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.7);
         border-radius: 10px;
         color: #fff !important;
         font-size: 1.1rem;
@@ -125,7 +125,7 @@ html, body {
         .o_skye_ic {
             width: 20px;
             height: 20px;
-            color: #74C0FC;
+            color: #fff;
         }
 
         bdi {
@@ -134,14 +134,14 @@ html, body {
         }
 
         &:hover {
-            background-color: rgba(255, 255, 255, 0.08);
+            background-color: rgba(255, 255, 255, 0.15);
             color: #fff;
         }
     }
 
     .o_skye_login_brand_foot {
         margin-top: 40px;
-        color: #8FA8D8;
+        color: #E0F5FF;
         font-size: 0.85rem;
         letter-spacing: 1px;
     }
@@ -198,7 +198,7 @@ html, body {
     .form-control:focus {
         border-color: $skye-blue;
         background-color: #fff;
-        box-shadow: 0 0 0 0.2rem rgba(25, 113, 194, 0.2);
+        box-shadow: 0 0 0 0.2rem rgba(14, 165, 233, 0.25);
     }
 
     .o_skye_powered {
