@@ -23,7 +23,7 @@
 5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.1.2)
 6. `20_050_theme` — 050 · Theme (20.0.1.3.11)
 7. `20_051_tiles` — 051 · Tiles (20.0.1.3.2)
-8. `20_052_app_menus` — 052 · App Menus (20.0.1.1.1)
+8. `20_052_app_menus` — 052 · App Menus (20.0.1.1.2)
 9. `20_053_company_name` — 053 · Company Name (20.0.1.0.1)
 10. `20_054_footer` — 054 · Footer (20.0.1.0.1)
 11. `20_055_form_bar` — 055 · Form Bar (20.0.1.0.1)
@@ -65,6 +65,7 @@
 39. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.1.0)
 - `20_177_pos_cash_customer` — 177 · Point of Sale: Cash Customer (20.0.1.0.0) — after 176
 - `20_178_pos_print_options` — 178 · Point of Sale: Print Options (20.0.1.0.0) — after 177
+- `20_179_pos_reports` — 179 · Point of Sale: Register Reports (20.0.1.0.0) — after 176
 40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.4)
 41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.11.0)
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.4)

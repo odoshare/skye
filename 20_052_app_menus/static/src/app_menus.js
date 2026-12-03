@@ -14,9 +14,9 @@ const SECTIONS_APPS =
     /^((account|om_account)[a-z_]*\.menu_(finance|accounting)|stock\.menu_stock_root|base\.menu_management|base\.menu_administration|point_of_sale\.menu_point_root)$/;
 
 // Menus shown directly in the row instead of a dropdown: Point of Sale "Orders" -> Orders, Sessions, Payments
-// (and Customers) side by side
+// (and Customers) side by side; "Reporting" -> its reports side by side
 const FLATTEN = {
-    "point_of_sale.menu_point_root": ["point_of_sale.menu_point_of_sale"],
+    "point_of_sale.menu_point_root": ["point_of_sale.menu_point_of_sale", "point_of_sale.menu_point_rep"],
 };
 
 // Per app: menus not shown in the row (HIDE), menus whose items go at the top of another menu group and that are
@@ -28,6 +28,8 @@ const APP_RULES = {
         move: { "point_of_sale.pos_config_menu_catalog": "point_of_sale.pos_menu_products_configuration" },
         name: { ar: "نقاط البيع", en: "Points of Sale" },
         home: "point_of_sale.menu_pos_dashboard",
+        // the reports are now in the row next to the Orders menu: a name of its own
+        rename: { "point_of_sale.menu_report_pos_order_all": { ar: "تحليل الطلبات", en: "Orders Analysis" } },
     },
 };
 
@@ -56,6 +58,12 @@ function applyRules(sections, rules) {
         if (src && dest) {
             dest.childrenTree = [...src.childrenTree, ...dest.childrenTree];
             tree = tree.filter((n) => n !== src);
+        }
+    }
+    for (const [xmlid, name] of Object.entries(rules.rename || {})) {
+        const node = findNode(tree, xmlid);
+        if (node) {
+            node.name = isAr() ? name.ar : name.en;
         }
     }
     const hide = rules.hide || [];

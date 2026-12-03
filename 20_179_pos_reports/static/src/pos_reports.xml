@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- the button in the menu (☰) of the register -->
+    <t t-inherit="point_of_sale.BurgerMenuDialog" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_pos_burger_menu_buttons')]" position="inside">
+            <t t-call="point_of_sale.BurgerDialogMenuButton"
+               t-name="odo20_reports"
+               dataIcon="'receipt_long'"
+               onClick="() => this.pos.odo20OpenReports()"
+               btnLabel="this.odo20ReportsLabel"
+               btnClasses="'btn-primary o_odo20_pos_reports_btn'"
+            />
+        </xpath>
+    </t>
+
+    <!-- the window: period + reports -->
+    <t t-name="20_179_pos_reports.ReportsDialog">
+        <Dialog title="this.T('التقارير', 'Reports')" footer="false" size="'md'" contentClass="'o_odo20_pos_reports'">
+            <div class="o_odo20_rep_label" t-out="this.T('الفترة', 'Period')"/>
+            <div class="o_odo20_rep_periods">
+                <t t-foreach="this.periods" t-as="p" t-key="p.key">
+                    <button t-attf-class="btn btn-lg {{ this.state.period === p.key ? 'btn-primary' : 'btn-light' }}"
+                            t-on-click="() => this.state.period = p.key">
+                        <i class="oi" t-att-data-icon="p.icon"/>
+                        <span t-out="p.label"/>
+                    </button>
+                </t>
+            </div>
+            <div class="o_odo20_rep_dates" t-if="this.state.period === 'range'">
+                <label><span t-out="this.T('من', 'From')"/>
+                    <input type="date" class="form-control form-control-lg" t-model.proxy="this.state.from"/>
+                </label>
+                <label><span t-out="this.T('إلى', 'To')"/>
+                    <input type="date" class="form-control form-control-lg" t-model.proxy="this.state.to"/>
+                </label>
+            </div>
+            <div class="o_odo20_rep_label" t-out="this.T('اختر التقرير للطباعة', 'Choose the report to print')"/>
+            <div class="o_odo20_rep_list">
+                <t t-foreach="this.reports" t-as="r" t-key="r.key">
+                    <button t-attf-class="btn btn-lg {{ r.primary ? 'btn-primary o_odo20_rep_main' : 'btn-secondary' }}"
+                            t-att-disabled="this.state.busy ? 'disabled' : ''"
+                            t-on-click="() => this.print(r)">
+                        <i class="oi" t-att-data-icon="this.state.busy === r.key ? 'autorenew' : r.icon"
+                           t-att-class="{'oi-spin': this.state.busy === r.key}"/>
+                        <span t-out="r.label"/>
+                    </button>
+                </t>
+            </div>
+        </Dialog>
+    </t>
+
+    <!-- the printed receipt (same width as Odoo's receipts: 512px) -->
+    <t t-name="20_179_pos_reports.Receipt">
+        <html id="pos-receipt" t-att-dir="dir">
+            <head>
+                <meta charset="UTF-8"/>
+                <style>
+                    #pos-receipt * { box-sizing: border-box; background: #ffffff; }
+                    #pos-receipt { width: 512px !important; color: #000; font-size: 22px; line-height: 1.45; font-family: Arial, sans-serif; }
+                    body { margin: 0; }
+                    .r-c { text-align: center; }
+                    .r-title { font-size: 30px; font-weight: 700; margin: 6px 0; }
+                    .r-sub { font-size: 20px; }
+                    .r-sec { font-size: 24px; font-weight: 700; margin: 10px 0 4px; text-align: center; }
+                    .r-hr { border: none; border-top: 2px dashed #000; margin: 10px 0; }
+                    table { width: 100%; border-collapse: collapse; }
+                    td, th { padding: 2px 0; vertical-align: top; }
+                    .r-v { text-align: end; white-space: nowrap; padding-inline-start: 8px; }
+                    .r-b td { font-weight: 700; border-top: 1px solid #000; }
+                    th { font-size: 20px; border-bottom: 1px solid #000; text-align: start; }
+                    th.r-v { text-align: end; }
+                    .r-small { font-size: 18px; }
+                </style>
+            </head>
+            <body>
+                <div class="pos-receipt">
+                    <div class="r-c r-sub" t-out="company"/>
+                    <div class="r-c r-sub" t-out="config"/>
+                    <div class="r-c r-title" t-out="title"/>
+                    <div class="r-c r-sub" t-out="period"/>
+                    <hr class="r-hr"/>
+                    <div t-if="empty" class="r-c" t-out="emptyText"/>
+                    <t t-foreach="sections" t-as="sec" t-key="sec_index">
+                        <div t-if="sec.title" class="r-sec" t-out="sec.title"/>
+                        <table t-if="sec.table and sec.table.rows.length">
+                            <thead>
+                                <tr>
+                                    <th t-out="sec.table.head[0]"/>
+                                    <th class="r-v" t-out="sec.table.head[1]"/>
+                                    <th class="r-v" t-out="sec.table.head[2]"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="sec.table.rows" t-as="row" t-key="row_index">
+                                    <td t-out="row[0]"/>
+                                    <td class="r-v" t-out="row[1]"/>
+                                    <td class="r-v" t-out="row[2]"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table t-if="sec.rows and sec.rows.length">
+                            <tbody>
+                                <tr t-foreach="sec.rows" t-as="row" t-key="row_index" t-att-class="row.bold ? 'r-b' : ''">
+                                    <td t-out="row.label"/>
+                                    <td class="r-v" t-out="row.value"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <hr class="r-hr"/>
+                    </t>
+                    <div class="r-c r-small" t-out="printed"/>
+                    <div class="r-c r-small" t-out="user"/>
+                </div>
+            </body>
+        </html>
+    </t>
+
+</templates>
