@@ -620,3 +620,44 @@ html body.o_web_client {
         &.o_odo20_s250 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "إنشاء أمر شراء"; }
     }
 }
+
+
+// ---------------- Header in sky blue (the colour of the login page) ----------------
+// white texts and icons on #0EA5E9; the support pill stays white with green, the subscription ring keeps its colour
+$odo20-sky: #0EA5E9;
+html body .o_main_navbar {
+    background: $odo20-sky !important;
+    border-bottom: 1px solid #0B93D1 !important;
+    box-shadow: 0 1px 6px rgba(2, 132, 199, 0.25);
+
+    .o_menu_brand, .o_menu_brand:hover,
+    .o_odo20_company_name, .o_odo20_company_name * {
+        color: #FFFFFF !important;
+    }
+    .o_navbar_apps_menu .dropdown-toggle {
+        background: rgba(255, 255, 255, 0.16) !important;
+        border-color: rgba(255, 255, 255, 0.45) !important;
+        color: #FFFFFF !important;
+        &:hover { background: rgba(255, 255, 255, 0.28) !important; }
+    }
+    .o_nav_entry, .o_menu_sections .dropdown-toggle, .o_menu_systray .dropdown-toggle,
+    .o_menu_systray > div > a {
+        color: #FFFFFF !important;
+        &:hover, &:focus, &.show { background: rgba(255, 255, 255, 0.18) !important; color: #FFFFFF !important; }
+    }
+    .o_user_menu .dropdown-toggle {
+        border-color: rgba(255, 255, 255, 0.5) !important;
+    }
+    // subscription: label and date readable on the blue
+    .o_odo20_sub_badge {
+        color: #FFFFFF !important;
+        .o_odo20_badge_label { color: #FFF3BF !important; }
+        .o_odo20_support_sep { background: rgba(255, 255, 255, 0.45) !important; }
+        .o_odo20_support { background: #FFFFFF !important; }
+    }
+    // language switch
+    .o_odo20_ls, .o_odo20_ls * {
+        color: #FFFFFF !important;
+        border-color: rgba(255, 255, 255, 0.6) !important;
+    }
+}
