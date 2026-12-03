@@ -82,13 +82,22 @@ AR = (env.user.lang or '').startswith('ar')
 admin = env.user.has_group('base.group_system')
 cust = env.ref('stock.stock_location_customers')
 supp = env.ref('stock.stock_location_suppliers')
-Picking = env['stock.picking'].sudo()
+# without the default_* keys of the caller (e.g. default_move_type='out_invoice' when the point of sale invoices
+# an order: stock.picking has its own move_type)
+ctx = {}
+for k, v in env.context.items():
+    if not k.startswith('default_'):
+        ctx[k] = v
+Picking = env['stock.picking'].sudo().with_context(ctx)
 # only for a user with the permission (strict, even the admin): 332 sales invoice / return, 428 vendor bill / return
 u = env.user
 mine = set(u.sudo().x_odo20_perm_ids.mapped('x_code')) if u.x_odo20_perm_enabled else set()
 for inv in records:
     kind = KIND.get(inv.move_type)
     if not kind:
+        continue
+    # invoice of a point of sale order: the register already moved the stock
+    if 'pos_order_ids' in inv._fields and inv.pos_order_ids:
         continue
     if ('si_stock' if inv.move_type in ('out_invoice', 'out_refund') else 'pb_stock') not in mine:
         continue
@@ -156,7 +165,13 @@ for inv in records:
         <field name="model_id" ref="account.model_account_move"/>
         <field name="state">code</field>
         <field name="code"><![CDATA[
-Picking = env['stock.picking'].sudo()
+# without the default_* keys of the caller (e.g. default_move_type='out_invoice' when the point of sale invoices
+# an order: stock.picking has its own move_type)
+ctx = {}
+for k, v in env.context.items():
+    if not k.startswith('default_'):
+        ctx[k] = v
+Picking = env['stock.picking'].sudo().with_context(ctx)
 for inv in records:
     for p in Picking.search([('x_odo20_invoice_id', '=', inv.id), ('state', '=', 'done'), ('x_odo20_reversed', '=', False)]):
         moves = p.move_ids.filtered(lambda m: m.state == 'done' and m.quantity > 0)

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The Arabic translations kept in the database: "تصديق" -> "اعتماد". Run on every install / update. -->
+    <record id="action_fix_terms" model="ir.actions.server">
+        <field name="name">Arabic terms: "اعتماد" instead of "تصديق"</field>
+        <field name="model_id" ref="base.model_ir_ui_view"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+TERMS = [('تصديق', 'اعتماد')]
+FIELDS = [
+    ('ir.model.fields', 'field_description'),
+    ('ir.model.fields', 'help'),
+    ('ir.model.fields.selection', 'name'),
+    ('ir.actions.server', 'name'),
+    ('ir.actions.act_window', 'name'),
+    ('ir.ui.menu', 'name'),
+    ('ir.actions.report', 'name'),
+]
+
+def fixed(text):
+    for a, b in TERMS:
+        text = text.replace(a, b)
+    return text
+
+langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+count = 0
+for lang in langs:
+    for a, b in TERMS:
+        # views: term by term
+        for view in env['ir.ui.view'].sudo().with_context(lang=lang, active_test=False).search([('arch_db', 'ilike', a)]):
+            changes = {}
+            for term in view.get_field_translations('arch_db')[0]:
+                if term['lang'] == lang and term['value'] and a in term['value']:
+                    changes[term['source']] = fixed(term['value'])
+            if changes:
+                view.update_field_translations('arch_db', {lang: changes})
+                count += 1
+        # labels, help texts, selection values, actions, menus
+        for model, fname in FIELDS:
+            recs = env[model].sudo().with_context(lang=lang, active_test=False).search([(fname, 'ilike', a)])
+            for rec in recs:
+                value = rec[fname]
+                if value and a in value:
+                    rec.update_field_translations(fname, {lang: fixed(value)})
+                    count += 1
+log('Arabic terms: %s translations corrected' % count)
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_fix_terms')]"/>
+</odoo>

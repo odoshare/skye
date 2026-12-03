@@ -15,7 +15,7 @@ Goods products track their stock by default.
 
 Data-only module.
 """,
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.1.1',
     'category': 'Skye/Rules',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

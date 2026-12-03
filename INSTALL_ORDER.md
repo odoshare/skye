@@ -31,6 +31,7 @@
 13. `20_057_user_avatar` — 057 · User Avatar (20.0.1.1.1)
 14. `20_058_lang_switcher` — 058 · Language Switcher (20.0.1.0.1)
 15. `20_059_branding` — 059 · Branding (20.0.1.0.1)
+- `20_060_arabic_terms` — 060 · Arabic Terms (20.0.1.0.0) — after 059
 16. `20_075_admin_access` — 075 · Admin Access (20.0.1.0.2)
 17. `20_076_subscription` — 076 · System Subscription (20.0.1.1.0)
 18. `20_077_activity_log` — 077 · Document Activity Log (20.0.1.0.1)
@@ -63,6 +64,7 @@
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)
 39. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.1.0)
 - `20_177_pos_cash_customer` — 177 · Point of Sale: Cash Customer (20.0.1.0.0) — after 176
+- `20_178_pos_print_options` — 178 · Point of Sale: Print Options (20.0.1.0.0) — after 177
 40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.4)
 41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.11.0)
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.3)
@@ -104,7 +106,7 @@
 70. `20_278_bill_options` — 278 · Vendor Bill Options (20.0.1.1.0) — after 134 and 276
 71. `20_378_voucher_options` — 378 · Voucher Options (20.0.1.0.0) — after 134 and 376
 72. `20_427_product_form` — 427 · Product Form (20.0.1.2.1) — after 426
-73. `20_139_invoice_stock` — 139 · Stock from Invoices (20.0.1.1.0) — after 134, 201 and 276 (needs stock, sale_stock, purchase_stock)
+73. `20_139_invoice_stock` — 139 · Stock from Invoices (20.0.1.1.1) — after 134, 201 and 276 (needs stock, sale_stock, purchase_stock)
 74. `20_475_inventory_dashboard` — 475 · Inventory Dashboard (20.0.1.1.4) — needs stock_account
 75. `20_454_fixed_assets` — 454 · Fixed Assets (20.0.1.0.1) — after 002 and 450 (needs base_automation)
 76. `20_455_budgets` — 455 · Budgets (20.0.1.0.1) — after 002 and 450 (needs base_automation)
