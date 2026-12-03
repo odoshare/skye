@@ -622,12 +622,12 @@ html body.o_web_client {
 }
 
 
-// ---------------- Header in sky blue (the colour of the login page) ----------------
-// white texts and icons on #0EA5E9; the support pill stays white with green, the subscription ring keeps its colour
-$odo20-sky: #0EA5E9;
+// ---------------- Header in blue #0284C7 (two shades darker than the sky blue of the login page) ----------------
+// white texts and icons on #0284C7; the support pill stays white with green, the subscription ring keeps its colour
+$odo20-sky: #0284C7;
 html body .o_main_navbar {
     background: $odo20-sky !important;
-    border-bottom: 1px solid #0B93D1 !important;
+    border-bottom: 1px solid #0270A8 !important;
     box-shadow: 0 1px 6px rgba(2, 132, 199, 0.25);
 
     .o_menu_brand, .o_menu_brand:hover,
