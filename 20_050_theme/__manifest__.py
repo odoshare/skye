@@ -14,7 +14,7 @@ Skye Theme
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.3.10',
+    'version': '20.0.1.3.11',
     'category': 'Skye/Look',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -33,6 +33,11 @@ Data-only module: Apps > Import Module.
             '20_050_theme/static/src/odoo_colors.scss',
             '20_050_theme/static/src/keyboard_scroll.js',
             '20_050_theme/static/src/list_totals.js',
+        ],
+        # the point of sale register has its own style sheets: the same Odoo colours in blue there
+        'point_of_sale._assets_pos': [
+            '20_050_theme/static/src/pos_colors_auto.css',
+            '20_050_theme/static/src/pos_colors.scss',
         ],
     },
     'installable': True,

@@ -1,5 +1,9 @@
-import re,tinycss2
-s=open('/tmp/backend20.css').read()
+import re,sys,tinycss2
+# usage: gen_colors20.py [compiled.css] [output.css] [pos]  (defaults: the backend sheet and odoo_colors_auto.css)
+SRC=sys.argv[1] if len(sys.argv)>1 else '/tmp/backend20.css'
+DST=sys.argv[2] if len(sys.argv)>2 else '/home/claude/skye/20_050_theme/static/src/odoo_colors_auto.css'
+POS=len(sys.argv)>3
+s=open(SRC).read()
 HEX={'#71639e':'#1971C2','#66598f':'#1864AB','#5a4f7e':'#155A9C','#5a4f7f':'#155A9C','#605486':'#1866B0','#554a77':'#155A9C','#4f456f':'#134F89',
  '#473e64':'#11487D','#443b60':'#11487D','#443b5f':'#11487D','#dddbe8':'#D4E4F5','#e3e0ec':'#DCE9F7','#f1eff5':'#EEF4FB','#714b67':'#1971C2',
  '#17a2b8':'#1971C2','#d1ecf1':'#E7F1FB','#0e616e':'#1864AB','#128293':'#1864AB','#148a9c':'#1866B0','#017e84':'#1971C2','#01666b':'#1864AB','#00a09d':'#1971C2',
@@ -67,5 +71,7 @@ hdr='''/* Odoo colours (Community purple #71639E and its shades, teal #017E84 / 
    blue values. Generated from the compiled backend style sheet of Odoo 20 (palettes of colours to choose from are
    kept: tags, calendar, kanban colours). Each selector is prefixed with "html" (one level stronger than Odoo's, also over the style sheets Odoo loads later, such as the text editor's); the theme's own rules are stronger still. */
 '''
-open('/home/claude/skye20/mods/20_050_theme/static/src/odoo_colors_auto.css','w').write(hdr+'\n'.join(out)+'\n')
+if POS:
+    hdr=hdr.replace('Generated from the compiled backend style sheet of Odoo 20','Generated from the compiled style sheet of the point of sale register of Odoo 20 (bundle point_of_sale._assets_pos)')
+open(DST,'w').write(hdr+'\n'.join(out)+'\n')
 print(stats, len(hdr+'\n'.join(out)))
