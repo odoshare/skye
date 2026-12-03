@@ -12,6 +12,12 @@ import { Odo20TilesBar, SKYE_BLUE } from "@20_051_tiles/tiles";
 const SECTIONS_APPS =
     /^((account|om_account)[a-z_]*\.menu_(finance|accounting)|stock\.menu_stock_root|base\.menu_management|base\.menu_administration|point_of_sale\.menu_point_root)$/;
 
+// Menus shown directly in the row instead of a dropdown: Point of Sale "Orders" -> Orders, Sessions, Payments
+// (and Customers) side by side
+const FLATTEN = {
+    "point_of_sale.menu_point_root": ["point_of_sale.menu_point_of_sale"],
+};
+
 Odo20TilesBar.components = { ...Odo20TilesBar.components, Dropdown, DropdownItem };
 
 patch(Odo20TilesBar.prototype, {
@@ -77,7 +83,12 @@ patch(Odo20TilesBar.prototype, {
 
     get appSections() {
         const app = this.currentApp;
-        return app ? this.menuService.getMenuAsTree(app.id).childrenTree : [];
+        if (!app) {
+            return [];
+        }
+        const sections = this.menuService.getMenuAsTree(app.id).childrenTree;
+        const flat = FLATTEN[app.xmlid];
+        return flat ? sections.flatMap((s) => (flat.includes(s.xmlid) ? s.childrenTree || [] : [s])) : sections;
     },
 
     // Menu (leaf) of the screen shown, and the top-level section that contains it (highlighted)
