@@ -110,3 +110,17 @@ html body.o_web_client.o_odo20_tinted .o_action_manager .o_control_panel {
         background: color-mix(in srgb, var(--odo20-new) 12%, #FFFFFF);
     }
 }
+
+// ---------------- Lime frame and line (i2 colours of the header) ----------------
+// the frame of the open tile, its small arrow and the line under the tiles are lime (#B8C93A: the header lime
+// #C6D646 one shade darker, so that it shows on white); the name and the light background keep the tile colour
+$odo20-lime-line: #B8C93A;
+.o_odo20_tile_active {
+    border-color: $odo20-lime-line !important;
+    &::after {
+        border-top-color: $odo20-lime-line !important;
+    }
+}
+.o_odo20_line {
+    background: $odo20-lime-line !important;
+}
