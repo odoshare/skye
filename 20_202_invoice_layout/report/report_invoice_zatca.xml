@@ -151,7 +151,10 @@
         <t t-set="is_sale" t-value="o.move_type in ('out_invoice', 'out_refund', 'out_receipt')"/>
         <t t-set="is_refund" t-value="o.move_type in ('out_refund', 'in_refund')"/>
         <t t-set="is_debit" t-value="'debit_origin_id' in o._fields and o.debit_origin_id"/>
-        <t t-set="is_simplified" t-value="is_sale and (o.l10n_sa_invoice_type == 'simplified' if 'l10n_sa_invoice_type' in o else not o.commercial_partner_id.is_company)"/>
+        <!-- simplified (individual customer) or tax invoice (company): Odoo's Saudi invoice type when it is set,
+             otherwise the type of the customer (individual = simplified) -->
+        <t t-set="sa_type" t-value="o.l10n_sa_invoice_type if 'l10n_sa_invoice_type' in o else False"/>
+        <t t-set="is_simplified" t-value="is_sale and (sa_type == 'simplified' if sa_type else not o.commercial_partner_id.is_company)"/>
         <t t-set="seller" t-value="company.partner_id if is_sale or not o.partner_id else o.partner_id.commercial_partner_id"/>
         <t t-set="buyer" t-value="o.partner_id if is_sale or not o.partner_id else company.partner_id"/>
         <t t-set="buyer_commercial" t-value="buyer.commercial_partner_id"/>
