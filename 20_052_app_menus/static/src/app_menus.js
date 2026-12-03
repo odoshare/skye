@@ -6,6 +6,7 @@
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { patch } from "@web/core/utils/patch";
+import { user } from "@web/core/user";
 import { Odo20TilesBar, SKYE_BLUE } from "@20_051_tiles/tiles";
 
 // Apps whose menus are shown in the row: Accounting / Invoicing, Inventory, Apps, Settings and Point of Sale
@@ -17,6 +18,49 @@ const SECTIONS_APPS =
 const FLATTEN = {
     "point_of_sale.menu_point_root": ["point_of_sale.menu_point_of_sale"],
 };
+
+// Per app: menus not shown in the row (HIDE), menus whose items go at the top of another menu group and that are
+// then not shown themselves (MOVE: from -> into; kept as they are when "into" is not visible to the user),
+// the app name shown, and the menu opened by a click on the app name (HOME)
+const APP_RULES = {
+    "point_of_sale.menu_point_root": {
+        hide: ["point_of_sale.menu_pos_dashboard"],
+        move: { "point_of_sale.pos_config_menu_catalog": "point_of_sale.pos_menu_products_configuration" },
+        name: { ar: "نقاط البيع", en: "Points of Sale" },
+        home: "point_of_sale.menu_pos_dashboard",
+    },
+};
+
+const isAr = () => (user.lang || "").startsWith("ar");
+
+function findNode(nodes, xmlid) {
+    for (const n of nodes) {
+        if (n.xmlid === xmlid) {
+            return n;
+        }
+        const sub = findNode(n.childrenTree || [], xmlid);
+        if (sub) {
+            return sub;
+        }
+    }
+    return false;
+}
+
+// copy of the tree (the menu service keeps its own nodes): hide / move by the rules of the app
+function applyRules(sections, rules) {
+    const copy = (n) => ({ ...n, childrenTree: (n.childrenTree || []).map(copy) });
+    let tree = sections.map(copy);
+    for (const [from, into] of Object.entries(rules.move || {})) {
+        const src = tree.find((n) => n.xmlid === from);
+        const dest = findNode(tree, into);
+        if (src && dest) {
+            dest.childrenTree = [...src.childrenTree, ...dest.childrenTree];
+            tree = tree.filter((n) => n !== src);
+        }
+    }
+    const hide = rules.hide || [];
+    return tree.filter((n) => !hide.includes(n.xmlid));
+}
 
 Odo20TilesBar.components = { ...Odo20TilesBar.components, Dropdown, DropdownItem };
 
@@ -88,7 +132,42 @@ patch(Odo20TilesBar.prototype, {
         }
         const sections = this.menuService.getMenuAsTree(app.id).childrenTree;
         const flat = FLATTEN[app.xmlid];
-        return flat ? sections.flatMap((s) => (flat.includes(s.xmlid) ? s.childrenTree || [] : [s])) : sections;
+        const flatTree = flat ? sections.flatMap((s) => (flat.includes(s.xmlid) ? s.childrenTree || [] : [s])) : sections;
+        const rules = APP_RULES[app.xmlid];
+        return rules ? applyRules(flatTree, rules) : flatTree;
+    },
+
+    // Name of the app at the start of the row (e.g. "نقاط البيع")
+    get appName() {
+        const app = this.currentApp;
+        const rules = app && APP_RULES[app.xmlid];
+        return rules && rules.name ? (isAr() ? rules.name.ar : rules.name.en) : app ? app.name : "";
+    },
+
+    // Menu opened by a click on the app name (e.g. the Point of Sale dashboard)
+    get appHomeMenu() {
+        const app = this.currentApp;
+        const rules = app && APP_RULES[app.xmlid];
+        if (!rules || !rules.home) {
+            return false;
+        }
+        return findNode(this.menuService.getMenuAsTree(app.id).childrenTree, rules.home);
+    },
+
+    get appClass() {
+        const home = this.appHomeMenu;
+        return (
+            "o_odo20_app" +
+            (home ? " o_odo20_app_link" : "") +
+            (home && home.actionID === this.state.activeActionId ? " o_odo20_app_active" : "")
+        );
+    },
+
+    onAppClick() {
+        const home = this.appHomeMenu;
+        if (home) {
+            this.onMenuSelected(home);
+        }
     },
 
     // Menu (leaf) of the screen shown, and the top-level section that contains it (highlighted)

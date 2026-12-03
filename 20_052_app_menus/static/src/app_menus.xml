@@ -5,9 +5,9 @@
     <t t-inherit="20_051_tiles.TilesBar" t-inherit-mode="extension">
         <xpath expr="//div[hasclass('o_odo20_line')]" position="after">
                 <nav class="o_odo20_sections" t-if="this.showSections" t-att-style="this.sectionsStyle">
-                    <div class="o_odo20_app">
+                    <div t-att-class="this.appClass" t-on-click="() => this.onAppClick()">
                         <span class="o_odo20_app_icon"><i class="oi" t-att-data-icon="this.appIcon"/></span>
-                        <span class="o_odo20_app_name" t-out="this.currentApp.name"/>
+                        <span class="o_odo20_app_name" t-out="this.appName"/>
                     </div>
                     <div class="o_odo20_section_list">
                         <t t-foreach="this.appSections" t-as="section" t-key="section.id">

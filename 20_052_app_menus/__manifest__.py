@@ -12,7 +12,7 @@ Skye App Menus
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.1.1',
     'category': 'Skye/Look',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

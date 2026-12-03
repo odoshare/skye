@@ -23,7 +23,7 @@
 5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.1.2)
 6. `20_050_theme` — 050 · Theme (20.0.1.3.11)
 7. `20_051_tiles` — 051 · Tiles (20.0.1.3.2)
-8. `20_052_app_menus` — 052 · App Menus (20.0.1.1.0)
+8. `20_052_app_menus` — 052 · App Menus (20.0.1.1.1)
 9. `20_053_company_name` — 053 · Company Name (20.0.1.0.1)
 10. `20_054_footer` — 054 · Footer (20.0.1.0.1)
 11. `20_055_form_bar` — 055 · Form Bar (20.0.1.0.1)
