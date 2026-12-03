@@ -10,7 +10,7 @@
 # show app menus). Order 2 (20.0.1.2.0): Purchases before Purchase Invoice, Inventory after Accounts.
 # Order 3 (Wael 2026-12-01): Point of Sale second, right after Home.
 DEFAULTS = [
-    ('point_of_sale.action_pos_config_kanban', 'Point of Sale', 'نقاط البيع', 'Manage points of sale and their sessions', 'إدارة نقاط البيع وجلساتها', 'storefront', '#9C36B5', True),
+    ('point_of_sale.action_pos_config_kanban', 'Point of Sale', 'نقاط البيع', 'Manage points of sale and their sessions', 'إدارة نقاط البيع وجلساتها', 'storefront', '#4C6EF5', True),
     ('sale.action_quotations_with_onboarding', 'Quotations', 'عروض الأسعار', 'Create and follow quotations sent to customers', 'إنشاء ومتابعة عروض الأسعار المُرسلة للعملاء', 'description', '#E8590C', False),
     ('account.action_move_out_invoice_type', 'Sales Invoice', 'فاتورة مبيعات', 'Issue and follow sales invoices', 'إصدار ومتابعة فواتير المبيعات', 'receipt_long', '#2B8A3E', False),
     ('account.action_move_out_refund_type', 'Sales Return', 'مرتجع مبيعات', 'Credit notes and customer returns', 'إشعارات الدائن ومرتجعات العملاء', 'undo', '#C92A2A', False),
@@ -18,13 +18,13 @@ DEFAULTS = [
     ('account.action_move_in_invoice_type', 'Purchase Invoice', 'فاتورة مشتريات', 'Record and follow vendor bills', 'تسجيل ومتابعة فواتير الموردين', 'shopping_bag', '#1C7ED6', False),
     ('account.action_move_in_refund_type', 'Purchase Return', 'مرتجع مشتريات', 'Debit notes and vendor returns', 'إشعارات المدين ومرتجعات الموردين', 'reply', '#A61E4D', False),
     ('account.res_partner_action_customer', 'Customers', 'العملاء', 'Customers and their statements', 'بيانات العملاء وكشوف حساباتهم', 'group', '#364FC7', False),
-    ('account.res_partner_action_supplier', 'Vendors', 'الموردون', 'Vendors and their statements', 'بيانات الموردين وكشوف حساباتهم', 'local_shipping', '#0B7285', False),
+    ('account.res_partner_action_supplier', 'Vendors', 'الموردون', 'Vendors and their statements', 'بيانات الموردين وكشوف حساباتهم', 'local_shipping', '#1864AB', False),
     ('account.action_account_payments', 'Receipt', 'سند قبض', 'Amounts received from customers', 'المبالغ المستلمة من العملاء', 'arrow_downward', '#495057', False),
     ('account.action_account_payments_payable', 'Payment', 'سند صرف', 'Amounts paid to vendors', 'المبالغ المدفوعة للموردين', 'arrow_upward', '#212529', False),
     ('account.product_product_action_sellable', 'Products', 'المنتجات', 'Products, services and their prices', 'المنتجات والخدمات وأسعارها', 'deployed_code', '#D6336C', False),
     ('account.action_account_form', 'Accounts', 'الحسابات', 'Chart of accounts', 'دليل الحسابات', 'account_tree', '#8B5A2B', True),
     ('stock.stock_picking_type_action', 'Inventory', 'المخزون', 'Receipts, deliveries, stock and inventory reports', 'الاستلام والتسليم والأرصدة وتقارير المخزون', 'inventory_2', '#F08C00', True),
-    ('account.action_account_invoice_report_all', 'Reports', 'التقارير', 'Invoice and sales analysis', 'تحليل الفواتير والمبيعات', 'bar_chart', '#0C8599', False),
+    ('account.action_account_invoice_report_all', 'Reports', 'التقارير', 'Invoice and sales analysis', 'تحليل الفواتير والمبيعات', 'bar_chart', '#339AF0', False),
 ]
 ar_langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
 Tile = env['x_odo20_tile'].sudo().with_context(lang='en_US', active_test=False)
@@ -84,6 +84,12 @@ for tile in Tile.search([('x_icon', 'in', list(FA_TO_OI))]):
 # texts edited by the user are kept.
 # older default texts, replaced by the new ones (20.0.1.2.3: "تقارير" -> "التقارير")
 OLD = {('account.action_account_invoice_report_all', 'x_name'): {'تقارير'}}
+# old default colours close to Odoo's (purple / teal), replaced by blues (20.0.1.3.2, Wael 2026-12-03); a colour
+# chosen by the user is kept
+OLD_COLORS = {'#9C36B5': '#4C6EF5', '#0B7285': '#1864AB', '#0C8599': '#339AF0'}
+for tile in Tile.search([]):
+    if (tile.x_color or '').upper() in OLD_COLORS:
+        tile.write({'x_color': OLD_COLORS[tile.x_color.upper()]})
 for xmlid, en, ar, en_sub, ar_sub, icon, color, menus in DEFAULTS:
     act = env.ref(xmlid, raise_if_not_found=False)
     if not act:

@@ -167,10 +167,10 @@ const TEXTS = {
 const C = {
     brand: "#1864AB",
     sales: "#1C7ED6",
-    purchases: "#15AABF",
+    purchases: "#228BE6",
     quotations: "#339AF0",
     zPosted: "#1C7ED6",
-    zSent: "#0C8599",
+    zSent: "#1971C2",
     zNotSent: "#F08C00",
     zIdle: "#74C0FC",
     overdue: "#E03131",

@@ -222,7 +222,7 @@ const AGED_PAYABLE = { key: "aged_payable", name: L("أعمار ديون الم�
 // (the key of the section is also the permission of its reports: 20_501 "rep_sec_<key>")
 const BY_SECTION = [
     {
-        key: "tax", icon: "fa-percent", color: "#0C8599", name: L("تقرير الضريبة", "VAT report"),
+        key: "tax", icon: "fa-percent", color: "#1971C2", name: L("تقرير الضريبة", "VAT report"),
         reports: [
             taxDocs("tax_sales", L("فواتير المبيعات", "Sales invoices"), L("فواتير المبيعات المرحّلة بالرقم الضريبي للعميل والضريبة", "Posted sales invoices with the customer's VAT number and VAT"), "fa-file-text-o", "out_invoice", "customer"),
             taxDocs("tax_sales_refunds", L("مرتجع المبيعات", "Sales returns"), L("الإشعارات الدائنة للعملاء وضريبتها", "Customer credit notes and their VAT"), "fa-undo", "out_refund", "customer"),
@@ -260,7 +260,7 @@ const BY_SECTION = [
         ],
     },
     {
-        key: "pos", icon: "fa-desktop", color: "#0C8599", name: L("نقاط البيع", "Point of sale"), requires: ["pos.order"],
+        key: "pos", icon: "fa-desktop", color: "#1971C2", name: L("نقاط البيع", "Point of sale"), requires: ["pos.order"],
         reports: [
             posDocs("pos_orders", L("طلبات نقاط البيع", "Point of sale orders"), L("كل الطلبات المدفوعة بالفرع والكاشير والعميل والمبلغ", "All paid orders with branch, cashier, customer and amount"), "fa-shopping-cart", POS_DONE),
             posDocs("pos_refunds", L("مرتجعات نقاط البيع", "Point of sale returns"), L("الطلبات المرتجعة من الكاشير", "Orders returned at the register"), "fa-undo", [["state", "in", ["paid", "done"]], ["is_refund", "=", true]]),
@@ -320,7 +320,7 @@ const BY_SECTION = [
         ],
     },
     {
-        key: "stock", icon: "fa-cubes", color: "#9C36B5", name: L("المخازن", "Inventory"), requires: ["stock.quant"],
+        key: "stock", icon: "fa-cubes", color: "#3B5BDB", name: L("المخازن", "Inventory"), requires: ["stock.quant"],
         reports: [
             { key: "stock_on_hand", name: L("المخزون الحالي", "Stock on hand"), desc: L("الكميات المتاحة والمحجوزة في المواقع الداخلية الآن", "Available and reserved quantities in internal locations now"), icon: "fa-cubes", kind: "analysis", model: "stock.quant", dateMode: "none", domain: [["location_id.usage", "=", "internal"]], measures: [{ field: "quantity", label: L("الكمية المتاحة", "On hand"), type: "qty" }, { field: "reserved_quantity", label: L("الكمية المحجوزة", "Reserved"), type: "qty" }], groupbys: [G.product, G.location, G.lot], groupby: "product_id", product: "product_id" },
             { key: "stock_by_location", name: L("المخزون حسب الموقع", "Stock by location"), desc: L("الكميات في كل مستودع وموقع", "Quantities in each warehouse location"), icon: "fa-map-marker", kind: "analysis", model: "stock.quant", dateMode: "none", domain: [["location_id.usage", "=", "internal"]], measures: [{ field: "quantity", label: L("الكمية المتاحة", "On hand"), type: "qty" }, { field: "reserved_quantity", label: L("الكمية المحجوزة", "Reserved"), type: "qty" }], groupbys: [G.location, G.product, G.lot], groupby: "location_id", product: "product_id" },
@@ -537,7 +537,7 @@ export const SECTIONS = [
     flat(FINANCIAL_REPORTS),
     own("sales"),
     flat({
-        key: "salespeople", icon: "fa-users", color: "#0B7285", name: L("مسؤولو المبيعات", "Salespeople"),
+        key: "salespeople", icon: "fa-users", color: "#1864AB", name: L("مسؤولو المبيعات", "Salespeople"),
         groups: [
             grp("performance", L("أ. أداء المبيعات", "A. Sales performance"), [
                 ...takeAs("salespeople", "sales", ["sales_by_salesperson"]), ...takeAs("salespeople", "sales_invoices", ["sinv_by_salesperson"]),

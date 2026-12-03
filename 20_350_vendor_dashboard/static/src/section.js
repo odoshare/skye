@@ -31,7 +31,7 @@ const TEXT = {
     en: { list: "Vendors List", save: "Save", discard: "Discard", more: "More Actions", preview: "Preview", duplicate: "Duplicate", prints: "Prints" },
 };
 const tx = () => TEXT[(user.lang || "").startsWith("ar") ? "ar" : "en"];
-const SEC_COLOR = "#0B7285";
+const SEC_COLOR = "#1864AB";
 
 function isSection(controller) {
     const root = controller.model && controller.model.root;

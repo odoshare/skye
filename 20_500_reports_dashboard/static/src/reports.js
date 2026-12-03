@@ -393,7 +393,7 @@ registry.category("odo20_theme_extra_tiles").add("reports", {
     name: { ar: "التقارير", en: "Reports" },
     subtitle: { ar: "الإقرارات الضريبية والتقارير", en: "Tax returns and reports" },
     icon: "fa-bar-chart",
-    color: "#0C8599",
+    color: "#1971C2",
     action: "20_500_reports_dashboard.action_reports",
     tag: "20_500_reports_dashboard",
     replaces: "account.action_account_invoice_report_all",

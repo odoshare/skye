@@ -144,7 +144,7 @@ async function readGroup(orm, model, domain, fields, groupby, opts = {}) {
     });
 }
 
-const PALETTE = ["#1971C2", "#0C8599", "#7048E8", "#F08C00", "#2B8A3E", "#C2255C", "#5C7CFA", "#868E96"];
+const PALETTE = ["#1971C2", "#1971C2", "#7048E8", "#F08C00", "#2B8A3E", "#C2255C", "#5C7CFA", "#868E96"];
 
 export class Odo20AccountsDashboard extends Component {
     static template = "20_450_accounting_dashboard.Page";

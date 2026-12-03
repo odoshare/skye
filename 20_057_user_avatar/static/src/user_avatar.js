@@ -11,7 +11,7 @@ import { patch } from "@web/core/utils/patch";
 import { UserMenu } from "@web/webclient/user_menu/user_menu";
 
 // the colours of the users (one per user: his id decides, so it never changes); static/img/user_default.svg is the first
-const COLORS = ["#1971C2", "#E8590C", "#2B8A3E", "#C92A2A", "#7048E8", "#0B7285", "#F08C00", "#A61E4D", "#087F5B", "#364FC7"];
+const COLORS = ["#1971C2", "#E8590C", "#2B8A3E", "#C92A2A", "#7048E8", "#1864AB", "#F08C00", "#A61E4D", "#087F5B", "#364FC7"];
 
 /** the faceless man in the colour of this user (on a light ground of the same colour) */
 export function userAvatarSrc(userId) {

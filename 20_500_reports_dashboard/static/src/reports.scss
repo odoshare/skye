@@ -9,7 +9,7 @@ $rep-yellow-soft: #FFF9DB;
 $rep-yellow-line: #FFE066;
 
 .o_odo20_acc_reports {
-    --rep-accent: var(--odo20-new, #0C8599);
+    --rep-accent: var(--odo20-new, #1971C2);
     --rep-accent-soft: color-mix(in srgb, var(--rep-accent) 9%, #FFFFFF);
     --rep-accent-mid: color-mix(in srgb, var(--rep-accent) 18%, #FFFFFF);
     color: $rep-ink;

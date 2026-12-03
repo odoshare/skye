@@ -195,7 +195,7 @@
                                     <span class="o_odo20_ad_kpi_value o_odo20_n" t-out="this.fmt(k.profit)"/>
                                     <span t-if="k.margin !== null" class="o_odo20_ad_kpi_sub"><t t-out="this.t.margin"/> <span class="o_odo20_n" t-out="this.pct(k.margin)"/></span>
                                 </a>
-                                <a href="#" class="o_odo20_ad_kpi" style="--c: #0C8599" t-on-click.prevent="() => this.openTypes(['asset_cash'], this.t.kpi.cash, true)">
+                                <a href="#" class="o_odo20_ad_kpi" style="--c: #1971C2" t-on-click.prevent="() => this.openTypes(['asset_cash'], this.t.kpi.cash, true)">
                                     <span class="o_odo20_ad_kpi_icon"><i class="fa fa-money"/></span>
                                     <span class="o_odo20_ad_kpi_label" t-out="this.t.kpi.cash"/>
                                     <span class="o_odo20_ad_kpi_value o_odo20_n" t-out="this.fmt(k.cash)"/>
@@ -235,7 +235,7 @@
                             <!-- Cash and banks / custodies and advances / fixed assets: one row of three cards of the same height -->
                             <section class="o_odo20_ad_grid3 o_odo20_ad_money3">
                                 <!-- Cash and banks -->
-                                <div class="o_odo20_ad_card" style="--c: #0C8599">
+                                <div class="o_odo20_ad_card" style="--c: #1971C2">
                                     <div class="o_odo20_ad_card_head"><h3><i class="fa fa-university"/> <t t-out="this.t.cash.title"/></h3><span class="o_odo20_ad_head_val o_odo20_n" t-out="this.fmt(k.cash)"/></div>
                                     <div t-if="!d.cashJournals.length" class="o_odo20_ad_empty" t-out="this.t.cash.none"/>
                                     <div class="o_odo20_ad_list">
@@ -358,7 +358,7 @@
                                     <div class="o_odo20_ad_card_head">
                                         <h3><i class="fa fa-exchange"/> <t t-out="this.t.charts.cashflow"/></h3>
                                         <div class="o_odo20_ad_keys">
-                                            <span><i style="background:#0C8599"/><t t-out="this.t.charts.inflow"/></span>
+                                            <span><i style="background:#1971C2"/><t t-out="this.t.charts.inflow"/></span>
                                             <span><i style="background:#E03131"/><t t-out="this.t.charts.outflow"/></span>
                                         </div>
                                     </div>
@@ -368,12 +368,12 @@
                                             <line t-att-x1="cc.pad.l" t-att-x2="cc.W - cc.pad.r" t-att-y1="tk.y" t-att-y2="tk.y" class="o_odo20_ad_grid"/>
                                             <text t-att-x="cc.labelX" t-att-y="tk.y + 4" t-att-text-anchor="this.isArabic ? 'end' : 'start'" class="o_odo20_ad_axis o_odo20_ad_axis_y" t-out="tk.label"/>
                                         </t>
-                                        <path t-att-d="cc.inArea" fill="#0C8599" fill-opacity="0.10"/>
+                                        <path t-att-d="cc.inArea" fill="#1971C2" fill-opacity="0.10"/>
                                         <path t-att-d="cc.outArea" fill="#E03131" fill-opacity="0.07"/>
-                                        <path t-att-d="cc.inPath" fill="none" stroke="#0C8599" stroke-width="2.5"/>
+                                        <path t-att-d="cc.inPath" fill="none" stroke="#1971C2" stroke-width="2.5"/>
                                         <path t-att-d="cc.outPath" fill="none" stroke="#E03131" stroke-width="2.5" stroke-dasharray="6 4"/>
                                         <t t-foreach="cc.pts" t-as="p" t-key="p_index">
-                                            <circle t-att-cx="p.x" t-att-cy="p.yi" r="3" fill="#0C8599"><title t-out="p.m.full + ' — ' + this.t.charts.inflow + ': ' + this.fmt(p.m.inflow)"/></circle>
+                                            <circle t-att-cx="p.x" t-att-cy="p.yi" r="3" fill="#1971C2"><title t-out="p.m.full + ' — ' + this.t.charts.inflow + ': ' + this.fmt(p.m.inflow)"/></circle>
                                             <circle t-att-cx="p.x" t-att-cy="p.yo" r="3" fill="#E03131"><title t-out="p.m.full + ' — ' + this.t.charts.outflow + ': ' + this.fmt(p.m.outflow)"/></circle>
                                             <text t-att-x="p.x" t-att-y="cc.H - 8" text-anchor="middle" class="o_odo20_ad_axis" t-out="p.m.label"/>
                                         </t>

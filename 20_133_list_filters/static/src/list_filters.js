@@ -64,11 +64,11 @@ const TEXTS = {
 
 // Colour dot of each filter (the menu reads like a legend)
 const DOTS = {
-    mine: "#1971C2", draft: "#ADB5BD", posted: "#2B8A3E", notPaid: "#E03131", paid: "#0C8599",
-    zatcaNot: "#F08C00", zatcaSent: "#0CA678", mineVoucher: "#1971C2", vPosted: "#2B8A3E", vPaid: "#0C8599",
-    myQuotes: "#1971C2", quotes: "#E8590C", orders: "#2B8A3E", companies: "#364FC7", persons: "#0C8599",
+    mine: "#1971C2", draft: "#ADB5BD", posted: "#2B8A3E", notPaid: "#E03131", paid: "#1971C2",
+    zatcaNot: "#F08C00", zatcaSent: "#0CA678", mineVoucher: "#1971C2", vPosted: "#2B8A3E", vPaid: "#1971C2",
+    myQuotes: "#1971C2", quotes: "#E8590C", orders: "#2B8A3E", companies: "#364FC7", persons: "#1971C2",
     myOrders: "#1971C2", toInvoice: "#E8590C", myPurchases: "#1971C2", rfqNew: "#ADB5BD", rfqSent: "#F08C00",
-    pOrders: "#2B8A3E", waitingBills: "#E03131", billsReceived: "#0C8599",
+    pOrders: "#2B8A3E", waitingBills: "#E03131", billsReceived: "#1971C2",
     today: "#F59F00", thisWeek: "#F76707", thisMonth: "#E8590C", thisYear: "#C92A2A",
 };
 // Material Symbols of the group-bys
