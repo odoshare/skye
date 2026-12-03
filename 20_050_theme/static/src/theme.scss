@@ -622,42 +622,45 @@ html body.o_web_client {
 }
 
 
-// ---------------- Header in blue #0284C7 (two shades darker than the sky blue of the login page) ----------------
-// white texts and icons on #0284C7; the support pill stays white with green, the subscription ring keeps its colour
-$odo20-sky: #0284C7;
+// ---------------- Header in lime (i2 colours): lime #C6D646 with dark blue texts and i2 blue #1A90CC ----------------
+// white text is not readable on lime: the texts are dark blue; the apps button is i2 blue; the support pill stays
+// white with green, the subscription ring keeps its colour
+$odo20-lime: #C6D646;
+$odo20-lime-text: #0F3B5F;
+$odo20-i2-blue: #1A90CC;
 html body .o_main_navbar {
-    background: $odo20-sky !important;
-    border-bottom: 1px solid #0270A8 !important;
-    box-shadow: 0 1px 6px rgba(2, 132, 199, 0.25);
+    background: $odo20-lime !important;
+    border-bottom: 1px solid #AEBE35 !important;
+    box-shadow: 0 1px 6px rgba(120, 135, 20, 0.25);
 
     .o_menu_brand, .o_menu_brand:hover,
     .o_odo20_company_name, .o_odo20_company_name * {
-        color: #FFFFFF !important;
+        color: $odo20-lime-text !important;
     }
     .o_navbar_apps_menu .dropdown-toggle {
-        background: rgba(255, 255, 255, 0.16) !important;
-        border-color: rgba(255, 255, 255, 0.45) !important;
+        background: $odo20-i2-blue !important;
+        border-color: $odo20-i2-blue !important;
         color: #FFFFFF !important;
-        &:hover { background: rgba(255, 255, 255, 0.28) !important; }
+        &:hover { background: #1580B8 !important; }
     }
     .o_nav_entry, .o_menu_sections .dropdown-toggle, .o_menu_systray .dropdown-toggle,
     .o_menu_systray > div > a {
-        color: #FFFFFF !important;
-        &:hover, &:focus, &.show { background: rgba(255, 255, 255, 0.18) !important; color: #FFFFFF !important; }
+        color: $odo20-lime-text !important;
+        &:hover, &:focus, &.show { background: rgba(255, 255, 255, 0.35) !important; color: $odo20-lime-text !important; }
     }
     .o_user_menu .dropdown-toggle {
-        border-color: rgba(255, 255, 255, 0.5) !important;
+        border-color: rgba(15, 59, 95, 0.35) !important;
     }
-    // subscription: label and date readable on the blue
+    // subscription: label in i2 blue, date dark blue
     .o_odo20_sub_badge {
-        color: #FFFFFF !important;
-        .o_odo20_badge_label { color: #FFF3BF !important; }
-        .o_odo20_support_sep { background: rgba(255, 255, 255, 0.45) !important; }
+        color: $odo20-lime-text !important;
+        .o_odo20_badge_label { color: #155F8C !important; }
+        .o_odo20_support_sep { background: rgba(15, 59, 95, 0.3) !important; }
         .o_odo20_support { background: #FFFFFF !important; }
     }
     // language switch
     .o_odo20_ls, .o_odo20_ls * {
-        color: #FFFFFF !important;
-        border-color: rgba(255, 255, 255, 0.6) !important;
+        color: $odo20-lime-text !important;
+        border-color: rgba(15, 59, 95, 0.5) !important;
     }
 }
