@@ -29,7 +29,43 @@ html, body {
         display: block;
         width: 170px;
         height: auto;
-        margin: 0 0 28px;
+    }
+}
+
+// logo + language switch on one line
+.o_skye_login_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 28px;
+}
+
+.o_skye_login_langs {
+    display: flex;
+    gap: 6px;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border: 1px solid #D6DEEA;
+        border-radius: 20px;
+        color: #334155 !important;
+        font-size: 0.85rem;
+        text-decoration: none;
+
+        .o_skye_ic {
+            width: 16px;
+            height: 16px;
+            color: $skye-blue;
+        }
+
+        &:hover {
+            border-color: $skye-blue;
+            background-color: #F0F9FF;
+        }
     }
 }
 
@@ -171,15 +207,15 @@ html, body {
 
 .o_database_list {
     .btn-primary {
-        background-color: $skye-blue;
-        border-color: $skye-blue;
+        background-color: $skye-blue !important;
+        border-color: $skye-blue !important;
         color: #fff;
         padding-top: 0.6rem;
         padding-bottom: 0.6rem;
 
         &:hover, &:focus, &:active {
-            background-color: $skye-blue-dark;
-            border-color: $skye-blue-dark;
+            background-color: $skye-blue-dark !important;
+            border-color: $skye-blue-dark !important;
             color: #fff;
         }
     }

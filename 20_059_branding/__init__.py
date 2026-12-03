@@ -1,2 +1,3 @@
 # -*- coding: utf-8 -*-
-# Data-only module (no Python code). This file lets Odoo load the module from the server addons path too.
+# One small controller: the language switch of the login page (controllers/login_lang.py).
+from . import controllers

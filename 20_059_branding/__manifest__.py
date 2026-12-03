@@ -11,9 +11,9 @@ browser tab icon and title, login page (Skye logo, "Powered by Skye"), mobile / 
 "Powered by" in the portal and in e-mail footers, error and dialog titles, the "About" block in
 Settings, and the name and picture of the system bot.
 
-Data-only module (no Python): can be uploaded via Apps > Import Module.
+One small controller (the language switch of the login page): install it from the server addons folder.
 """,
-    'version': '20.0.1.1.1',
+    'version': '20.0.1.2.0',
     'category': 'Skye/Look',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
