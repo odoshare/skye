@@ -328,6 +328,60 @@ if ICP.get_str('skye.demo_data_done') and not ICP.get_str('skye.demo_more_done')
                 ret.action_post()
     ICP.set_str('skye.demo_more_done', str(mtoday))
 
+# ------------------------------------------------------------------ 30 well-known Saudi companies (version 20.0.1.3.0)
+# customers AND vendors at the same time (fictitious VAT numbers); added once, also to a database where the demo data
+# was added before (update the module). A company already there (same VAT number or same name) is marked as customer
+# and vendor, not created again.
+if not ICP.get_str('skye.demo_companies_done'):
+    C = env(context=dict(env.context, tracking_disable=True, mail_notrack=True, mail_create_nolog=True, lang='ar_001'))
+    csa = C.ref('base.sa')
+    SA_COMPANIES = [
+    ('أرامكو السعودية – Saudi Aramco', 'الظهران', 'المنطقة الشرقية', '300000000000013'),
+    ('سابك – SABIC', 'الرياض', 'حي قرطبة', '300000000000023'),
+    ("معادن – Ma'aden", 'الرياض', '', '300000000000033'),
+    ('الشركة السعودية للكهرباء – Saudi Electricity Company', 'الرياض', '', '300000000000043'),
+    ('إس تي سي – stc', 'الرياض', '', '300000000000053'),
+    ('البنك الأهلي السعودي – Saudi National Bank', 'جدة', '', '300000000000063'),
+    ('مصرف الراجحي – Al Rajhi Bank', 'الرياض', '', '300000000000073'),
+    ('بنك الرياض – Riyad Bank', 'الرياض', '', '300000000000083'),
+    ('مصرف الإنماء – Alinma Bank', 'الرياض', '', '300000000000093'),
+    ('البنك السعودي الفرنسي – Banque Saudi Fransi', 'الرياض', '', '300000000000103'),
+    ('البنك العربي الوطني – Arab National Bank', 'الرياض', '', '300000000000113'),
+    ('شركة المراعي – Almarai Company', 'الرياض', '', '300000000000123'),
+    ('مجموعة صافولا – Savola Group', 'جدة', '', '300000000000133'),
+    ('أسواق عبدالله العثيم – Abdullah Al Othaim Markets', 'الرياض', '', '300000000000143'),
+    ('شركة جرير للتسويق – Jarir Marketing Company', 'الرياض', '', '300000000000153'),
+    ('شركة النهدي الطبية – Nahdi Medical Company', 'جدة', '', '300000000000163'),
+    ('عبداللطيف جميل – Abdul Latif Jameel', 'جدة', '', '300000000000173'),
+    ('أكوا باور – ACWA Power', 'الرياض', '', '300000000000183'),
+    ('التصنيع الوطنية – Tasnee', 'الرياض', '', '300000000000193'),
+    ('سبكيم – Sipchem', 'الخبر', '', '300000000000203'),
+    ('كيان السعودية – Saudi Kayan', 'الجبيل الصناعية', '', '300000000000213'),
+    ('الزامل للصناعة – Zamil Industrial', 'الدمام', '', '300000000000223'),
+    ('البحري – Bahri', 'الرياض', '', '300000000000233'),
+    ('سال للخدمات اللوجستية – SAL Saudi Logistics Services', 'الرياض', '', '300000000000243'),
+    ('الخطوط السعودية – Saudia Airlines', 'جدة', '', '300000000000253'),
+    ('مجموعة بن لادن السعودية – Saudi Binladin Group', 'جدة', '', '300000000000263'),
+    ('مجموعة نسما – Nesma Holding', 'جدة', '', '300000000000273'),
+    ('البواني – Al Bawani', 'الرياض', '', '300000000000283'),
+    ('مجموعة الدكتور سليمان الحبيب الطبية – Dr. Sulaiman Al Habib Medical Group', 'الرياض', '', '300000000000293'),
+    ('المعمر لأنظمة المعلومات – MIS', 'الرياض', 'حي الصحافة', '300000000000303'),
+    ]
+    has_kind = 'x_odo20_partner_kind' in C['res.partner']._fields
+    for cname, ccity, cstreet, cvat in SA_COMPANIES:
+        cp = C['res.partner'].search(['|', ('vat', '=', cvat), ('name', '=', cname)], limit=1)
+        if cp:
+            cp.write({'customer_rank': max(cp.customer_rank, 1), 'supplier_rank': max(cp.supplier_rank, 1)})
+            continue
+        cvals = {
+            'name': cname, 'is_company': True, 'country_id': csa.id, 'city': ccity, 'street': cstreet or ccity,
+            'vat': cvat, 'customer_rank': 1, 'supplier_rank': 1,
+        }
+        if has_kind:
+            cvals['x_odo20_partner_kind'] = 'company'
+        C['res.partner'].create(cvals)
+    ICP.set_str('skye.demo_companies_done', str(datetime.date.today()))
+
 # ------------------------------------------------------------------ point of sale: 22 paid orders in the open session
 # (runs when a session is open and this part was not added yet: install, or update the module after opening one)
 pos_session = env['pos.session'].search([('state', '=', 'opened')], limit=1) if 'pos.session' in env else False
