@@ -110,3 +110,42 @@ html body.o_web_client.o_odo20_tinted .o_action_manager .o_control_panel {
         background: color-mix(in srgb, var(--odo20-new) 12%, #FFFFFF);
     }
 }
+
+
+// ---------------- Top header: the open section next to the company name ----------------
+// a separator, the icon in the colour of the tile, the name in white (the header is dark petrol green)
+.o_main_navbar .o_odo20_hdr_section {
+    align-items: center;
+    gap: 8px;
+    padding: 3px 12px 3px 3px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    white-space: nowrap;
+    .o_odo20_hdr_section_icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--odo20-sec);
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+        .oi { --oi-font-size: 16px; font-size: 16px; }
+    }
+    .o_odo20_hdr_section_name {
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+}
+[dir="rtl"] .o_main_navbar .o_odo20_hdr_section {
+    padding: 3px 3px 3px 12px;
+}
+// order in the header: company name, then the open section, then the systray
+.o_main_navbar {
+    .o_odo20_company { order: 1; }
+    .o_odo20_hdr_section { order: 2; }
+    .o_menu_systray { order: 3; }
+}

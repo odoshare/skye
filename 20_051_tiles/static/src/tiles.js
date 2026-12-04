@@ -10,10 +10,15 @@ import { user } from "@web/core/user";
 import { useBus, useService } from "@web/core/utils/hooks";
 import { render } from "@web/owl2/utils";
 import { WebClient } from "@web/webclient/webclient";
+import { NavBar } from "@web/webclient/navbar/navbar";
+import { patch } from "@web/core/utils/patch";
 
 // The Accounting / Invoicing app, whatever module defines its root menu
 const ACCOUNTING_APP = /^(account|om_account)[a-z_]*\.menu_(finance|accounting)$/;
 export const SKYE_BLUE = "#1971C2";
+
+// The open section (name, icon, colour of its tile), shown in the top header next to the company name
+export const odo20Section = proxy({ name: "", icon: "", color: "" });
 // Odoo 20 has no Font Awesome: icons are Material Symbols names (<i class="oi" data-icon="receipt_long"/>).
 // Font Awesome names typed in "Interface Shortcuts" (or kept from Skye 17) are translated with this table.
 const FA_TO_OI = {
@@ -195,6 +200,9 @@ export class Odo20TilesBar extends Component {
             }
             color = color || d.odo20SecColor || false;
         }
+        odo20Section.name = (tile && tile.x_name) || "";
+        odo20Section.icon = tile ? odo20IconName(tile.x_icon) : "";
+        odo20Section.color = color || "";
         if (color) {
             document.body.style.setProperty("--odo20-new", color);
         } else {
@@ -313,3 +321,11 @@ export class Odo20TilesBar extends Component {
 }
 
 WebClient.components = { ...WebClient.components, Odo20TilesBar };
+
+
+// Top header: name of the open section (tile) after the company name
+patch(NavBar.prototype, {
+    get odo20Section() {
+        return odo20Section;
+    },
+});

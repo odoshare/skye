@@ -8,6 +8,17 @@
         </xpath>
     </t>
 
+    <!-- Top header: the open section (icon in the colour of its tile + name), before the systray -->
+    <t t-inherit="web.NavBar" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_menu_systray')]" position="before">
+            <div class="o_odo20_hdr_section d-none d-md-flex" t-if="this.odo20Section.name"
+                 t-att-style="'--odo20-sec: ' + (this.odo20Section.color or '#C6D646')">
+                <span class="o_odo20_hdr_section_icon"><i class="oi" t-att-data-icon="this.odo20Section.icon"/></span>
+                <span class="o_odo20_hdr_section_name" t-out="this.odo20Section.name"/>
+            </div>
+        </xpath>
+    </t>
+
     <t t-name="20_051_tiles.TilesBar">
         <div class="o_odo20_bar d-print-none" t-if="this.state.tiles.length">
             <div class="o_odo20_tiles">
