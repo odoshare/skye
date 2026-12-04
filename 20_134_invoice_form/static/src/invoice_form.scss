@@ -867,3 +867,22 @@ html body .o_form_view:has(.o_widget_odo20_invoice_more) .o_notebook > .o_notebo
 html body .o_odo20_invform :is(.o_field_widget[name="invoice_line_ids"], .o_field_widget[name="order_line"]) .o_list_table tbody > tr:not([class]):has(> td:only-child[colspan]) {   /* Odoo's filler rows: <tr><td colspan>&#8203;</td></tr> */
     display: none !important;
 }
+
+// the list of customers under the customer field: as wide as the field, names in full, aligned to the right in Arabic
+// (Wael 2026-12-04)
+html body .o_odo20_invform .o_odo20_ig .o-autocomplete .o-autocomplete--dropdown-menu {
+    .dropdown-item, .o-autocomplete--dropdown-item a {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }
+}
+html body.o_rtl .o_odo20_invform .o_odo20_ig .o-autocomplete .o-autocomplete--dropdown-menu :is(.dropdown-item, a) {
+    text-align: right !important;
+    direction: rtl;
+}
+
+// terms and conditions of the invoices: about nine lines high, beside the totals (Wael 2026-12-04)
+html body .o_odo20_invform :is(.oe_invoice_lines_tab, [name="note_group"]) .o_field_widget[name="narration"] {
+    min-height: 240px !important;
+}

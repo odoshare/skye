@@ -783,5 +783,5 @@ html body .o_form_view:has(.o_odo20_s150_grid) .o_notebook > .o_notebook_content
 
 // the terms a little lower box (the totals and the terms higher in the page)
 html body .o_form_view:has(.o_odo20_s150_grid) .tab-pane .o_group .o_field_widget.o_field_html[name="note"] {
-    min-height: 64px !important;
+    min-height: 240px !important;   /* Wael 2026-12-04: about nine lines, beside the totals */
 }
