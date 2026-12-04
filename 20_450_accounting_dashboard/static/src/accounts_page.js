@@ -55,7 +55,7 @@ const TEXTS = {
         sub: { ledger: "أ. الأستاذ والقيود", partners: "ب. العملاء والموردون", tax: "ج. التقارير الضريبية", budgets: "ز. الميزانيات التقديرية", statements: "أ. القوائم المالية", analysis: "ب. التحليل المالي", ratios: "ج. المؤشرات المالية" },
         sections: {
             entries: "القيود اليومية",
-            overview: "نظرة عامة",
+            overview: "لوحة الحسابات",
             coa: "دليل الحسابات",
             journals: "دفاتر اليومية",
             items: "عناصر اليومية",
@@ -113,7 +113,7 @@ const TEXTS = {
         sub: { ledger: "A. Ledgers and entries", partners: "B. Customers and vendors", tax: "C. Tax reports", budgets: "G. Budgets", statements: "A. Financial statements", analysis: "B. Financial analysis", ratios: "C. Financial ratios" },
         sections: {
             entries: "Journal Entries",
-            overview: "Overview",
+            overview: "Accounts dashboard",
             coa: "Chart of Accounts",
             journals: "Journals",
             items: "Journal Items",

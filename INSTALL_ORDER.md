@@ -88,7 +88,7 @@
 59. `20_400_payment_dashboard` — 400 · Payment Dashboard (20.0.1.0.6)
 60. `20_425_products_dashboard` — 425 · Products Dashboard (20.0.1.0.2)
 61. `20_426_products_permissions` — 426 · Permissions: Products (20.0.1.1.1)
-62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.7.2)
+62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.7.3)
 63. `20_451_accounting_permissions` — 451 · Permissions: Accounts (20.0.1.0.2)
 64. `20_452_journal_entry_layout` — 452 · Journal Entry Print (20.0.1.0.1)
 65. `20_453_accounting_menus` — 453 · Accounting Menus (20.0.1.0.1)
