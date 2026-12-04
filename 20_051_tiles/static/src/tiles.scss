@@ -113,25 +113,25 @@ html body.o_web_client.o_odo20_tinted .o_action_manager .o_control_panel {
 
 
 // ---------------- Top header: the open section next to the company name ----------------
-// a capsule in the colour of the open tile, white icon and name
+// a block in the colour of the open tile, the full height of the header (a piece of the header), white icon and name
 .o_main_navbar .o_odo20_hdr_section {
+    align-self: stretch;
     align-items: center;
-    gap: 8px;
-    padding: 3px 12px 3px 3px;
-    border-radius: 18px;
+    gap: 9px;
+    margin: -1px 0;            /* cover the header from top to bottom */
+    padding: 0 16px;
+    border-radius: 0;
     background: var(--odo20-sec);
-    border: 1px solid rgba(255, 255, 255, 0.25);
     white-space: nowrap;
     .o_odo20_hdr_section_icon {
         width: 26px;
         height: 26px;
-        border-radius: 50%;
+        border-radius: 7px;
         background: rgba(255, 255, 255, 0.22);
         color: #FFFFFF;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
         .oi { --oi-font-size: 16px; font-size: 16px; }
     }
     .o_odo20_hdr_section_name {
@@ -139,9 +139,6 @@ html body.o_web_client.o_odo20_tinted .o_action_manager .o_control_panel {
         font-weight: 700;
         font-size: 0.95rem;
     }
-}
-[dir="rtl"] .o_main_navbar .o_odo20_hdr_section {
-    padding: 3px 3px 3px 12px;
 }
 // order in the header: company name, then the open section, then the systray
 .o_main_navbar {
