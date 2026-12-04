@@ -217,6 +217,9 @@ export class Odo20ListExport extends Component {
                         groupby: format === "xlsx" ? list.groupBy || [] : [],
                         ids,
                         model: list.resModel,
+                        // header of the Excel sheet (20_142_excel_style): title of the screen and filters
+                        odo20_title: (this.env.config.getDisplayName && this.env.config.getDisplayName()) || "",
+                        odo20_filters: (this.env.searchModel.facets || []).map((f) => (f.values || []).join(" / ")).filter(Boolean).join(" · "),
                     }),
                 },
                 url: `/web/export/${format}`,

@@ -110,6 +110,8 @@ export function exportTableExcel({ columns, rows, totals }, title, subtitle, tot
         measure_count: 1, origin_count: 1, col_group_headers: [],
         measure_headers: columns.slice(1).map((c) => ({ title: c.label, is_bold: true })),
         origin_headers: [], rows: out,
+        // title of the first column (20_142_excel_style)
+        odo20_first_header: columns[0].label || "",
     };
     download({ url: "/web/pivot/export_xlsx", data: { data: new Blob([JSON.stringify(payload)], { type: "application/json" }) } });
 }
