@@ -33,7 +33,7 @@
 15. `20_059_branding` — 059 · Branding (20.0.1.4.0)
 - `20_060_arabic_terms` — 060 · Arabic Terms (20.0.1.0.0) — after 059
 16. `20_075_admin_access` — 075 · Admin Access (20.0.1.0.2)
-17. `20_076_subscription` — 076 · System Subscription (20.0.1.1.0)
+17. `20_076_subscription` — 076 · System Subscription (20.0.1.1.1)
 18. `20_077_activity_log` — 077 · Document Activity Log (20.0.1.0.1)
 
 ## الجزء 2: الطباعة وأخرى (100–135) + كشف الحساب 327 (`SKYE20_2_print_others.zip`)
@@ -50,7 +50,7 @@
 28. `20_132_list_export` — 132 · List Export (20.0.1.2.1)
 29. `20_133_list_filters` — 133 · List Filters (20.0.1.1.3)
 30. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.11)
-31. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.6.3)
+31. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.6.4)
 32. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.5.8)
 33. `20_136_bilingual_search` — 136 · Bilingual Search (20.0.1.0.0)
 34. `20_137_no_duplicates` — 137 · No Duplicate Names (20.0.1.0.1)
@@ -60,7 +60,7 @@
 
 35. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.2.6)
 36. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.6.0)
-37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.1.3)
+37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.1.4)
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)
 39. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.1.0)
 - `20_177_pos_cash_customer` — 177 · Point of Sale: Cash Customer (20.0.1.0.0) — after 176
@@ -68,15 +68,15 @@
 - `20_179_pos_reports` — 179 · Point of Sale: Register Reports (20.0.1.0.0) — after 176
 40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.4)
 41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.11.0)
-42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.4)
+42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.5)
 43. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.6)
 44. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.7)
 45. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.6.0)
-46. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.3)
+46. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.4)
 47. `20_253_purchase_discount` — 253 · Purchase Discount (20.0.1.0.2) **جديد**
 48. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.3)
 49. `20_276_bill_permissions` — 276 · Permissions: Purchase invoices (20.0.1.8.0)
-50. `20_277_bill_layout` — 277 · Bill Layout (Purchase Invoice 1) (20.0.1.0.6)
+50. `20_277_bill_layout` — 277 · Bill Layout (Purchase Invoice 1) (20.0.1.0.7)
 51. `20_300_rbill_dashboard` — 300 · Purchase Return Dashboard (20.0.1.0.6)
 52. `20_325_customer_dashboard` — 325 · Customer Dashboard (20.0.1.0.2)
 53. `20_326_customer_permissions` — 326 · Permissions: Customers (20.0.1.4.0)

@@ -47,7 +47,7 @@
             .st .sum tr.grand .t-en, .st .sum tr.grand .t-ar { color: #ffffff; font-size: <t t-out="'%.1f' % (13.5 * (fl or 1))"/>px; }
             .st .sum tr.grand .t-v { font-size: <t t-out="'%.1f' % (17 * (fc or 1))"/>px; }
             .st a.st-link { color: inherit; text-decoration: underline; text-decoration-style: dotted; }
-            .st a.st-link:hover { color: #0E5A6B; text-decoration-style: solid; }
+            .st a.st-link:hover { color: #123C38; text-decoration-style: solid; }
             .st .lines td.det { padding: 4px 6px; font-size: <t t-out="'%.1f' % (11.5 * (fc or 1))"/>px; color: #3d4852; }
             .st .dt { width: 100%; border-collapse: collapse; table-layout: fixed; }
             .st .dt td { padding: 1px 3px; border: none; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
@@ -163,7 +163,7 @@
         <t t-set="rtl" t-value="(o.env['res.lang']._lang_get(o.env.user.lang or o.env.lang).direction or 'ltr') == 'rtl'"/>
         <t t-set="cfg_model" t-value="o.env['x_odo20_statement_settings'].sudo()"/>
         <t t-set="cfg" t-value="cfg_model.search([('x_company_id', '=', company.id)], limit=1) or cfg_model.search([('x_company_id', '=', False)], limit=1)"/>
-        <t t-set="color" t-value="(cfg.x_color or '').strip() or company.primary_color or '#0E5A6B'"/>
+        <t t-set="color" t-value="(cfg.x_color or '').strip() or company.primary_color or '#123C38'"/>
         <t t-set="fl" t-value="1 + int(cfg.x_label_scale or 0) / 100.0"/>
         <t t-set="fc" t-value="1 + int(cfg.x_font_scale or 0) / 100.0"/>
         <t t-set="cur" t-value="company.currency_id"/>
@@ -376,7 +376,7 @@
         <t t-set="rtl" t-value="(o.env['res.lang']._lang_get(o.env.user.lang or o.env.lang).direction or 'ltr') == 'rtl'"/>
         <t t-set="cfg_model" t-value="o.env['x_odo20_statement_settings'].sudo()"/>
         <t t-set="cfg" t-value="cfg_model.search([('x_company_id', '=', company.id)], limit=1) or cfg_model.search([('x_company_id', '=', False)], limit=1)"/>
-        <t t-set="color" t-value="(cfg.x_color or '').strip() or company.primary_color or '#0E5A6B'"/>
+        <t t-set="color" t-value="(cfg.x_color or '').strip() or company.primary_color or '#123C38'"/>
         <t t-set="fl" t-value="1 + int(cfg.x_label_scale or 0) / 100.0"/>
         <t t-set="fc" t-value="1 + int(cfg.x_font_scale or 0) / 100.0"/>
         <t t-set="cur" t-value="company.currency_id"/>
@@ -417,7 +417,7 @@
                             <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 70px; max-width: 230px;" alt="Logo"/>
                         </td>
                         <td class="r" style="width: 62%;">
-                            <div class="hdr-name" style="color: #0E5A6B;" t-out="company.name"/>
+                            <div class="hdr-name" style="color: #123C38;" t-out="company.name"/>
                             <div class="hdr-line">
                                 <t t-out="', '.join(x for x in [company.street, company.street2, company.city, company.state_id.name, company.zip, company.country_id.name] if x)"/>
                             </div>

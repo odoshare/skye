@@ -10,7 +10,7 @@
         <field name="code"><![CDATA[
 rec = env.ref('20_202_invoice_layout.invoice_settings_default', raise_if_not_found=False)
 if not rec:
-    rec = env['x_odo20_invoice_settings'].sudo().with_context(lang='en_US').create({'x_name': 'Invoice Settings', 'x_color': '#0E5A6B', 'x_direction': 'rtl', 'x_show_print_button': True})
+    rec = env['x_odo20_invoice_settings'].sudo().with_context(lang='en_US').create({'x_name': 'Invoice Settings', 'x_color': '#123C38', 'x_direction': 'rtl', 'x_show_print_button': True})
     env['ir.model.data'].sudo().create({
         'module': '20_202_invoice_layout',
         'name': 'invoice_settings_default',
@@ -35,6 +35,9 @@ if rec.with_context(lang='en_US').x_name in (False, '', 'إعدادات الفا
 langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
 if langs:
     rec.update_field_translations('x_name', dict((code, 'إعدادات الفاتورة') for code in langs))
+# Skye primary colour (Wael 2026-12-04): the old default teal #0E5A6B becomes dark petrol green #123C38;
+# a colour chosen by the user is kept
+env['x_odo20_invoice_settings'].sudo().search([('x_color', 'in', ['#0E5A6B', '#0e5a6b'])]).write({'x_color': '#123C38'})
 ]]></field>
     </record>
     <function model="ir.actions.server" name="run" eval="[ref('action_ensure_settings')]"/>
