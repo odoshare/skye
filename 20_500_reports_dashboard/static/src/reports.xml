@@ -67,7 +67,7 @@
 
                 <!-- A report -->
                 <t t-if="this.currentReport">
-                    <ReportView t-key="this.currentReport.key" def="this.currentReport" section="this.currentSection" lang="this.isArabic ? 'ar' : 'en'" onBack="() => this.openSection(this.state.section)"/>
+                    <ReportView t-key="this.currentReport.key" def="this.currentReportDef" section="this.currentSection" lang="this.isArabic ? 'ar' : 'en'" onBack="() => this.openSection(this.state.section)"/>
                 </t>
                 <!-- The reports of a section -->
                 <t t-elif="this.currentSection">

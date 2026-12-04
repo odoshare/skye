@@ -45,7 +45,7 @@
                     </div>
                     <div class="o_odo20_kpis" t-if="this.heroTiles.length">
                         <t t-foreach="this.heroTiles" t-as="k" t-key="k.key">
-                            <div t-att-class="'o_odo20_kpi o_odo20_kpi_' + k.size + (k.featured ? ' o_odo20_kpi_featured' : '')" t-on-click="() => this.open(k.open)">
+                            <div t-att-class="'o_odo20_kpi o_odo20_kpi_' + k.size + ' o_odo20_kpi_k_' + k.key + (k.featured ? ' o_odo20_kpi_featured' : '')" t-on-click="() => this.open(k.open)">
                                 <div class="o_odo20_kpi_head">
                                     <span class="o_odo20_kpi_icon"><i t-att-class="'fa ' + k.icon"/></span>
                                     <span class="o_odo20_kpi_title" t-out="k.title"/>
@@ -85,7 +85,7 @@
                     </div>
                     <div class="o_odo20_vatq">
                         <t t-foreach="this.vatQuarters" t-as="v" t-key="v.key">
-                            <div t-att-class="'o_odo20_vatq_card' + (v.current ? ' o_odo20_vatq_current' : '') + (v.future ? ' o_odo20_vatq_future' : '')" t-on-click="() => this.open(v.open)">
+                            <div t-att-class="'o_odo20_vatq_card' + (v.current ? ' o_odo20_vatq_current' : '') + (v.future ? ' o_odo20_vatq_future' : '')" t-on-click="() => this.openVatQuarter(v)">
                                 <span class="o_odo20_vatq_mark" t-out="'Q' + v.num"/>
                                 <div class="o_odo20_vatq_head">
                                     <span class="o_odo20_vatq_title" t-out="v.title"/>

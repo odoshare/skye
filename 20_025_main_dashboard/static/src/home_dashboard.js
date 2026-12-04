@@ -947,6 +947,23 @@ export class Odo20HomeDashboard extends Component {
     }
 
     // ------------------------------------------------------------------ navigation
+    // a quarter of the VAT block: the VAT return of that quarter in the reports (20_500), else its invoices
+    async openVatQuarter(v) {
+        const q = v.q;
+        const from = DateTime.local(v.year, q * 3 + 1, 1);
+        const to = from.plus({ months: 3 }).minus({ days: 1 });
+        try {
+            await this.action.doAction("20_500_reports_dashboard.action_reports", {
+                additionalContext: {
+                    odo20_section: "accounting", odo20_report: "tax_return",
+                    odo20_from: from.toISODate(), odo20_to: to.toISODate(),
+                },
+            });
+        } catch {
+            this.open(v.open);
+        }
+    }
+
     open(target) {
         if (!target) {
             return;

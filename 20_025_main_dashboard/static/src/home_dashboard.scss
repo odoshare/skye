@@ -1188,3 +1188,25 @@ $odo20-sky-text: #233D78;
     h3 { margin: 0; }
     small { margin: 0; }
 }
+
+// net sales in the green of the sales invoices tile, net purchases in the blue of the purchase invoices tile
+// (Wael 2026-12-04)
+.o_odo20_hero .o_odo20_kpi.o_odo20_kpi_k_ns,
+.o_odo20_hero .o_odo20_kpi.o_odo20_kpi_k_np {
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.35);
+    .o_odo20_kpi_icon { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
+    .o_odo20_kpi_big, .o_odo20_kpi_row b { color: #FFFFFF; }
+    .o_odo20_kpi_row { color: rgba(255, 255, 255, 0.9); border-color: rgba(255, 255, 255, 0.22); }
+    .o_odo20_kpi_hint { color: rgba(255, 255, 255, 0.85); }
+}
+.o_odo20_hero .o_odo20_kpi.o_odo20_kpi_k_ns {
+    background: linear-gradient(145deg, #37B24D, #2B8A3E) !important;
+    box-shadow: 0 8px 22px rgba(43, 138, 62, 0.35);
+    &:hover { background: linear-gradient(145deg, #40C057, #2B8A3E) !important; }
+}
+.o_odo20_hero .o_odo20_kpi.o_odo20_kpi_k_np {
+    background: linear-gradient(145deg, #339AF0, #1C7ED6) !important;
+    box-shadow: 0 8px 22px rgba(28, 126, 214, 0.35);
+    &:hover { background: linear-gradient(145deg, #4DABF7, #1C7ED6) !important; }
+}

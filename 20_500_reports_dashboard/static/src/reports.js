@@ -139,7 +139,23 @@ export class Odo20Reports extends Component {
         for (const name of ["fmt", "netLabel", "quarterName", "openItems", "load", "goHome", "openSection", "openReport", "label", "exportHome"]) {
             this[name] = this[name].bind(this);
         }
+        // a period can be given with the report (action context odo20_from / odo20_to, ISO dates), e.g. a quarter of
+        // the VAT block of the home page; it is used once, for the report opened with it
+        const ctx = (this.props.action && this.props.action.context) || {};
+        this.initRange = ctx.odo20_from && ctx.odo20_to && this.state.report ? { from: ctx.odo20_from, to: ctx.odo20_to } : null;
         onWillStart(() => Promise.all([this.load(), this.loadAvailable()]));
+    }
+
+    // the definition given to the report view (with the period of the action context the first time)
+    get currentReportDef() {
+        const def = this.currentReport;
+        if (!def || !this.initRange) {
+            return def;
+        }
+        if (!this._initDef || this._initDef.key !== def.key) {
+            this._initDef = { ...def, odo20_from: this.initRange.from, odo20_to: this.initRange.to };
+        }
+        return this._initDef;
     }
 
     // ---------------- periods ----------------
@@ -287,14 +303,17 @@ export class Odo20Reports extends Component {
         return l ? l[this.isArabic ? "ar" : "en"] : "";
     }
     goHome() {
+        this.initRange = null;
         this.state.section = false;
         this.state.report = false;
     }
     openSection(key) {
+        this.initRange = null;
         this.state.section = key;
         this.state.report = false;
     }
     openReport(key) {
+        this.initRange = null;
         const s = this.currentSection;
         const r = s && s.reports.find((x) => x.key === key);
         if (r && r.kind === "action") {

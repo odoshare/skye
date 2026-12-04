@@ -20,7 +20,7 @@
 2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.5.0)
 3. `20_004_update` — 004 · Skye Update (20.0.1.1.1) **جديد**
 4. `20_005_backup` — 005 · Backup (20.0.1.0.0) — the one module with Python: from the server addons folder only
-5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.5.3)
+5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.6.1)
 6. `20_050_theme` — 050 · Theme (20.0.1.5.1)
 7. `20_051_tiles` — 051 · Tiles (20.0.1.4.8)
 8. `20_052_app_menus` — 052 · App Menus (20.0.1.1.3)
@@ -98,7 +98,7 @@
 
 ## الجزء 4: التقارير (500–501) (`SKYE20_4_reports.zip`)
 
-66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.12.2)
+66. `20_500_reports_dashboard` — 500 · Reports (20.0.1.13.0)
 67. `20_501_reports_permissions` — 501 · Permissions: Reports (20.0.1.9.1)
 68. `20_138_currency` — 138 · Currency (20.0.1.1.0) — after the sections (depends on 134, 150, 250 and the permissions 151 / 201 / 251 / 276 / 376)
 

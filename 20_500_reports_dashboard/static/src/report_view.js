@@ -378,8 +378,13 @@ export class ReportView extends Component {
         this.t = TEXTS[this.isArabic ? "ar" : "en"];
         this.fieldsCache = {};
         const d = this.def;
-        const preset = d.period || (this.dateMode === "upto" ? "today" : "this_year");
-        const range = this.presetRange(preset);
+        let preset = d.period || (this.dateMode === "upto" ? "today" : "this_year");
+        let range = this.presetRange(preset);
+        // a period given by the page that opened the report (e.g. a quarter of the VAT block of the home page)
+        if (d.odo20_from && d.odo20_to) {
+            preset = "custom";
+            range = this.dateMode === "upto" ? { from: false, to: d.odo20_to } : { from: d.odo20_from, to: d.odo20_to };
+        }
         this.state = proxy({
             preset,
             from: range.from, to: range.to,
