@@ -117,5 +117,3 @@
 76. `20_455_budgets` — 455 · Budgets (20.0.1.0.1) — after 002 and 450 (needs base_automation)
 77. `20_204_invoice_side_menu` — 204 · WITHDRAWN trial, does nothing (20.0.1.1.0) — uninstall it where it is installed
 
-## Not installed by «Install all» (manual, demo server only)
-- `90_demo_data` — 90 · Demo Data (20.0.1.3.0) — demo data, 20+ of each document; never on client databases
