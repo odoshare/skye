@@ -829,3 +829,16 @@ html body .o_form_sheet:has(> .o_odo20_ig) {
     > .o_odo20_ig { margin-top: 4px !important; margin-bottom: 6px !important; }
     > .o_notebook { margin-top: 4px !important; }
 }
+
+// quantity and unit price: wide enough by default to show 99,999,999.99 on every document (Wael 2026-12-04); the
+// fields themselves take any number, this is only the width shown
+html body .o_odo20_invform :is(.o_field_widget[name="invoice_line_ids"], .o_field_widget[name="order_line"]) .o_list_table {
+    thead th:is([data-name="quantity"], [data-name="product_uom_qty"], [data-name="sol_qty"], [data-name="product_qty"], [data-name="price_unit"]) {
+        width: 132px !important;
+        min-width: 132px !important;
+    }
+    tbody td.o_data_cell:is([name="quantity"], [name="product_uom_qty"], [name="sol_qty"], [name="product_qty"], [name="price_unit"]) {
+        min-width: 132px !important;
+        input { min-width: 0; width: 100%; }
+    }
+}
