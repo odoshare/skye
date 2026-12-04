@@ -938,39 +938,111 @@ $odo20-sky-text: #233D78;
 }
 
 // ---------------- VAT of the current year by quarter (Wael 2026-12-04) ----------------
+// the year as a track with four stations, then one card per quarter: a big "Q1" watermark, the net VAT, three month
+// columns (sales VAT / purchases VAT) and two pills; the current quarter in the palette gradient #4A9CD4 -> #2267B2
+.o_odo20_vatq_track {
+    position: relative;
+    height: 34px;
+    margin: 6px 6px 2px;
+}
+.o_odo20_vatq_rail {
+    position: absolute;
+    inset-inline: 0;
+    top: 15px;
+    height: 4px;
+    border-radius: 4px;
+    background: #DDEEF9;
+    overflow: hidden;
+}
+.o_odo20_vatq_fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #64B5E4, #2267B2);
+}
+[dir="rtl"] .o_odo20_vatq_fill, .o_rtl .o_odo20_vatq_fill {
+    background: linear-gradient(270deg, #64B5E4, #2267B2);
+}
+.o_odo20_vatq_station {
+    position: absolute;
+    top: 3px;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    background: #FFFFFF;
+    color: #4A9CD4;
+    border: 2px solid #C5E3F6;
+    &.o_odo20_done {
+        background: #64B5E4;
+        border-color: #64B5E4;
+        color: #FFFFFF;
+    }
+    &.o_odo20_now {
+        background: #2267B2;
+        border-color: #FFFFFF;
+        color: #FFFFFF;
+        box-shadow: 0 0 0 4px rgba(74, 156, 212, 0.35);
+    }
+}
+.o_rtl .o_odo20_vatq_station, [dir="rtl"] .o_odo20_vatq_station { transform: translateX(50%); }
 .o_odo20_vatq {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
-    margin-top: 10px;
+    margin-top: 6px;
 }
 .o_odo20_vatq_card {
+    position: relative;
+    overflow: hidden;
     cursor: pointer;
     min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: #EEF7FD;   /* light sky blue #64B5E4 */
+    padding: 14px 16px 12px;
+    border-radius: 18px 18px 18px 4px;
+    background: #F2F9FE;
     border: 1px solid #C5E3F6;
-    transition: box-shadow 0.15s, transform 0.15s;
+    transition: box-shadow 0.18s, transform 0.18s;
     &:hover {
-        box-shadow: 0 6px 16px rgba(50, 128, 194, 0.18);
-        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(50, 128, 194, 0.18);
+        transform: translateY(-2px);
     }
+    > * { position: relative; }
     &.o_odo20_vatq_current {
-        background: linear-gradient(135deg, #4A9CD4, #2267B2);   /* palette 5 -> 3 */
-        border-color: #2267B2;
+        background: linear-gradient(145deg, #4A9CD4 0%, #3280C2 45%, #2267B2 100%);
+        border-color: transparent;
         color: #FFFFFF;
-        .o_odo20_vatq_months, .o_odo20_vatq_rows span { color: rgba(255, 255, 255, 0.8); }
-        .o_odo20_vatq_big, .o_odo20_vatq_rows b, .o_odo20_vatq_title { color: #FFFFFF; }
-        .o_odo20_vatq_rows > div { border-color: rgba(255, 255, 255, 0.18); }
+        box-shadow: 0 12px 26px rgba(34, 103, 178, 0.35);
+        .o_odo20_vatq_title, .o_odo20_vatq_big { color: #FFFFFF; }
+        .o_odo20_vatq_mark { color: rgba(255, 255, 255, 0.16); }
+        .o_odo20_vatq_month span { color: rgba(255, 255, 255, 0.85); }
+        .o_odo20_vatq_bs { background: #FFFFFF; }
+        .o_odo20_vatq_bp { background: rgba(255, 255, 255, 0.45); }
+        .o_odo20_vatq_pill { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; b { color: #FFFFFF; } }
     }
     &.o_odo20_vatq_future {
-        opacity: 0.6;
+        background: repeating-linear-gradient(135deg, #F7FBFE 0 10px, #F0F7FD 10px 20px);
+        border-style: dashed;
+        .o_odo20_vatq_big, .o_odo20_vatq_pills { opacity: 0.5; }
     }
+}
+.o_odo20_vatq_mark {
+    position: absolute !important;
+    inset-inline-end: 8px;
+    bottom: -18px;
+    font-size: 5.2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(50, 128, 194, 0.09);
+    pointer-events: none;
+    font-family: system-ui, sans-serif;
 }
 .o_odo20_vatq_head {
     display: flex;
@@ -992,33 +1064,70 @@ $odo20-sky-text: #233D78;
     background: #C6D646;
     color: #233D78;
 }
-.o_odo20_vatq_months {
-    font-size: 0.78rem;
-    color: #6B7785;
-}
 .o_odo20_vatq_big {
-    font-size: 1.35rem;
+    font-size: 1.45rem;
     font-weight: 800;
-    margin-top: 4px;
     color: #2267B2;
+    letter-spacing: -0.3px;
 }
-.o_odo20_vatq_rows {
+.o_odo20_vatq_months {
+    display: flex;
+    gap: 10px;
     width: 100%;
-    margin-top: 6px;
-    > div {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 0 8px;
-        padding: 4px 0;
-        font-size: 0.8rem;
-        border-top: 1px dashed #C5E3F6;
-        b { margin-inline-start: auto; white-space: nowrap; color: #01509B; }
-        span { color: #5B6B7C; white-space: nowrap; }
+    margin-top: 8px;
+}
+.o_odo20_vatq_month {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    span {
+        font-size: 0.7rem;
+        color: #6B7785;
+        white-space: nowrap;
     }
+}
+.o_odo20_vatq_bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    height: 46px;
+    width: 100%;
+    i {
+        width: 9px;
+        border-radius: 4px 4px 1px 1px;
+        transition: height 0.4s ease;
+    }
+}
+.o_odo20_vatq_bs { background: #2267B2; }
+.o_odo20_vatq_bp { background: #64B5E4; }
+.o_odo20_vatq_pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+.o_odo20_vatq_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    background: #FFFFFF;
+    border: 1px solid #DDEEF9;
+    color: #5B6B7C;
+    white-space: nowrap;
+    b { color: #01509B; }
+    &.o_odo20_out .fa { color: #2267B2; }
+    &.o_odo20_in .fa { color: #4A9CD4; }
 }
 @media (max-width: 1199.98px) {
     .o_odo20_vatq { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .o_odo20_vatq_track { display: none; }
 }
 @media (max-width: 575.98px) {
     .o_odo20_vatq { grid-template-columns: 1fr; }

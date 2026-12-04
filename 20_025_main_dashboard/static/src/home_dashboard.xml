@@ -76,19 +76,38 @@
                             <small t-out="this.vatSub"/>
                         </div>
                     </header>
+                    <!-- the year as a track: the four quarters as stations, filled up to today -->
+                    <div class="o_odo20_vatq_track">
+                        <div class="o_odo20_vatq_rail"><div class="o_odo20_vatq_fill" t-att-style="'width:' + this.vatYearProgress + '%'"/></div>
+                        <t t-foreach="this.vatQuarters" t-as="v" t-key="'st' + v.key">
+                            <span t-att-class="'o_odo20_vatq_station' + (v.current ? ' o_odo20_now' : '') + (v.past ? ' o_odo20_done' : '')" t-att-style="'inset-inline-start:' + (v.q * 25 + 12.5) + '%'"><t t-out="v.num"/></span>
+                        </t>
+                    </div>
                     <div class="o_odo20_vatq">
                         <t t-foreach="this.vatQuarters" t-as="v" t-key="v.key">
                             <div t-att-class="'o_odo20_vatq_card' + (v.current ? ' o_odo20_vatq_current' : '') + (v.future ? ' o_odo20_vatq_future' : '')" t-on-click="() => this.open(v.open)">
+                                <span class="o_odo20_vatq_mark" t-out="'Q' + v.num"/>
                                 <div class="o_odo20_vatq_head">
                                     <span class="o_odo20_vatq_title" t-out="v.title"/>
                                     <span t-if="v.current" class="o_odo20_vatq_now" t-out="this.tx.currentQuarter"/>
                                 </div>
-                                <div class="o_odo20_vatq_months" t-out="v.months"/>
                                 <div class="o_odo20_vatq_big o_odo20_num" t-out="v.big"/>
                                 <span t-if="!v.future and v.net" t-att-class="'o_odo20_kpi_badge' + (v.credit ? ' o_odo20_credit' : '')" t-out="v.badge"/>
-                                <div class="o_odo20_vatq_rows">
-                                    <div><span t-out="this.tx.salesTax"/><b class="o_odo20_num" t-out="v.salesTax"/></div>
-                                    <div><span t-out="this.tx.purchasesTax"/><b class="o_odo20_num" t-out="v.purchasesTax"/></div>
+                                <!-- the three months: sales VAT and purchases VAT side by side -->
+                                <div class="o_odo20_vatq_months">
+                                    <t t-foreach="v.monthBars" t-as="mb" t-key="mb.key">
+                                        <div class="o_odo20_vatq_month" t-att-title="mb.tip">
+                                            <div class="o_odo20_vatq_bars">
+                                                <i class="o_odo20_vatq_bs" t-att-style="'height:' + Math.max(mb.s, 4) + '%'"/>
+                                                <i class="o_odo20_vatq_bp" t-att-style="'height:' + Math.max(mb.p, 4) + '%'"/>
+                                            </div>
+                                            <span t-out="mb.label"/>
+                                        </div>
+                                    </t>
+                                </div>
+                                <div class="o_odo20_vatq_pills">
+                                    <span class="o_odo20_vatq_pill o_odo20_out"><i class="fa fa-arrow-up"/> <t t-out="this.tx.salesTax"/> <b class="o_odo20_num" t-out="v.salesTax"/></span>
+                                    <span class="o_odo20_vatq_pill o_odo20_in"><i class="fa fa-arrow-down"/> <t t-out="this.tx.purchasesTax"/> <b class="o_odo20_num" t-out="v.purchasesTax"/></span>
                                 </div>
                             </div>
                         </t>

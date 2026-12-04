@@ -434,29 +434,42 @@ export class Odo20HomeDashboard extends Component {
         const now = DateTime.local();
         const year = now.year;
         const types = ["out_invoice", "out_refund", "in_invoice", "in_refund"];
-        const quarters = [0, 1, 2, 3].map((q) => {
+        const yStart = DateTime.local(year, 1, 1).startOf("day");
+        const yEnd = DateTime.local(year, 12, 31).endOf("day");
+        const group = "invoice_date:month";
+        const rows = await readGroup(this.orm, "account.move", [
+            ["move_type", "in", types], ["state", "=", "posted"],
+            ["invoice_date", ">=", serializeDate(yStart)], ["invoice_date", "<=", serializeDate(yEnd)],
+        ], ["amount_tax_signed:sum"], [group, "move_type"]);
+        // month (0..11) -> sales VAT and purchases VAT (returns deducted)
+        const months = [...Array(12)].map(() => ({ sales: 0, purchases: 0, count: 0 }));
+        for (const row of rows) {
+            const from = row.__range && row.__range[group] && row.__range[group].from;
+            const m = from ? parseInt(String(from).slice(5, 7), 10) - 1 : -1;
+            if (m < 0 || m > 11) {
+                continue;
+            }
+            const v = Math.abs(row.amount_tax_signed || 0);
+            const sign = row.move_type === "out_refund" || row.move_type === "in_refund" ? -1 : 1;
+            if (row.move_type.startsWith("out_")) {
+                months[m].sales += sign * v;
+            } else {
+                months[m].purchases += sign * v;
+            }
+            months[m].count += row.__count || 0;
+        }
+        const current = Math.floor((now.month - 1) / 3);
+        return [0, 1, 2, 3].map((q) => {
             const start = DateTime.local(year, q * 3 + 1, 1).startOf("day");
             const end = start.plus({ months: 3 }).minus({ days: 1 }).endOf("day");
-            return { q, start, end };
-        });
-        const rows = await Promise.all(quarters.map((qt) => readGroup(this.orm, "account.move", [
-            ["move_type", "in", types], ["state", "=", "posted"],
-            ["invoice_date", ">=", serializeDate(qt.start)], ["invoice_date", "<=", serializeDate(qt.end)],
-        ], ["amount_tax_signed:sum"], ["move_type"])));
-        const current = Math.floor((now.month - 1) / 3);
-        return quarters.map((qt, i) => {
-            const tax = {};
-            for (const row of rows[i]) {
-                tax[row.move_type] = Math.abs(row.amount_tax_signed || 0);
-            }
-            const sales = (tax.out_invoice || 0) - (tax.out_refund || 0);
-            const purchases = (tax.in_invoice || 0) - (tax.in_refund || 0);
+            const ms = months.slice(q * 3, q * 3 + 3);
+            const sales = ms.reduce((a, x) => a + x.sales, 0);
+            const purchases = ms.reduce((a, x) => a + x.purchases, 0);
             return {
-                q: qt.q, year, sales, purchases, net: sales - purchases,
-                current: qt.q === current, future: qt.q > current,
-                count: rows[i].reduce((a, row) => a + (row.__count || 0), 0),
+                q, year, sales, purchases, net: sales - purchases, months: ms.map((x, k) => ({ ...x, m: q * 3 + k, net: x.sales - x.purchases })),
+                current: q === current, future: q > current, past: q < current,
                 domain: [["move_type", "in", types], ["state", "=", "posted"],
-                    ["invoice_date", ">=", serializeDate(qt.start)], ["invoice_date", "<=", serializeDate(qt.end)]],
+                    ["invoice_date", ">=", serializeDate(start)], ["invoice_date", "<=", serializeDate(end)]],
             };
         });
     }
@@ -467,11 +480,21 @@ export class Odo20HomeDashboard extends Component {
             return null;
         }
         const t = this.tx;
+        // height of the month bars: against the biggest month of the year (sales or purchases VAT)
+        const max = Math.max(1, ...list.flatMap((v) => v.months.flatMap((x) => [Math.abs(x.sales), Math.abs(x.purchases)])));
+        const short = this.isArabic ? t.months : t.months.map((m) => m.slice(0, 3));
         return list.map((v) => ({
             ...v,
             key: "q" + v.q,
+            num: String(v.q + 1),
             title: t.quarters[v.q],
-            months: t.months.slice(v.q * 3, v.q * 3 + 3).join(" – "),
+            monthBars: v.months.map((x) => ({
+                key: "m" + x.m,
+                label: short[x.m],
+                s: Math.round((Math.abs(x.sales) / max) * 100),
+                p: Math.round((Math.abs(x.purchases) / max) * 100),
+                tip: `${t.months[x.m]}: ${t.salesTax} ${this.money(x.sales)} – ${t.purchasesTax} ${this.money(x.purchases)}`,
+            })),
             big: this.moneySigned(v.net),
             badge: v.net >= 0 ? t.hVatDue : t.hVatCredit,
             credit: v.net < 0,
@@ -479,6 +502,11 @@ export class Odo20HomeDashboard extends Component {
             purchasesTax: this.money(v.purchases),
             open: { name: `${t.vatTitle} – ${t.quarters[v.q]} ${v.year}`, model: "account.move", domain: v.domain, context: {} },
         }));
+    }
+    // progress of the year on the track above the quarters (0..100)
+    get vatYearProgress() {
+        const now = DateTime.local();
+        return Math.round(((now.ordinal - 1) / (now.isInLeapYear ? 366 : 365)) * 100);
     }
     get vatSub() {
         const list = this.state.data.vatQuarters;
