@@ -710,3 +710,11 @@ html body.o_web_client .o_odo20_invform :is(.o_field_widget[name="invoice_line_i
 html body.o_web_client .o_odo20_s150_sheet .o_odo20_ig_total :is(.o_field_widget, .o_field_monetary, span, .o_odo20_ig_tlabel) {
     color: var(--odo20-new, #F76707) !important;
 }
+
+// quotation / sales order header (Wael 2026-12-04): every field the width of the quotation date, the customer name
+// wider; the row starts at the right edge (first the customer)
+html body .o_odo20_invform .o_odo20_ig.o_odo20_s150_grid {
+    justify-content: flex-start !important;
+    > .o_odo20_ig_cell { flex: 0 0 160px !important; }
+    > .o_odo20_ig_wide { flex: 0 0 375px !important; }
+}

@@ -66,3 +66,9 @@ msgstr "إضافة منتج"
 #: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
 msgid "Add a note"
 msgstr "إضافة ملاحظة"
+
+#. module: 20_150_sales_dashboard
+#: model:ir.model.fields,field_description:20_150_sales_dashboard.field_sale_order_partner_ref
+#: model_terms:ir.ui.view,arch_db:20_150_sales_dashboard.view_order_form_s150_screen
+msgid "Customer Number"
+msgstr "رقم العميل"

@@ -36,26 +36,32 @@
 
             <!-- the row of fields, label above each -->
             <xpath expr="//group[@name='sale_header']" position="after">
-                <div class="o_odo20_ig" name="odo20_s150_grid">
+                <div class="o_odo20_ig o_odo20_s150_grid" name="odo20_s150_grid">
                     <div name="s150_partner" class="o_odo20_ig_cell o_odo20_ig_wide">
                         <label for="partner_id" string="Customer Name"/>
                     </div>
-                    <div name="s150_validity" class="o_odo20_ig_cell" invisible="state == 'sale'">
-                        <label for="validity_date" string="Expiration Date"/>
+                    <!-- customer number: from the customer card, not editable here (Wael 2026-12-04) -->
+                    <div name="s150_partner_ref" class="o_odo20_ig_cell">
+                        <label for="x_odo20_partner_ref" string="Customer Number"/>
+                        <field name="x_odo20_partner_ref" readonly="1"/>
                     </div>
                     <div name="s150_date" class="o_odo20_ig_cell">
                         <label for="date_order" string="Quotation Date" invisible="state in ['sale', 'cancel']"/>
                         <label for="date_order" string="Order Date" invisible="state not in ['sale', 'cancel']"/>
                         <field name="date_order" readonly="state in ['cancel', 'sale']"/>
                     </div>
+                    <div name="s150_validity" class="o_odo20_ig_cell" invisible="state == 'sale'">
+                        <label for="validity_date" string="Expiration Date"/>
+                    </div>
                     <div name="s150_terms" class="o_odo20_ig_cell">
                         <label for="payment_term_id" string="Payment Terms"/>
                     </div>
-                    <div name="s150_ref" class="o_odo20_ig_cell">
-                        <label for="client_order_ref" string="Customer Reference"/>
-                    </div>
                     <div name="s150_user" class="o_odo20_ig_cell">
                         <label for="user_id" string="Salesperson"/>
+                    </div>
+                    <!-- Odoo's customer reference (the customer's PO number) stays on the page, hidden -->
+                    <div name="s150_ref" class="o_odo20_ig_cell" invisible="1">
+                        <label for="client_order_ref" string="Customer Reference"/>
                     </div>
                 </div>
             </xpath>
