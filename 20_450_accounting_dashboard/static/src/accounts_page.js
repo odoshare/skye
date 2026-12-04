@@ -158,7 +158,7 @@ const REPORT = (key, section = "accounting") => ({
 // sections bar: { group ("" = a button of the bar, setup / reports = an item of that list), key, color (of its icon, as the dashboard cards), icon, xmlid (embedded Odoo screen) | action (opened as a page) | own, group (required
 // user group), model (shown only when the user can read it), tag (shown only when that client action exists) }
 const MENU = [
-    { group: "", key: "overview", color: "#1971C2", icon: "bar_chart", own: true },
+    { group: "", key: "overview", color: "#8B5A2B", icon: "bar_chart", own: true }, // brown: colour of the Accounts tile
     { group: "", key: "entries", color: "#364FC7", icon: "receipt_long", own: true, xmlid: "account.action_move_journal_line" },
     { group: "", key: "journals", color: "#1971C2", icon: "book", xmlid: "account.action_account_journal_form" },
     { group: "", key: "items", color: "#5C7CFA", icon: "format_list_bulleted", xmlid: "account.action_account_moves_all" },

@@ -18,7 +18,7 @@ Skye Accounts Dashboard
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.7.1',
+    'version': '20.0.1.7.2',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
