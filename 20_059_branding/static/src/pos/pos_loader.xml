@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Point of sale: the loading screen shows the Skye logo instead of Odoo's point of sale awning -->
+    <!-- (no plain alt="…": the loader is drawn before the translations are loaded, a translatable attribute breaks it) -->
+    <t t-inherit="point_of_sale.Loader" t-inherit-mode="extension">
+        <xpath expr="//svg[hasclass('pos-loader-logo')]" position="replace">
+            <img class="pos-loader-logo o_skye_pos_loader_logo" src="/20_059_branding/static/img/skye_logo_petrol.png" t-att-alt="'Skye'"/>
+        </xpath>
+    </t>
+</templates>
