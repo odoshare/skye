@@ -219,13 +219,16 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_home {
 .o_odo20_kpis {
     position: relative;
     display: grid;
-    grid-template-columns: 1.05fr 1.05fr 1.15fr 0.95fr 0.95fr 1.1fr;  /* + purchase returns */
+    /* six boxes (with the purchase returns): minmax(0, …) so that a long amount never pushes the last box out of the
+       block (the labels are cut with "…", the amounts stay whole) */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
     margin-top: 20px;
     align-items: stretch;
 }
 .o_odo20_kpi {
     cursor: pointer;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     padding: 12px 14px;
@@ -327,7 +330,8 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_home {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 8px;
+    gap: 0 8px;
+    flex-wrap: wrap;   /* a long amount goes under its label instead of cutting it (narrow boxes) */
     padding: 3px 0;
     font-size: 0.8rem;
     opacity: 0.95;
@@ -337,14 +341,12 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_home {
     }
     span {
         opacity: 0.85;
-        min-width: 0;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
     }
     b {
         font-weight: 700;
         white-space: nowrap;
+        margin-inline-start: auto;
     }
     &.o_odo20_strong {
         font-size: 0.84rem;
@@ -814,7 +816,7 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_home {
 }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1399.98px) {
+@media (max-width: 1499.98px) {
     .o_odo20_kpis {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
