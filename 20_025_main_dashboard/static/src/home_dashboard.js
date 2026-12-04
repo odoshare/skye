@@ -163,19 +163,19 @@ const TEXTS = {
     },
 };
 
-// Skye palette: lime touches (i2 colours of the header) with i2 blue; red is kept only for "overdue"
-// sales = lime, purchases = i2 blue (chart bars and rings); ZATCA cards in lime shades
+// Skye blue palette (Wael 2026-12-04): #233D78 #01509B #2267B2 #3280C2 #4A9CD4 #64B5E4; red is kept only for "overdue"
+// sales = #2267B2, purchases = #64B5E4 (chart bars and rings); ZATCA cards in blue shades
 const C = {
     brand: "#1864AB",
-    sales: "#9AAD1F",
-    purchases: "#1A90CC",
+    sales: "#2267B2",
+    purchases: "#64B5E4",
     quotations: "#339AF0",
-    zPosted: "#7A8C17",
-    zSent: "#9AAD1F",
+    zPosted: "#01509B",
+    zSent: "#2267B2",
     zNotSent: "#F08C00",
-    zIdle: "#B8C93A",
+    zIdle: "#4A9CD4",
     overdue: "#E03131",
-    notDue: "#DCE59A",
+    notDue: "#64B5E4",
 };
 
 // List views opened from the dashboard
@@ -864,8 +864,8 @@ registry.category("odo20_theme_extra_tiles").add("home", {
     name: { ar: "الرئيسية", en: "Home" },
     subtitle: { ar: "نظرة سريعة على أعمالك", en: "A quick look at your business" },
     icon: "home",
-    // dark lime: goes with the lime header and the lime frame of the open tile (white icon stays readable)
-    color: "#7A8C17",
+    // blue #01509B of the Skye palette (white icon stays readable)
+    color: "#01509B",
     action: "20_025_main_dashboard.action_home",
     tag: "20_025_main_dashboard",
     menu: "20_025_main_dashboard.menu_home_root",

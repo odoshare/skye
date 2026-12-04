@@ -1,8 +1,8 @@
 // Skye login, sign-up and password reset pages (web.login_layout): split screen, form + blue Skye panel
-$skye-blue: #123C38;
-$skye-blue-dark: #0C2B28;
-$skye-sky: #C6D646;
-$skye-lime-text: #123C38;
+$skye-blue: #233D78;
+$skye-blue-dark: #1B3163;
+$skye-sky: #64B5E4;
+$skye-sky-text: #233D78;
 
 html, body {
     height: 100%;
@@ -106,8 +106,8 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    /* Skye primary colour: dark petrol green, white texts and logo, lime touches */
-    background-color: #123C38;
+    /* Skye primary colour: navy blue, white texts and logo, sky blue touches */
+    background-color: #233D78;
     color: #FFFFFF;
     padding: 48px 56px;
 
@@ -142,7 +142,7 @@ html, body {
             .o_skye_ic {
                 width: 20px;
                 height: 20px;
-                color: #C6D646;
+                color: #64B5E4;
                 margin-inline-end: 8px;
                 vertical-align: -4px;
             }
@@ -163,7 +163,7 @@ html, body {
         .o_skye_ic {
             width: 20px;
             height: 20px;
-            color: #C6D646;
+            color: #64B5E4;
         }
 
         bdi {
@@ -236,7 +236,7 @@ html, body {
     .form-control:focus {
         border-color: $skye-blue;
         background-color: #fff;
-        box-shadow: 0 0 0 0.2rem rgba(18, 60, 56, 0.25);
+        box-shadow: 0 0 0 0.2rem rgba(35, 61, 120, 0.25);
     }
 
     .o_skye_powered {

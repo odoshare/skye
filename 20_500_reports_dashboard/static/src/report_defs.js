@@ -304,7 +304,7 @@ const BY_SECTION = [
         ],
     },
     {
-        key: "finance", icon: "fa-money", color: "#123C38", name: L("التقارير المالية", "Financial reports"),
+        key: "finance", icon: "fa-money", color: "#233D78", name: L("التقارير المالية", "Financial reports"),
         reports: [
             { key: "customer_statement", name: L("كشف حساب عميل", "Customer statement"), desc: L("لعميل واحد تختاره: رصيد أول المدة وحركات الفترة والرصيد بعد كل حركة", "For one customer you choose: opening balance, movements and running balance"), icon: "fa-user", kind: "statement", needPartner: true, accountType: "asset_receivable", partner: "partner_id", partnerLabel: L("العميل", "Customer") },
             { key: "vendor_statement", name: L("كشف حساب مورد", "Vendor statement"), desc: L("لمورد واحد تختاره: رصيد أول المدة وحركات الفترة والرصيد بعد كل حركة", "For one vendor you choose: opening balance, movements and running balance"), icon: "fa-building", kind: "statement", needPartner: true, accountType: "liability_payable", partner: "partner_id", partnerLabel: L("المورد", "Vendor") },
@@ -519,7 +519,7 @@ const ACCOUNTING_REPORTS = {
     ],
 };
 const FINANCIAL_REPORTS = {
-    key: "financial", icon: "fa-line-chart", color: "#123C38", name: L("التقارير المالية", "Financial reports"),
+    key: "financial", icon: "fa-line-chart", color: "#233D78", name: L("التقارير المالية", "Financial reports"),
     groups: [
         grp("statements", L("أ. القوائم المالية", "A. Financial statements"), take("accounting", ["balance_sheet", "pnl", "cash_flow", "equity_changes"])),
         grp("analysis", L("ب. التحليل المالي", "B. Financial analysis"), take("fin_analysis", ["revenue_analysis", "expense_analysis", "profitability", "period_compare"])),

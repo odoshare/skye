@@ -5,7 +5,7 @@
     "start_url": "/web",
     "display": "standalone",
     "background_color": "#FFFFFF",
-    "theme_color": "#123C38",
+    "theme_color": "#233D78",
     "prefer_related_applications": false,
     "icons": [
         {"src": "/20_059_branding/static/img/skye-icon-192.png", "sizes": "192x192", "type": "image/png"},

@@ -20,7 +20,7 @@ grant that group, or uninstall the module. Status is computed from the server da
 
 Data-only module (no Python): can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.1.1',
+    'version': '20.0.1.1.2',
     'category': 'Skye/Protection',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

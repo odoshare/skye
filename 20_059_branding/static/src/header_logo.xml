@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- The Skye logo (white) in the header, next to the apps button (Wael 2026-12-04, from the blue demo) -->
+    <t t-inherit="web.NavBar" t-inherit-mode="extension">
+        <xpath expr="//t[@t-call='web.NavBar.AppsMenu']" position="after">
+            <a class="o_skye_hdr_logo d-none d-md-flex" href="/odoo" title="Skye">
+                <img src="/20_059_branding/static/img/skye_logo_white.png" t-att-alt="'Skye'"/>
+            </a>
+        </xpath>
+    </t>
+</templates>

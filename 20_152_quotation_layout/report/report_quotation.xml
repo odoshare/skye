@@ -128,7 +128,7 @@
         <t t-set="company" t-value="o.company_id"/>
         <t t-set="cfg_model" t-value="o.env['x_odo20_quotation_settings'].sudo()"/>
         <t t-set="cfg" t-value="cfg_model.search([('x_company_id', '=', company.id)], limit=1) or cfg_model.search([('x_company_id', '=', False)], limit=1)"/>
-        <t t-set="color" t-value="(cfg.x_color or '').strip() or company.primary_color or '#123C38'"/>
+        <t t-set="color" t-value="(cfg.x_color or '').strip() or company.primary_color or '#233D78'"/>
         <t t-set="fl" t-value="1 + int(cfg.x_label_scale or 0) / 100.0"/>
         <t t-set="fc" t-value="1 + int(cfg.x_font_scale or 0) / 100.0"/>
         <t t-set="cur" t-value="o.currency_id"/>
@@ -164,7 +164,7 @@
                             <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 70px; max-width: 230px;" alt="Logo"/>
                         </td>
                         <td class="r" style="width: 62%;">
-                            <div class="hdr-name" style="color: #123C38;" t-out="company.name"/>
+                            <div class="hdr-name" style="color: #233D78;" t-out="company.name"/>
                             <div class="hdr-line">
                                 <t t-out="', '.join(x for x in [company.street, company.street2, company.city, company.state_id.name, company.zip, company.country_id.name] if x)"/>
                             </div>

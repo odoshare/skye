@@ -18,7 +18,7 @@ if not w.x_partner_id:
 det = bool(w.x_detailed)
 cfg_model = env['x_odo20_statement_settings'].sudo()
 cfg = cfg_model.search([('x_company_id', '=', company.id)], limit=1) or cfg_model.search([('x_company_id', '=', False)], limit=1)
-color = ((cfg.x_color or '').strip() or company.primary_color or '#123C38').lstrip('#').upper()
+color = ((cfg.x_color or '').strip() or company.primary_color or '#233D78').lstrip('#').upper()
 if len(color) != 6 or any(ch not in '0123456789ABCDEF' for ch in color):
     color = '123C38'
 rtl = (env['res.lang']._lang_get(env.user.lang or env.lang).direction or 'ltr') == 'rtl'

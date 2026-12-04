@@ -178,7 +178,7 @@
                             <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 70px; max-width: 230px;" alt="Logo"/>
                         </td>
                         <td class="r" style="width: 62%;">
-                            <div class="hdr-name" style="color: #123C38;" t-out="company.name"/>
+                            <div class="hdr-name" style="color: #233D78;" t-out="company.name"/>
                             <div class="hdr-line">
                                 <t t-out="', '.join(x for x in [company.street, company.street2, company.city, company.state_id.name, company.zip, company.country_id.name] if x)"/>
                             </div>

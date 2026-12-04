@@ -622,25 +622,25 @@ html body.o_web_client {
 }
 
 
-// ---------------- Header in Skye primary colour: dark petrol green #123C38, with lime #C6D646 touches ----------------
-// white texts; the apps button and the subscription label are lime; the support pill stays white with green,
+// ---------------- Header in Skye primary colour: navy blue #233D78, with sky blue #64B5E4 touches ----------------
+// white texts; the apps button is blue #01509B, the subscription label sky blue; the support pill stays white with green,
 // the subscription ring keeps its colour
-$odo20-petrol: #123C38;
-$odo20-lime: #C6D646;
+$odo20-navy: #233D78;
+$odo20-sky: #64B5E4;
 html body .o_main_navbar {
-    background: $odo20-petrol !important;
-    border-bottom: 3px solid $odo20-lime !important;
-    box-shadow: 0 1px 6px rgba(18, 60, 56, 0.3);
+    background: $odo20-navy !important;
+    border-bottom: 3px solid $odo20-sky !important;
+    box-shadow: 0 1px 6px rgba(35, 61, 120, 0.3);
 
     .o_menu_brand, .o_menu_brand:hover,
     .o_odo20_company {
         color: #FFFFFF !important;
     }
     .o_navbar_apps_menu .dropdown-toggle {
-        background: $odo20-lime !important;
-        border-color: $odo20-lime !important;
-        color: $odo20-petrol !important;
-        &:hover { background: #D4E25E !important; }
+        background: #01509B !important;
+        border-color: #01509B !important;
+        color: #FFFFFF !important;
+        &:hover { background: #2267B2 !important; border-color: #2267B2 !important; }
     }
     .o_nav_entry, .o_menu_sections .dropdown-toggle, .o_menu_systray .dropdown-toggle,
     .o_menu_systray > div > a {
@@ -650,10 +650,10 @@ html body .o_main_navbar {
     .o_user_menu .dropdown-toggle {
         border-color: rgba(255, 255, 255, 0.4) !important;
     }
-    // subscription: label lime, date white
+    // subscription: label sky blue, date white
     .o_odo20_sub_badge {
         color: #FFFFFF !important;
-        .o_odo20_badge_label { color: $odo20-lime !important; }
+        .o_odo20_badge_label { color: $odo20-sky !important; }
         .o_odo20_support_sep { background: rgba(255, 255, 255, 0.35) !important; }
         .o_odo20_support { background: #FFFFFF !important; }
     }

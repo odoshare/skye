@@ -1,0 +1,13 @@
+// The Skye logo (white) in the header, right after the apps button
+.o_main_navbar .o_skye_hdr_logo {
+    order: 0;
+    align-items: center;
+    padding: 0 14px;
+    flex: 0 0 auto;
+    img {
+        height: 24px;
+        width: auto;
+        display: block;
+    }
+    &:hover img { opacity: 0.9; }
+}

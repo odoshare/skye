@@ -1,9 +1,9 @@
-// Point of sale loading screen: Skye logo and a progress bar in Skye colours (petrol green -> lime)
+// Point of sale loading screen: Skye logo and a progress bar in Skye colours (navy -> sky blue)
 .pos-loader .o_skye_pos_loader_logo {
     width: 160px;
     height: auto;
 }
 .pos-loader .pos-loader-bar::after,
 .pos-loader .pos-loader-bar > * {
-    background: linear-gradient(90deg, #123C38, #C6D646) !important;
+    background: linear-gradient(90deg, #233D78, #64B5E4) !important;
 }

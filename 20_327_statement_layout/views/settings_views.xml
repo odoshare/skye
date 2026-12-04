@@ -13,7 +13,7 @@
                     <div class="alert alert-info mt-3" role="alert">The header and the footer of the statement come from <b>Settings &gt; Design</b> (module "Design"). Without it, the company header of this design is used.</div>
                     <group>
                         <group string="Colour and Font">
-                            <field name="x_color" widget="color" placeholder="#123C38"/>
+                            <field name="x_color" widget="color" placeholder="#233D78"/>
                             <field name="x_label_scale" placeholder="No enlargement"/>
                             <field name="x_font_scale" placeholder="No enlargement"/>
                             <div class="text-muted" colspan="2">Colour: the title bar, the table header and the closing balance row; also applied to the table header in the Excel file. If left empty, the company colour or the default petrol colour is used.<br/>Label scale: fixed labels such as "Name", "Company ID", "Description" and "Closing Balance".<br/>Content scale: the data itself, such as the customer name, dates, document numbers and amounts.<br/>Scales apply to the PDF file only.</div>

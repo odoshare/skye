@@ -10,7 +10,7 @@
         <field name="code"><![CDATA[
 rec = env.ref('20_327_statement_layout.statement_settings_default', raise_if_not_found=False)
 if not rec:
-    rec = env['x_odo20_statement_settings'].sudo().with_context(lang='en_US').create({'x_name': 'Statement Settings', 'x_color': '#123C38'})
+    rec = env['x_odo20_statement_settings'].sudo().with_context(lang='en_US').create({'x_name': 'Statement Settings', 'x_color': '#233D78'})
     env['ir.model.data'].sudo().create({
         'module': '20_327_statement_layout',
         'name': 'statement_settings_default',
@@ -29,9 +29,9 @@ if rec.with_context(lang='en_US').x_name in (False, '', 'إعدادات كشف �
 langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
 if langs:
     rec.update_field_translations('x_name', dict((code, 'إعدادات كشف الحساب') for code in langs))
-# Skye primary colour (Wael 2026-12-04): the old default teal #0E5A6B becomes dark petrol green #123C38;
+# Skye primary colour (Wael 2026-12-04): the old default teal #0E5A6B becomes navy blue #233D78;
 # a colour chosen by the user is kept
-env['x_odo20_statement_settings'].sudo().search([('x_color', 'in', ['#0E5A6B', '#0e5a6b'])]).write({'x_color': '#123C38'})
+env['x_odo20_statement_settings'].sudo().search([('x_color', 'in', ['#0E5A6B', '#0e5a6b', '#123C38', '#123c38'])]).write({'x_color': '#233D78'})
 ]]></field>
     </record>
     <function model="ir.actions.server" name="run" eval="[ref('action_ensure_settings')]"/>

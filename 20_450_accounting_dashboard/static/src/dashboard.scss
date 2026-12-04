@@ -37,7 +37,7 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_ad {
 .o_odo20_ad_side {
     position: sticky;
     top: 0;
-    background: linear-gradient(180deg, #0C2B28 0%, #123C38 100%);
+    background: linear-gradient(180deg, #233D78 0%, #01509B 100%);
     border-radius: 18px;
     padding: 16px 12px;
     color: #FFFFFF;
@@ -101,7 +101,7 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_ad {
     }
     &.o_odo20_ad_link_primary {
         background: #FFFFFF;
-        color: #123C38 !important;
+        color: #233D78 !important;
         margin-bottom: 6px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         &:hover {
@@ -180,7 +180,7 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_ad {
     border-radius: 8px;
     &.active {
         background: #FFFFFF;
-        color: #123C38;
+        color: #233D78;
         box-shadow: 0 2px 6px rgba(16, 24, 40, 0.08);
     }
 }
@@ -202,8 +202,8 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_ad {
     font-weight: 700;
     color: $ad-ink;
     &:hover {
-        border-color: #123C38;
-        color: #123C38;
+        border-color: #233D78;
+        color: #233D78;
     }
 }
 .o_odo20_ad_msg {
@@ -235,7 +235,7 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_ad {
     gap: 14px;
 }
 .o_odo20_ad_kpi {
-    --c: #123C38;
+    --c: #233D78;
     position: relative;
     display: grid;
     grid-template-columns: auto 1fr;
@@ -301,9 +301,9 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_ad {
     }
 }
 .o_odo20_ad_kpi.o_odo20_ad_kpi_solid {
-    /* net profit: Skye primary colour, dark petrol green #123C38 (a loss stays red) */
-    --c: #123C38;
-    background: linear-gradient(135deg, #1D5550, #123C38);
+    /* net profit: Skye primary colour, navy blue #233D78 (a loss stays red) */
+    --c: #233D78;
+    background: linear-gradient(135deg, #2267B2, #01509B);
     border-color: transparent;
     &::before {
         display: none;
@@ -357,7 +357,7 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_ad {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .o_odo20_ad_card {
-    --c: #123C38;
+    --c: #233D78;
     background: #FFFFFF;
     border: 1px solid $ad-line;
     border-radius: 18px;
@@ -473,7 +473,7 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_ad {
         font-size: 0.8rem;
         cursor: pointer;
         &:hover .o_odo20_ad_legend_label {
-            color: #123C38;
+            color: #233D78;
         }
     }
 }
