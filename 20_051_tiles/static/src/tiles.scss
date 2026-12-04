@@ -113,20 +113,20 @@ html body.o_web_client.o_odo20_tinted .o_action_manager .o_control_panel {
 
 
 // ---------------- Top header: the open section next to the company name ----------------
-// a separator, the icon in the colour of the tile, the name in white (the header is dark petrol green)
+// a capsule in the colour of the open tile, white icon and name
 .o_main_navbar .o_odo20_hdr_section {
     align-items: center;
     gap: 8px;
     padding: 3px 12px 3px 3px;
     border-radius: 18px;
-    background: rgba(255, 255, 255, 0.10);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: var(--odo20-sec);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     white-space: nowrap;
     .o_odo20_hdr_section_icon {
         width: 26px;
         height: 26px;
         border-radius: 50%;
-        background: var(--odo20-sec);
+        background: rgba(255, 255, 255, 0.22);
         color: #FFFFFF;
         display: inline-flex;
         align-items: center;
