@@ -20,7 +20,7 @@ in one flow of inset boxes (label above), messages below.
 
 Data-only module (no Python): can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.0.24',
+    'version': '20.0.1.0.25',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

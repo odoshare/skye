@@ -912,3 +912,15 @@ html body .o_odo20_invform .o_odo20_ig.o_odo20_ig_line {
 @media (min-width: 1200px) {
     html body .o_odo20_invform .o_odo20_ig.o_odo20_ig_line { flex-wrap: nowrap !important; }
 }
+
+// the salesperson / buyer without the picture beside the name: the box takes the whole cell (Wael 2026-12-04);
+// invoices, bills, quotations / orders and purchase orders
+html body .o_odo20_invform .o_odo20_ig > .o_odo20_ig_cell .o_field_many2one_avatar {
+    .o_m2o_avatar { display: none !important; }
+    > .d-flex { gap: 0 !important; }
+    > .d-flex > :not(.o_m2o_avatar) { flex: 1 1 auto; min-width: 0; }
+    .o_field_many2one_selection { display: flex; position: relative; }
+    .o_input_dropdown { flex: 1 1 auto; width: 100%; min-width: 0; }
+    // Odoo's "open" arrow over the end of the box, not beside it
+    .o_external_button { position: absolute; inset-inline-end: 4px; top: 50%; transform: translateY(-50%); margin: 0 !important; }
+}
