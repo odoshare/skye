@@ -526,7 +526,7 @@ html body.o_web_client .o_form_view .o_odo20_payform .o_odo20_pf.o_odo20_pf {
     .o_odo20_pf_line:first-child > .o_odo20_pf_cell {
         grid-row: 1;
     }
-    .o_odo20_pf_partner { grid-column: 1; width: 340px; }
+    .o_odo20_pf_partner { grid-column: 1; width: 375px; }   /* as wide as the customer in the quotation */
     .o_odo20_pf_amount { grid-column: 2; width: 200px; }
     .o_odo20_pf_date { grid-column: 3; width: 150px; }
     .o_odo20_pf_journal { grid-column: 4; width: 288px; }
@@ -591,7 +591,7 @@ html body.o_web_client .o_form_view .o_odo20_payform .o_odo20_pf.o_odo20_pf {
         min-height: 34px;
     }
     .o_odo20_pf_partner {
-        flex-basis: 340px;
+        flex-basis: 375px;
     }
     .o_odo20_pf_date {
         flex-basis: 150px;
@@ -895,7 +895,7 @@ html body .o_odo20_invform .o_odo20_ig.o_odo20_ig_line {
     gap: 12px 10px !important;
     margin-top: 0 !important;
     > .o_odo20_ig_cell { flex: 1 1 0 !important; min-width: 96px; }
-    > .o_odo20_ig_wide { flex: 1.6 1 0 !important; min-width: 220px; }
+    > .o_odo20_ig_wide { flex: 0 0 375px !important; min-width: 0; }   /* the customer: as wide as in the quotation (Wael 2026-12-04) */
     // the labels on one line (a long one ends with «…»)
     > .o_odo20_ig_cell > .o_form_label { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     > .o_odo20_ig_end {

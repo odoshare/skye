@@ -735,7 +735,7 @@ html body.o_web_client .o_odo20_s250_sheet .o_odo20_ig {
         min-width: 0;
     }
     > .o_odo20_ig_wide {
-        flex: 2 1 260px !important;
+        flex: 0 0 375px !important;   /* the vendor: as wide as the customer in the quotation (Wael 2026-12-04) */
     }
 }
 // totals table: the total row in the colour of the section

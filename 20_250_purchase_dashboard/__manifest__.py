@@ -14,7 +14,7 @@ The purchase screen as in Skye 17:
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.2.7',
+    'version': '20.0.1.2.8',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
