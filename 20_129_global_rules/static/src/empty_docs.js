@@ -11,9 +11,10 @@
  *   Save / Discard / Back (stay on the document).
  * - Closing or reloading the browser: an incomplete new document is dropped; otherwise the browser asks before
  *   leaving (nothing is saved without asking).
- * Every other screen (product...): a NEW record in which nothing was entered (its values are still
- * the initial ones, even if a field was clicked or emptied) is dropped when leaving, without any message; once
- * something is entered, Odoo's behaviour (saved when leaving).
+ * Every other screen (product, warehouse...): a NEW record in which nothing was entered (its values are still
+ * the initial ones, even if a field was clicked or emptied), or whose main field (its required name) is still empty
+ * (Wael 2026-12-05), is dropped when leaving, without any message; once the name is entered, Odoo's behaviour
+ * (saved when leaving).
  */
 import { Dialog } from "@web/core/dialog/dialog";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
@@ -138,6 +139,24 @@ export function isUntouchedNewRecord(record) {
     return true;
 }
 
+/** a new record (other screens) whose main field, its required name, is empty: dropped when leaving, nothing asked */
+export function isNamelessNewRecord(record) {
+    if (!record || !record.isNew || record.resModel === "res.config.settings" || isDocument(record)) {
+        return false;
+    }
+    if (!(record.fields || {}).name || !(record.activeFields || {}).name) {
+        return false;
+    }
+    let required = false;
+    try {
+        required = record._isRequired("name");
+    } catch {
+        required = !!record.fields.name.required;
+    }
+    const v = (record.data || {}).name;
+    return required && !String(Array.isArray(v) ? v[1] || "" : v || "").trim();
+}
+
 /** a new document that is not complete: never saved, dropped when leaving */
 export function isIncompleteNewDocument(record) {
     return !!(record && record.isNew && isDocument(record) && !isCompleteDocument(record));
@@ -189,8 +208,8 @@ patch(FormController.prototype, {
         if (options.forceLeave || this.skipSaveOnLeave) {
             return super.beforeLeave(...arguments);
         }
-        // any screen: a new record in which nothing was entered is dropped, no message
-        if (isUntouchedNewRecord(root)) {
+        // any screen: a new record in which nothing was entered, or without its name, is dropped, no message
+        if (isUntouchedNewRecord(root) || isNamelessNewRecord(root)) {
             await root.discard();
             return true;
         }
@@ -241,7 +260,7 @@ patch(FormController.prototype, {
     },
     beforeUnload(ev) {
         const root = this.model && this.model.root;
-        if (isUntouchedNewRecord(root)) {
+        if (isUntouchedNewRecord(root) || isNamelessNewRecord(root)) {
             return;
         }
         if (!isDocument(root)) {
