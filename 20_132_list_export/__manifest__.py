@@ -12,7 +12,7 @@ Skye List Export
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.2.1',
+    'version': '20.0.1.3.0',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

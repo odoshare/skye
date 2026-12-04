@@ -32,6 +32,8 @@ const T = IS_AR
           all: (n) => `كل النتائج (${n})`,
           selected: (n) => `المحدد فقط (${n})`,
           pdf: "PDF",
+          pdfPortrait: "PDF طولي",
+          pdfLandscape: "PDF عرضي",
           excel: "Excel",
           csv: "CSV",
           busy: "جارٍ التصدير…",
@@ -47,6 +49,8 @@ const T = IS_AR
           all: (n) => `All results (${n})`,
           selected: (n) => `Selected only (${n})`,
           pdf: "PDF",
+          pdfPortrait: "PDF portrait",
+          pdfLandscape: "PDF landscape",
           excel: "Excel",
           csv: "CSV",
           busy: "Exporting…",
@@ -203,7 +207,8 @@ export class Odo20ListExport extends Component {
         if (v === false || v === null || v === undefined) return "";
         return typeof v === "object" ? v.display_name || "" : String(v);
     }
-    async exportPdf() {
+    // orientation: "portrait" / "landscape" (chosen in the menu); without it, landscape above 7 columns
+    async exportPdf(orientation) {
         const cols = this.columns();
         if (!cols.length) {
             return this.notification.add(T.noColumns, { type: "warning" });
@@ -282,7 +287,8 @@ export class Odo20ListExport extends Component {
             const [id] = await this.orm.create("x_odo20_list_export", [
                 { x_name: title, x_subtitle: parts.join("   |   "), x_html: html, x_rtl: IS_AR },
             ]);
-            const report = cols.length > 7 ? "20_132_list_export.report_list_landscape" : "20_132_list_export.report_list_portrait";
+            const landscape = orientation ? orientation === "landscape" : cols.length > 7;
+            const report = landscape ? "20_132_list_export.report_list_landscape" : "20_132_list_export.report_list_portrait";
             await this.actionService.doAction(report, {
                 additionalContext: { active_ids: [id], active_id: id, active_model: "x_odo20_list_export" },
             });

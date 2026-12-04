@@ -17,8 +17,11 @@
                 </button>
                 <t t-set-slot="content">
                     <div class="o_odo20_lx_scope"><i class="oi" data-icon="format_list_bulleted"/><span t-out="this.scopeLabel"/></div>
-                    <DropdownItem class="'o_odo20_lx_item o_odo20_lx_pdf'" onSelected="() => this.exportPdf()">
-                        <i class="oi" data-icon="picture_as_pdf"/><span t-out="this.t.pdf"/>
+                    <DropdownItem class="'o_odo20_lx_item o_odo20_lx_pdf'" onSelected="() => this.exportPdf('portrait')">
+                        <i class="oi" data-icon="picture_as_pdf"/><span t-out="this.t.pdfPortrait"/>
+                    </DropdownItem>
+                    <DropdownItem class="'o_odo20_lx_item o_odo20_lx_pdf o_odo20_lx_pdf_land'" onSelected="() => this.exportPdf('landscape')">
+                        <i class="oi" data-icon="picture_as_pdf"/><span t-out="this.t.pdfLandscape"/>
                     </DropdownItem>
                     <DropdownItem class="'o_odo20_lx_item o_odo20_lx_excel'" onSelected="() => this.exportFile('xlsx')">
                         <i class="oi" data-icon="table"/><span t-out="this.t.excel"/>

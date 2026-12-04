@@ -56,6 +56,7 @@ html body.o_web_client .o_control_panel .o_odo20_lx {
         i { --oi-font-size: 19px; width: 20px; text-align: center; }
     }
     .o_odo20_lx_pdf i { color: #E03131; }
+    .o_odo20_lx_pdf_land i { transform: rotate(90deg); }
     .o_odo20_lx_excel i { color: #2B8A3E; }
     .o_odo20_lx_csv i { color: #1971C2; }
 }

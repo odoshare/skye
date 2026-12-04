@@ -78,6 +78,12 @@
         </t>
     </template>
 
+    <!-- the landscape report needs its own template name: Odoo finds a PDF report by its template name, so two
+         reports on one template both print with the paper of the first one found -->
+    <template id="report_list_land">
+        <t t-call="20_132_list_export.report_list"/>
+    </template>
+
     <record id="report_list_portrait" model="ir.actions.report">
         <field name="name">List (PDF)</field>
         <field name="model">x_odo20_list_export</field>
@@ -90,7 +96,7 @@
         <field name="name">List (PDF, landscape)</field>
         <field name="model">x_odo20_list_export</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">20_132_list_export.report_list</field>
+        <field name="report_name">20_132_list_export.report_list_land</field>
         <field name="paperformat_id" ref="paperformat_landscape"/>
         <field name="print_report_name">object.x_name</field>
     </record>
