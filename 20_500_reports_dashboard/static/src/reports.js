@@ -23,7 +23,7 @@ import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { useService } from "@web/core/utils/hooks";
 import { SECTIONS, OLD_SECTIONS } from "./report_defs";
-import { ReportView, loadVatTags, readVat, exportTableExcel, exportTablePdf, SALES, PURCHASES, REFUND_TYPES } from "./report_view";
+import { ReportView, loadVatTags, hasVat, vatItemsDomain, readVat, exportTableExcel, exportTablePdf, SALES, PURCHASES, REFUND_TYPES } from "./report_view";
 
 const { DateTime } = luxon;
 
@@ -204,7 +204,7 @@ export class Odo20Reports extends Component {
         try {
             const companyId = user.activeCompany.id;
             this.tagInfo = await loadVatTags(this.orm);
-            if (!Object.keys(this.tagInfo).length) {
+            if (!hasVat(this.tagInfo)) {
                 this.state.noTags = true;
                 this.state.data = {};
                 return;
@@ -346,10 +346,8 @@ export class Odo20Reports extends Component {
      */
     openItems(qq, lines, column, label) {
         const kind = column === "vat" ? "tax" : "base";
-        const tagIds = Object.entries(this.tagInfo || {})
-            .filter(([, info]) => lines.includes(info.line) && info.kind === kind)
-            .map(([id]) => Number(id));
-        if (!tagIds.length) {
+        const items = vatItemsDomain(this.tagInfo, lines, kind);
+        if (!items) {
             return;
         }
         const domain = [
@@ -357,7 +355,7 @@ export class Odo20Reports extends Component {
             ["parent_state", "=", "posted"],
             ["date", ">=", qStart(qq).toISODate()],
             ["date", "<=", qEnd(qq).toISODate()],
-            ["tax_tag_ids", "in", tagIds],
+            ...items,
         ];
         if (column === "amount") {
             domain.push(["move_id.move_type", "not in", REFUND_TYPES]);

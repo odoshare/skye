@@ -181,7 +181,50 @@ export async function loadVatTags(orm) {
             info[tag.id] = { line: Number(m[1]), kind: m[2] === "B" ? "base" : "tax", negate: tag.balance_negate };
         }
     }
+    // Taxes without the Saudi VAT grids (a company on another chart of accounts, Wael 2026-12-05: the return was empty):
+    // their lines go to the return by the tax itself: sales 15% → line 1, 0% → 3 (5 when the name says exempt);
+    // purchases 15% → 7, 0% → 10 (11 when exempt). Kept out of Object.keys (not enumerable).
+    const taxes = await orm.searchRead(
+        "account.tax",
+        [["type_tax_use", "in", ["sale", "purchase"]], ["amount_type", "in", ["percent", "division", "fixed"]],
+            ["invoice_repartition_line_ids.tag_ids", "not in", Object.keys(info).map(Number)]],
+        ["name", "amount", "type_tax_use"],
+        { context: { lang: "en_US", active_test: false } }
+    );
+    const fallback = {};
+    for (const tax of taxes) {
+        const sale = tax.type_tax_use === "sale";
+        const exempt = /exempt|معف/i.test(tax.name || "");
+        const line = (tax.amount || 0) > 0 ? (sale ? 1 : 7) : exempt ? (sale ? 5 : 11) : (sale ? 3 : 10);
+        fallback[tax.id] = { line, sign: sale ? -1 : 1 };
+    }
+    Object.defineProperty(info, "fallback", { value: fallback, enumerable: false });
     return info;
+}
+
+/** There is something to compute the VAT with: the Saudi grids or taxes of another chart (see loadVatTags). */
+export function hasVat(tagInfo) {
+    return !!(tagInfo && (Object.keys(tagInfo).length || Object.keys(tagInfo.fallback || {}).length));
+}
+
+/**
+ * Domain of the journal items of some lines of the return, for a drill down: the lines of the Saudi grids, and
+ * the lines of the taxes without grids. kind: "base" | "tax". null when there is nothing.
+ */
+export function vatItemsDomain(tagInfo, lines, kind) {
+    const tagIds = Object.entries(tagInfo || {}).filter(([, i]) => lines.includes(i.line) && i.kind === kind).map(([id]) => Number(id));
+    const taxIds = Object.entries((tagInfo && tagInfo.fallback) || {}).filter(([, i]) => lines.includes(i.line)).map(([id]) => Number(id));
+    const parts = [];
+    if (tagIds.length) {
+        parts.push([["tax_tag_ids", "in", tagIds]]);
+    }
+    if (taxIds.length) {
+        parts.push([[kind === "tax" ? "tax_line_id" : "tax_ids", "in", taxIds]]);
+    }
+    if (!parts.length) {
+        return null;
+    }
+    return parts.length === 1 ? parts[0] : ["|", ...parts[0], ...parts[1]];
 }
 
 /**
@@ -189,21 +232,41 @@ export async function loadVatTags(orm) {
  * (R = credit notes). Value of a tag = balance × (−1 if the tag has balance_negate): invoices positive, returns negative.
  */
 export async function readVat(orm, tagInfo, domain, extraGroupby, add) {
-    const groupby = ["tax_tag_ids", ...extraGroupby];
     const tagIds = Object.keys(tagInfo).map(Number);
-    const dom = [...domain, ["parent_state", "=", "posted"], ["tax_tag_ids", "in", tagIds]];
-    const [normal, refunds] = await Promise.all([
-        readGroup(orm, "account.move.line", [...dom, ["move_id.move_type", "not in", REFUND_TYPES]], ["balance:sum"], groupby, { lazy: false }),
-        readGroup(orm, "account.move.line", [...dom, ["move_id.move_type", "in", REFUND_TYPES]], ["balance:sum"], groupby, { lazy: false }),
-    ]);
-    for (const [groups, suffix] of [[normal, ""], [refunds, "R"]]) {
-        for (const g of groups) {
-            const info = tagInfo[g.tax_tag_ids && g.tax_tag_ids[0]];
-            if (info) {
-                add(g, info.line, info.kind + suffix, (g.balance || 0) * (info.negate ? -1 : 1));
-            }
+    const fallback = tagInfo.fallback || {};
+    const taxIds = Object.keys(fallback).map(Number);
+    const posted = [...domain, ["parent_state", "=", "posted"]];
+    const split = (dom) => [[...dom, ["move_id.move_type", "not in", REFUND_TYPES]], [...dom, ["move_id.move_type", "in", REFUND_TYPES]]];
+    const jobs = [];
+    // the Saudi grids
+    if (tagIds.length) {
+        const groupby = ["tax_tag_ids", ...extraGroupby];
+        split([...posted, ["tax_tag_ids", "in", tagIds]]).forEach((dom, r) => jobs.push(
+            readGroup(orm, "account.move.line", dom, ["balance:sum"], groupby, { lazy: false }).then((groups) => {
+                for (const g of groups) {
+                    const info = tagInfo[g.tax_tag_ids && g.tax_tag_ids[0]];
+                    if (info) {
+                        add(g, info.line, info.kind + (r ? "R" : ""), (g.balance || 0) * (info.negate ? -1 : 1));
+                    }
+                }
+            })));
+    }
+    // the taxes without grids: the base on the lines of the products (tax_ids), the tax on the tax lines (tax_line_id)
+    if (taxIds.length) {
+        for (const [field, kind] of [["tax_ids", "base"], ["tax_line_id", "tax"]]) {
+            const groupby = [field, ...extraGroupby];
+            split([...posted, [field, "in", taxIds]]).forEach((dom, r) => jobs.push(
+                readGroup(orm, "account.move.line", dom, ["balance:sum"], groupby, { lazy: false }).then((groups) => {
+                    for (const g of groups) {
+                        const info = fallback[g[field] && g[field][0]];
+                        if (info) {
+                            add(g, info.line, kind + (r ? "R" : ""), (g.balance || 0) * info.sign);
+                        }
+                    }
+                })));
         }
     }
+    await Promise.all(jobs);
 }
 
 // ---------------------------------------------------------------- texts
@@ -950,7 +1013,7 @@ export class ReportView extends Component {
     async build_zatca() {
         const tagInfo = await loadVatTags(this.orm);
         this.tagInfo = tagInfo;
-        if (!Object.keys(tagInfo).length) {
+        if (!hasVat(tagInfo)) {
             return { columns: [], rows: [], totals: null, note: this.t.zatca.noTags };
         }
         const data = {};
@@ -988,8 +1051,11 @@ export class ReportView extends Component {
     }
     openZatca(lines, column, label) {
         const kind = column === "vat" ? "tax" : "base";
-        const tagIds = Object.entries(this.tagInfo || {}).filter(([, i]) => lines.includes(i.line) && i.kind === kind).map(([id]) => Number(id));
-        const domain = [["company_id", "=", this.companyId], ["parent_state", "=", "posted"], ...this.dateDomain("date", false), ["tax_tag_ids", "in", tagIds]];
+        const items = vatItemsDomain(this.tagInfo, lines, kind);
+        if (!items) {
+            return;
+        }
+        const domain = [["company_id", "=", this.companyId], ["parent_state", "=", "posted"], ...this.dateDomain("date", false), ...items];
         if (column === "amount") {
             domain.push(["move_id.move_type", "not in", REFUND_TYPES]);
         } else if (column === "adjust") {
@@ -1442,7 +1508,7 @@ export class ReportView extends Component {
         const t = this.t.vs;
         const tagInfo = await loadVatTags(this.orm);
         this.tagInfo = tagInfo;
-        if (!Object.keys(tagInfo).length) {
+        if (!hasVat(tagInfo)) {
             return { columns: [], rows: [], totals: null, note: this.t.zatca.noTags };
         }
         const qStart = (d) => d.startOf("quarter");
