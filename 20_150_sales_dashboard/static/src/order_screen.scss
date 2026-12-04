@@ -718,3 +718,37 @@ html body .o_odo20_invform .o_odo20_ig.o_odo20_s150_grid {
     > .o_odo20_ig_cell { flex: 0 0 160px !important; }
     > .o_odo20_ig_wide { flex: 0 0 375px !important; }
 }
+
+// no title row («New» / number + total): the total goes at the end of the row of fields (Wael 2026-12-04)
+html body .o_odo20_invform .o_odo20_ig_top.o_odo20_s150_top_hidden { display: none !important; }
+html body .o_odo20_invform .o_odo20_ig.o_odo20_s150_grid {
+    margin-top: 0 !important;
+    gap: 12px 12px !important;
+    > .o_odo20_s150_total {
+        flex: 1 1 110px !important;
+        min-width: 110px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        .o_odo20_s150_tot_head {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            .o_odo20_ig_tlabel { font-size: 0.85rem; font-weight: 700; color: var(--odo20-new, #F76707); }
+        }
+        .o_odo20_s150_docnum { font-size: 0.8rem; color: #6B7785; font-weight: 700; }
+        > .o_field_widget[name="amount_total"] {
+            margin-top: 6px;
+            background: none !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            min-height: 0 !important;
+            width: auto !important;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--odo20-new, #F76707) !important;
+            span { color: inherit !important; }
+        }
+    }
+}

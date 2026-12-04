@@ -16,7 +16,7 @@
 
             <!-- the number on one side, the Total on the other -->
             <xpath expr="//div[hasclass('oe_title')]" position="after">
-                <div class="o_odo20_ig_top" name="odo20_s150_top">
+                <div class="o_odo20_ig_top o_odo20_s150_top_hidden" name="odo20_s150_top">
                     <div class="o_odo20_ig_totals">
                         <div class="o_odo20_ig_total">
                             <div class="o_odo20_ig_tlabel">Total</div>
@@ -58,6 +58,15 @@
                     </div>
                     <div name="s150_user" class="o_odo20_ig_cell">
                         <label for="user_id" string="Salesperson"/>
+                    </div>
+                    <!-- at the end of the row: the total (and the number of a saved document); the title row above is hidden
+                         (Wael 2026-12-04: no «New», less height) -->
+                    <div name="s150_total" class="o_odo20_ig_cell o_odo20_s150_total">
+                        <div class="o_odo20_s150_tot_head">
+                            <div class="o_odo20_ig_tlabel">Total</div>
+                            <field name="name" readonly="1" invisible="not id" class="o_odo20_s150_docnum"/>
+                        </div>
+                        <field name="amount_total" readonly="1"/>
                     </div>
                     <!-- Odoo's customer reference (the customer's PO number) stays on the page, hidden -->
                     <div name="s150_ref" class="o_odo20_ig_cell" invisible="1">
