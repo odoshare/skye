@@ -14,7 +14,7 @@
     <!-- Back end: browser bar colour, installable app (manifest) and home screen icon -->
     <template id="webclient_bootstrap_brand" inherit_id="web.webclient_bootstrap" name="Skye: app icon and colour">
         <xpath expr="//meta[@name='theme-color']" position="attributes">
-            <attribute name="content">#1971C2</attribute>
+            <attribute name="content">#123C38</attribute>
         </xpath>
         <xpath expr="//link[@rel='manifest']" position="attributes">
             <attribute name="href">/20_059_branding/static/manifest.json</attribute>

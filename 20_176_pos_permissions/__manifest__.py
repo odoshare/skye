@@ -8,9 +8,10 @@
     'support': 'info@odoshare.com',
     'license': 'LGPL-3',
     'category': 'Skye/Sections',
-    'version': '20.0.1.1.0',
-    'depends': ['20_001_base', '20_002_permissions', 'point_of_sale'],
+    'version': '20.0.1.1.1',
+    'depends': ['20_001_base', '20_002_permissions', '20_059_branding', 'point_of_sale'],
     'data': [
+        'views/pos_brand.xml',
         'security/groups.xml',
         'data/fields.xml',
         'data/catalog.xml',

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Register and customer display: browser tab with the Skye icon and title instead of Odoo's -->
+    <template id="pos_index_brand" inherit_id="point_of_sale.index" name="Skye: register tab">
+        <xpath expr="//head/title" position="replace">
+            <title>Skye</title>
+        </xpath>
+        <xpath expr="//head/link[@rel='icon']" position="replace">
+            <link rel="icon" type="image/x-icon" href="/20_059_branding/static/img/favicon.ico"/>
+            <link rel="icon" type="image/png" sizes="64x64" href="/20_059_branding/static/img/favicon.png"/>
+        </xpath>
+    </template>
+    <template id="pos_customer_display_brand" inherit_id="point_of_sale.customer_display_index" name="Skye: customer display tab">
+        <xpath expr="//head/title" position="replace">
+            <title>Skye</title>
+        </xpath>
+        <xpath expr="//head/link[@rel='icon']" position="replace">
+            <link rel="icon" type="image/x-icon" href="/20_059_branding/static/img/favicon.ico"/>
+            <link rel="icon" type="image/png" sizes="64x64" href="/20_059_branding/static/img/favicon.png"/>
+        </xpath>
+    </template>
+</odoo>

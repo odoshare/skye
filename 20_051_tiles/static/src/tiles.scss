@@ -7,7 +7,7 @@
     position: relative;
     z-index: 20;
     background: var(--odo20-page);
-    padding: 6px 16px 0;
+    padding: 1px 16px 0; /* + 7px in .o_odo20_tiles: room for the top triangle */
     flex: 0 0 auto;
 }
 // background behind the tiles: tinted with the colour of the active tile (body.o_odo20_tinted, --odo20-new)
@@ -22,7 +22,7 @@ html body.o_web_client.o_odo20_tinted .o_odo20_bar {
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding: 2px 2px 7px;
+    padding: 7px 2px 7px;
     scrollbar-width: thin;
     > :first-child { margin-inline-start: auto; }
     > :last-child { margin-inline-end: auto; }
@@ -83,6 +83,17 @@ html body.o_web_client.o_odo20_tinted .o_odo20_bar {
         border-left: 6px solid transparent;
         border-right: 6px solid transparent;
         border-top: 5px solid var(--odo20-tile-color);
+    }
+    // same triangle upright on the top edge (Wael 2026-12-04)
+    &::before {
+        content: "";
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-bottom: 5px solid var(--odo20-tile-color);
     }
 }
 

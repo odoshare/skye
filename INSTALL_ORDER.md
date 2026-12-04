@@ -22,7 +22,7 @@
 4. `20_005_backup` — 005 · Backup (20.0.1.0.0) — the one module with Python: from the server addons folder only
 5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.3.0)
 6. `20_050_theme` — 050 · Theme (20.0.1.5.0)
-7. `20_051_tiles` — 051 · Tiles (20.0.1.4.5)
+7. `20_051_tiles` — 051 · Tiles (20.0.1.4.6)
 8. `20_052_app_menus` — 052 · App Menus (20.0.1.1.3)
 9. `20_053_company_name` — 053 · Company Name (20.0.1.0.1)
 10. `20_054_footer` — 054 · Footer (20.0.1.1.0)
@@ -30,7 +30,7 @@
 12. `20_056_user_menu` — 056 · User Menu (20.0.1.0.1)
 13. `20_057_user_avatar` — 057 · User Avatar (20.0.1.2.0)
 14. `20_058_lang_switcher` — 058 · Language Switcher (20.0.1.0.1)
-15. `20_059_branding` — 059 · Branding (20.0.1.6.0)
+15. `20_059_branding` — 059 · Branding (20.0.1.6.1)
 - `20_060_arabic_terms` — 060 · Arabic Terms (20.0.1.0.0) — after 059
 16. `20_075_admin_access` — 075 · Admin Access (20.0.1.0.2)
 17. `20_076_subscription` — 076 · System Subscription (20.0.1.1.1)
@@ -62,7 +62,7 @@
 36. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.5.0)
 37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.1.4)
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)
-39. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.1.0)
+39. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.1.1)
 - `20_177_pos_cash_customer` — 177 · Point of Sale: Cash Customer (20.0.1.0.0) — after 176
 - `20_178_pos_print_options` — 178 · Point of Sale: Print Options (20.0.1.0.0) — after 177
 - `20_179_pos_reports` — 179 · Point of Sale: Register Reports (20.0.1.0.0) — after 176
