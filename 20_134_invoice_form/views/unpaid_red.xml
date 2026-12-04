@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The unpaid amount in red everywhere (Wael 2026-12-04): invoice lists (sales and purchases, returns) and the
+         amount due under the totals of the invoice -->
+    <record id="view_invoice_tree_unpaid_red" model="ir.ui.view">
+        <field name="name">account.move.list.odo20.unpaid.red</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_residual_signed']" position="attributes">
+                <attribute name="decoration-danger">state == 'posted' and payment_state in ('not_paid', 'partial')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='status_in_payment']" position="attributes">
+                <attribute name="decoration-danger">status_in_payment in ('blocked', 'cancel', 'not_paid')</attribute>
+                <attribute name="decoration-warning">status_in_payment == 'partial'</attribute>
+                <attribute name="decoration-muted">status_in_payment in ('posted', 'sent')</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_move_form_unpaid_red" model="ir.ui.view">
+        <field name="name">account.move.form.odo20.unpaid.red</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[label[@for='amount_residual']]" position="attributes">
+                <attribute name="class">d-flex justify-content-end gap-3 o_odo20_amount_due</attribute>
+            </xpath>
+            <xpath expr="//field[@name='amount_residual']" position="attributes">
+                <attribute name="decoration-danger">state == 'posted' and payment_state in ('not_paid', 'partial')</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
