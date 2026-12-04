@@ -76,6 +76,7 @@ const TEXTS = {
         stepDeliveries: "الشحن والتوصيل",
         stepDraftInvoices: "فواتير مسودة",
         stepPostedInvoices: "فواتير معتمدة",
+        stepUnpaidInvoices: "فواتير غير مدفوعة",
         stepPaidInvoices: "فواتير مدفوعة",
         invoices: (n) => (n === 0 ? "لا توجد فواتير" : n === 1 ? "فاتورة واحدة" : n === 2 ? "فاتورتان" : n >= 3 && n <= 10 ? `${n} فواتير` : `${n} فاتورة`),
         zPosted: "الفواتير المعتمدة",
@@ -143,6 +144,7 @@ const TEXTS = {
         stepDeliveries: "Shipping and delivery",
         stepDraftInvoices: "Draft invoices",
         stepPostedInvoices: "Posted invoices",
+        stepUnpaidInvoices: "Unpaid invoices",
         stepPaidInvoices: "Paid invoices",
         invoices: (n) => (n === 0 ? "No invoices" : `${n} invoice${n === 1 ? "" : "s"}`),
         zPosted: "Posted invoices",
@@ -435,10 +437,11 @@ export class Odo20HomeDashboard extends Component {
     }
 
     /*
-     * Sales and invoicing journey, always the six steps: quotations (sale.order draft / sent, date_order) ->
-     * sales orders (confirmed) -> shipping and delivery (outgoing transfers done, date_done) -> draft invoices
-     * (date: accounting date, always set on drafts) -> posted invoices -> paid invoices (invoice_date).
-     * A step whose app is not installed (no sales orders, no inventory) or not readable stays at 0.
+     * Sales and invoicing journey: quotations (sale.order draft / sent, date_order) -> sales orders (confirmed) ->
+     * shipping and delivery (outgoing transfers done, date_done) -> draft invoices (date: accounting date, always set
+     * on drafts) -> posted invoices -> unpaid invoices (not paid / partly paid: the amount still due) -> paid invoices
+     * (invoice_date). Without the inventory (Wael 2026-12-04) the sales orders and shipping steps are not shown.
+     * A step whose app is not installed (no sales) or not readable stays at 0.
      */
     async pipeline() {
         const t = this.tx;
@@ -450,16 +453,19 @@ export class Odo20HomeDashboard extends Component {
             { key: "s", label: t.stepDeliveries, icon: "fa-truck", model: "stock.picking", field: false, domain: [["picking_type_code", "=", "outgoing"], ["state", "=", "done"], ...this.datetimeDomain("date_done")], context: {} },
             { key: "d", label: t.stepDraftInvoices, icon: "fa-pencil-square-o", model: "account.move", field: "amount_total_signed", domain: [...inv, ["state", "=", "draft"], ...this.dateDomain("date")], context: invCtx },
             { key: "p", label: t.stepPostedInvoices, icon: "fa-check-square-o", model: "account.move", field: "amount_total_signed", domain: [...inv, ["state", "=", "posted"], ...this.dateDomain("invoice_date")], context: invCtx },
+            { key: "u", label: t.stepUnpaidInvoices, icon: "fa-clock-o", model: "account.move", field: "amount_residual_signed", domain: [...inv, ["state", "=", "posted"], ["payment_state", "in", ["not_paid", "partial"]], ...this.dateDomain("invoice_date")], context: invCtx },
             { key: "c", label: t.stepPaidInvoices, icon: "fa-money", model: "account.move", field: "amount_total_signed", domain: [...inv, ["state", "=", "posted"], ["payment_state", "in", ["paid", "in_payment"]], ...this.dateDomain("invoice_date")], context: invCtx },
         ];
         const sums = await Promise.all(steps.map((st) => this.safe(this.sum(st.model, st.domain, st.field ? [st.field] : []))));
+        // without the inventory (stock.picking not readable / not installed): no sales orders and no shipping steps
+        const noStock = !sums[steps.findIndex((st) => st.key === "s")];
         return steps.map((st, i) => ({
             ...st,
             count: sums[i] ? sums[i].count : 0,
             // shipping has no amount
             amount: st.field ? this.money(sums[i] ? sums[i][st.field] : 0) : "",
             open: sums[i] ? { name: st.label, model: st.model, domain: st.domain, context: st.context } : false,
-        }));
+        })).filter((st) => !(noStock && (st.key === "o" || st.key === "s")));
     }
 
     /*

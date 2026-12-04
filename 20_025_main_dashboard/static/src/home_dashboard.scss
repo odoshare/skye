@@ -533,7 +533,8 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_home {
 /* ---------- 3. pipeline: six light cards in a row, an arrow between them ---------- */
 .o_odo20_pipeline {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    /* the number of steps: 5 to 7 (sales orders and shipping only with the inventory) */
+    grid-template-columns: repeat(var(--odo20-steps, 7), minmax(0, 1fr));
     gap: 22px;
     margin-top: 10px;
 }
@@ -572,10 +573,13 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_home {
     &.o_odo20_step_s { --step: #ffa94d; }
     &.o_odo20_step_d { --step: #a5a5b8; }
     &.o_odo20_step_p { --step: #4dabf7; }
+    &.o_odo20_step_u { --step: #ff8787; }
     &.o_odo20_step_c { --step: #38d9a9; }
 }
-[dir="rtl"] .o_odo20_step:not(.o_odo20_step_last)::after {
-    transform: translateY(-50%) rotate(-135deg);
+/* right to left (Arabic): the arrow points to the left, towards the next step (Wael 2026-12-04) */
+[dir="rtl"] .o_odo20_step:not(.o_odo20_step_last)::after,
+.o_rtl .o_odo20_step:not(.o_odo20_step_last)::after {
+    transform: translateY(-50%) rotate(45deg);
 }
 .o_odo20_step_top {
     display: flex;

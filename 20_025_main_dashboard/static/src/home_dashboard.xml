@@ -76,7 +76,7 @@
                             <small t-out="this.tx.pipelineSub"/>
                         </div>
                     </header>
-                    <div class="o_odo20_pipeline">
+                    <div class="o_odo20_pipeline" t-att-style="'--odo20-steps: ' + this.pipelineSteps.length">
                         <t t-foreach="this.pipelineSteps" t-as="s" t-key="s.key">
                             <div t-att-class="'o_odo20_step o_odo20_step_' + s.key + (s_first ? ' o_odo20_step_first' : '') + (s_last ? ' o_odo20_step_last' : '')" t-on-click="() => s.open and this.open(s.open)">
                                 <div class="o_odo20_step_top">
