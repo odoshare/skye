@@ -20,7 +20,7 @@
 2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.5.0)
 3. `20_004_update` — 004 · Skye Update (20.0.1.1.1) **جديد**
 4. `20_005_backup` — 005 · Backup (20.0.1.0.0) — the one module with Python: from the server addons folder only
-5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.3.2)
+5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.3.3)
 6. `20_050_theme` — 050 · Theme (20.0.1.5.1)
 7. `20_051_tiles` — 051 · Tiles (20.0.1.4.7)
 8. `20_052_app_menus` — 052 · App Menus (20.0.1.1.3)
@@ -45,7 +45,7 @@
 23. `20_127_columns_menu` — 127 · Columns Menu (20.0.1.0.2)
 24. `20_128_hide_title` — 128 · Lists Without Title (20.0.1.0.1)
 25. `20_129_global_rules` — 129 · Global Rules (20.0.1.4.13)
-26. `20_130_list_dates` — 130 · List Dates (20.0.1.0.2)
+26. `20_130_list_dates` — 130 · List Dates (20.0.1.1.0)
 27. `20_131_doc_columns` — 131 · Document Columns (20.0.1.0.2)
 28. `20_132_list_export` — 132 · List Export (20.0.1.4.0)
 29. `20_133_list_filters` — 133 · List Filters (20.0.1.1.3)
@@ -90,7 +90,7 @@
 59. `20_400_payment_dashboard` — 400 · Payment Dashboard (20.0.1.0.6)
 60. `20_425_products_dashboard` — 425 · Products Dashboard (20.0.1.0.2)
 61. `20_426_products_permissions` — 426 · Permissions: Products (20.0.1.1.1)
-62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.7.5)
+62. `20_450_accounting_dashboard` — 450 · Accounts Dashboard (20.0.1.7.6)
 63. `20_451_accounting_permissions` — 451 · Permissions: Accounts (20.0.1.0.2)
 64. `20_452_journal_entry_layout` — 452 · Journal Entry Print (20.0.1.0.2)
 65. `20_453_accounting_menus` — 453 · Accounting Menus (20.0.1.0.1)

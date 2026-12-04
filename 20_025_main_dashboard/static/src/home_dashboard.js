@@ -227,10 +227,11 @@ export class Odo20HomeDashboard extends Component {
         this.isArabic = (user.lang || "").startsWith("ar");
         this.tx = TEXTS[this.isArabic ? "ar" : "en"];
         this.C = C;
-        let period = "month";
+        // every user opens on the same figures: from the start of the year to today (Wael 2026-12-04); a period
+        // chosen on the page is kept only while the page is open
+        let period = "year";
         let custom = {};
         try {
-            period = browser.localStorage.getItem(PERIOD_KEY) || "month";
             custom = JSON.parse(browser.localStorage.getItem(CUSTOM_KEY) || "{}");
         } catch {
             // storage unavailable
@@ -238,9 +239,7 @@ export class Odo20HomeDashboard extends Component {
         const today = DateTime.local();
         const customFrom = custom.from || today.startOf("month").toISODate();
         const customTo = custom.to || today.toISODate();
-        if (!["today", "month", "year", "custom"].includes(period) || (period === "custom" && !custom.from)) {
-            period = "month";
-        }
+
         this.state = proxy({
             heroColor: false, // company colour of the top section (false = default gradient)
             period,
@@ -352,7 +351,8 @@ export class Odo20HomeDashboard extends Component {
         }
         const now = DateTime.local();
         const unit = p === "today" ? "day" : p;
-        return { start: now.startOf(unit), end: now.endOf(unit) };
+        // up to today: the month and the year to date
+        return { start: now.startOf(unit), end: now.endOf("day") };
     }
     dateDomain(field, r = this.range()) {
         return r ? [[field, ">=", serializeDate(r.start)], [field, "<=", serializeDate(r.end)]] : [];

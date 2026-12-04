@@ -72,12 +72,21 @@ export class Odo20ListDates extends Component {
         this.tx = TEXTS[this.isArabic ? "ar" : "en"];
         this.state = proxy({ from: "", to: "", autoFrom: "", autoTo: "", cal: null });
         this.datesRef = signal.ref();
-        if (!REGISTRY.has(this.sm)) {
+        // by default every document screen shows the same period for every user: from the start of the year to
+        // today (Wael 2026-12-04); the user can change or clear the dates
+        const isNew = !REGISTRY.has(this.sm);
+        if (isNew) {
             REGISTRY.set(this.sm, { id: null, from: "", to: "" });
         }
         const reg = REGISTRY.get(this.sm);
         this.state.from = reg.from;
         this.state.to = reg.to;
+        if (isNew && this.dateField) {
+            const today = luxon.DateTime.local();
+            this.state.from = today.startOf("year").toISODate();
+            this.state.to = today.toISODate();
+            this.applyDates();
+        }
         // click outside the dates / calendar: close the calendar
         useListener(window, "mousedown", (ev) => {
             const el = this.datesRef();
@@ -201,7 +210,7 @@ export class Odo20ListDates extends Component {
         this.state.to = "";
         this.applyDates();
     }
-    applyDates() {
+    applyDates(notify = true) {
         const sm = this.sm;
         const reg = REGISTRY.get(sm);
         const { from, to } = this.state;
@@ -231,7 +240,10 @@ export class Odo20ListDates extends Component {
         if (to) {
             domain.push(`("${this.dateField}", "<=", "${bound(to, true)}")`);
         }
-        item.domain = `[${domain.join(", ")}]`;
+        // documents without a date yet (draft invoices) are always shown
+        item.domain = domain.length
+            ? `["|", ("${this.dateField}", "=", False), ${domain.length > 1 ? '"&", ' : ""}${domain.join(", ")}]`
+            : "[]";
         const fmt = (d) => (d ? d.split("-").reverse().join("/") : "…");
         const label = { invoice: this.tx.invoiceDate, payment: this.tx.voucherDate, quote: this.tx.orderDate }[this.kind];
         item.description = `${label}: ${fmt(from)} → ${fmt(to)}`;
@@ -241,7 +253,9 @@ export class Odo20ListDates extends Component {
         } else if (!domain.length && index >= 0) {
             sm.query.splice(index, 1);
         }
-        sm._notify();
+        if (notify) {
+            sm._notify();
+        }
     }
 }
 

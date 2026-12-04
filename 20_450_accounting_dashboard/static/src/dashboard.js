@@ -181,11 +181,12 @@ export class Odo20AccountsDashboard extends Component {
         const t = this.today;
         const q = t.set({ month: 3 * Math.floor((t.month - 1) / 3) + 1 }).startOf("month");
         const r = {
-            this_month: [t.startOf("month"), t.endOf("month")],
-            this_quarter: [q, q.plus({ months: 2 }).endOf("month")],
-            this_year: [t.startOf("year"), t.endOf("year")],
+            // up to today (Wael 2026-12-04: from the start of the year to today by default)
+            this_month: [t.startOf("month"), t],
+            this_quarter: [q, t],
+            this_year: [t.startOf("year"), t],
             last_year: [t.minus({ years: 1 }).startOf("year"), t.minus({ years: 1 }).endOf("year")],
-        }[p] || [t.startOf("year"), t.endOf("year")];
+        }[p] || [t.startOf("year"), t];
         return { from: r[0].toISODate(), to: r[1].toISODate() };
     }
     get presets() {
