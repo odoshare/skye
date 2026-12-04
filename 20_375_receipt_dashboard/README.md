@@ -1,6 +1,6 @@
 # 375 · Receipt Dashboard — `20_375_receipt_dashboard`
 
-**الإصدار:** 20.0.1.0.6  
+**الإصدار:** 20.0.1.0.7  
 **التوافق:** أودو 20 نسخة المجتمع  
 **الناشر:** OdoShare company — odoshare.com — info@odoshare.com — LGPL-3  
 **نوع الوحدة:** بيانات فقط، تُرفع من: التطبيقات ← استيراد وحدة.  

@@ -1,6 +1,6 @@
 # 200 · Invoice Dashboard — `20_200_invoice_dashboard`
 
-**الإصدار:** 20.0.1.2.4  
+**الإصدار:** 20.0.1.2.5  
 **التوافق:** أودو 20 نسخة المجتمع  
 **الناشر:** OdoShare company — odoshare.com — info@odoshare.com — LGPL-3  
 **نوع الوحدة:** بيانات فقط، تُرفع من: التطبيقات ← استيراد وحدة.  

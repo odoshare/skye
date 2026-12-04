@@ -138,7 +138,7 @@ msgstr ""
 "تكبير العناوين: التسميات الثابتة مثل \"العنوان\" و\"الرقم الضريبي\" "
 "و\"الوصف\" و\"الإجمالي غير شامل الضريبة\".<br/>تكبير المحتوى: البيانات نفسها"
 " مثل الأسماء ووصف البضاعة والأرقام والمبالغ.<br/>لون شريط العنوان ورأس "
-"الجدول والإجمالي. إذا تُرك فارغاً، يُستخدم لون الشركة أو اللون البترولي "
+"الجدول والإجمالي. إذا تُرك فارغاً، يُستخدم لون الشركة أو اللون الكحلي "
 "الافتراضي."
 
 #. module: 20_202_invoice_layout
@@ -317,3 +317,8 @@ msgstr "إظهار المبلغ المسدد"
 #: model:ir.model.fields,help:20_202_invoice_layout.field_x_show_paid
 msgid "Shows the amount paid and the amount still due under the totals of paid and partly paid invoices."
 msgstr "يُظهر المبلغ المسدد والمبلغ المتبقي أسفل الإجماليات في الفواتير المدفوعة كليًا أو جزئيًا."
+
+#. module: 20_202_invoice_layout
+#: model_terms:ir.ui.view,arch_db:20_202_invoice_layout.view_x_odo20_invoice_settings_form
+msgid "Amounts on the invoice"
+msgstr "المبالغ على الفاتورة"
