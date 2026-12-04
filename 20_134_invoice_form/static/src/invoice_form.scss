@@ -862,3 +862,8 @@ html body .o_form_view:has(.o_widget_odo20_invoice_more) .o_notebook > .o_notebo
 html body .o_form_view:has(.o_widget_odo20_invoice_more) .o_notebook > .o_notebook_content > .tab-content > .tab-pane {
     padding-top: 0 !important;
 }
+
+// no empty filler rows under the lines (Wael 2026-12-04: the totals and the terms higher)
+html body .o_odo20_invform :is(.o_field_widget[name="invoice_line_ids"], .o_field_widget[name="order_line"]) .o_list_table tbody > tr:not([class]):has(> td:only-child[colspan]) {   /* Odoo's filler rows: <tr><td colspan>&#8203;</td></tr> */
+    display: none !important;
+}
