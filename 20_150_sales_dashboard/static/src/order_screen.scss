@@ -760,3 +760,23 @@ html body .o_form_view:has(.o_odo20_s150_grid) .o_notebook > .o_notebook_headers
 html body .o_form_view:has(.o_odo20_s150_grid) .o_notebook > .o_notebook_content > .tab-content > .tab-pane {
     padding-top: 0 !important;
 }
+
+// terms and conditions beside the totals, on the same level (Wael 2026-12-04): the terms take the space left by the
+// totals (narrower), the two in one row
+@media (min-width: 992px) {
+    html body .o_form_view:has(.o_odo20_s150_grid) .o_group:has(> .o_inner_group .o_field_widget[name="note"]):has(> .oe_subtotal_footer) {
+        flex-wrap: nowrap !important;
+        align-items: flex-start !important;
+        > .o_inner_group:has(.o_field_widget[name="note"]) {
+            flex: 1 1 auto !important;
+            width: auto !important;
+            max-width: none !important;
+            min-width: 0;
+        }
+        > .oe_subtotal_footer {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            max-width: none !important;
+        }
+    }
+}
