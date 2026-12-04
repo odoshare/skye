@@ -953,16 +953,16 @@ $odo20-sky-text: #233D78;
     gap: 4px;
     padding: 14px 16px;
     border-radius: 14px;
-    background: #F4F8FC;
-    border: 1px solid #DCE7F2;
+    background: #EEF7FD;   /* light sky blue #64B5E4 */
+    border: 1px solid #C5E3F6;
     transition: box-shadow 0.15s, transform 0.15s;
     &:hover {
-        box-shadow: 0 6px 16px rgba(35, 61, 120, 0.12);
+        box-shadow: 0 6px 16px rgba(50, 128, 194, 0.18);
         transform: translateY(-1px);
     }
     &.o_odo20_vatq_current {
-        background: linear-gradient(135deg, #2267B2, #233D78);
-        border-color: #233D78;
+        background: linear-gradient(135deg, #4A9CD4, #2267B2);   /* palette 5 -> 3 */
+        border-color: #2267B2;
         color: #FFFFFF;
         .o_odo20_vatq_months, .o_odo20_vatq_rows span { color: rgba(255, 255, 255, 0.8); }
         .o_odo20_vatq_big, .o_odo20_vatq_rows b, .o_odo20_vatq_title { color: #FFFFFF; }
@@ -981,7 +981,7 @@ $odo20-sky-text: #233D78;
 .o_odo20_vatq_title {
     font-weight: 800;
     font-size: 0.95rem;
-    color: #233D78;
+    color: #01509B;
 }
 .o_odo20_vatq_now {
     margin-inline-start: auto;
@@ -999,8 +999,8 @@ $odo20-sky-text: #233D78;
 .o_odo20_vatq_big {
     font-size: 1.35rem;
     font-weight: 800;
-    color: #233D78;
     margin-top: 4px;
+    color: #2267B2;
 }
 .o_odo20_vatq_rows {
     width: 100%;
@@ -1012,8 +1012,8 @@ $odo20-sky-text: #233D78;
         gap: 0 8px;
         padding: 4px 0;
         font-size: 0.8rem;
-        border-top: 1px dashed #D5E1EC;
-        b { margin-inline-start: auto; white-space: nowrap; color: #233D78; }
+        border-top: 1px dashed #C5E3F6;
+        b { margin-inline-start: auto; white-space: nowrap; color: #01509B; }
         span { color: #5B6B7C; white-space: nowrap; }
     }
 }
