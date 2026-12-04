@@ -103,6 +103,8 @@
         <xpath expr="//div[@t-if='databases and len(databases) &gt; 1']" position="replace">
             <input t-if="databases and len(databases) &gt; 1" type="hidden" name="db" t-att-value="request.db"/>
         </xpath>
+        <!-- no "Log in as superuser" button (it shows in debug mode) (Wael 2026-12-05) -->
+        <xpath expr="//button[@value='/web/become']" position="replace"/>
         <!-- the login field: "Username" instead of "Email" (Wael 2026-12-04) -->
         <xpath expr="//label[@for='login']" position="replace">
             <label for="login" class="form-label d-flex justify-content-between" t-out="'اسم المستخدم' if (request.env.lang or '').startswith('ar') else 'Username'"/>
