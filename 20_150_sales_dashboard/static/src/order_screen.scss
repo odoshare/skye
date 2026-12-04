@@ -753,12 +753,10 @@ html body .o_odo20_invform .o_odo20_ig.o_odo20_s150_grid {
     }
 }
 
-// no tab titles on the quotations / orders (Wael 2026-12-04): "Other Info" is opened from "More Actions"
-html body .o_form_view:has(.o_odo20_s150_grid) .o_notebook > .o_notebook_headers {
+// the tab title of the lines («بنود الطلب») is back (Wael 2026-12-05); "Other Info" stays out of the titles: it is
+// opened from "More Actions"
+html body .o_form_view:has(.o_odo20_s150_grid) .o_notebook > .o_notebook_headers .nav-item:has(> .nav-link[name="other_information"]) {
     display: none !important;
-}
-html body .o_form_view:has(.o_odo20_s150_grid) .o_notebook > .o_notebook_content > .tab-content > .tab-pane {
-    padding-top: 0 !important;
 }
 
 // terms and conditions beside the totals, on the same level (Wael 2026-12-04): the terms take the space left by the
