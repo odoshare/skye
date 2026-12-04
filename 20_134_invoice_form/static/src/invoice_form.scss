@@ -773,3 +773,59 @@ html body.o_web_client .o_form_view button.oe_stat_button[name="action_purchase_
 html body.o_web_client .o_control_panel button.oe_stat_button[name="action_purchase_matching"] {
     display: none !important;
 }
+
+// ================= documents (invoices, quotations, purchases…): compact top, uniform line cells (Wael 2026-12-04) =================
+// 1. no "Tax included / Tax excluded" switch on the documents (Odoo's document_tax_mode): the default of the company applies
+html body .o_form_view :is(.tax_mode_badge, .document_tax_mode, [name="document_tax_mode"]):not(td):not(th) {
+    display: none !important;
+}
+// 2. less empty space above the fields: smaller title, less padding
+html body .o_form_view .o_odo20_invform {
+    padding-top: 8px !important;
+    .oe_title {
+        margin-bottom: 2px !important;
+        h1 {
+            font-size: 1.5rem !important;
+            line-height: 1.25 !important;
+            margin: 0 !important;
+            min-height: 0 !important;
+        }
+    }
+    .o_odo20_ig_top { margin-bottom: 2px !important; padding-top: 0 !important; }
+    .o_notebook > .o_notebook_headers, .o_notebook .nav-tabs { margin-top: 4px !important; }
+}
+// 3. every editable cell of the lines like the fields at the top (customer, dates…): one box of 34 px, the same
+//    background, border, radius and shadow, and the same for all cells (product, description, quantity, price, taxes, discount)
+html body .o_odo20_invform :is(.o_field_widget[name="invoice_line_ids"], .o_field_widget[name="order_line"]) .o_list_table {
+    border-spacing: 0 4px !important;
+    tbody tr.o_data_row > td {
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
+        vertical-align: middle !important;
+    }
+    tbody tr.o_data_row > td.o_data_cell:is([name="product_id"], [name="product_template_id"], [name="name"], [name="product_and_description"], [name="account_id"], [name="quantity"], [name="product_uom_qty"], [name="sol_qty"], [name="product_qty"], [name="price_unit"], [name="discount"], [name="tax_ids"], [name="taxes_id"]) {
+        height: 34px !important;
+        padding: 4px 10px !important;
+        vertical-align: middle !important;
+        background-color: #F1F4F7 !important;
+        box-shadow: inset 0 1.5px 3px rgba(16, 24, 40, 0.09), inset 0 0 0 1px #D9E1E8 !important;
+        border-radius: 9px !important;
+        border-inline: 4px solid #FFFFFF !important;
+        :is(input, textarea, .o_input, .o-autocomplete--input, .o_field_many2many_tags) {
+            border: 0 !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            min-height: 0 !important;
+        }
+        textarea { height: 22px !important; overflow: hidden; resize: none; }
+        .o_field_widget { margin: 0 !important; }
+    }
+}
+html body .o_form_sheet.o_odo20_invform,
+html body .o_form_sheet:has(> .o_odo20_ig) {
+    padding-top: 10px !important;
+    > .o_odo20_ig { margin-top: 4px !important; margin-bottom: 6px !important; }
+    > .o_notebook { margin-top: 4px !important; }
+}
