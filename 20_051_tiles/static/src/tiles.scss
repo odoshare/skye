@@ -20,7 +20,7 @@ html body.o_web_client.o_odo20_tinted .o_odo20_bar {
 // tiles centred (auto margins: when they do not fit, they scroll from the start without being cut)
 .o_odo20_tiles {
     display: flex;
-    gap: 8px;
+    gap: 6px;   /* a little closer (Wael 2026-12-04) */
     overflow-x: auto;
     padding: 7px 2px 7px;
     scrollbar-width: thin;
@@ -31,7 +31,7 @@ html body.o_web_client.o_odo20_tinted .o_odo20_bar {
     --odo20-tile-color: var(--odo20-primary);
     position: relative;
     flex: 0 0 auto;
-    min-width: 78px;
+    min-width: 70px;   /* short names (Home, Customers, Products...): a little narrower (Wael 2026-12-04) */
     padding: 0 8px;
     height: 62px;   /* bigger icons, clear at a glance (Wael 2026-12-04, from the blue demo) */
     display: flex;
