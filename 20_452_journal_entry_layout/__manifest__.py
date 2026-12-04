@@ -13,7 +13,7 @@ layout of Odoo.
 
 Data-only module (no Python): can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.0.2',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -25,6 +25,7 @@ Data-only module (no Python): can be uploaded via Apps > Import Module.
         'report/paperformat.xml',
         'report/report_journal_entry.xml',
         'report/report_actions.xml',
+        'data/design_sync.xml',
     ],
     'installable': True,
     'application': False,
