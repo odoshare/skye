@@ -2,6 +2,14 @@
 from odoo import _, api, fields, models, tools
 from odoo.exceptions import AccessError, ValidationError
 
+# Skye support accounts (as in 20_075_admin_access): the only ones who see and change the limits, not the customer's admin
+SUPPORT_LOGINS = ('info@saudiodoo.com', 'odoo@saudiodoo.com', 'help@saudiodoo.com')
+
+
+def _is_support(env):
+    return env.uid == 1 or env.user.login in SUPPORT_LOGINS
+
+
 PARAMS = {
     'regular_user': '20_078_user_limits.max_users',
     'light_user': '20_078_user_limits.max_light_users',
@@ -35,10 +43,10 @@ class ResUsers(models.Model):
                 if role == 'light_user':
                     raise ValidationError(self.env._(
                         "The maximum number of light users (%(limit)s) has been reached. "
-                        "Archive a light user or ask the administrator to raise the limit.", limit=limit))
+                        "Archive a light user or contact support to raise the limit.", limit=limit))
                 raise ValidationError(self.env._(
                     "The maximum number of users (%(limit)s) has been reached. "
-                    "Archive a user or ask the administrator to raise the limit.", limit=limit))
+                    "Archive a user or contact support to raise the limit.", limit=limit))
 
 
 class ResConfigSettings(models.TransientModel):
@@ -48,6 +56,12 @@ class ResConfigSettings(models.TransientModel):
     x_odo20_max_light_users = fields.Integer(string="Maximum number of light users")
     x_odo20_users_count = fields.Integer(string="Current users", compute='_compute_odo20_users_count')
     x_odo20_light_users_count = fields.Integer(string="Current light users", compute='_compute_odo20_users_count')
+    x_odo20_is_support = fields.Boolean(compute='_compute_odo20_is_support')
+
+    def _compute_odo20_is_support(self):
+        support = _is_support(self.env)
+        for rec in self:
+            rec.x_odo20_is_support = support
 
     def _compute_odo20_users_count(self):
         regular, light = _count(self.env, 'regular_user'), _count(self.env, 'light_user')
@@ -68,9 +82,9 @@ class ResConfigSettings(models.TransientModel):
         old = (_get_limit(self.env, 'regular_user'), _get_limit(self.env, 'light_user'))
         new = (max(self.x_odo20_max_users, 0), max(self.x_odo20_max_light_users, 0))
         if new != old:
-            # administrators only, whatever the way in
-            if not self.env.user._is_system():
-                raise AccessError(self.env._("Only an administrator can change the maximum number of users."))
+            # Skye support accounts only, whatever the way in (the customer's administrators may not)
+            if not _is_support(self.env):
+                raise AccessError(self.env._("Only Skye support can change the maximum number of users."))
             icp.set_int(PARAMS['regular_user'], new[0])
             icp.set_int(PARAMS['light_user'], new[1])
 

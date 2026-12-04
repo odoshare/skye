@@ -42,22 +42,22 @@ msgstr "لا يُحتسب مديرو النظام. القيمة 0 تعني بل�
 #. odoo-python
 #: code:addons/20_078_user_limits/models/user_limits.py:0
 #, python-format
-msgid "The maximum number of light users (%(limit)s) has been reached. Archive a light user or ask the administrator to raise the limit."
-msgstr "بلغ عدد المستخدمين المحدودين الحد الأقصى المسموح به (%(limit)s). أرشِف مستخدمًا محدودًا أو اطلب من مدير النظام رفع الحد."
+msgid "The maximum number of light users (%(limit)s) has been reached. Archive a light user or contact support to raise the limit."
+msgstr "بلغ عدد المستخدمين المحدودين الحد الأقصى المسموح به (%(limit)s). أرشِف مستخدمًا محدودًا أو تواصل مع الدعم الفني لرفع الحد."
 
 #. module: 20_078_user_limits
 #. odoo-python
 #: code:addons/20_078_user_limits/models/user_limits.py:0
 #, python-format
-msgid "The maximum number of users (%(limit)s) has been reached. Archive a user or ask the administrator to raise the limit."
-msgstr "بلغ عدد المستخدمين الحد الأقصى المسموح به (%(limit)s). أرشِف مستخدمًا أو اطلب من مدير النظام رفع الحد."
+msgid "The maximum number of users (%(limit)s) has been reached. Archive a user or contact support to raise the limit."
+msgstr "بلغ عدد المستخدمين الحد الأقصى المسموح به (%(limit)s). أرشِف مستخدمًا أو تواصل مع الدعم الفني لرفع الحد."
 
 #. module: 20_078_user_limits
 #. odoo-python
 #: code:addons/20_078_user_limits/models/user_limits.py:0
 #, python-format
-msgid "Only an administrator can change the maximum number of users."
-msgstr "لا يمكن تغيير الحد الأقصى لعدد المستخدمين إلا لمدير النظام."
+msgid "Only Skye support can change the maximum number of users."
+msgstr "لا يمكن تغيير الحد الأقصى لعدد المستخدمين إلا للدعم الفني لسكاي."
 
 #. module: 20_078_user_limits
 #: model_terms:ir.ui.view,arch_db:20_078_user_limits.res_config_settings_view_form_user_limits

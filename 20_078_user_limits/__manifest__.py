@@ -15,7 +15,7 @@ Creating a user, activating an archived one or changing a user's role is refused
 when it would go over the limit. The settings are seen by administrators only.
 This module has Python code: the server must be restarted after installing it.
 """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

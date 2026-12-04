@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Settings > General Settings > Users: the limits, for administrators only -->
+    <!-- Settings > General Settings > Users: the limits, for Skye support accounts only (not the customer's administrators) -->
     <record id="res_config_settings_view_form_user_limits" model="ir.ui.view">
         <field name="name">res.config.settings.form.odo20.user.limits</field>
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//setting[@id='active_user_setting']" position="after">
-                <setting id="odo20_user_limits" string="User limits" groups="base.group_system"
+                <field name="x_odo20_is_support" invisible="1"/>
+                <setting id="odo20_user_limits" string="User limits" groups="base.group_system" invisible="not x_odo20_is_support"
                          help="Administrators are not counted. 0 = no limit.">
                     <div class="d-flex align-items-center gap-2 mt-2">
                         <div style="width: 230px; flex: 0 0 230px;"><label for="x_odo20_max_users" class="o_light_label mb-0"/></div>
