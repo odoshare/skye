@@ -77,7 +77,7 @@
             <div class="o_odo20_secset_body" t-if="this.state.ready and this.state.allowed">
                 <div class="o_odo20_secset_tabs">
                     <t t-foreach="this.tabs" t-as="tab" t-key="tab.key">
-                        <button class="btn o_odo20_secset_tab" t-att-class="{ active: this.state.tab === tab.key }"
+                        <button class="btn o_odo20_secset_tab" t-att-class="{ active: this.state.tab === tab.key or this.current.group === tab.key }"
                                 t-on-click="() => this.selectTab(tab.key)">
                             <i class="oi" t-att-data-icon="tab.icon"/> <span t-out="tab.label"/>
                         </button>
@@ -88,6 +88,13 @@
                         <div class="o_odo20_secset_card">
                             <div class="o_odo20_secset_card_title" t-out="cur.title"/>
                             <div class="o_odo20_secset_note" t-if="cur.note" t-out="cur.note"/>
+                            <!-- the invoice designs (1, 2, 3) of the Print page -->
+                            <div class="o_odo20_secset_designs" t-if="this.designs.length">
+                                <t t-foreach="this.designs" t-as="d" t-key="d.key">
+                                    <button class="btn o_odo20_secset_design" t-att-class="{ active: this.state.tab === d.key }"
+                                            t-on-click="() => this.selectTab(d.key)" t-out="d.label"/>
+                                </t>
+                            </div>
                             <t t-if="this.currentForm">
                                 <View t-props="this.viewProps"/>
                             </t>

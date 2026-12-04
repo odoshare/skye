@@ -184,12 +184,14 @@ const SETTINGS_TABS = [
         "action": "20_202_invoice_layout.action_x_odo20_invoice_settings",
         "ar": {
             "label": "الطباعة",
+            "design": "فاتورة ضريبية 1",
             "title": "إعدادات الطباعة",
             "note": "نفس إعدادات طباعة فاتورة المبيعات.",
             "missing": "ثبّت وحدة تصميم الطباعة 20_202_invoice_layout لتظهر إعداداتها هنا."
         },
         "en": {
             "label": "Print",
+            "design": "Tax Invoice 1",
             "title": "Print settings",
             "note": "The same print settings as the sales invoice.",
             "missing": "Install the print layout module 20_202_invoice_layout to see its settings here."
@@ -199,17 +201,19 @@ const SETTINGS_TABS = [
         "key": "print2",
         "icon": "print",
         "optional": true,
+        "group": "print",
         "action": "20_205_invoice_layout_2.action_x_odo20_invoice2_settings",
-        "ar": { "label": "الطباعة 2", "title": "إعدادات فاتورة 2", "note": "نفس إعدادات طباعة فاتورة المبيعات.", "missing": "" },
-        "en": { "label": "Print 2", "title": "Invoice 2 settings", "note": "The same print settings as the sales invoice.", "missing": "" }
+        "ar": { "label": "الطباعة", "design": "فاتورة ضريبية 2", "title": "إعدادات الطباعة", "note": "نفس إعدادات طباعة فاتورة المبيعات.", "missing": "" },
+        "en": { "label": "Print", "design": "Tax Invoice 2", "title": "Print settings", "note": "The same print settings as the sales invoice.", "missing": "" }
     },
     {
         "key": "print3",
         "icon": "print",
         "optional": true,
+        "group": "print",
         "action": "20_206_invoice_layout_3.action_x_odo20_invoice3_settings",
-        "ar": { "label": "الطباعة 3", "title": "إعدادات فاتورة 3", "note": "نفس إعدادات طباعة فاتورة المبيعات.", "missing": "" },
-        "en": { "label": "Print 3", "title": "Invoice 3 settings", "note": "The same print settings as the sales invoice.", "missing": "" }
+        "ar": { "label": "الطباعة", "design": "فاتورة ضريبية 3", "title": "إعدادات الطباعة", "note": "نفس إعدادات طباعة فاتورة المبيعات.", "missing": "" },
+        "en": { "label": "Print", "design": "Tax Invoice 3", "title": "Print settings", "note": "The same print settings as the sales invoice.", "missing": "" }
     }
 ];
 const GEAR_TEXT = {
@@ -319,14 +323,25 @@ export class Odo20S225Settings extends Component {
     get lang() {
         return (user.lang || "").startsWith("ar") ? "ar" : "en";
     }
-    get tabs() {
+    get allTabs() {
         // a tab of an optional module (the invoice designs 2 and 3) only when it is installed
         return this.tabsDef
             .filter((t) => !t.optional || !this.state.ready || this.state.forms[t.key])
-            .map((t) => ({ key: t.key, icon: t.icon, ...t[this.lang] }));
+            .map((t) => ({ key: t.key, icon: t.icon, group: t.group || false, ...t[this.lang] }));
+    }
+    get tabs() {
+        // the invoice designs 2 and 3 are not tabs of their own: they are chosen inside "Print" (Wael 2026-12-05)
+        return this.allTabs.filter((t) => !t.group);
     }
     get current() {
-        return this.tabs.find((t) => t.key === this.state.tab) || this.tabs[0];
+        return this.allTabs.find((t) => t.key === this.state.tab) || this.tabs[0];
+    }
+    /** the invoice designs installed, chosen at the top of the "Print" page (only when there are several) */
+    get designs() {
+        const cur = this.current;
+        const group = cur.group || cur.key;
+        const list = this.allTabs.filter((t) => t.key === group || t.group === group);
+        return list.length > 1 ? list.map((t) => ({ key: t.key, label: t.design || t.label })) : [];
     }
     get currentForm() {
         return this.state.forms[this.state.tab] || null;

@@ -70,12 +70,12 @@
 - `20_178_pos_print_options` — 178 · Point of Sale: Print Options (20.0.1.0.0) — after 177
 - `20_179_pos_reports` — 179 · Point of Sale: Register Reports (20.0.1.0.0) — after 176
 - `20_180_pos_discounts` — 180 · Point of Sale: Discounts (20.0.1.0.0) — after pos_discount (Odoo)
-40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.6)
+40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.7)
 41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.11.0)
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.3.2)
 - `20_205_invoice_layout_2` — 205 · Sales Invoice Layout 2 (Tax Invoice 2) (20.0.1.0.0) — after 202 (optional design)
 - `20_206_invoice_layout_3` — 206 · Sales Invoice Layout 3 (Tax Invoice 3) (20.0.1.0.0) — after 202 (optional design)
-43. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.7)
+43. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.8)
 44. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.8)
 45. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.5.0)
 46. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.6)
