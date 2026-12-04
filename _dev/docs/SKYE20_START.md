@@ -1,11 +1,11 @@
 # SKYE20_START — brief for a new chat (read this first)
 
-> **Source of truth = GitHub repo `odoshare/skye` (private, branch `main`).** Everything is there: the 85 modules at the repo root, and `_dev/docs` (this file + `SKYE20_HANDOFF.md`) plus `_dev/tools` (generators / test scripts).
+> **Source of truth = GitHub repo `odoshare/skye` (private, branch `main`).** Everything is there: the 86 modules at the repo root, and `_dev/docs` (this file + `SKYE20_HANDOFF.md`) plus `_dev/tools` (generators / test scripts).
 > First steps in a new chat:
 > 1. `add_repo` owner `odoshare`, repo `skye`, access **push**, then clone it.
 > 2. Read `_dev/docs/SKYE20_START.md` (this file) and the top of `_dev/docs/SKYE20_HANDOFF.md` (sections «فروق أودو 20», «الأسماء الجديدة», «سجل التسليم»).
 > 3. Rebuild the test environment (§4).
-> Last batch = **295** (2026-12-05).
+> Last batch = **296** (2026-12-05).
 
 ## 1. Who / what
 - User: **Wael** (Egyptian developer). **Always reply in Egyptian Arabic.** Product: **Skye (سكاي)**, accounting software on **Odoo 20 Community** (pure, no third-party modules), ported from the Odoo 17 version.

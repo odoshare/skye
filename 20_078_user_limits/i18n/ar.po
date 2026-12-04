@@ -1,0 +1,65 @@
+# Arabic translation of 20_078_user_limits
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+
+#. module: 20_078_user_limits
+#: model:ir.model.fields,field_description:20_078_user_limits.field_res_config_settings__x_odo20_max_users
+#: model_terms:ir.ui.view,arch_db:20_078_user_limits.res_config_settings_view_form_user_limits
+msgid "Maximum number of users"
+msgstr "الحد الأقصى لعدد المستخدمين"
+
+#. module: 20_078_user_limits
+#: model:ir.model.fields,field_description:20_078_user_limits.field_res_config_settings__x_odo20_max_light_users
+msgid "Maximum number of light users"
+msgstr "الحد الأقصى لعدد المستخدمين المحدودين"
+
+#. module: 20_078_user_limits
+#: model:ir.model.fields,field_description:20_078_user_limits.field_res_config_settings__x_odo20_users_count
+msgid "Current users"
+msgstr "المستخدمون الحاليون"
+
+#. module: 20_078_user_limits
+#: model:ir.model.fields,field_description:20_078_user_limits.field_res_config_settings__x_odo20_light_users_count
+msgid "Current light users"
+msgstr "المستخدمون المحدودون الحاليون"
+
+#. module: 20_078_user_limits
+#: model_terms:ir.ui.view,arch_db:20_078_user_limits.res_config_settings_view_form_user_limits
+msgid "Current:"
+msgstr "الحالي:"
+
+#. module: 20_078_user_limits
+#: model_terms:ir.ui.view,arch_db:20_078_user_limits.res_config_settings_view_form_user_limits
+msgid "Administrators are not counted. 0 = no limit."
+msgstr "لا يُحتسب مديرو النظام. القيمة 0 تعني بلا حد."
+
+#. module: 20_078_user_limits
+#. odoo-python
+#: code:addons/20_078_user_limits/models/user_limits.py:0
+#, python-format
+msgid "The maximum number of light users (%(limit)s) has been reached. Archive a light user or ask the administrator to raise the limit."
+msgstr "بلغ عدد المستخدمين المحدودين الحد الأقصى المسموح به (%(limit)s). أرشِف مستخدمًا محدودًا أو اطلب من مدير النظام رفع الحد."
+
+#. module: 20_078_user_limits
+#. odoo-python
+#: code:addons/20_078_user_limits/models/user_limits.py:0
+#, python-format
+msgid "The maximum number of users (%(limit)s) has been reached. Archive a user or ask the administrator to raise the limit."
+msgstr "بلغ عدد المستخدمين الحد الأقصى المسموح به (%(limit)s). أرشِف مستخدمًا أو اطلب من مدير النظام رفع الحد."
+
+#. module: 20_078_user_limits
+#. odoo-python
+#: code:addons/20_078_user_limits/models/user_limits.py:0
+#, python-format
+msgid "Only an administrator can change the maximum number of users."
+msgstr "لا يمكن تغيير الحد الأقصى لعدد المستخدمين إلا لمدير النظام."
+
+#. module: 20_078_user_limits
+#: model_terms:ir.ui.view,arch_db:20_078_user_limits.res_config_settings_view_form_user_limits
+msgid "User limits"
+msgstr "حدود عدد المستخدمين"
