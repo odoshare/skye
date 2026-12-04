@@ -20,7 +20,7 @@
 2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.5.0)
 3. `20_004_update` — 004 · Skye Update (20.0.1.1.1) **جديد**
 4. `20_005_backup` — 005 · Backup (20.0.1.0.0) — the one module with Python: from the server addons folder only
-5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.3.3)
+5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.3.4)
 6. `20_050_theme` — 050 · Theme (20.0.1.5.1)
 7. `20_051_tiles` — 051 · Tiles (20.0.1.4.8)
 8. `20_052_app_menus` — 052 · App Menus (20.0.1.1.3)
@@ -31,7 +31,7 @@
 13. `20_057_user_avatar` — 057 · User Avatar (20.0.1.2.0)
 14. `20_058_lang_switcher` — 058 · Language Switcher (20.0.1.0.1)
 15. `20_059_branding` — 059 · Branding (20.0.1.6.4)
-- `20_060_arabic_terms` — 060 · Arabic Terms (20.0.1.1.0) — after 059
+- `20_060_arabic_terms` — 060 · Arabic Terms (20.0.1.2.0) — after 059
 16. `20_075_admin_access` — 075 · Admin Access (20.0.1.0.2)
 17. `20_076_subscription` — 076 · System Subscription (20.0.1.1.2)
 18. `20_077_activity_log` — 077 · Document Activity Log (20.0.1.0.1)
@@ -48,7 +48,7 @@
 26. `20_130_list_dates` — 130 · List Dates (20.0.1.1.0)
 27. `20_131_doc_columns` — 131 · Document Columns (20.0.1.0.2)
 28. `20_132_list_export` — 132 · List Export (20.0.1.4.1)
-29. `20_133_list_filters` — 133 · List Filters (20.0.1.1.3)
+29. `20_133_list_filters` — 133 · List Filters (20.0.1.1.4)
 30. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.11)
 31. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.6.6)
 32. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.5.8)

@@ -66,7 +66,7 @@ const TEXTS = {
         customers: "العملاء",
         vendors: "الموردون",
         collected: "المحصّل",
-        paid: "المدفوع",
+        paid: "المسدد",
         notDue: "غير مستحق بعد",
         overdue: "متأخر السداد",
         pipelineTitle: "رحلة البيع والفوترة",
@@ -76,8 +76,9 @@ const TEXTS = {
         stepDeliveries: "الشحن والتوصيل",
         stepDraftInvoices: "فواتير مسودة",
         stepPostedInvoices: "فواتير معتمدة",
-        stepUnpaidInvoices: "فواتير غير مدفوعة",
-        stepPaidInvoices: "فواتير مدفوعة",
+        stepUnpaidInvoices: "فواتير غير مسددة",
+        stepReturnedInvoices: "فواتير مرتجعة",
+        stepPaidInvoices: "فواتير مسددة",
         invoices: (n) => (n === 0 ? "لا توجد فواتير" : n === 1 ? "فاتورة واحدة" : n === 2 ? "فاتورتان" : n >= 3 && n <= 10 ? `${n} فواتير` : `${n} فاتورة`),
         zPosted: "الفواتير المعتمدة",
         zSent: "المرسلة للزكاة",
@@ -145,6 +146,7 @@ const TEXTS = {
         stepDraftInvoices: "Draft invoices",
         stepPostedInvoices: "Posted invoices",
         stepUnpaidInvoices: "Unpaid invoices",
+        stepReturnedInvoices: "Returned invoices",
         stepPaidInvoices: "Paid invoices",
         invoices: (n) => (n === 0 ? "No invoices" : `${n} invoice${n === 1 ? "" : "s"}`),
         zPosted: "Posted invoices",
@@ -439,7 +441,7 @@ export class Odo20HomeDashboard extends Component {
     /*
      * Sales and invoicing journey: quotations (sale.order draft / sent, date_order) -> sales orders (confirmed) ->
      * shipping and delivery (outgoing transfers done, date_done) -> draft invoices (date: accounting date, always set
-     * on drafts) -> posted invoices -> unpaid invoices (not paid / partly paid: the amount still due) -> paid invoices
+     * on drafts) -> posted invoices -> unpaid invoices (not paid / partly paid: the amount still due) -> returned invoices (reversed) -> paid invoices
      * (invoice_date). Without the inventory (Wael 2026-12-04) the sales orders and shipping steps are not shown.
      * A step whose app is not installed (no sales) or not readable stays at 0.
      */
@@ -454,6 +456,8 @@ export class Odo20HomeDashboard extends Component {
             { key: "d", label: t.stepDraftInvoices, icon: "fa-pencil-square-o", model: "account.move", field: "amount_total_signed", domain: [...inv, ["state", "=", "draft"], ...this.dateDomain("date")], context: invCtx },
             { key: "p", label: t.stepPostedInvoices, icon: "fa-check-square-o", model: "account.move", field: "amount_total_signed", domain: [...inv, ["state", "=", "posted"], ...this.dateDomain("invoice_date")], context: invCtx },
             { key: "u", label: t.stepUnpaidInvoices, icon: "fa-clock-o", model: "account.move", field: "amount_residual_signed", domain: [...inv, ["state", "=", "posted"], ["payment_state", "in", ["not_paid", "partial"]], ...this.dateDomain("invoice_date")], context: invCtx },
+            // reversed by a credit note (Odoo: payment_state "reversed"): posted = unpaid + returned + paid
+            { key: "r", label: t.stepReturnedInvoices, icon: "fa-undo", model: "account.move", field: "amount_total_signed", domain: [...inv, ["state", "=", "posted"], ["payment_state", "=", "reversed"], ...this.dateDomain("invoice_date")], context: invCtx },
             { key: "c", label: t.stepPaidInvoices, icon: "fa-money", model: "account.move", field: "amount_total_signed", domain: [...inv, ["state", "=", "posted"], ["payment_state", "in", ["paid", "in_payment"]], ...this.dateDomain("invoice_date")], context: invCtx },
         ];
         const sums = await Promise.all(steps.map((st) => this.safe(this.sum(st.model, st.domain, st.field ? [st.field] : []))));

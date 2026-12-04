@@ -30,7 +30,7 @@ import { serializeDate, serializeDateTime } from "@web/core/l10n/dates";
 const TEXTS = {
     ar: {
         filterBy: "تصفية حسب", groupBy: "تجميع حسب", clear: "مسح الكل",
-        mine: "فواتيري", draft: "مسودة", posted: "مُرحّلة", notPaid: "غير مدفوع", paid: "مدفوع",
+        mine: "فواتيري", draft: "مسودة", posted: "مُرحّلة", notPaid: "غير مسدد", paid: "مسدد",
         zatcaNot: "لم يتم الإرسال للزكاة", zatcaSent: "تم الإرسال للزكاة",
         zatcaUnknown: "حدِّد حقل حالة الزكاة من إعدادات الشركة",
         salesperson: "مندوب المبيعات", customer: "العميل", vendor: "المورد", buyer: "المستخدم", status: "الحالة",
@@ -42,7 +42,7 @@ const TEXTS = {
         pin: "تثبيت في حسابي (يُطبَّق تلقائياً عند فتح الشاشة)", unpin: "إلغاء التثبيت",
         myQuotes: "عروض أسعاري", quotes: "عروض الأسعار", orders: "أوامر البيع",
         today: "اليوم", thisWeek: "الأسبوع", thisMonth: "الشهر", thisYear: "السنة",
-        mineVoucher: "سنداتي", vPosted: "مُرحّل", vPaid: "مدفوع", partner: "العميل/المورد", journal: "دفتر اليومية",
+        mineVoucher: "سنداتي", vPosted: "مُرحّل", vPaid: "مسدد", partner: "العميل/المورد", journal: "دفتر اليومية",
     },
     en: {
         filterBy: "Filter by", groupBy: "Group by", clear: "Clear all",

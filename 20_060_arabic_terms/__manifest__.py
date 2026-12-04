@@ -12,14 +12,14 @@ Arabic Terms
 
 Data-only module (no Python).
 """,
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.2.0',
     'category': 'Skye/Interface',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
     'website': 'https://odoshare.com',
     'support': 'info@odoshare.com',
     'license': 'LGPL-3',
-    'depends': ['20_001_base', 'web'],
+    'depends': ['20_001_base', 'web', 'account'],
     'data': [
         'data/terms.xml',
     ],

@@ -2,7 +2,7 @@
 <odoo>
     <!-- The Arabic translations kept in the database: "تصديق" -> "اعتماد". Run on every install / update. -->
     <record id="action_fix_terms" model="ir.actions.server">
-        <field name="name">Arabic terms: "اعتماد" instead of "تصديق", "الرقم" instead of "عدد"</field>
+        <field name="name">Arabic terms: "اعتماد" instead of "تصديق", "الرقم" instead of "عدد", "مسدد" instead of "مدفوع", "مرتجع" instead of "معكوس"</field>
         <field name="model_id" ref="base.model_ir_ui_view"/>
         <field name="state">code</field>
         <field name="code"><![CDATA[
@@ -44,13 +44,47 @@ for lang in langs:
                     rec.update_field_translations(fname, {lang: fixed(value)})
                     count += 1
 # whole labels: Odoo's "Number" (of a document) is «عدد» (a count) in Arabic -> «الرقم» (Wael 2026-12-04)
-EXACT = [('Number', 'عدد', 'الرقم')]
+EXACT = [('Number', 'عدد', 'الرقم'), ('Paid', 'مدفوع', 'مسدد'), ('Amount paid', 'المبلغ المدفوع', 'المبلغ المسدد'),
+         ('Amount Paid', 'المبلغ المدفوع', 'المبلغ المسدد'), ('Already Paid', 'مدفوع بالفعل', 'مسدد بالفعل'),
+         ('Unreconciled Paid Amount', 'المبلغ المدفوع غير المُسوّى', 'المبلغ المسدد غير المُسوّى')]
 for lang in langs:
     for en, wrong, right in EXACT:
         for field in env['ir.model.fields'].sudo().with_context(lang=lang).search([('field_description', '=', wrong)]):
-            if field.with_context(lang='en_US').field_description == en:
+            if (field.with_context(lang='en_US').field_description or '').lower() == en.lower():
                 field.update_field_translations('field_description', {lang: right})
                 count += 1
+# selection values (Wael 2026-12-04): «مدفوع / غير مدفوع» -> «مسدد / غير مسدد», «معكوس» (an invoice reversed by a credit
+# note) -> «مرتجع»; also the same words alone in the views (e.g. the ribbons of the invoices)
+WORDS = {'مدفوع': 'مسدد', 'غير مدفوع': 'غير مسدد', 'معكوس': 'مرتجع', 'مدفوعة': 'مسددة', 'غير مدفوعة': 'غير مسددة'}
+for lang in langs:
+    Sel = env['ir.model.fields.selection'].sudo().with_context(lang=lang)
+    for sel in Sel.search([('name', 'in', list(WORDS))]):
+        if sel.value in ('paid', 'not_paid', 'reversed'):
+            sel.update_field_translations('name', {lang: WORDS[sel.name]})
+            count += 1
+    for sel in Sel.search([('name', '=', 'التحديد كمدفوع كلياً')]):
+        sel.update_field_translations('name', {lang: 'التحديد كمسدد كليًا'})
+        count += 1
+    for view in env['ir.ui.view'].sudo().with_context(lang=lang, active_test=False).search([('arch_db', 'ilike', 'paid')]):
+        if view.model and view.model not in env:
+            continue
+        changes = {}
+        for term in view.get_field_translations('arch_db')[0]:
+            if term['lang'] == lang and (term['value'] or '').strip() in WORDS:
+                changes[term['source']] = WORDS[term['value'].strip()]
+        if changes:
+            view.update_field_translations('arch_db', {lang: changes})
+            count += 1
+    for view in env['ir.ui.view'].sudo().with_context(lang=lang, active_test=False).search([('arch_db', 'ilike', 'reversed')]):
+        if view.model and view.model not in env:
+            continue
+        changes = {}
+        for term in view.get_field_translations('arch_db')[0]:
+            if term['lang'] == lang and (term['value'] or '').strip() == 'معكوس':
+                changes[term['source']] = 'مرتجع'
+        if changes:
+            view.update_field_translations('arch_db', {lang: changes})
+            count += 1
 log('Arabic terms: %s translations corrected' % count)
 ]]></field>
     </record>
