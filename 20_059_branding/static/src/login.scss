@@ -255,3 +255,10 @@ html, body {
 .oe_login_form a[href^="/web/signup"] {
     display: none !important;
 }
+
+// "Use a Passkey" (auth_passkey) is not shown on the login page (Wael 2026-12-04); when it is the only other way to
+// sign in, the "- or -" line goes with it
+.oe_login_form .o_login_auth {
+    .passkey_login_link { display: none !important; }
+    &:not(:has(.list-group-item:not(.passkey_login_link))) { display: none !important; }
+}
