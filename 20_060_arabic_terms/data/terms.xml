@@ -2,7 +2,7 @@
 <odoo>
     <!-- The Arabic translations kept in the database: "تصديق" -> "اعتماد". Run on every install / update. -->
     <record id="action_fix_terms" model="ir.actions.server">
-        <field name="name">Arabic terms: "اعتماد" instead of "تصديق"</field>
+        <field name="name">Arabic terms: "اعتماد" instead of "تصديق", "الرقم" instead of "عدد"</field>
         <field name="model_id" ref="base.model_ir_ui_view"/>
         <field name="state">code</field>
         <field name="code"><![CDATA[
@@ -43,6 +43,14 @@ for lang in langs:
                 if value and a in value:
                     rec.update_field_translations(fname, {lang: fixed(value)})
                     count += 1
+# whole labels: Odoo's "Number" (of a document) is «عدد» (a count) in Arabic -> «الرقم» (Wael 2026-12-04)
+EXACT = [('Number', 'عدد', 'الرقم')]
+for lang in langs:
+    for en, wrong, right in EXACT:
+        for field in env['ir.model.fields'].sudo().with_context(lang=lang).search([('field_description', '=', wrong)]):
+            if field.with_context(lang='en_US').field_description == en:
+                field.update_field_translations('field_description', {lang: right})
+                count += 1
 log('Arabic terms: %s translations corrected' % count)
 ]]></field>
     </record>

@@ -44,6 +44,18 @@ $odo20-row-colors: (
     }
     thead th.o_list_record_selector {
         padding-inline-start: 40px;
+        position: relative;
+        // title of the row numbers: «م» (مسلسل) / "#"
+        &::before {
+            content: "#";
+            position: absolute;
+            inset-inline-start: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            min-width: 24px;
+            text-align: center;
+            font-weight: 700;
+        }
     }
 }
 // Another module may add its own plain serial-number column ("Sl No") before the selection column:
@@ -72,3 +84,8 @@ $odo20-row-colors: (
 
 
 
+
+// the Arabic interface (right to left): «م»
+body.o_rtl .o_list_renderer .o_list_table thead th.o_list_record_selector::before {
+    content: "م";
+}

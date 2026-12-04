@@ -31,7 +31,7 @@
 13. `20_057_user_avatar` — 057 · User Avatar (20.0.1.2.0)
 14. `20_058_lang_switcher` — 058 · Language Switcher (20.0.1.0.1)
 15. `20_059_branding` — 059 · Branding (20.0.1.6.1)
-- `20_060_arabic_terms` — 060 · Arabic Terms (20.0.1.0.0) — after 059
+- `20_060_arabic_terms` — 060 · Arabic Terms (20.0.1.1.0) — after 059
 16. `20_075_admin_access` — 075 · Admin Access (20.0.1.0.2)
 17. `20_076_subscription` — 076 · System Subscription (20.0.1.1.1)
 18. `20_077_activity_log` — 077 · Document Activity Log (20.0.1.0.1)
@@ -41,7 +41,7 @@
 19. `20_100_print_design` — 100 · Design (20.0.1.0.3)
 20. `20_101_print_layout` — 101 · Odoo Documents Header from Design (20.0.1.0.1)
 21. `20_125_hide_chatter` — 125 · Hide Chatter (20.0.1.0.1)
-22. `20_126_row_numbers` — 126 · Row Numbers (20.0.1.0.2)
+22. `20_126_row_numbers` — 126 · Row Numbers (20.0.1.1.0)
 23. `20_127_columns_menu` — 127 · Columns Menu (20.0.1.0.2)
 24. `20_128_hide_title` — 128 · Lists Without Title (20.0.1.0.1)
 25. `20_129_global_rules` — 129 · Global Rules (20.0.1.4.13)
