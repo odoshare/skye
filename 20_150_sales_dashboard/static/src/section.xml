@@ -29,6 +29,11 @@
                     <i class="oi" data-icon="description"/> <span t-out="this.text.more"/> <i class="oi o_odo20_more_caret" data-icon="arrow_drop_down"/>
                 </button>
                 <t t-set-slot="content">
+                    <t t-foreach="this.state.pages" t-as="pg" t-key="pg.name">
+                        <DropdownItem onSelected="() => this.openPage(pg.name)">
+                            <i class="oi" t-att-data-icon="pg.icon"/> <span t-out="pg.label"/>
+                        </DropdownItem>
+                    </t>
                     <DropdownItem t-if="this.hasPreview" onSelected="() => this.preview()">
                         <i class="oi" data-icon="visibility"/> <span t-out="this.text.preview"/>
                     </DropdownItem>

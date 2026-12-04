@@ -853,3 +853,12 @@ html body .o_odo20_invform .tab-pane .o_group .o_field_widget.o_field_html[name=
     border-radius: 9px;
     box-shadow: inset 0 1.5px 3px rgba(16, 24, 40, 0.09);
 }
+
+// no tab titles on the invoices (Wael 2026-12-04): the lines, the journal items and the other info are chosen from
+// the "More" menu; the space of the titles is taken back
+html body .o_form_view:has(.o_widget_odo20_invoice_more) .o_notebook > .o_notebook_headers {
+    display: none !important;
+}
+html body .o_form_view:has(.o_widget_odo20_invoice_more) .o_notebook > .o_notebook_content > .tab-content > .tab-pane {
+    padding-top: 0 !important;
+}

@@ -13,7 +13,8 @@ import { user } from "@web/core/user";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
 
 // tabs of the invoice form moved into the menu (name of the page in account.view_move_form)
-const PAGES = ["aml_tab", "other_info"];
+// (Wael 2026-12-04: the tab titles are hidden; the lines are brought back from here too)
+const PAGES = ["invoice_tab", "aml_tab", "other_info"];
 
 export class Odo20InvoiceMore extends Component {
     static template = "20_134_invoice_form.InvoiceMore";
@@ -34,7 +35,7 @@ export class Odo20InvoiceMore extends Component {
         const result = [];
         for (const name of PAGES) {
             const link = form.querySelector(`.o_notebook .nav-link[name="${name}"]`);
-            if (link) {
+            if (link && !link.classList.contains("active")) {
                 result.push({ name, label: link.textContent.trim(), link });
             }
         }

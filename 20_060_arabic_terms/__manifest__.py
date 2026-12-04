@@ -12,7 +12,7 @@ Arabic Terms
 
 Data-only module (no Python).
 """,
-    'version': '20.0.1.2.1',
+    'version': '20.0.1.2.2',
     'category': 'Skye/Interface',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

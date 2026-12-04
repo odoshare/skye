@@ -31,7 +31,7 @@
 13. `20_057_user_avatar` — 057 · User Avatar (20.0.1.2.0)
 14. `20_058_lang_switcher` — 058 · Language Switcher (20.0.1.0.1)
 15. `20_059_branding` — 059 · Branding (20.0.1.6.5)
-- `20_060_arabic_terms` — 060 · Arabic Terms (20.0.1.2.1) — after 059
+- `20_060_arabic_terms` — 060 · Arabic Terms (20.0.1.2.2) — after 059
 16. `20_075_admin_access` — 075 · Admin Access (20.0.1.0.2)
 17. `20_076_subscription` — 076 · System Subscription (20.0.1.1.2)
 18. `20_077_activity_log` — 077 · Document Activity Log (20.0.1.0.1)
@@ -49,7 +49,7 @@
 27. `20_131_doc_columns` — 131 · Document Columns (20.0.1.0.2)
 28. `20_132_list_export` — 132 · List Export (20.0.1.4.1)
 29. `20_133_list_filters` — 133 · List Filters (20.0.1.1.4)
-30. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.16)
+30. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.18)
 31. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.6.7)
 32. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.5.8)
 33. `20_136_bilingual_search` — 136 · Bilingual Search (20.0.1.0.0)
@@ -60,7 +60,7 @@
 
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 
-35. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.3.1)
+35. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.3.2)
 36. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.5.0)
 37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.1.6)
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)

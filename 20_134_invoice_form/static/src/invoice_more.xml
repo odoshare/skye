@@ -10,7 +10,7 @@
                 <t t-set-slot="content">
                     <t t-foreach="this.items" t-as="item" t-key="item.name">
                         <DropdownItem onSelected="() => this.open(item)">
-                            <i class="oi" t-att-data-icon="item.name === 'aml_tab' ? 'list_alt' : 'info'"/> <span t-out="item.label"/>
+                            <i class="oi" t-att-data-icon="item.name === 'aml_tab' ? 'list_alt' : (item.name === 'invoice_tab' ? 'receipt_long' : 'info')"/> <span t-out="item.label"/>
                         </DropdownItem>
                     </t>
                 </t>

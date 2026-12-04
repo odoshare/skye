@@ -46,7 +46,8 @@ for lang in langs:
 # whole labels: Odoo's "Number" (of a document) is «عدد» (a count) in Arabic -> «الرقم» (Wael 2026-12-04)
 EXACT = [('Number', 'عدد', 'الرقم'), ('Paid', 'مدفوع', 'مسدد'), ('Amount paid', 'المبلغ المدفوع', 'المبلغ المسدد'),
          ('Amount Paid', 'المبلغ المدفوع', 'المبلغ المسدد'), ('Already Paid', 'مدفوع بالفعل', 'مسدد بالفعل'),
-         ('Unreconciled Paid Amount', 'المبلغ المدفوع غير المُسوّى', 'المبلغ المسدد غير المُسوّى')]
+         ('Unreconciled Paid Amount', 'المبلغ المدفوع غير المُسوّى', 'المبلغ المسدد غير المُسوّى'),
+         ('Unit Cost', 'Unit Cost', 'سعر التكلفة')]
 for lang in langs:
     for en, wrong, right in EXACT:
         for field in env['ir.model.fields'].sudo().with_context(lang=lang).search([('field_description', '=', wrong)]):

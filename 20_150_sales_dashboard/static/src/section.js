@@ -27,8 +27,8 @@ const MODEL = "sale.order";
 const PREVIEW = null;
 const PREFIX = "20_152_";
 const TEXT = {
-    ar: { list: "قائمة عروض الأسعار", save: "حفظ", discard: "تجاهل", more: "أوامر إضافية", preview: "معاينة", duplicate: "إنشاء نسخة مطابقة", prints: "المطبوعات" },
-    en: { list: "Quotations List", save: "Save", discard: "Discard", more: "More Actions", preview: "Preview", duplicate: "Duplicate", prints: "Prints" },
+    ar: { list: "قائمة عروض الأسعار", save: "حفظ", discard: "تجاهل", more: "أوامر إضافية", lines: "بنود الطلب", other: "معلومات أخرى", preview: "معاينة", duplicate: "إنشاء نسخة مطابقة", prints: "المطبوعات" },
+    en: { list: "Quotations List", save: "Save", discard: "Discard", more: "More Actions", lines: "Order Lines", other: "Other Info", preview: "Preview", duplicate: "Duplicate", prints: "Prints" },
 };
 const tx = () => TEXT[(user.lang || "").startsWith("ar") ? "ar" : "en"];
 const SEC_COLOR = "#E8590C";
@@ -121,9 +121,29 @@ export class Odo20S150MoreActions extends Component {
         this.action = useService("action");
         this.text = tx();
         this.hasPreview = !!PREVIEW;
-        this.state = proxy({ prints: [] });
+        this.state = proxy({ prints: [], pages: [] });
+    }
+    // the tabs of the order (their titles are hidden, Wael 2026-12-04): the one not shown, to open from this menu
+    pageLinks() {
+        const form = this.root() && this.root().closest(".o_form_view");
+        const out = [];
+        for (const [name, label, icon] of [["order_lines", this.text.lines, "receipt_long"], ["other_information", this.text.other, "info"]]) {
+            const link = form && form.querySelector(`.o_notebook .nav-link[name="${name}"]`);
+            if (link && !link.classList.contains("active")) {
+                out.push({ name, label, icon });
+            }
+        }
+        return out;
+    }
+    openPage(name) {
+        const form = this.root() && this.root().closest(".o_form_view");
+        const link = form && form.querySelector(`.o_notebook .nav-link[name="${name}"]`);
+        if (link) {
+            link.click();
+        }
     }
     async beforeOpen() {
+        this.state.pages = this.pageLinks();
         const bindings = await this.orm.call("ir.actions.actions", "get_bindings", [MODEL]);
         let reports = (bindings && bindings.report) || [];
         // the Skye prints of this document (PREFIX) when installed, else Odoo's prints
