@@ -1,11 +1,11 @@
 # SKYE20_START — brief for a new chat (read this first)
 
-> **Source of truth = GitHub repo `odoshare/skye` (private, branch `main`).** Everything is there: the 83 modules at the repo root, and `_dev/docs` (this file + `SKYE20_HANDOFF.md`) plus `_dev/tools` (generators / test scripts).
+> **Source of truth = GitHub repo `odoshare/skye` (private, branch `main`).** Everything is there: the 84 modules at the repo root, and `_dev/docs` (this file + `SKYE20_HANDOFF.md`) plus `_dev/tools` (generators / test scripts).
 > First steps in a new chat:
 > 1. `add_repo` owner `odoshare`, repo `skye`, access **push**, then clone it.
 > 2. Read `_dev/docs/SKYE20_START.md` (this file) and the top of `_dev/docs/SKYE20_HANDOFF.md` (sections «فروق أودو 20», «الأسماء الجديدة», «سجل التسليم»).
 > 3. Rebuild the test environment (§4).
-> Last batch = **251** (2026-12-04).
+> Last batch = **252** (2026-12-04).
 
 ## 1. Who / what
 - User: **Wael** (Egyptian developer). **Always reply in Egyptian Arabic.** Product: **Skye (سكاي)**, accounting software on **Odoo 20 Community** (pure, no third-party modules), ported from the Odoo 17 version.
@@ -68,12 +68,12 @@ Key ones found while porting: `ir.access` (operation "crud" + domain) replaces i
   - `rename20.py` old→new name map (`MAP`) and text rewriter.
   - `build_perm_*.py`, `po.py`, `build_i18n.py`…
 
-## 5. Modules now (83 + `90_demo_data`, all `20_*`) — full list with versions in `INSTALL_ORDER.md` / HANDOFF
+## 5. Modules now (84 + `90_demo_data`, all `20_*`) — full list with versions in `INSTALL_ORDER.md` / HANDOFF
 - 001 base · 002 permissions (custom permissions engine) · 004 update («تحديث سكاي») · 005 backup (download of this DB, Python controller) · 025 main_dashboard
 - 050–059 look: theme, tiles, app_menus, company_name, footer, form_bar, user_menu, user_avatar, lang_switcher, branding · 060 arabic_terms («اعتماد» instead of «تصديق»)
 - 075 admin_access · 076 subscription · 077 activity_log
 - 100 print_design · 101 print_layout
-- 125–140 others: hide_chatter, row_numbers, columns_menu, hide_title, global_rules, list_dates, doc_columns, list_export, list_filters, 134 invoice_form (shared document screen), 135 partner_form, 136 bilingual_search (Arabic / English / transliteration / keyboard layout in every search), 137 no_duplicates (same name refused / similar name asked: partners, products, accounts), 138 currency (currency box shown and editable only with the section permission 128/328/228/425/815; hidden for the others), 139 invoice_stock, 140 entry_form (journal entry screen: lines always shown, debit / credit totals and balance)
+- 125–140 others: hide_chatter, row_numbers, columns_menu, hide_title, global_rules, list_dates, doc_columns, list_export, list_filters, 134 invoice_form (shared document screen), 135 partner_form, 136 bilingual_search (Arabic / English / transliteration / keyboard layout in every search), 137 no_duplicates (same name refused / similar name asked: partners, products, accounts), 138 currency (currency box shown and editable only with the section permission 128/328/228/425/815; hidden for the others), 139 invoice_stock, 140 entry_form (journal entry screen: lines always shown, debit / credit totals and balance), 141 print_options (Print → window: Open / Download / Print)
 - Sections: 150 sales_dashboard / 151 sales_permissions / 152 quotation_layout / 153 sales_discount; 176 pos_permissions / 177 pos_cash_customer / 178 pos_print_options / 179 pos_reports / 180 pos_discounts; 200 invoice_dashboard / 201 invoice_permissions / 202 invoice_layout; 225 rinvoice_dashboard; 250 purchase_dashboard / 251 purchase_permissions / 252 purchase_layout / 253 purchase_discount; 275 bill_dashboard / 276 bill_permissions / 277 bill_layout; 300 rbill_dashboard; 325 customer_dashboard / 326 customer_permissions / 327 statement_layout; 350 vendor_dashboard / 351 vendor_permissions; 375 receipt_dashboard / 376 voucher_permissions / 377 voucher_layout; 400 payment_dashboard; 425 products_dashboard / 426 products_permissions; 450 accounting_dashboard / 451 accounting_permissions / 452 journal_entry_layout / 453 accounting_menus
 - 500 reports_dashboard · 501 reports_permissions
 
