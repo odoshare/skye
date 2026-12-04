@@ -1,0 +1,13 @@
+// Tax Invoice 3: the teal "Print" button of customer invoices (beside "Preview"). Each invoice design has its
+// own colour: 3 teal.
+html body.o_web_client .o_form_view .o_form_statusbar .btn.o_odo20_print_3 {
+    background-color: #0C8599 !important;
+    border-color: #0C8599 !important;
+    color: #FFFFFF !important;
+    &:hover,
+    &:focus {
+        background-color: #0B7285 !important;
+        border-color: #0B7285 !important;
+        color: #FFFFFF !important;
+    }
+}

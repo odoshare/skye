@@ -1,0 +1,13 @@
+// Tax Invoice 2: the purple "Print" button of customer invoices (beside "Preview"). Each invoice design has its
+// own colour: 2 purple.
+html body.o_web_client .o_form_view .o_form_statusbar .btn.o_odo20_print_2 {
+    background-color: #7048E8 !important;
+    border-color: #7048E8 !important;
+    color: #FFFFFF !important;
+    &:hover,
+    &:focus {
+        background-color: #5F3DC4 !important;
+        border-color: #5F3DC4 !important;
+        color: #FFFFFF !important;
+    }
+}

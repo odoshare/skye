@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The single settings record (xml id 20_205_invoice_layout_2.invoice_settings_default).
+         Created by code only if it does not exist, so module updates (even with Force init)
+         never change the saved settings. -->
+    <record id="action_ensure_settings" model="ir.actions.server">
+        <field name="name">Invoice settings: create the settings record</field>
+        <field name="model_id" ref="model_x_odo20_invoice2_settings"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+rec = env.ref('20_205_invoice_layout_2.invoice_settings_default', raise_if_not_found=False)
+if not rec:
+    # design 2 starts with its Print button off and not replacing Odoo's prints (design 1 keeps them unless chosen here)
+    rec = env['x_odo20_invoice2_settings'].sudo().with_context(lang='en_US').create({'x_name': 'Invoice 2 Settings', 'x_color': '#01509B', 'x_direction': 'rtl', 'x_show_paid': True, 'x_show_print_button': False})
+    env['ir.model.data'].sudo().create({
+        'module': '20_205_invoice_layout_2',
+        'name': 'invoice_settings_default',
+        'model': 'x_odo20_invoice2_settings',
+        'res_id': rec.id,
+        'noupdate': True,
+    })
+else:
+    imd = env['ir.model.data'].sudo().search([('module', '=', '20_205_invoice_layout_2'), ('name', '=', 'invoice_settings_default')])
+    if not imd.noupdate:
+        imd.write({'noupdate': True})
+# Record name in English (source) and Arabic (every active Arabic language)
+rec = rec.sudo()
+if rec.with_context(lang='en_US').x_name in (False, '', 'إعدادات فاتورة 2'):
+    rec.with_context(lang='en_US').write({'x_name': 'Invoice 2 Settings'})
+langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+if langs:
+    rec.update_field_translations('x_name', dict((code, 'إعدادات فاتورة 2') for code in langs))
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_ensure_settings')]"/>
+
+
+    <!-- "Use this design in Preview and the standard prints": the standard invoice prints of Odoo take the paper
+         format of this design while the option is on (and Odoo's default again when it is turned off) -->
+    <record id="action_standard_paperformat" model="ir.actions.server">
+        <field name="name">Tax Invoice 2: paper format of the standard invoice prints</field>
+        <field name="model_id" ref="model_x_odo20_invoice2_settings"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+on = bool(env['x_odo20_invoice2_settings'].sudo().search([('x_replace_standard', '=', True)], limit=1))
+# only one invoice design replaces Odoo's prints: turning it on here turns it off in the other designs (1, 2, 3)
+if on:
+    for other in ('x_odo20_invoice_settings', 'x_odo20_invoice2_settings', 'x_odo20_invoice3_settings'):
+        if other != 'x_odo20_invoice2_settings' and other in env:
+            env[other].sudo().search([('x_replace_standard', '=', True)]).write({'x_replace_standard': False})
+fmt = env.ref('20_205_invoice_layout_2.paperformat_zatca2_a4')
+for xid in ('account.account_invoices', 'account.account_invoices_without_payment'):
+    report = env.ref(xid, raise_if_not_found=False)
+    if report:
+        if on:
+            report.sudo().write({'paperformat_id': fmt.id})
+        elif report.paperformat_id == fmt:
+            report.sudo().write({'paperformat_id': False})
+]]></field>
+    </record>
+    <record id="rule_standard_paperformat" model="base.automation">
+        <field name="name">Tax Invoice 2: paper format of the standard invoice prints</field>
+        <field name="model_id" ref="model_x_odo20_invoice2_settings"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('field_x_replace_standard')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_standard_paperformat')])]"/>
+    </record>
+</odoo>

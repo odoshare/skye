@@ -25,7 +25,7 @@ const ACTIONS = ["account.action_move_out_invoice_type"];
 const OPEN = "account.action_move_out_invoice_type";
 const MODEL = "account.move";
 const PREVIEW = "preview_invoice";
-const PREFIX = "20_202_";
+const PREFIX = ["20_202_", "20_205_", "20_206_"];   // the Skye invoice designs 1, 2, 3
 const TEXT = {
     ar: { list: "قائمة الفواتير", save: "حفظ", discard: "تجاهل", more: "أوامر إضافية", preview: "معاينة", duplicate: "إنشاء نسخة مطابقة", prints: "المطبوعات" },
     en: { list: "Invoices List", save: "Save", discard: "Discard", more: "More Actions", preview: "Preview", duplicate: "Duplicate", prints: "Prints" },
@@ -128,9 +128,9 @@ export class Odo20S200MoreActions extends Component {
         let reports = (bindings && bindings.report) || [];
         // the Skye prints of this document (PREFIX) when installed, else Odoo's prints
         let skye = [];
-        if (PREFIX && reports.length) {
+        if (PREFIX.length && reports.length) {
             const names = await this.orm.read("ir.actions.report", reports.map((r) => r.id), ["report_name"]);
-            const ok = new Set(names.filter((n) => String(n.report_name || "").startsWith(PREFIX)).map((n) => n.id));
+            const ok = new Set(names.filter((n) => PREFIX.some((x) => String(n.report_name || "").startsWith(x))).map((n) => n.id));
             skye = reports.filter((r) => ok.has(r.id));
         }
         if (skye.length) {
@@ -193,6 +193,42 @@ const SETTINGS_TABS = [
             "title": "Print settings",
             "note": "The same settings apply to the sales return.",
             "missing": "Install the print layout module 20_202_invoice_layout to see its settings here."
+        }
+    },
+    {
+        "key": "print2",
+        "icon": "print",
+        "optional": true,
+        "action": "20_205_invoice_layout_2.action_x_odo20_invoice2_settings",
+        "ar": {
+            "label": "الطباعة 2",
+            "title": "إعدادات فاتورة 2",
+            "note": "تنطبق الإعدادات نفسها على فاتورة مرتجع المبيعات.",
+            "missing": ""
+        },
+        "en": {
+            "label": "Print 2",
+            "title": "Invoice 2 settings",
+            "note": "The same settings apply to the sales return.",
+            "missing": ""
+        }
+    },
+    {
+        "key": "print3",
+        "icon": "print",
+        "optional": true,
+        "action": "20_206_invoice_layout_3.action_x_odo20_invoice3_settings",
+        "ar": {
+            "label": "الطباعة 3",
+            "title": "إعدادات فاتورة 3",
+            "note": "تنطبق الإعدادات نفسها على فاتورة مرتجع المبيعات.",
+            "missing": ""
+        },
+        "en": {
+            "label": "Print 3",
+            "title": "Invoice 3 settings",
+            "note": "The same settings apply to the sales return.",
+            "missing": ""
         }
     },
     {
@@ -355,7 +391,10 @@ export class Odo20S200Settings extends Component {
         return (user.lang || "").startsWith("ar") ? "ar" : "en";
     }
     get tabs() {
-        return this.tabsDef.map((t) => ({ key: t.key, icon: t.icon, ...t[this.lang] }));
+        // a tab of an optional module (the invoice designs 2 and 3) only when it is installed
+        return this.tabsDef
+            .filter((t) => !t.optional || !this.state.ready || this.state.forms[t.key])
+            .map((t) => ({ key: t.key, icon: t.icon, ...t[this.lang] }));
     }
     get current() {
         return this.tabs.find((t) => t.key === this.state.tab) || this.tabs[0];

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The document starts right under the header of "Design" (20_100_print_design): its paper format is adjusted
+         now, if that module is installed -->
+    <record id="action_design_sync" model="ir.actions.server">
+        <field name="name">Sales Invoice Layout 3: paper format from Design</field>
+        <field name="model_id" ref="base.model_report_paperformat"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+a = env.ref('20_100_print_design.action_sync_paperformats', raise_if_not_found=False)
+if a:
+    a.sudo().run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_design_sync')]"/>
+</odoo>
