@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Discount buttons shown in the register (per point of sale), and the same fields in the settings page -->
+    <record id="field_config_disc_before_pc" model="ir.model.fields">
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="name">x_odo20_disc_before_pc</field>
+        <field name="field_description">Discount % before tax</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_settings_disc_before_pc" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings"/>
+        <field name="name">x_odo20_pos_disc_before_pc</field>
+        <field name="field_description">Discount % before tax</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+        <field name="related">pos_config_id.x_odo20_disc_before_pc</field>
+        <field name="readonly" eval="False"/>
+        <field name="store" eval="False"/>
+    </record>
+    <record id="field_config_disc_before_amt" model="ir.model.fields">
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="name">x_odo20_disc_before_amt</field>
+        <field name="field_description">Discount amount before tax</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_settings_disc_before_amt" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings"/>
+        <field name="name">x_odo20_pos_disc_before_amt</field>
+        <field name="field_description">Discount amount before tax</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+        <field name="related">pos_config_id.x_odo20_disc_before_amt</field>
+        <field name="readonly" eval="False"/>
+        <field name="store" eval="False"/>
+    </record>
+    <record id="field_config_disc_total_pc" model="ir.model.fields">
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="name">x_odo20_disc_total_pc</field>
+        <field name="field_description">Discount % on the total</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_settings_disc_total_pc" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings"/>
+        <field name="name">x_odo20_pos_disc_total_pc</field>
+        <field name="field_description">Discount % on the total</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+        <field name="related">pos_config_id.x_odo20_disc_total_pc</field>
+        <field name="readonly" eval="False"/>
+        <field name="store" eval="False"/>
+    </record>
+    <record id="field_config_disc_total_amt" model="ir.model.fields">
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="name">x_odo20_disc_total_amt</field>
+        <field name="field_description">Discount amount on the total</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_settings_disc_total_amt" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings"/>
+        <field name="name">x_odo20_pos_disc_total_amt</field>
+        <field name="field_description">Discount amount on the total</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+        <field name="related">pos_config_id.x_odo20_disc_total_amt</field>
+        <field name="readonly" eval="False"/>
+        <field name="store" eval="False"/>
+    </record>
+</odoo>

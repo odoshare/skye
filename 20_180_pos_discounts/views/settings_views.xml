@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Settings > Point of sale > Pricing: the discount buttons of the register (after Odoo's "Global Discounts") -->
+    <record id="res_config_settings_view_form_discounts" model="ir.ui.view">
+        <field name="name">res.config.settings.form.odo20.pos.discounts</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='pos_global_discount']" position="after">
+                <setting id="odo20_pos_discount_buttons" string="Discount buttons"
+                         help="Which discounts the cashier can apply to the whole order: one, several or all"
+                         invisible="not pos_module_pos_discount">
+                    <div class="content-group mt8">
+                        <div><field name="x_odo20_pos_disc_before_pc" class="me-2"/><label for="x_odo20_pos_disc_before_pc"/></div>
+                        <div><field name="x_odo20_pos_disc_before_amt" class="me-2"/><label for="x_odo20_pos_disc_before_amt"/></div>
+                        <div><field name="x_odo20_pos_disc_total_pc" class="me-2"/><label for="x_odo20_pos_disc_total_pc"/></div>
+                        <div><field name="x_odo20_pos_disc_total_amt" class="me-2"/><label for="x_odo20_pos_disc_total_amt"/></div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

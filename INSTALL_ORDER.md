@@ -66,6 +66,7 @@
 - `20_177_pos_cash_customer` — 177 · Point of Sale: Cash Customer (20.0.1.0.0) — after 176
 - `20_178_pos_print_options` — 178 · Point of Sale: Print Options (20.0.1.0.0) — after 177
 - `20_179_pos_reports` — 179 · Point of Sale: Register Reports (20.0.1.0.0) — after 176
+- `20_180_pos_discounts` — 180 · Point of Sale: Discounts (20.0.1.0.0) — after pos_discount (Odoo)
 40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.4)
 41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.11.0)
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.5)

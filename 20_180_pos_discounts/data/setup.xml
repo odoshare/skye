@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- On install / update: every point of sale gets Odoo's global discount (with its discount product) and, the first
+         time, the four discount buttons shown (Wael 2026-12-04); later choices in the settings are kept. -->
+    <record id="action_setup_discounts" model="ir.actions.server">
+        <field name="name">Point of sale discounts: setup</field>
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+product = env.ref('pos_discount.product_product_consumable', raise_if_not_found=False)
+ICP = env['ir.config_parameter'].sudo()
+first = not ICP.get_str('20_180_pos_discounts.defaults_done')
+for config in env['pos.config'].sudo().with_context(active_test=False).search([]):
+    vals = {}
+    if not config.module_pos_discount:
+        vals['module_pos_discount'] = True
+    if product and not config.discount_product_id:
+        vals['discount_product_id'] = product.id
+    if first:
+        vals.update({'x_odo20_disc_before_pc': True, 'x_odo20_disc_before_amt': True,
+                     'x_odo20_disc_total_pc': True, 'x_odo20_disc_total_amt': True})
+    if vals:
+        config.write(vals)
+if product:
+    # the line of the discount on the receipt and the invoice: «خصم» in Arabic
+    langs = env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')]).mapped('code')
+    if langs and product.product_tmpl_id.with_context(lang=langs[0]).name in ('Discount', False):
+        product.product_tmpl_id.update_field_translations('name', dict((code, 'خصم') for code in langs))
+if first:
+    ICP.set_str('20_180_pos_discounts.defaults_done', '1')
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_setup_discounts')]"/>
+</odoo>
