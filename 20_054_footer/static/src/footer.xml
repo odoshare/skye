@@ -10,7 +10,7 @@
 
     <t t-name="20_054_footer.Footer">
         <footer class="o_odo20_footer" t-if="this.visible" t-att-dir="this.isArabic ? 'rtl' : 'ltr'">
-            <span class="o_odo20_footer_icon"><i class="oi" data-icon="cloud"/></span>
+            <img class="o_odo20_footer_logo" src="/20_054_footer/static/img/skye_logo.png" alt="Skye"/>
             <t t-if="this.state.site">
                 <span t-out="this.text.before"/>
                 <a t-att-href="this.siteUrl" target="_blank" rel="noopener" class="o_odo20_footer_link" t-out="this.siteLabel"/>

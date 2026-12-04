@@ -35,7 +35,7 @@
                         <!-- language switch: the other installed languages (Arabic / English), back to the same page -->
                         <t t-set="skye_langs" t-value="request.env['res.lang'].sudo().get_installed() if request.db else []"/>
                         <div class="o_skye_login_top">
-                            <img src="/20_059_branding/static/img/skye_logo_i2.png" alt="Skye" class="o_skye_login_logo"/>
+                            <img src="/20_059_branding/static/img/skye_logo_petrol.png" alt="Skye" class="o_skye_login_logo"/>
                             <div class="o_skye_login_langs" t-if="len(skye_langs) &gt; 1">
                                 <t t-foreach="skye_langs" t-as="skye_l">
                                     <a t-if="skye_l[0] != request.env.lang"
@@ -62,7 +62,7 @@
                 </div>
                 <aside class="o_skye_login_brand">
                     <div class="o_skye_login_brand_in">
-                        <img src="/20_059_branding/static/img/skye_logo_i2.png" alt="Skye" class="o_skye_login_brand_logo"/>
+                        <img src="/20_059_branding/static/img/skye_logo_petrol.png" alt="Skye" class="o_skye_login_brand_logo"/>
                         <h2 t-out="'نظام محاسبي متكامل لأعمالك' if skye_ar else 'A complete accounting system for your business'"/>
                         <ul>
                             <li><svg class="o_skye_ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <t t-out="'فوترة إلكترونية متوافقة مع هيئة الزكاة والضريبة والجمارك' if skye_ar else 'E-invoicing compliant with ZATCA'"/></li>
@@ -93,7 +93,7 @@
     <!-- Portal document sidebar (invoices, quotations…) -->
     <template id="portal_record_sidebar_brand" inherit_id="portal.portal_record_sidebar" name="Skye: portal sidebar">
         <xpath expr="//a[contains(@href, 'utm_medium=portal')]" position="replace">
-            <a target="_blank" href="https://skyesystem.com" title="Skye"><img src="/20_059_branding/static/img/skye_logo_i2.png" alt="Skye" height="22"/></a>
+            <a target="_blank" href="https://skyesystem.com" title="Skye"><img src="/20_059_branding/static/img/skye_logo_petrol.png" alt="Skye" height="22"/></a>
         </xpath>
     </template>
     <!-- login page: the database is the "company code", kept out of the way: a hidden field, and a small line under the
