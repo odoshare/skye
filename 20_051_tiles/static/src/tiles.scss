@@ -126,6 +126,10 @@ html body.o_web_client.o_odo20_tinted .o_action_manager .o_control_panel {
     border-radius: 0;
     background: var(--odo20-sec);
     white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: filter 0.15s;
+    &:hover { filter: brightness(1.08); }
     .o_odo20_hdr_section_icon {
         width: 26px;
         height: 26px;
