@@ -16,17 +16,17 @@
 
 ## الجزء 1: الأساس والشكل والحماية (001–077) (`SKYE20_1_base_look_protection.zip`)
 
-1. `20_001_base` — 001 · Base (20.0.1.1.0)
-2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.6.0)
+1. `20_001_base` — 001 · Base (20.0.1.0.1)
+2. `20_002_permissions` — 002 · Custom Permissions (20.0.1.5.0)
 3. `20_004_update` — 004 · Skye Update (20.0.1.1.1) **جديد**
 4. `20_005_backup` — 005 · Backup (20.0.1.0.0) — the one module with Python: from the server addons folder only
 5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.3.0)
 6. `20_050_theme` — 050 · Theme (20.0.1.5.0)
 7. `20_051_tiles` — 051 · Tiles (20.0.1.4.1)
-8. `20_052_app_menus` — 052 · App Menus (20.0.1.2.0)
+8. `20_052_app_menus` — 052 · App Menus (20.0.1.1.3)
 9. `20_053_company_name` — 053 · Company Name (20.0.1.0.1)
 10. `20_054_footer` — 054 · Footer (20.0.1.0.1)
-11. `20_055_form_bar` — 055 · Form Bar (20.0.1.0.1)
+11. `20_055_form_bar` — 055 · Form Bar (20.0.1.1.0)
 12. `20_056_user_menu` — 056 · User Menu (20.0.1.0.1)
 13. `20_057_user_avatar` — 057 · User Avatar (20.0.1.1.1)
 14. `20_058_lang_switcher` — 058 · Language Switcher (20.0.1.0.1)
@@ -59,7 +59,7 @@
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 
 35. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.2.6)
-36. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.6.0)
+36. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.5.0)
 37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.1.4)
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)
 39. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.1.0)
@@ -71,7 +71,7 @@
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.2.5)
 43. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.6)
 44. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.7)
-45. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.6.0)
+45. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.5.0)
 46. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.4)
 47. `20_253_purchase_discount` — 253 · Purchase Discount (20.0.1.0.2) **جديد**
 48. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.3)
