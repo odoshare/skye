@@ -1179,3 +1179,12 @@ $odo20-sky-text: #233D78;
 .o_odo20_vatq_month span { display: none; }   /* compact: the month names are in the tooltip of the bars */
 .o_odo20_vatq_bars { width: 16px; }
 .o_odo20_vatq_mark { display: none; }
+// the title "الضريبة" and its line on one line (Wael 2026-12-04)
+.o_odo20_vatq_panel .o_odo20_panel_head > div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    h3 { margin: 0; }
+    small { margin: 0; }
+}
