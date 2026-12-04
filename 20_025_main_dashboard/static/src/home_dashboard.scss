@@ -936,3 +936,90 @@ $odo20-sky-text: #233D78;
     opacity: 1 !important;
     font-weight: 700;
 }
+
+// ---------------- VAT of the current year by quarter (Wael 2026-12-04) ----------------
+.o_odo20_vatq {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+}
+.o_odo20_vatq_card {
+    cursor: pointer;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #F4F8FC;
+    border: 1px solid #DCE7F2;
+    transition: box-shadow 0.15s, transform 0.15s;
+    &:hover {
+        box-shadow: 0 6px 16px rgba(35, 61, 120, 0.12);
+        transform: translateY(-1px);
+    }
+    &.o_odo20_vatq_current {
+        background: linear-gradient(135deg, #2267B2, #233D78);
+        border-color: #233D78;
+        color: #FFFFFF;
+        .o_odo20_vatq_months, .o_odo20_vatq_rows span { color: rgba(255, 255, 255, 0.8); }
+        .o_odo20_vatq_big, .o_odo20_vatq_rows b, .o_odo20_vatq_title { color: #FFFFFF; }
+        .o_odo20_vatq_rows > div { border-color: rgba(255, 255, 255, 0.18); }
+    }
+    &.o_odo20_vatq_future {
+        opacity: 0.6;
+    }
+}
+.o_odo20_vatq_head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+.o_odo20_vatq_title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #233D78;
+}
+.o_odo20_vatq_now {
+    margin-inline-start: auto;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #C6D646;
+    color: #233D78;
+}
+.o_odo20_vatq_months {
+    font-size: 0.78rem;
+    color: #6B7785;
+}
+.o_odo20_vatq_big {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #233D78;
+    margin-top: 4px;
+}
+.o_odo20_vatq_rows {
+    width: 100%;
+    margin-top: 6px;
+    > div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0 8px;
+        padding: 4px 0;
+        font-size: 0.8rem;
+        border-top: 1px dashed #D5E1EC;
+        b { margin-inline-start: auto; white-space: nowrap; color: #233D78; }
+        span { color: #5B6B7C; white-space: nowrap; }
+    }
+}
+@media (max-width: 1199.98px) {
+    .o_odo20_vatq { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+    .o_odo20_vatq { grid-template-columns: 1fr; }
+}

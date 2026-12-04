@@ -44,6 +44,13 @@ const TEXTS = {
         hNetSalesHint: "المبيعات بعد خصم المرتجعات",
         hPurchases: "المشتريات",
         hPurchaseReturns: "مرتجعات المشتريات",
+        hNetPurchases: "صافي المشتريات",
+        hNetPurchasesHint: "المشتريات بعد خصم المرتجعات",
+        vatTitle: "الضريبة",
+        vatSub: "ضريبة القيمة المضافة لسنة {year} من الفواتير المعتمدة، لكل ربع",
+        quarters: ["الربع الأول", "الربع الثاني", "الربع الثالث", "الربع الرابع"],
+        months: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+        currentQuarter: "الربع الحالي",
         hVat: "صافي الضريبة",
         hVatHint: "بعد خصم ضريبة المرتجعات",
         hVatDue: "مستحقة للهيئة",
@@ -114,6 +121,13 @@ const TEXTS = {
         hNetSalesHint: "Sales minus returns",
         hPurchases: "Purchases",
         hPurchaseReturns: "Purchase returns",
+        hNetPurchases: "Net purchases",
+        hNetPurchasesHint: "Purchases minus returns",
+        vatTitle: "VAT",
+        vatSub: "Value added tax of {year} from the posted invoices, by quarter",
+        quarters: ["First quarter", "Second quarter", "Third quarter", "Fourth quarter"],
+        months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        currentQuarter: "Current quarter",
         hVat: "Net VAT",
         hVatHint: "Returns VAT deducted",
         hVatDue: "Payable to the authority",
@@ -397,7 +411,7 @@ export class Odo20HomeDashboard extends Component {
     // ------------------------------------------------------------------ data
     async load() {
         this.state.loading = true;
-        const [sales, salesRet, purch, purchRet, pipeline, zatca, chart] = await Promise.all([
+        const [sales, salesRet, purch, purchRet, pipeline, zatca, chart, vatQuarters] = await Promise.all([
             this.safe(this.moveStats("out_invoice")),
             this.safe(this.moveStats("out_refund")),
             this.safe(this.moveStats("in_invoice")),
@@ -405,9 +419,70 @@ export class Odo20HomeDashboard extends Component {
             this.safe(this.pipeline()),
             this.safe(this.zatcaStats()),
             this.safe(this.chartData()),
+            this.safe(this.vatByQuarter()),
         ]);
-        this.state.data = { sales, salesRet, purch, purchRet, pipeline, zatca, chart };
+        this.state.data = { sales, salesRet, purch, purchRet, pipeline, zatca, chart, vatQuarters };
         this.state.loading = false;
+    }
+
+    /*
+     * VAT of the current calendar year, quarter by quarter (Wael 2026-12-04), whatever the period chosen above:
+     * posted invoices and credit notes by invoice date; sales VAT - sales returns VAT, purchases VAT - purchase returns
+     * VAT, net = sales - purchases (a negative net is a credit). A new year starts again from the first quarter.
+     */
+    async vatByQuarter() {
+        const now = DateTime.local();
+        const year = now.year;
+        const types = ["out_invoice", "out_refund", "in_invoice", "in_refund"];
+        const quarters = [0, 1, 2, 3].map((q) => {
+            const start = DateTime.local(year, q * 3 + 1, 1).startOf("day");
+            const end = start.plus({ months: 3 }).minus({ days: 1 }).endOf("day");
+            return { q, start, end };
+        });
+        const rows = await Promise.all(quarters.map((qt) => readGroup(this.orm, "account.move", [
+            ["move_type", "in", types], ["state", "=", "posted"],
+            ["invoice_date", ">=", serializeDate(qt.start)], ["invoice_date", "<=", serializeDate(qt.end)],
+        ], ["amount_tax_signed:sum"], ["move_type"])));
+        const current = Math.floor((now.month - 1) / 3);
+        return quarters.map((qt, i) => {
+            const tax = {};
+            for (const row of rows[i]) {
+                tax[row.move_type] = Math.abs(row.amount_tax_signed || 0);
+            }
+            const sales = (tax.out_invoice || 0) - (tax.out_refund || 0);
+            const purchases = (tax.in_invoice || 0) - (tax.in_refund || 0);
+            return {
+                q: qt.q, year, sales, purchases, net: sales - purchases,
+                current: qt.q === current, future: qt.q > current,
+                count: rows[i].reduce((a, row) => a + (row.__count || 0), 0),
+                domain: [["move_type", "in", types], ["state", "=", "posted"],
+                    ["invoice_date", ">=", serializeDate(qt.start)], ["invoice_date", "<=", serializeDate(qt.end)]],
+            };
+        });
+    }
+
+    get vatQuarters() {
+        const list = this.state.data.vatQuarters;
+        if (!list) {
+            return null;
+        }
+        const t = this.tx;
+        return list.map((v) => ({
+            ...v,
+            key: "q" + v.q,
+            title: t.quarters[v.q],
+            months: t.months.slice(v.q * 3, v.q * 3 + 3).join(" – "),
+            big: this.moneySigned(v.net),
+            badge: v.net >= 0 ? t.hVatDue : t.hVatCredit,
+            credit: v.net < 0,
+            salesTax: this.money(v.sales),
+            purchasesTax: this.money(v.purchases),
+            open: { name: `${t.vatTitle} – ${t.quarters[v.q]} ${v.year}`, model: "account.move", domain: v.domain, context: {} },
+        }));
+    }
+    get vatSub() {
+        const list = this.state.data.vatQuarters;
+        return this.tx.vatSub.replace("{year}", list && list.length ? list[0].year : DateTime.local().year);
     }
 
     async moveStats(moveType) {
@@ -694,7 +769,7 @@ export class Odo20HomeDashboard extends Component {
         return (v < 0 ? "-" : "") + this.money(v);
     }
 
-    // Top boxes: sales, sales returns, net sales, purchases and purchase returns (smaller), net VAT
+    // Top boxes: sales, sales returns, net sales, purchases and purchase returns (smaller), net purchases
     get heroTiles() {
         const { sales, salesRet, purch, purchRet } = this.state.data;
         const t = this.tx;
@@ -729,26 +804,17 @@ export class Odo20HomeDashboard extends Component {
         if (purchRet) {
             out.push({ key: "pr", size: "sm", icon: "fa-undo", title: t.hPurchaseReturns, rows: rows(purchRet, t.netReturnsRow, t.totalReturns), open: { name: t.hPurchaseReturns, ...purchRet.open } });
         }
-        if (sales || purch) {
-            const outTax = (sales ? sales.tax : 0) - (salesRet ? salesRet.tax : 0);
-            const inTax = (purch ? purch.tax : 0) - (purchRet ? purchRet.tax : 0);
-            const net = outTax - inTax;
-            const types = [sales && "out_invoice", salesRet && "out_refund", purch && "in_invoice", purchRet && "in_refund"].filter(Boolean);
+        // net purchases (purchases - purchase returns), last box (Wael 2026-12-04: the VAT has its own block below)
+        if (purch) {
+            const r = purchRet || { untaxed: 0, tax: 0, total: 0 };
             out.push({
-                key: "vat", size: "md", icon: "fa-percent", title: t.hVat, hint: t.hVatHint,
-                big: this.moneySigned(net),
-                badge: net >= 0 ? t.hVatDue : t.hVatCredit,
-                credit: net < 0,
+                key: "np", size: "md", icon: "fa-shopping-cart", title: t.hNetPurchases, hint: t.hNetPurchasesHint,
+                big: this.moneySigned(purch.total - r.total),
                 rows: [
-                    { label: t.salesTax, value: this.money(outTax) },
-                    { label: t.purchasesTax, value: this.money(inTax) },
+                    { label: t.untaxedRow, value: this.moneySigned(purch.untaxed - r.untaxed) },
+                    { label: t.tax, value: this.moneySigned(purch.tax - r.tax) },
                 ],
-                open: {
-                    name: t.hVat,
-                    model: "account.move",
-                    domain: [["move_type", "in", types], ["state", "=", "posted"], ...this.dateDomain("invoice_date")],
-                    context: {},
-                },
+                open: { name: t.hPurchases, ...purch.open },
             });
         }
         return out;
