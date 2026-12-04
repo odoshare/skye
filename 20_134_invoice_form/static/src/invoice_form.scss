@@ -881,8 +881,3 @@ html body.o_rtl .o_odo20_invform .o_odo20_ig .o-autocomplete .o-autocomplete--dr
     text-align: right !important;
     direction: rtl;
 }
-
-// terms and conditions of the invoices: about nine lines high, beside the totals (Wael 2026-12-04)
-html body .o_odo20_invform :is(.oe_invoice_lines_tab, [name="note_group"]) .o_field_widget[name="narration"] {
-    min-height: 240px !important;
-}
