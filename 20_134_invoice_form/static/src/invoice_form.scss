@@ -842,3 +842,14 @@ html body .o_odo20_invform :is(.o_field_widget[name="invoice_line_ids"], .o_fiel
         input { min-width: 0; width: 100%; }
     }
 }
+
+// terms and conditions of the quotations / sales orders / purchases (field "note"): the same box as the invoices
+// (Wael 2026-12-04)
+html body .o_odo20_invform .tab-pane .o_group .o_field_widget.o_field_html[name="note"] {
+    min-height: 84px;
+    padding: 8px 12px;
+    background-color: #F1F4F7;
+    border: 1px solid #D9E1E8;
+    border-radius: 9px;
+    box-shadow: inset 0 1.5px 3px rgba(16, 24, 40, 0.09);
+}
