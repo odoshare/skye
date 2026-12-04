@@ -219,7 +219,7 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_home {
 .o_odo20_kpis {
     position: relative;
     display: grid;
-    grid-template-columns: 1.1fr 1.1fr 1.15fr 0.9fr 1.1fr;
+    grid-template-columns: 1.05fr 1.05fr 1.15fr 0.95fr 0.95fr 1.1fr;  /* + purchase returns */
     gap: 12px;
     margin-top: 20px;
     align-items: stretch;

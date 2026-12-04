@@ -43,6 +43,7 @@ const TEXTS = {
         hNetSales: "صافي المبيعات",
         hNetSalesHint: "المبيعات بعد خصم المرتجعات",
         hPurchases: "المشتريات",
+        hPurchaseReturns: "مرتجعات المشتريات",
         hVat: "صافي الضريبة",
         hVatHint: "بعد خصم ضريبة المرتجعات",
         hVatDue: "مستحقة للهيئة",
@@ -69,7 +70,7 @@ const TEXTS = {
         paid: "المسدد",
         notDue: "غير مستحق بعد",
         overdue: "متأخر السداد",
-        pipelineTitle: "رحلة البيع والفوترة",
+        pipelineTitle: "خطوات البيع والفوترة",
         pipelineSub: "من عرض السعر حتى التحصيل",
         stepQuotations: "عروض الأسعار",
         stepOrders: "أوامر البيع",
@@ -112,6 +113,7 @@ const TEXTS = {
         hNetSales: "Net sales",
         hNetSalesHint: "Sales minus returns",
         hPurchases: "Purchases",
+        hPurchaseReturns: "Purchase returns",
         hVat: "Net VAT",
         hVatHint: "Returns VAT deducted",
         hVatDue: "Payable to the authority",
@@ -138,7 +140,7 @@ const TEXTS = {
         paid: "Paid",
         notDue: "Not due yet",
         overdue: "Overdue",
-        pipelineTitle: "Sales and invoicing journey",
+        pipelineTitle: "Sales and invoicing steps",
         pipelineSub: "From quotation to payment",
         stepQuotations: "Quotations",
         stepOrders: "Sales orders",
@@ -692,7 +694,7 @@ export class Odo20HomeDashboard extends Component {
         return (v < 0 ? "-" : "") + this.money(v);
     }
 
-    // Top boxes: sales, sales returns, net sales, purchases (smaller), net VAT
+    // Top boxes: sales, sales returns, net sales, purchases and purchase returns (smaller), net VAT
     get heroTiles() {
         const { sales, salesRet, purch, purchRet } = this.state.data;
         const t = this.tx;
@@ -722,6 +724,10 @@ export class Odo20HomeDashboard extends Component {
         }
         if (purch) {
             out.push({ key: "p", size: "sm", icon: "fa-shopping-cart", title: t.hPurchases, rows: rows(purch, t.netPurchasesRow, t.totalPurchases), open: { name: t.hPurchases, ...purch.open } });
+        }
+        // purchase returns, between the purchases and the net VAT (Wael 2026-12-04)
+        if (purchRet) {
+            out.push({ key: "pr", size: "sm", icon: "fa-undo", title: t.hPurchaseReturns, rows: rows(purchRet, t.netReturnsRow, t.totalReturns), open: { name: t.hPurchaseReturns, ...purchRet.open } });
         }
         if (sales || purch) {
             const outTax = (sales ? sales.tax : 0) - (salesRet ? salesRet.tax : 0);
