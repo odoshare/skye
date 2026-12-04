@@ -11,7 +11,7 @@
                         <div>
                             <div class="o_odo20_hero_date"><i class="fa fa-calendar-o"/> <t t-out="this.todayLabel"/></div>
                             <h1><t t-out="this.tx.hello"/> <t t-out="this.userName"/></h1>
-                            <p t-out="this.tx.subtitle"/>
+                            <p class="o_odo20_hero_sub" t-out="this.tx.subtitle"/>
                         </div>
                         <div class="o_odo20_periods" role="tablist">
                             <t t-foreach="this.periods" t-as="p" t-key="p.key">

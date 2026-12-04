@@ -929,3 +929,10 @@ $odo20-sky-text: #233D78;
     border-radius: 3px;
     background: $odo20-sky;
 }
+
+// "سعداء بكونك عميلاً لدى سكاي": lime on the blue of the welcome block (Wael 2026-12-04)
+.o_odo20_hero .o_odo20_hero_top p.o_odo20_hero_sub {
+    color: #C6D646 !important;
+    opacity: 1 !important;
+    font-weight: 700;
+}
