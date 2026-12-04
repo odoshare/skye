@@ -606,7 +606,7 @@ html body.o_web_client {
     &.o_odo20_s350 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "Add New Vendor"; }
     &.o_odo20_s425 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "Add New Product"; }
     &.o_odo20_s300 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "New Purchase Return"; }
-    &.o_odo20_s250 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "New Purchase Order"; }
+    &.o_odo20_s250 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "New Request for Quotation"; }
     &.o_rtl {
         &.o_odo20_s200 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "إنشاء فاتورة مبيعات"; }
         &.o_odo20_s275 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "إنشاء فاتورة مشتريات"; }
@@ -617,7 +617,7 @@ html body.o_web_client {
         &.o_odo20_s350 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "إضافة مورد جديد"; }
         &.o_odo20_s425 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "إضافة منتج جديد"; }
         &.o_odo20_s300 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "إنشاء مرتجع مشتريات"; }
-        &.o_odo20_s250 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "إنشاء أمر شراء"; }
+        &.o_odo20_s250 .o_control_panel :is(.o_list_button_add, .o-kanban-button-new)::after { content: "إنشاء طلب عرض سعر"; }
     }
 }
 
