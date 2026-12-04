@@ -20,7 +20,7 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_home {
     padding: 20px 24px 40px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 12px;   /* the blocks closer to each other (Wael 2026-12-04) */
     transition: opacity 0.15s;
     &.o_odo20_home_loading {
         opacity: 0.6;
