@@ -55,6 +55,7 @@
 33. `20_136_bilingual_search` — 136 · Bilingual Search (20.0.1.0.0)
 34. `20_137_no_duplicates` — 137 · No Duplicate Names (20.0.1.0.1)
 - `20_140_entry_form` — 140 · Journal Entry Form (20.0.1.0.0) — after 134
+- `20_141_print_options` — 141 · Print Options (20.0.1.0.0) — after 001
 
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="20_141_print_options.Dialog">
+        <Dialog title="this.title" footer="false" size="'md'" contentClass="'o_odo20_print_options'">
+            <div class="o_odo20_po_buttons">
+                <button class="o_odo20_po_btn o_odo20_po_open" t-att-disabled="this.state.busy" t-on-click="() => this.onOpen()">
+                    <i class="oi" data-icon="open_in_new" aria-hidden="true"/>
+                    <span t-out="this.T('فتح', 'Open')"/>
+                    <small t-out="this.T('عرض في تبويب جديد', 'View in a new tab')"/>
+                </button>
+                <button class="o_odo20_po_btn o_odo20_po_download" t-att-disabled="this.state.busy" t-on-click="() => this.onDownload()">
+                    <i t-if="this.state.busy === 'download'" class="fa fa-spinner fa-spin" aria-hidden="true"/>
+                    <i t-else="" class="oi" data-icon="download" aria-hidden="true"/>
+                    <span t-out="this.T('تنزيل', 'Download')"/>
+                    <small t-out="this.T('حفظ ملف PDF', 'Save the PDF file')"/>
+                </button>
+                <button class="o_odo20_po_btn o_odo20_po_print" t-att-disabled="this.state.busy" t-on-click="() => this.onPrint()">
+                    <i t-if="this.state.busy === 'print'" class="fa fa-spinner fa-spin" aria-hidden="true"/>
+                    <i t-else="" class="oi" data-icon="print" aria-hidden="true"/>
+                    <span t-out="this.T('طباعة', 'Print')"/>
+                    <small t-out="this.T('إرسال إلى الطابعة', 'Send to the printer')"/>
+                </button>
+            </div>
+            <div class="o_odo20_po_footer">
+                <button class="o_odo20_po_close" t-on-click="() => this.props.close()">
+                    <i class="oi" data-icon="close" aria-hidden="true"/>
+                    <span t-out="this.T('إغلاق', 'Close')"/>
+                </button>
+            </div>
+        </Dialog>
+    </t>
+</templates>

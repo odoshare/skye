@@ -1,0 +1,50 @@
+// 20_141_print_options: the window of the print button (three coloured buttons + a small close button)
+.o_odo20_print_options {
+    .modal-body { padding: 18px 18px 12px; }
+    .o_odo20_po_buttons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+    .o_odo20_po_btn {
+        --po: #123C38;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+        min-height: 128px;
+        border: 0;
+        border-radius: 14px;
+        color: #FFFFFF;
+        background: linear-gradient(160deg, color-mix(in srgb, var(--po) 82%, #FFFFFF) 0%, var(--po) 100%);
+        box-shadow: 0 6px 16px color-mix(in srgb, var(--po) 28%, transparent);
+        transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+        cursor: pointer;
+        .oi, .fa { --oi-font-size: 34px; font-size: 30px; margin-bottom: 4px; }
+        span { font-size: 17px; font-weight: 700; }
+        small { font-size: 11.5px; opacity: 0.85; }
+        &:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--po) 36%, transparent); filter: brightness(1.05); }
+        &:active:not(:disabled) { transform: translateY(0); }
+        &:focus, &:focus-visible { outline: none; }
+        &:disabled { opacity: 0.65; cursor: default; }
+    }
+    .o_odo20_po_open { --po: #123C38; }
+    .o_odo20_po_download { --po: #1C7ED6; }
+    .o_odo20_po_print { --po: #E8590C; }
+    .o_odo20_po_footer {
+        display: flex; justify-content: center;
+        margin-top: 14px;
+    }
+    .o_odo20_po_close {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding: 4px 14px;
+        border: 1px solid #DEE2E6;
+        border-radius: 999px;
+        background: #F8F9FA;
+        color: #6C757D;
+        font-size: 12.5px;
+        .oi { --oi-font-size: 15px; }
+        &:hover { background: #FFE3E3; border-color: #FFA8A8; color: #C92A2A; }
+    }
+}
+@media (max-width: 575px) {
+    .o_odo20_print_options .o_odo20_po_buttons { grid-template-columns: 1fr; }
+    .o_odo20_print_options .o_odo20_po_btn { min-height: 76px; flex-direction: row; gap: 10px; small { display: none; } }
+}
