@@ -307,3 +307,13 @@ msgstr "فاتورة ضريبية 1: حذف حقلي صورتي الهيدر و�
 #: model_terms:ir.ui.view,arch_db:20_202_invoice_layout.view_move_form_print_1
 msgid "Print"
 msgstr "طباعة"
+
+#. module: 20_202_invoice_layout
+#: model:ir.model.fields,field_description:20_202_invoice_layout.field_x_show_paid
+msgid "Show paid amount"
+msgstr "إظهار المبلغ المسدد"
+
+#. module: 20_202_invoice_layout
+#: model:ir.model.fields,help:20_202_invoice_layout.field_x_show_paid
+msgid "Shows the amount paid and the amount still due under the totals of paid and partly paid invoices."
+msgstr "يُظهر المبلغ المسدد والمبلغ المتبقي أسفل الإجماليات في الفواتير المدفوعة كليًا أو جزئيًا."

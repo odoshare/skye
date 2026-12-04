@@ -109,6 +109,14 @@
         <field name="ttype">boolean</field>
         <field name="state">manual</field>
     </record>
+    <record id="field_x_show_paid" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice_settings"/>
+        <field name="name">x_show_paid</field>
+        <field name="field_description">Show paid amount</field>
+        <field name="help">Shows the amount paid and the amount still due under the totals of paid and partly paid invoices.</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
     <record id="field_x_direction" model="ir.model.fields">
         <field name="model_id" ref="model_x_odo20_invoice_settings"/>
         <field name="name">x_direction</field>

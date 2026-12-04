@@ -26,6 +26,7 @@
                         <field name="x_show_print_button" widget="boolean_toggle"/>
                         <field name="x_replace_standard" widget="boolean_toggle"/>
                         <field name="x_direction" widget="radio" options="{'horizontal': true}"/>
+                        <field name="x_show_paid" widget="boolean_toggle"/>
                     </group>
                     <group string="Bank Details">
                         <field name="x_show_bank" widget="boolean_toggle"/>

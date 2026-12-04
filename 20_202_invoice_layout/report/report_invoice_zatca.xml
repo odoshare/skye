@@ -562,7 +562,14 @@
                                             <td class="t-ar">الإجمالي بالعملة المحلية</td>
                                         </tr>
                                     </t>
-                                    <tr t-if="o.state == 'posted' and o.payment_state in ('partial', 'in_payment', 'paid') and o.move_type in ('out_invoice', 'out_refund') and not (tdisc and o.currency_id.is_zero(o.amount_residual - (o.amount_total - tdisc)))">
+                                    <!-- paid amount and amount due: setting "Show paid amount" (Wael 2026-12-04) -->
+                                    <t t-set="show_paid" t-value="cfg.x_show_paid if cfg and 'x_show_paid' in cfg else True"/>
+                                    <tr t-if="show_paid and o.state == 'posted' and o.payment_state in ('partial', 'in_payment', 'paid') and o.move_type in ('out_invoice', 'out_refund')">
+                                        <td class="t-en">Amount Paid</td>
+                                        <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="max(0, (o.amount_total - tdisc) - o.amount_residual)" amount_currency="cur" amount_white="False"/></td>
+                                        <td class="t-ar">المبلغ المسدد</td>
+                                    </tr>
+                                    <tr t-if="show_paid and o.state == 'posted' and o.payment_state in ('partial', 'in_payment', 'paid') and o.move_type in ('out_invoice', 'out_refund') and not (tdisc and o.currency_id.is_zero(o.amount_residual - (o.amount_total - tdisc)))">
                                         <td class="t-en">Amount Due</td>
                                         <td class="t-v"><t t-call="20_202_invoice_layout.zatca_amount" amount="o.amount_residual" amount_currency="cur" amount_white="False"/></td>
                                         <td class="t-ar">المبلغ المتبقي</td>

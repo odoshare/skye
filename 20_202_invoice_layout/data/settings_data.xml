@@ -10,7 +10,7 @@
         <field name="code"><![CDATA[
 rec = env.ref('20_202_invoice_layout.invoice_settings_default', raise_if_not_found=False)
 if not rec:
-    rec = env['x_odo20_invoice_settings'].sudo().with_context(lang='en_US').create({'x_name': 'Invoice Settings', 'x_color': '#233D78', 'x_direction': 'rtl', 'x_show_print_button': True})
+    rec = env['x_odo20_invoice_settings'].sudo().with_context(lang='en_US').create({'x_name': 'Invoice Settings', 'x_color': '#233D78', 'x_direction': 'rtl', 'x_show_paid': True, 'x_show_print_button': True})
     env['ir.model.data'].sudo().create({
         'module': '20_202_invoice_layout',
         'name': 'invoice_settings_default',
@@ -28,6 +28,11 @@ ICP = env['ir.config_parameter'].sudo()
 if not ICP.search([('key', '=', '20_202_invoice_layout.defaults_orange_rtl')], limit=1):
     env['x_odo20_invoice_settings'].sudo().search([]).write({'x_show_print_button': True, 'x_direction': 'rtl'})
     ICP.create({'key': '20_202_invoice_layout.defaults_orange_rtl', 'value': '1'})
+# The paid amount / amount due under the totals (Wael 2026-12-04): shown by default, once per database (the amount due
+# was always shown before); later changes in the settings are kept.
+if not ICP.search([('key', '=', '20_202_invoice_layout.defaults_show_paid')], limit=1):
+    env['x_odo20_invoice_settings'].sudo().search([]).write({'x_show_paid': True})
+    ICP.create({'key': '20_202_invoice_layout.defaults_show_paid', 'value': '1'})
 # Record name in English (source) and Arabic (every active Arabic language)
 rec = rec.sudo()
 if rec.with_context(lang='en_US').x_name in (False, '', 'إعدادات الفاتورة'):
