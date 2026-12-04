@@ -68,6 +68,7 @@ if sync:
                         .o20lx td { padding: 1.5mm 1.6mm; border: 0.3mm solid #E3E8EE; vertical-align: top; }
                         .o20lx tr.o20lx-even td { background-color: #F7F9FB; }
                         .o20lx td.o20lx-num { white-space: nowrap; direction: ltr; }
+                        .o20lx th.o20lx-sn, .o20lx td.o20lx-sn { width: 9mm; text-align: center; white-space: nowrap; color: #6B7785; }
                         .o20lx tr.o20lx-total td { font-weight: 700; background-color: #EEF3F8; border-top: 0.5mm solid #1971C2; }
                         .o20lx thead { display: table-header-group; }
                         .o20lx tr { page-break-inside: avoid; }

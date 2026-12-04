@@ -47,7 +47,7 @@
 25. `20_129_global_rules` — 129 · Global Rules (20.0.1.4.13)
 26. `20_130_list_dates` — 130 · List Dates (20.0.1.0.2)
 27. `20_131_doc_columns` — 131 · Document Columns (20.0.1.0.2)
-28. `20_132_list_export` — 132 · List Export (20.0.1.3.1)
+28. `20_132_list_export` — 132 · List Export (20.0.1.4.0)
 29. `20_133_list_filters` — 133 · List Filters (20.0.1.1.3)
 30. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.11)
 31. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.6.5)

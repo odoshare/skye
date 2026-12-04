@@ -41,6 +41,7 @@ const T = IS_AR
           records: "عدد السجلات",
           filters: "التصفية",
           total: "الإجمالي",
+          serial: "م",
           tooMany: (n) => `عدد السجلات كبير (${n}). يُصدَّر في ملف PDF أول 5000 سجل فقط؛ استخدم Excel للكل.`,
           noColumns: "لا توجد أعمدة للتصدير.",
       }
@@ -58,6 +59,7 @@ const T = IS_AR
           records: "Records",
           filters: "Filters",
           total: "Total",
+          serial: "#",
           tooMany: (n) => `Too many records (${n}). The PDF holds the first 5000 only; use Excel for all of them.`,
           noColumns: "No column to export.",
       };
@@ -90,6 +92,40 @@ patch(ListRenderer.prototype, {
         }
     },
 });
+
+// Title of the document number column (the field "name"): Odoo calls it "Number" (عدد in Arabic), here it is named by
+// the kind of document of the screen (Wael 2026-12-04)
+const NUMBER_LABELS = {
+    out_invoice: ["رقم الفاتورة", "Invoice number"],
+    in_invoice: ["رقم الفاتورة", "Invoice number"],
+    out_refund: ["رقم فاتورة المرتجع", "Return invoice number"],
+    in_refund: ["رقم فاتورة المرتجع", "Return invoice number"],
+    out_receipt: ["رقم الإيصال", "Receipt number"],
+    in_receipt: ["رقم الإيصال", "Receipt number"],
+    entry: ["رقم القيد", "Entry number"],
+    inbound: ["رقم سند القبض", "Receipt voucher number"],
+    outbound: ["رقم سند الصرف", "Payment voucher number"],
+    payment: ["رقم السند", "Voucher number"],
+    "sale.order": ["رقم عرض السعر", "Quotation number"],
+    "purchase.order": ["رقم أمر الشراء", "Purchase order number"],
+    "stock.picking": ["رقم الإذن", "Transfer number"],
+    "pos.order": ["رقم الطلب", "Order number"],
+    other: ["الرقم", "Number"],
+};
+function numberLabel(list) {
+    const ctx = list.context || {};
+    let key;
+    if (list.resModel === "account.move") {
+        key = ctx.default_move_type || "entry";
+    } else if (list.resModel === "account.payment") {
+        key = ctx.default_payment_type || "payment";
+    } else {
+        key = list.resModel;
+    }
+    const label = NUMBER_LABELS[key] || NUMBER_LABELS.other;
+    return IS_AR ? label[0] : label[1];
+}
+const NUMBER_MODELS = new Set(["account.move", "account.payment", "sale.order", "purchase.order", "stock.picking", "pos.order"]);
 
 export class Odo20ListExport extends Component {
     static template = "20_132_list_export.Menu";
@@ -140,7 +176,17 @@ export class Odo20ListExport extends Component {
         // Odoo 20: the shown columns are renderer.columns
         return (r.columns || [])
             .filter((c) => c.type === "field" && fields[c.name] && c.widget !== "handle")
-            .map((c) => ({ name: c.name, label: c.label || fields[c.name].string, field: fields[c.name], column: c }));
+            .map((c) => ({ name: c.name, label: c.label || fields[c.name].string, field: fields[c.name], column: c }))
+            .map((c) => {
+                // the document number: named by the kind of document (Odoo: "Number" / عدد)
+                const list = r.props.list;
+                if (c.name === "name" && list && NUMBER_MODELS.has(list.resModel)) {
+                    return { ...c, label: numberLabel(list), isNumber: true };
+                }
+                return c;
+            })
+            // the document number comes first (after the serial)
+            .sort((a, b) => (b.isNumber ? 1 : 0) - (a.isNumber ? 1 : 0));
     }
     // Records: selected ids, or the domain of the current search
     scope() {
@@ -241,7 +287,8 @@ export class Odo20ListExport extends Component {
                 this.notification.add(T.tooMany(length), { type: "warning" });
             }
             // table
-            const head = cols.map((c) => `<th>${esc(c.label)}</th>`).join("");
+            // first column: the serial of the row (م)
+            const head = `<th class="o20lx-sn">${esc(T.serial)}</th>` + cols.map((c) => `<th>${esc(c.label)}</th>`).join("");
             const body = records
                 .map((rec, i) => {
                     const cells = cols
@@ -250,7 +297,7 @@ export class Odo20ListExport extends Component {
                             return `<td${num ? ' class="o20lx-num"' : ""}>${esc(this.format(c, rec))}</td>`;
                         })
                         .join("");
-                    return `<tr${i % 2 ? ' class="o20lx-even"' : ""}>${cells}</tr>`;
+                    return `<tr${i % 2 ? ' class="o20lx-even"' : ""}><td class="o20lx-sn">${i + 1}</td>${cells}</tr>`;
                 })
                 .join("");
             // totals of the summed columns (sum / avg of the list)
@@ -269,7 +316,7 @@ export class Odo20ListExport extends Component {
                     if (s !== null) return `<td class="o20lx-num">${esc(s)}</td>`;
                     return `<td>${i === 0 ? esc(T.total) : ""}</td>`;
                 });
-                foot = `<tr class="o20lx-total">${cells.join("")}</tr>`;
+                foot = `<tr class="o20lx-total"><td class="o20lx-sn"></td>${cells.join("")}</tr>`;
             }
             const html = `<table><thead><tr>${head}</tr></thead><tbody>${body}${foot}</tbody></table>`;
             // title and subtitle
