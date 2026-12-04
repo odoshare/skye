@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
-    <!-- 20_501_reports_permissions: home button / home page (1102 + 1114), export items (1111 / 1112), notice (1101) -->
+    <!-- 20_501_reports_permissions: "Reports dashboard" link / home page (1102 + 1114), export items (1111 / 1112), notice (1101) -->
     <t t-inherit="20_500_reports_dashboard.Page" t-inherit-mode="extension">
-        <xpath expr="//nav[hasclass('o_odo20_rep_nav')]/button[1]" position="attributes">
+        <!-- "Reports dashboard" (start page): a link only with the home permission, otherwise the plain title -->
+        <xpath expr="//a[hasclass('o_odo20_rep_home_btn')]" position="attributes">
             <attribute name="t-if">this.odo20HasHome !== false</attribute>
+        </xpath>
+        <xpath expr="//a[hasclass('o_odo20_rep_home_btn')]" position="after">
+            <div t-else="" class="o_odo20_rep_home_btn o_odo20_rep_home_plain">
+                <span class="o_odo20_rep_icon"><i class="fa fa-bar-chart"/></span>
+                <h1 t-out="this.t.dashboardTitle"/>
+            </div>
         </xpath>
         <xpath expr="//div[hasclass('o_odo20_rep_actions')]" position="attributes">
             <attribute name="t-if">!this.state.section and this.odo20HasHome !== false</attribute>

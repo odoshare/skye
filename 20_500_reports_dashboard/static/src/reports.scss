@@ -989,3 +989,37 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_acc_reports {
 }
 .o_odo20_rv_kpiper { color: #98A4B3; }
 .o_odo20_rv_kpiformula { font-size: 0.76rem; color: #98A4B3; border-top: 1px dashed #E3E8EE; padding-top: 5px; margin-top: 2px; }
+
+// ---------------- "Reports dashboard" (title + start page, colour of the Reports tile #339AF0) ----------------
+.o_odo20_acc_reports .o_odo20_rep_home_btn {
+    --btn: #339AF0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 12px 3px 4px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    color: inherit !important;
+    text-decoration: none !important;
+    transition: background 0.15s, border-color 0.15s;
+    h1 {
+        margin: 0;
+    }
+    &:hover {
+        border-color: var(--btn);
+        background: color-mix(in srgb, var(--btn) 8%, #FFFFFF);
+    }
+    &.active {
+        background: var(--btn);
+        border-color: var(--btn);
+        h1 { color: #FFFFFF !important; }
+        .o_odo20_rep_icon { background: rgba(255, 255, 255, 0.22) !important; color: #FFFFFF !important; }
+    }
+}
+[dir="rtl"] .o_odo20_acc_reports .o_odo20_rep_home_btn {
+    padding: 3px 4px 3px 12px;
+}
+.o_odo20_acc_reports .o_odo20_rep_home_plain {
+    cursor: default;
+    &:hover { border-color: transparent; background: transparent; }
+}

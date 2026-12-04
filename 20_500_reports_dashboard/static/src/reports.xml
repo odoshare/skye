@@ -34,16 +34,14 @@
                 <!-- Header -->
                 <header class="o_odo20_rep_header">
                     <div class="o_odo20_rep_heading">
-                        <span class="o_odo20_rep_icon"><i class="fa fa-bar-chart"/></span>
-                        <div>
-                            <h1><a href="#" class="o_odo20_rep_home_link" t-on-click.prevent="this.goHome" t-out="this.t.title"/></h1>
-                        </div>
+                        <!-- "Reports dashboard": the start page of the reports (the former "Home" button) -->
+                        <a href="#" class="o_odo20_rep_home_btn" t-att-class="{'active': !this.state.section}" t-on-click.prevent="this.goHome">
+                            <span class="o_odo20_rep_icon"><i class="fa fa-bar-chart"/></span>
+                            <h1 t-out="this.t.dashboardTitle"/>
+                        </a>
                     </div>
                     <!-- Section buttons, on the line of the title -->
                     <nav t-if="this.state.available" class="o_odo20_rep_nav o_odo20_no_print">
-                        <button t-att-class="'o_odo20_rep_navbtn' + (!this.state.section ? ' active' : '')" t-on-click="this.goHome" style="--btn: #1971C2">
-                            <i class="fa fa-home"/><span t-out="this.t.home"/>
-                        </button>
                         <t t-foreach="this.sections" t-as="sec" t-key="sec.key">
                             <button t-att-class="'o_odo20_rep_navbtn' + (this.state.section === sec.key ? ' active' : '')" t-att-style="'--btn: ' + sec.color" t-on-click="() => this.openSection(sec.key)">
                                 <i t-att-class="'fa ' + sec.icon"/><span t-out="this.label(sec.name)"/>

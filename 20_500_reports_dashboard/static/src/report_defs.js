@@ -233,7 +233,7 @@ const BY_SECTION = [
         ],
     },
     {
-        key: "sales", icon: "fa-line-chart", color: "#2B8A3E", name: L("المبيعات", "Sales"), requires: ["sale.order"],
+        key: "sales", icon: "fa-line-chart", color: "#E8590C", name: L("المبيعات", "Sales"), requires: ["sale.order"],
         reports: [
             saleDocs("quotations", L("عروض الأسعار", "Quotations"), L("عروض الأسعار التي لم تتحول إلى أوامر بيع", "Quotations not confirmed yet"), "fa-file-o", [["state", "in", ["draft", "sent"]]], [{ field: "validity_date", label: L("صالح حتى", "Valid until"), type: "date" }, { field: "state", label: L("الحالة", "Status"), type: "sel" }]),
             saleDocs("sale_orders", L("أوامر البيع", "Sales orders"), L("أوامر البيع المؤكدة مع حالة التسليم والفوترة", "Confirmed sales orders with delivery and invoicing status"), "fa-shopping-cart", [["state", "=", "sale"]], [{ field: "delivery_status", label: L("التسليم", "Delivery"), type: "sel", optional: true }, { field: "invoice_status", label: L("الفوترة", "Invoicing"), type: "sel" }]),
@@ -247,7 +247,7 @@ const BY_SECTION = [
         ],
     },
     {
-        key: "purchases", icon: "fa-shopping-bag", color: "#E8590C", name: L("المشتريات", "Purchases"), requires: ["purchase.order"],
+        key: "purchases", icon: "fa-shopping-bag", color: "#5F3DC4", name: L("المشتريات", "Purchases"), requires: ["purchase.order"],
         reports: [
             purchaseDocs("rfqs", L("طلبات عروض الأسعار", "Requests for quotation"), L("طلبات الشراء التي لم تتأكد", "Purchase requests not confirmed yet"), "fa-file-o", [["state", "in", ["draft", "sent", "to approve"]]], [{ field: "state", label: L("الحالة", "Status"), type: "sel" }]),
             purchaseDocs("purchase_orders", L("أوامر الشراء", "Purchase orders"), L("أوامر الشراء المؤكدة مع حالة الاستلام والفوترة", "Confirmed purchase orders with receipt and billing status"), "fa-shopping-bag", [["state", "in", ["purchase", "done"]]], [{ field: "receipt_status", label: L("الاستلام", "Receipt"), type: "sel", optional: true }, { field: "invoice_status", label: L("الفوترة", "Billing"), type: "sel" }]),
@@ -260,7 +260,7 @@ const BY_SECTION = [
         ],
     },
     {
-        key: "pos", icon: "fa-desktop", color: "#1971C2", name: L("نقاط البيع", "Point of sale"), requires: ["pos.order"],
+        key: "pos", icon: "fa-desktop", color: "#4C6EF5", name: L("نقاط البيع", "Point of sale"), requires: ["pos.order"],
         reports: [
             posDocs("pos_orders", L("طلبات نقاط البيع", "Point of sale orders"), L("كل الطلبات المدفوعة بالفرع والكاشير والعميل والمبلغ", "All paid orders with branch, cashier, customer and amount"), "fa-shopping-cart", POS_DONE),
             posDocs("pos_refunds", L("مرتجعات نقاط البيع", "Point of sale returns"), L("الطلبات المرتجعة من الكاشير", "Orders returned at the register"), "fa-undo", [["state", "in", ["paid", "done"]], ["is_refund", "=", true]]),
@@ -275,7 +275,7 @@ const BY_SECTION = [
         ],
     },
     {
-        key: "sales_invoices", icon: "fa-file-text-o", color: "#1971C2", name: L("فواتير المبيعات", "Sales invoices"),
+        key: "sales_invoices", icon: "fa-file-text-o", color: "#2B8A3E", name: L("فواتير المبيعات", "Sales invoices"),
         reports: [
             invoiceDocs("sales_invoices", L("تقرير فواتير المبيعات", "Sales invoices report"), L("كل فواتير المبيعات المرحّلة بالمبالغ والمتبقي وحالة السداد", "All posted sales invoices with amounts, amount due and payment status"), "fa-file-text-o", "out_invoice", "customer"),
             invoiceDocs("sales_refunds", L("مرتجعات المبيعات", "Sales returns"), L("الإشعارات الدائنة للعملاء", "Customer credit notes"), "fa-undo", "out_refund", "customer"),
@@ -290,7 +290,7 @@ const BY_SECTION = [
         ],
     },
     {
-        key: "purchase_invoices", icon: "fa-file-text", color: "#C2255C", name: L("فواتير المشتريات", "Purchase invoices"),
+        key: "purchase_invoices", icon: "fa-file-text", color: "#1C7ED6", name: L("فواتير المشتريات", "Purchase invoices"),
         reports: [
             invoiceDocs("purchase_invoices", L("تقرير فواتير المشتريات", "Purchase invoices report"), L("كل فواتير الموردين المرحّلة بالمبالغ والمتبقي وحالة السداد", "All posted vendor bills with amounts, amount due and payment status"), "fa-file-text", "in_invoice", "vendor"),
             invoiceDocs("purchase_refunds", L("مرتجعات المشتريات", "Purchase returns"), L("الإشعارات الدائنة من الموردين", "Vendor credit notes"), "fa-reply", "in_refund", "vendor"),
@@ -304,7 +304,7 @@ const BY_SECTION = [
         ],
     },
     {
-        key: "finance", icon: "fa-money", color: "#5F3DC4", name: L("التقارير المالية", "Financial reports"),
+        key: "finance", icon: "fa-money", color: "#123C38", name: L("التقارير المالية", "Financial reports"),
         reports: [
             { key: "customer_statement", name: L("كشف حساب عميل", "Customer statement"), desc: L("لعميل واحد تختاره: رصيد أول المدة وحركات الفترة والرصيد بعد كل حركة", "For one customer you choose: opening balance, movements and running balance"), icon: "fa-user", kind: "statement", needPartner: true, accountType: "asset_receivable", partner: "partner_id", partnerLabel: L("العميل", "Customer") },
             { key: "vendor_statement", name: L("كشف حساب مورد", "Vendor statement"), desc: L("لمورد واحد تختاره: رصيد أول المدة وحركات الفترة والرصيد بعد كل حركة", "For one vendor you choose: opening balance, movements and running balance"), icon: "fa-building", kind: "statement", needPartner: true, accountType: "liability_payable", partner: "partner_id", partnerLabel: L("المورد", "Vendor") },
@@ -320,7 +320,7 @@ const BY_SECTION = [
         ],
     },
     {
-        key: "stock", icon: "fa-cubes", color: "#3B5BDB", name: L("المخازن", "Inventory"), requires: ["stock.quant"],
+        key: "stock", icon: "fa-cubes", color: "#F08C00", name: L("المخازن", "Inventory"), requires: ["stock.quant"],
         reports: [
             { key: "stock_on_hand", name: L("المخزون الحالي", "Stock on hand"), desc: L("الكميات المتاحة والمحجوزة في المواقع الداخلية الآن", "Available and reserved quantities in internal locations now"), icon: "fa-cubes", kind: "analysis", model: "stock.quant", dateMode: "none", domain: [["location_id.usage", "=", "internal"]], measures: [{ field: "quantity", label: L("الكمية المتاحة", "On hand"), type: "qty" }, { field: "reserved_quantity", label: L("الكمية المحجوزة", "Reserved"), type: "qty" }], groupbys: [G.product, G.location, G.lot], groupby: "product_id", product: "product_id" },
             { key: "stock_by_location", name: L("المخزون حسب الموقع", "Stock by location"), desc: L("الكميات في كل مستودع وموقع", "Quantities in each warehouse location"), icon: "fa-map-marker", kind: "analysis", model: "stock.quant", dateMode: "none", domain: [["location_id.usage", "=", "internal"]], measures: [{ field: "quantity", label: L("الكمية المتاحة", "On hand"), type: "qty" }, { field: "reserved_quantity", label: L("الكمية المحجوزة", "Reserved"), type: "qty" }], groupbys: [G.location, G.product, G.lot], groupby: "location_id", product: "product_id" },
@@ -346,7 +346,7 @@ const BY_SECTION = [
         ],
     },
     {
-        key: "accounting", icon: "fa-book", color: "#495057", name: L("الحسابات", "Accounting"),
+        key: "accounting", icon: "fa-book", color: "#8B5A2B", name: L("الحسابات", "Accounting"),
         reports: [
             { key: "pnl", name: L("قائمة الدخل", "Income statement"), desc: L("الإيرادات والتكاليف والمصروفات ومجمل الربح وصافي الربح", "Income, costs, expenses, gross profit and net profit"), icon: "fa-line-chart", kind: "pnl", period: "this_year" },
             { key: "balance_sheet", name: L("قائمة المركز المالي", "Balance sheet"), desc: L("الأصول والالتزامات وحقوق الملكية في تاريخ معيّن", "Assets, liabilities and equity at a date"), icon: "fa-balance-scale", kind: "balance", dateMode: "upto", period: "today" },
@@ -498,7 +498,7 @@ const grp = (key, name, reports, num) => ({ key, name, reports, num });
 /** As take(), with the permission of another section (e.g. the salespeople section 1118) */
 const takeAs = (sec, from, keys) => take(from, keys).map((r) => ({ ...r, sec }));
 const ACCOUNTING_REPORTS = {
-    key: "accounting", icon: "fa-book", color: "#495057", name: L("التقارير المحاسبية", "Accounting reports"),
+    key: "accounting", icon: "fa-book", color: "#8B5A2B", name: L("التقارير المحاسبية", "Accounting reports"),
     groups: [
         grp("ledger", L("أ. تقارير الأستاذ والقيود", "A. Ledgers and entries"),
             take("accounting", ["general_ledger", "trial_balance", "journal_audit", "audit_trail", "unposted", "cash_book", "account_analysis"])),
@@ -519,7 +519,7 @@ const ACCOUNTING_REPORTS = {
     ],
 };
 const FINANCIAL_REPORTS = {
-    key: "financial", icon: "fa-line-chart", color: "#5F3DC4", name: L("التقارير المالية", "Financial reports"),
+    key: "financial", icon: "fa-line-chart", color: "#123C38", name: L("التقارير المالية", "Financial reports"),
     groups: [
         grp("statements", L("أ. القوائم المالية", "A. Financial statements"), take("accounting", ["balance_sheet", "pnl", "cash_flow", "equity_changes"])),
         grp("analysis", L("ب. التحليل المالي", "B. Financial analysis"), take("fin_analysis", ["revenue_analysis", "expense_analysis", "profitability", "period_compare"])),
@@ -537,7 +537,7 @@ export const SECTIONS = [
     flat(FINANCIAL_REPORTS),
     own("sales"),
     flat({
-        key: "salespeople", icon: "fa-users", color: "#1864AB", name: L("مسؤولو المبيعات", "Salespeople"),
+        key: "salespeople", icon: "fa-users", color: "#364FC7", name: L("مسؤولو المبيعات", "Salespeople"),
         groups: [
             grp("performance", L("أ. أداء المبيعات", "A. Sales performance"), [
                 ...takeAs("salespeople", "sales", ["sales_by_salesperson"]), ...takeAs("salespeople", "sales_invoices", ["sinv_by_salesperson"]),
