@@ -249,3 +249,9 @@ html, body {
         }
     }
 }
+
+// "Don't have an account?" (auth_signup) is not shown on the login page: the accounts are made by the company
+// (Wael 2026-12-04)
+.oe_login_form a[href^="/web/signup"] {
+    display: none !important;
+}
