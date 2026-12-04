@@ -22,7 +22,7 @@
 4. `20_005_backup` — 005 · Backup (20.0.1.0.0) — the one module with Python: from the server addons folder only
 5. `20_025_main_dashboard` — 025 · Home Dashboard (20.0.1.3.0)
 6. `20_050_theme` — 050 · Theme (20.0.1.5.0)
-7. `20_051_tiles` — 051 · Tiles (20.0.1.4.3)
+7. `20_051_tiles` — 051 · Tiles (20.0.1.4.4)
 8. `20_052_app_menus` — 052 · App Menus (20.0.1.1.3)
 9. `20_053_company_name` — 053 · Company Name (20.0.1.0.1)
 10. `20_054_footer` — 054 · Footer (20.0.1.0.1)

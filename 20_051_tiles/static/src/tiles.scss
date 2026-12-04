@@ -117,6 +117,9 @@ html body.o_web_client.o_odo20_tinted .o_action_manager .o_control_panel {
 .o_main_navbar .o_odo20_hdr_section {
     align-self: stretch;
     align-items: center;
+    justify-content: center;   /* fixed width, icon and name always in the middle */
+    flex: 0 0 auto;
+    width: 210px;
     gap: 9px;
     margin: -1px 0;            /* cover the header from top to bottom */
     padding: 0 16px;
@@ -138,6 +141,8 @@ html body.o_web_client.o_odo20_tinted .o_action_manager .o_control_panel {
         color: #FFFFFF;
         font-weight: 700;
         font-size: 0.95rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }
 // order in the header: company name, then the open section, then the systray
