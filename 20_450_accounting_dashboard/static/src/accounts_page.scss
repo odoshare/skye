@@ -35,8 +35,9 @@ $odo20-accp-line: #E3EAF3;
         flex-wrap: wrap;
         align-items: center;
         gap: 6px;
-        background: #fff;
-        border-bottom: 1px solid $odo20-accp-line;
+        /* tinted with the colour of the Accounts tile (brown), like the other sections */
+        background: color-mix(in srgb, var(--odo20-new, #8B5A2B) 12%, #FFFFFF);
+        border-bottom: 1px solid color-mix(in srgb, var(--odo20-new, #8B5A2B) 22%, #FFFFFF);
         padding: 8px 28px;
     }
     .o_odo20_accp_tab_btn {

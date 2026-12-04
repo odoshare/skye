@@ -12,8 +12,9 @@
     margin: 6px 0 2px;
     padding: 3px;
     padding-inline-end: 6px;
-    background: #FFFFFF;
-    border: 1px solid #E7EEF6;
+    /* tinted with the colour of the open tile (--odo20-new, set by 20_051_tiles), white when none */
+    background: color-mix(in srgb, var(--odo20-new, #FFFFFF) 12%, #FFFFFF);
+    border: 1px solid color-mix(in srgb, var(--odo20-new, #E7EEF6) 22%, #FFFFFF);
     border-radius: 16px;
     box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 16px rgba(16, 24, 40, 0.05);
 }
