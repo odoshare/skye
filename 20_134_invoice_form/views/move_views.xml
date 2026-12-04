@@ -78,7 +78,7 @@
 
             <!-- the grid: 4 columns, label above the field -->
             <xpath expr="//group[@id='header_left_group']/.." position="after">
-                <div class="o_odo20_ig" invisible="move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')">
+                <div class="o_odo20_ig o_odo20_ig_line" invisible="move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')">
                     <div name="odo20_ig_partner" class="o_odo20_ig_cell o_odo20_ig_wide">
                         <label for="partner_id" string="Customer Name" invisible="move_type not in ('out_invoice', 'out_refund')"/>
                         <label for="partner_id" string="Vendor Name" invisible="move_type not in ('in_invoice', 'in_refund')"/>
@@ -151,6 +151,15 @@
             </xpath>
             <xpath expr="//div[@name='odo20_ig_ref']" position="inside">
                 <xpath expr="//group[@id='header_left_group']/field[@name='ref'][1]" position="move"/>
+            </xpath>
+
+            <!-- one line (Wael 2026-12-04): the total at the end of the row of fields; the title row keeps «Draft» / the number
+                 and the state chips -->
+            <xpath expr="//div[@name='odo20_ig_ref']" position="after">
+                <div name="odo20_ig_end" class="o_odo20_ig_cell o_odo20_ig_end"/>
+            </xpath>
+            <xpath expr="//div[@name='odo20_ig_end']" position="inside">
+                <xpath expr="//div[hasclass('o_odo20_ig_totals')]" position="move"/>
             </xpath>
 
             <!-- the journal in "Other Info" -->

@@ -719,8 +719,8 @@ html body .o_odo20_invform .o_odo20_ig.o_odo20_s150_grid {
     > .o_odo20_ig_wide { flex: 0 0 375px !important; }
 }
 
-// no title row («New» / number + total): the total goes at the end of the row of fields (Wael 2026-12-04)
-html body .o_odo20_invform .o_odo20_ig_top.o_odo20_s150_top_hidden { display: none !important; }
+// the title row keeps «New» / the number only: the total goes at the end of the row of fields (Wael 2026-12-04)
+html body .o_odo20_invform .o_odo20_ig_top.o_odo20_s150_top_hidden .o_odo20_ig_totals { display: none !important; }
 html body .o_odo20_invform .o_odo20_ig.o_odo20_s150_grid {
     margin-top: 0 !important;
     gap: 12px 12px !important;

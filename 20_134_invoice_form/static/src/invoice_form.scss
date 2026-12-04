@@ -887,3 +887,28 @@ html body .o_odo20_invform .o_field_widget.o_field_html:is([name="narration"], [
     min-height: 0 !important;
     .note-editable, .odoo-editor-editable, [contenteditable] { min-height: calc(2 * 1.5em) !important; }
 }
+
+// one line (Wael 2026-12-04): the boxes of invoices, bills and returns all the same width, as many as the line holds,
+// and the total at the end of the line; the title row above keeps «Draft» / the number and the state chips
+html body .o_odo20_invform .o_odo20_ig.o_odo20_ig_line {
+    justify-content: flex-start !important;
+    gap: 12px 10px !important;
+    margin-top: 0 !important;
+    > .o_odo20_ig_cell { flex: 1 1 0 !important; min-width: 96px; }
+    > .o_odo20_ig_wide { flex: 1.6 1 0 !important; min-width: 220px; }
+    // the labels on one line (a long one ends with «…»)
+    > .o_odo20_ig_cell > .o_form_label { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    > .o_odo20_ig_end {
+        flex: 0 0 auto !important;
+        min-width: 120px;
+        align-items: flex-end;
+        gap: 4px;
+        .o_odo20_ig_totals { margin: 0 !important; gap: 0 !important; }
+        .o_odo20_ig_total { flex-direction: column; align-items: flex-end; gap: 2px; }
+        .o_odo20_ig_tlabel { color: var(--odo20-new, #2B8A3E) !important; }
+        .o_odo20_ig_total .o_field_widget { font-size: 1.15rem; white-space: nowrap; }
+    }
+}
+@media (min-width: 1200px) {
+    html body .o_odo20_invform .o_odo20_ig.o_odo20_ig_line { flex-wrap: nowrap !important; }
+}

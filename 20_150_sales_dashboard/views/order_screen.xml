@@ -59,12 +59,10 @@
                     <div name="s150_user" class="o_odo20_ig_cell">
                         <label for="user_id" string="Salesperson"/>
                     </div>
-                    <!-- at the end of the row: the total (and the number of a saved document); the title row above is hidden
-                         (Wael 2026-12-04: no «New», less height) -->
+                    <!-- at the end of the row: the total; the title row above keeps «New» / the number (Wael 2026-12-04) -->
                     <div name="s150_total" class="o_odo20_ig_cell o_odo20_s150_total">
                         <div class="o_odo20_s150_tot_head">
                             <div class="o_odo20_ig_tlabel">Total</div>
-                            <field name="name" readonly="1" invisible="not id" class="o_odo20_s150_docnum"/>
                         </div>
                         <field name="amount_total" readonly="1"/>
                     </div>
