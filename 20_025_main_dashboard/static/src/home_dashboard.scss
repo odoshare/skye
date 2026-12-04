@@ -1132,3 +1132,50 @@ $odo20-sky-text: #233D78;
 @media (max-width: 575.98px) {
     .o_odo20_vatq { grid-template-columns: 1fr; }
 }
+
+// ---------------- VAT block: compact (Wael 2026-12-04: «half the size or smaller», closer to the block above) ----------------
+.o_odo20_home_inner > .o_odo20_vatq_panel {
+    margin-top: -4px;
+    padding: 10px 16px 12px;
+    .o_odo20_panel_head { margin-bottom: 0; h3 { font-size: 1rem; } small { font-size: 0.72rem; } }
+}
+.o_odo20_vatq_track {
+    height: 22px;
+    margin: 2px 6px 0;
+}
+.o_odo20_vatq_rail { top: 9px; height: 3px; }
+.o_odo20_vatq_station {
+    top: 1px;
+    width: 20px;
+    height: 20px;
+    font-size: 0.62rem;
+    border-width: 2px;
+    &.o_odo20_now { box-shadow: 0 0 0 3px rgba(74, 156, 212, 0.35); }
+}
+.o_odo20_vatq { gap: 10px; margin-top: 4px; }
+.o_odo20_vatq_card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "head bars" "big bars" "pills pills";
+    align-items: center;
+    gap: 2px 10px;
+    padding: 8px 12px;
+    border-radius: 14px 14px 14px 4px;
+    .o_odo20_vatq_head { grid-area: head; }
+    .o_odo20_vatq_big { grid-area: big; }
+    .o_odo20_kpi_badge { display: none; }
+    .o_odo20_vatq_months { grid-area: bars; }
+    .o_odo20_vatq_pills { grid-area: pills; }
+}
+.o_odo20_vatq_mark { font-size: 2.6rem; bottom: -8px; inset-inline-end: auto; inset-inline-start: 46%; }
+.o_odo20_vatq_title { font-size: 0.8rem; }
+.o_odo20_vatq_now { font-size: 0.6rem; padding: 1px 6px; }
+.o_odo20_vatq_big { font-size: 1.05rem; }
+.o_odo20_vatq_months { gap: 4px; width: auto; margin-top: 0; }
+.o_odo20_vatq_month { gap: 1px; span { font-size: 0.58rem; } }
+.o_odo20_vatq_bars { height: 26px; width: 22px; gap: 2px; i { width: 6px; } }
+.o_odo20_vatq_pills { gap: 4px; margin-top: 2px; }
+.o_odo20_vatq_pill { padding: 1px 7px; font-size: 0.64rem; gap: 3px; }
+.o_odo20_vatq_month span { display: none; }   /* compact: the month names are in the tooltip of the bars */
+.o_odo20_vatq_bars { width: 16px; }
+.o_odo20_vatq_mark { display: none; }
