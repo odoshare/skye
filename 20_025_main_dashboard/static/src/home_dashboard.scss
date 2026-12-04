@@ -567,18 +567,19 @@ html .o_web_client > .o_action_manager > .o_action.o_odo20_home {
         border-inline-end: 2px solid #c5d3e0;
         transform: translateY(-50%) rotate(45deg);
     }
-    /* light colours: quotations -> orders -> shipping -> draft -> posted -> paid */
-    &.o_odo20_step_q { --step: #74c0fc; }
-    &.o_odo20_step_o { --step: #748ffc; }
-    &.o_odo20_step_s { --step: #ffa94d; }
-    &.o_odo20_step_d { --step: #a5a5b8; }
-    &.o_odo20_step_p { --step: #4dabf7; }
-    &.o_odo20_step_u { --step: #ff8787; }
+    /* the colours of the tiles above (Wael 2026-12-04): quotations and orders orange, shipping the inventory orange,
+       sales invoices green, returns the red of the sales returns */
+    &.o_odo20_step_q { --step: #E8590C; }
+    &.o_odo20_step_o { --step: #E8590C; }
+    &.o_odo20_step_s { --step: #F08C00; }
+    &.o_odo20_step_d { --step: #2B8A3E; }
+    &.o_odo20_step_p { --step: #2B8A3E; }
+    &.o_odo20_step_u { --step: #2B8A3E; }
+    &.o_odo20_step_r { --step: #C92A2A; }
+    &.o_odo20_step_c { --step: #2B8A3E; }
     /* unpaid: the number and the amount in red, as everywhere in the program (Wael 2026-12-04) */
     &.o_odo20_step_u .o_odo20_step_count,
     &.o_odo20_step_u .o_odo20_step_amount { color: #E03131 !important; }
-    &.o_odo20_step_r { --step: #f783ac; }
-    &.o_odo20_step_c { --step: #38d9a9; }
 }
 /* right to left (Arabic): the arrow points to the left, towards the next step (Wael 2026-12-04) */
 [dir="rtl"] .o_odo20_step:not(.o_odo20_step_last)::after,
