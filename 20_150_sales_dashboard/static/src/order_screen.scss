@@ -785,3 +785,23 @@ html body .o_form_view:has(.o_odo20_s150_grid) .tab-pane .o_group .o_field_widge
     height: auto !important;
     .note-editable, .odoo-editor-editable, [contenteditable] { min-height: calc(2 * 1.5em) !important; }
 }
+
+// customer address in one row under the name, the lines side by side with «·», as on the invoice (Wael 2026-12-05)
+html body.o_web_client .o_odo20_invform [name="s150_partner"] {
+    overflow: visible !important;
+    .o_field_widget, .o_col, .o_many2one { overflow: visible !important; }
+    .o_field_many2one_extra.o_field_many2one_extra {
+        display: flex !important;
+        flex-wrap: nowrap;
+        align-items: baseline;
+        width: max-content;
+        max-width: calc(100vw - 140px);
+        overflow: hidden;
+        white-space: nowrap;
+        margin-top: 4px;
+        font-size: 0.8rem;
+        color: #7A8795;
+        > div { flex: 0 1 auto; min-width: 0; overflow: visible; }
+        > div + div::before { content: "·"; margin-inline: 8px; color: #ADB5BD; font-weight: 700; }
+    }
+}
