@@ -55,3 +55,16 @@ html body .o_form_view .o_statusbar_status .o_arrow_button.o_arrow_button_curren
 
 // payments (Payments tile): "Reconciled" in blue (Wael 2026-12-05)
 html body .badge[data-odo20-side="purchase"][data-odo20-status="reconciled"] { background: $odo20-purch !important; color: #FFFFFF !important; }
+
+// quotations / sales orders (Wael 2026-12-05): quotation yellow (draft), sent = Quotations tile (orange),
+// sales order teal (between the orange quotation and the green invoice), cancelled light grey
+$odo20-quote: #E8590C;
+$odo20-order: #0C8599;
+html body .badge[data-odo20-side="so"] {
+    &[data-odo20-status="sent"] { background: $odo20-quote !important; color: #FFFFFF !important; }
+    &[data-odo20-status="sale"] { background: $odo20-order !important; color: #FFFFFF !important; }
+}
+html body .o_form_view:has(.o_odo20_s150_grid) .o_statusbar_status .o_arrow_button.o_arrow_button_current {
+    &[data-value="sent"] { background-color: $odo20-quote !important; border-color: $odo20-quote !important; color: #FFFFFF !important; }
+    &[data-value="sale"] { background-color: $odo20-order !important; border-color: $odo20-order !important; color: #FFFFFF !important; }
+}
