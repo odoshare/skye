@@ -1,29 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- A new invoice (customer / vendor, invoice / credit note) shows today's date as its Invoice Date and its Supply
-         Date (Odoo leaves them empty). Runs in the form, when the invoice opens (and when its customer changes), each only if
-         empty. -->
+    <!-- A draft invoice (customer / vendor, invoice / credit note) gets today's date as its Invoice Date, its Supply Date
+         and its Due Date when they are empty (Odoo leaves them empty). Runs in the form (when the invoice opens and when its
+         customer changes) and when a draft is created in any other way (from a sales order, a reversal, an import...). -->
     <record id="action_default_invoice_date" model="ir.actions.server">
-        <field name="name">Invoice Form: today as Invoice Date and Supply Date</field>
+        <field name="name">Invoice Form: today as Invoice Date, Supply Date and Due Date</field>
         <field name="model_id" ref="account.model_account_move"/>
         <field name="state">code</field>
         <field name="code"><![CDATA[
-if record and record.move_type in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund') and record.state == 'draft':
-    today = datetime.datetime.now(timezone(env.user.tz or 'Asia/Riyadh')).date()
+today = datetime.datetime.now(timezone(env.user.tz or 'Asia/Riyadh')).date()
+for move in (records or record or []):
+    if move.move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund') or move.state != 'draft':
+        continue
     values = {}
-    if not record.invoice_date:
+    if not move.invoice_date:
         values['invoice_date'] = today
-    if not record.delivery_date:
+    if not move.delivery_date:
         values['delivery_date'] = today
     if values:
-        record.update(values)
+        move.update(values)
+    if not move.invoice_date_due:
+        move.update({'invoice_date_due': move.invoice_date or today})
+]]></field>
+    </record>
+    <record id="action_default_invoice_date_create" model="ir.actions.server">
+        <field name="name">Invoice Form: today as Invoice Date, Supply Date and Due Date (on creation)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+today = datetime.datetime.now(timezone(env.user.tz or 'Asia/Riyadh')).date()
+for move in (records or record or []):
+    if move.move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund') or move.state != 'draft':
+        continue
+    values = {}
+    if not move.invoice_date:
+        values['invoice_date'] = today
+    if not move.delivery_date:
+        values['delivery_date'] = today
+    if values:
+        move.update(values)
+    if not move.invoice_date_due:
+        move.update({'invoice_date_due': move.invoice_date or today})
 ]]></field>
     </record>
     <record id="automation_default_invoice_date" model="base.automation">
-        <field name="name">Invoice Form: today as Invoice Date and Supply Date</field>
+        <field name="name">Invoice Form: today as Invoice Date, Supply Date and Due Date</field>
         <field name="model_id" ref="account.model_account_move"/>
         <field name="trigger">on_change</field>
         <field name="on_change_field_ids" eval="[(6, 0, [ref('account.field_account_move__move_type'), ref('account.field_account_move__partner_id')])]"/>
         <field name="action_server_ids" eval="[(6, 0, [ref('action_default_invoice_date')])]"/>
     </record>
+    <record id="automation_default_invoice_date_create" model="base.automation">
+        <field name="name">Invoice: today as Invoice Date, Supply Date and Due Date (on creation)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_create</field>
+        <field name="filter_domain">[('state', '=', 'draft'), ('move_type', 'in', ['out_invoice', 'out_refund', 'in_invoice', 'in_refund'])]</field>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_default_invoice_date_create')])]"/>
+    </record>
+
+    <!-- Existing drafts with empty dates (created before this rule) get them once, on install / update. -->
+    <record id="action_fill_draft_dates" model="ir.actions.server">
+        <field name="name">Invoice: fill empty dates of existing drafts</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+drafts = model.search([('state', '=', 'draft'), ('move_type', 'in', ['out_invoice', 'out_refund', 'in_invoice', 'in_refund']), '|', '|', ('invoice_date', '=', False), ('delivery_date', '=', False), ('invoice_date_due', '=', False)])
+env.ref('20_134_invoice_form.action_default_invoice_date_create').with_context(active_model='account.move', active_ids=drafts.ids, active_id=False).run()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_fill_draft_dates')]"/>
 </odoo>
