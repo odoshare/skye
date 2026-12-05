@@ -58,6 +58,7 @@
 - `20_140_entry_form` — 140 · Journal Entry Form (20.0.1.0.0) — after 134
 - `20_141_print_options` — 141 · Print Options (20.0.1.0.1) — after 001
 - `20_142_excel_style` — 142 · Excel Style (20.0.1.0.0) — after 001 (Python: restart)
+- `20_143_whatsapp_send` — 143 · WhatsApp Send (20.0.1.0.0) — after 001 (needs sale, account)
 
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 

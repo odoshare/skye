@@ -1,0 +1,9 @@
+// WhatsApp button: WhatsApp green (Wael 2026-12-05)
+html body.o_web_client .o_form_view .o_statusbar_buttons .btn.o_odo20_wa_btn,
+html body.o_web_client .o_form_view .btn.o_odo20_wa_btn {
+    background: #25D366 !important;
+    border-color: #25D366 !important;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    &:hover { background: #1EBE5A !important; border-color: #1EBE5A !important; }
+}

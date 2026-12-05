@@ -1,0 +1,20 @@
+# Arabic translation of 20_143_whatsapp_send
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+
+#. module: 20_143_whatsapp_send
+#: model_terms:ir.ui.view,arch_db:20_143_whatsapp_send.view_order_form_wa
+#: model_terms:ir.ui.view,arch_db:20_143_whatsapp_send.view_move_form_wa
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#. module: 20_143_whatsapp_send
+#: model:ir.actions.server,name:20_143_whatsapp_send.action_wa_sale
+#: model:ir.actions.server,name:20_143_whatsapp_send.action_wa_invoice
+msgid "Send by WhatsApp"
+msgstr "إرسال عبر واتساب"

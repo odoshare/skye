@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- WhatsApp: a link wa.me/<number>?text=<message> opened in a new tab (WhatsApp web or the app). The message has
+         the number, the total and the customer link of the PDF (portal, with its access key). -->
+    <record id="action_wa_sale" model="ir.actions.server">
+        <field name="name">Send by WhatsApp</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+def wa_number(partner):
+    raw = (partner.mobile if 'mobile' in partner._fields else '') or partner.phone or ''
+    digits = ''.join(c for c in raw if c.isdigit())
+    if raw.strip().startswith('00') or digits.startswith('00'):
+        digits = digits.lstrip('0')
+    elif digits.startswith('05') and len(digits) == 10:
+        digits = '966' + digits[1:]
+    elif digits.startswith('5') and len(digits) == 9:
+        digits = '966' + digits
+    return digits
+
+def enc(text):
+    out = []
+    for ch in text:
+        if (ch.isalnum() and ord(ch) < 128) or ch in '-_.~':
+            out.append(ch)
+        else:
+            out.append(''.join('%%%02X' % b for b in ch.encode('utf-8')))
+    return ''.join(out)
+
+def money(amount, cur):
+    txt = '{:,.{}f}'.format(amount, cur.decimal_places)
+    return (cur.symbol + ' ' + txt) if cur.position == 'before' else (txt + ' ' + (cur.symbol or cur.name))
+
+rec = records[:1]
+rec._portal_ensure_token()
+base = rec.get_base_url()
+link = base + rec.get_portal_url(report_type='pdf', download=True)
+partner = rec.partner_id
+greet = 'السلام عليكم ' + (partner.name or '') + '،'
+company = rec.company_id.name
+
+kind = 'أمر البيع' if rec.state == 'sale' else 'عرض السعر'
+lines = [greet, 'نرسل إليكم ' + kind + ' رقم ' + rec.name + ' بإجمالي ' + money(rec.amount_total, rec.currency_id) + '.', 'يمكنكم تحميله من الرابط التالي:', link, '', 'مع تحيات ' + company]
+num = wa_number(partner)
+action = {'type': 'ir.actions.act_url', 'url': 'https://wa.me/' + num + '?text=' + enc('\n'.join(lines)), 'target': 'new'}
+]]></field>
+    </record>
+    <record id="action_wa_invoice" model="ir.actions.server">
+        <field name="name">Send by WhatsApp</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+def wa_number(partner):
+    raw = (partner.mobile if 'mobile' in partner._fields else '') or partner.phone or ''
+    digits = ''.join(c for c in raw if c.isdigit())
+    if raw.strip().startswith('00') or digits.startswith('00'):
+        digits = digits.lstrip('0')
+    elif digits.startswith('05') and len(digits) == 10:
+        digits = '966' + digits[1:]
+    elif digits.startswith('5') and len(digits) == 9:
+        digits = '966' + digits
+    return digits
+
+def enc(text):
+    out = []
+    for ch in text:
+        if (ch.isalnum() and ord(ch) < 128) or ch in '-_.~':
+            out.append(ch)
+        else:
+            out.append(''.join('%%%02X' % b for b in ch.encode('utf-8')))
+    return ''.join(out)
+
+def money(amount, cur):
+    txt = '{:,.{}f}'.format(amount, cur.decimal_places)
+    return (cur.symbol + ' ' + txt) if cur.position == 'before' else (txt + ' ' + (cur.symbol or cur.name))
+
+rec = records[:1]
+rec._portal_ensure_token()
+base = rec.get_base_url()
+link = base + rec.get_portal_url(report_type='pdf', download=True)
+partner = rec.partner_id
+greet = 'السلام عليكم ' + (partner.name or '') + '،'
+company = rec.company_id.name
+
+kind = 'فاتورة مرتجع المبيعات' if rec.move_type == 'out_refund' else 'فاتورة المبيعات'
+lines = [greet, 'نرسل إليكم ' + kind + ' رقم ' + rec.name + ' بإجمالي ' + money(rec.amount_total, rec.currency_id) + '.', 'يمكنكم تحميلها من الرابط التالي:', link, '', 'مع تحيات ' + company]
+num = wa_number(partner)
+action = {'type': 'ir.actions.act_url', 'url': 'https://wa.me/' + num + '?text=' + enc('\n'.join(lines)), 'target': 'new'}
+]]></field>
+    </record>
+</odoo>

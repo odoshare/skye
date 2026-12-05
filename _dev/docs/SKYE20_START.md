@@ -1,11 +1,11 @@
 # SKYE20_START — brief for a new chat (read this first)
 
-> **Source of truth = GitHub repo `odoshare/skye` (private, branch `main`).** Everything is there: the 89 modules at the repo root (all `20_*`), and `_dev/docs` (this file + `SKYE20_HANDOFF.md`) plus `_dev/tools` (generators / test scripts).
+> **Source of truth = GitHub repo `odoshare/skye` (private, branch `main`).** Everything is there: the 90 modules at the repo root (all `20_*`), and `_dev/docs` (this file + `SKYE20_HANDOFF.md`) plus `_dev/tools` (generators / test scripts).
 > First steps in a new chat:
 > 1. `add_repo` owner `odoshare`, repo `skye`, access **push**, then clone it.
 > 2. Read `_dev/docs/SKYE20_START.md` (this file) and the top of `_dev/docs/SKYE20_HANDOFF.md` (sections «فروق أودو 20», «الأسماء الجديدة», «سجل التسليم»).
 > 3. Rebuild the test environment (§4).
-> Last batch = **315** (2026-12-05).
+> Last batch = **316** (2026-12-05).
 
 ## 1. Who / what
 - User: **Wael** (Egyptian developer). **Always reply in Egyptian Arabic.** Product: **Skye (سكاي)**, accounting software on **Odoo 20 Community** (pure, no third-party modules), ported from the Odoo 17 version.
@@ -68,7 +68,7 @@ Key ones found while porting: `ir.access` (operation "crud" + domain) replaces i
   - `rename20.py` old→new name map (`MAP`) and text rewriter.
   - `build_perm_*.py`, `po.py`, `build_i18n.py`…
 
-## 5. Modules now (89, all `20_*`; `90_demo_data` was deleted in batch 298) — full list with versions in `INSTALL_ORDER.md` / HANDOFF
+## 5. Modules now (90, all `20_*`; `90_demo_data` was deleted in batch 298) — full list with versions in `INSTALL_ORDER.md` / HANDOFF
 - 001 base · 002 permissions (custom permissions engine) · 004 update («تحديث سكاي») · 005 backup (download of this DB, Python controller) · 025 main_dashboard
 - 050–059 look: theme, tiles, app_menus, company_name, footer, form_bar, user_menu, user_avatar, lang_switcher, branding · 060 arabic_terms («اعتماد» instead of «تصديق»)
 - 075 admin_access · 076 subscription · 077 activity_log
