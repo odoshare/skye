@@ -3,7 +3,9 @@
 //              reversed = Sales Returns tile
 //   purchases: paid = Payments tile, posted = blue (Purchase Invoices tile), partial = blue + Payments,
 //              reversed = Purchase Returns tile
-//   draft (every document): yellow
+//   sales returns:    posted = Sales Returns tile, paid = Payments tile, partial = Sales Returns + Payments
+//   purchase returns: posted = Purchase Returns tile, paid = Receipts tile, partial = Purchase Returns + Receipts
+//   draft (every document of the program, badges and the current step of the status bar): yellow
 $odo20-sale: #2B8A3E;        // Sales Invoices
 $odo20-sale-ret: #C92A2A;    // Sales Returns
 $odo20-receipt: #495057;     // Receipts
@@ -28,4 +30,25 @@ html body .badge[data-odo20-status] {
         &[data-odo20-status="partial"] { background: linear-gradient(90deg, $odo20-purch 0%, $odo20-payment 100%) !important; color: #FFFFFF !important; }
         &[data-odo20-status="reversed"] { background: $odo20-purch-ret !important; color: #FFFFFF !important; }
     }
+}
+
+// returns (data-odo20-refund="1"): the money goes the other way (Wael 2026-12-05)
+html body .badge[data-odo20-status][data-odo20-refund="1"] {
+    &[data-odo20-side="sale"] {
+        &:is([data-odo20-status="posted"], [data-odo20-status="not_paid"], [data-odo20-status="sent"]) { background: $odo20-sale-ret !important; color: #FFFFFF !important; }
+        &:is([data-odo20-status="paid"], [data-odo20-status="in_payment"]) { background: $odo20-payment !important; color: #FFFFFF !important; }
+        &[data-odo20-status="partial"] { background: linear-gradient(90deg, $odo20-sale-ret 0%, $odo20-payment 100%) !important; color: #FFFFFF !important; }
+    }
+    &[data-odo20-side="purchase"] {
+        &:is([data-odo20-status="posted"], [data-odo20-status="not_paid"], [data-odo20-status="sent"]) { background: $odo20-purch-ret !important; color: #FFFFFF !important; }
+        &:is([data-odo20-status="paid"], [data-odo20-status="in_payment"]) { background: $odo20-receipt !important; color: #FFFFFF !important; }
+        &[data-odo20-status="partial"] { background: linear-gradient(90deg, $odo20-purch-ret 0%, $odo20-receipt 100%) !important; color: #FFFFFF !important; }
+    }
+}
+
+// draft: the current step of the status bar too, on every document
+html body .o_form_view .o_statusbar_status .o_arrow_button.o_arrow_button_current[data-value="draft"] {
+    background-color: #FAB005 !important;
+    border-color: #FAB005 !important;
+    color: #3D2B00 !important;
 }
