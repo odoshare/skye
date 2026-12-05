@@ -30,6 +30,15 @@ for u in units:
         vals['x_odo20_name_ar'] = u.with_context(lang=ar_lang).name
     if vals:
         u.with_context(odo20_units_sync=True).write(vals)
+# once (Wael 2026-12-06): Odoo's own units are archived, only "Units" stays; then the customer creates his own.
+# Archived units stay on the products and documents already using them, and come back by creating their name.
+icp = env['ir.config_parameter'].sudo()
+if not icp.get_bool('20_079_units.only_units'):
+    unit = env.ref('uom.product_uom_unit')
+    env['uom.uom'].sudo().search([('id', '!=', unit.id)]).write({'active': False})
+    if not unit.active:
+        unit.write({'active': True})
+    icp.set_bool('20_079_units.only_units', True)
 ]]></field>
     </record>
     <function model="ir.actions.server" name="run" eval="[ref('action_ensure_settings')]"/>

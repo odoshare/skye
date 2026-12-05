@@ -36,7 +36,7 @@
 17. `20_076_subscription` — 076 · System Subscription (20.0.1.1.2)
 18. `20_077_activity_log` — 077 · Document Activity Log (20.0.1.1.0) — after 100 (depends on `20_100_print_design`)
 - `20_078_user_limits` — 078 · User Limits (20.0.1.0.1) — after 001 (Python: restart)
-- `20_079_units` — 079 · Units of Measure (20.0.1.0.0) — after 001 (needs `product`)
+- `20_079_units` — 079 · Units of Measure (20.0.1.0.1) — after 001 (needs `product`)
 
 ## الجزء 2: الطباعة وأخرى (100–135) + كشف الحساب 327 (`SKYE20_2_print_others.zip`)
 

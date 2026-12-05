@@ -9,13 +9,13 @@ One settings page, shown as the tab "Units of Measure" in the settings (gear) of
 Purchases and Purchase Invoices: the same data everywhere.
 
 * Switch: units of measure on (the unit column in the lines of the documents) or off (hidden)
-* A unit is one word (piece, gram, cm, shipment...): written in the empty box, then "Create"
+* At first only "Units": Odoo's other units are archived once\n* A unit is one word (piece, gram, cm, shipment...): written in the empty box, then "Create"
 * Arabic and English name of every unit, editable in the list
 * Delete: a unit never used is deleted; a used one is archived (it can be restored)
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
