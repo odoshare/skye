@@ -134,7 +134,9 @@
         <t t-set="cur" t-value="o.currency_id"/>
         <t t-set="prec" t-value="cur.decimal_places"/>
         <t t-set="is_sale" t-value="True"/>
-        <t t-set="is_simplified" t-value="not o.partner_id.commercial_partner_id.is_company"/>
+        <!-- Skye's "Individual / Company" of the customer (20_135) first, then Odoo's flag (Wael 2026-12-05) -->
+        <t t-set="pkind" t-value="o.partner_id.commercial_partner_id.x_odo20_partner_kind if 'x_odo20_partner_kind' in o.partner_id.commercial_partner_id._fields else False"/>
+        <t t-set="is_simplified" t-value="(pkind == 'person') if pkind else not o.partner_id.commercial_partner_id.is_company"/>
         <t t-set="seller" t-value="company.partner_id"/>
         <t t-set="buyer" t-value="o.partner_id"/>
         <t t-set="buyer_commercial" t-value="buyer.commercial_partner_id"/>

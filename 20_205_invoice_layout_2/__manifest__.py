@@ -17,7 +17,7 @@ a light lines table, the totals with the grand total in the design colour.
 
 Data-only module.
 """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

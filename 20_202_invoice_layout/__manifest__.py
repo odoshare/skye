@@ -22,7 +22,7 @@ Adds the print options "Invoice 1 R" (right to left) and "Invoice 1 L" (left to 
 
 Data-only module: can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.3.2',
+    'version': '20.0.1.3.3',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

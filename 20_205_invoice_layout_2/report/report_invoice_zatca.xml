@@ -162,7 +162,10 @@
         <!-- simplified (individual customer) or tax invoice (company): Odoo's Saudi invoice type when it is set,
              otherwise the type of the customer (individual = simplified) -->
         <t t-set="sa_type" t-value="o.l10n_sa_invoice_type if 'l10n_sa_invoice_type' in o else False"/>
-        <t t-set="is_simplified" t-value="is_sale and (sa_type == 'simplified' if sa_type else not o.commercial_partner_id.is_company)"/>
+        <!-- Skye's "Individual / Company" of the customer (20_135) first: Odoo's own flag may not follow it (Wael 2026-12-05:
+             a company customer printed as simplified) -->
+        <t t-set="pkind" t-value="o.commercial_partner_id.x_odo20_partner_kind if 'x_odo20_partner_kind' in o.commercial_partner_id._fields else False"/>
+        <t t-set="is_simplified" t-value="is_sale and ((pkind == 'person') if pkind else (sa_type == 'simplified' if sa_type else not o.commercial_partner_id.is_company))"/>
         <t t-set="seller" t-value="company.partner_id if is_sale or not o.partner_id else o.partner_id.commercial_partner_id"/>
         <t t-set="buyer" t-value="o.partner_id if is_sale or not o.partner_id else company.partner_id"/>
         <t t-set="buyer_commercial" t-value="buyer.commercial_partner_id"/>

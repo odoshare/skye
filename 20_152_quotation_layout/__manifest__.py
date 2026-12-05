@@ -19,7 +19,7 @@ Adds two print options to quotations and sales orders:
 
 Data-only module: can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.1.6',
+    'version': '20.0.1.1.7',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
