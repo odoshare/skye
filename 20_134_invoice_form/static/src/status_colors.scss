@@ -1,0 +1,31 @@
+// Status badges in the colours of the tiles (Wael 2026-12-05)
+//   sales:     paid = Receipts tile, posted = Sales Invoices tile, partial = sales green + Receipts,
+//              reversed = Sales Returns tile
+//   purchases: paid = Payments tile, posted = blue (Purchase Invoices tile), partial = blue + Payments,
+//              reversed = Purchase Returns tile
+//   draft (every document): yellow
+$odo20-sale: #2B8A3E;        // Sales Invoices
+$odo20-sale-ret: #C92A2A;    // Sales Returns
+$odo20-receipt: #495057;     // Receipts
+$odo20-purch: #1C7ED6;       // Purchase Invoices
+$odo20-purch-ret: #A61E4D;   // Purchase Returns
+$odo20-payment: #212529;     // Payments
+
+html body .badge[data-odo20-status] {
+    border: none !important;
+    &[data-odo20-status="draft"] { background: #FAB005 !important; color: #3D2B00 !important; }
+    &[data-odo20-status="cancel"] { background: #ADB5BD !important; color: #FFFFFF !important; }
+
+    &[data-odo20-side="sale"] {
+        &:is([data-odo20-status="paid"], [data-odo20-status="in_payment"]) { background: $odo20-receipt !important; color: #FFFFFF !important; }
+        &:is([data-odo20-status="posted"], [data-odo20-status="not_paid"], [data-odo20-status="sent"]) { background: $odo20-sale !important; color: #FFFFFF !important; }
+        &[data-odo20-status="partial"] { background: linear-gradient(90deg, $odo20-sale 0%, $odo20-receipt 100%) !important; color: #FFFFFF !important; }
+        &[data-odo20-status="reversed"] { background: $odo20-sale-ret !important; color: #FFFFFF !important; }
+    }
+    &[data-odo20-side="purchase"] {
+        &:is([data-odo20-status="paid"], [data-odo20-status="in_payment"]) { background: $odo20-payment !important; color: #FFFFFF !important; }
+        &:is([data-odo20-status="posted"], [data-odo20-status="not_paid"], [data-odo20-status="sent"]) { background: $odo20-purch !important; color: #FFFFFF !important; }
+        &[data-odo20-status="partial"] { background: linear-gradient(90deg, $odo20-purch 0%, $odo20-payment 100%) !important; color: #FFFFFF !important; }
+        &[data-odo20-status="reversed"] { background: $odo20-purch-ret !important; color: #FFFFFF !important; }
+    }
+}

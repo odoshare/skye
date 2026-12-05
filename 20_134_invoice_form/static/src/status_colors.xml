@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.BadgeField" t-inherit-mode="extension">
+        <xpath expr="//span" position="attributes">
+            <attribute name="t-att-data-odo20-status">this.odo20Status.value</attribute>
+            <attribute name="t-att-data-odo20-side">this.odo20Status.side</attribute>
+            <attribute name="t-att-data-odo20-refund">this.odo20Status.refund</attribute>
+        </xpath>
+    </t>
+</templates>
