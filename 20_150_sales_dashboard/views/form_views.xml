@@ -7,6 +7,10 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="priority">90</field>
         <field name="arch" type="xml">
+            <!-- no "Quotation Sent" in the status bar (no sending by e-mail) -->
+            <xpath expr="//header/field[@name='state']" position="attributes">
+                <attribute name="statusbar_visible">draft,sale</attribute>
+            </xpath>
             <xpath expr="//header" position="inside">
                 <widget name="odo20_s150_more_actions" invisible="False"/>
             </xpath>

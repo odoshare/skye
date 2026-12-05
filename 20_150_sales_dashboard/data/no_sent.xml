@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- No "Quotation Sent" state (Wael 2026-12-05: no sending by e-mail in Skye): the quotations already "sent" go
+         back to "Quotation" (draft), and the "Mark Quotation as Sent" action leaves the Action menu. -->
+    <record id="action_no_sent_state" model="ir.actions.server">
+        <field name="name">Skye: no "Quotation Sent" state</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+env['sale.order'].sudo().with_context(active_test=False).search([('state', '=', 'sent')]).write({'state': 'draft'})
+mark = env.ref('sale.model_sale_order_action_quotation_sent', raise_if_not_found=False)
+if mark and mark.binding_model_id:
+    mark.sudo().unlink_action()
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_no_sent_state')]"/>
+</odoo>

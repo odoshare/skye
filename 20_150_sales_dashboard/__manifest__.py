@@ -14,7 +14,7 @@ The quotation screen as in Skye 17:
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.3.10',
+    'version': '20.0.1.3.11',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -27,6 +27,7 @@ Data-only module: Apps > Import Module.
         'data/discount_group.xml',
         'data/partner_ref.xml',
         'views/order_screen.xml',
+        'data/no_sent.xml',
     ],
     'assets': {
         'web.assets_backend': [
