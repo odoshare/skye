@@ -62,7 +62,7 @@
 
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 
-35. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.3.14)
+35. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.3.15)
 36. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.5.0)
 37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.2.0)
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)

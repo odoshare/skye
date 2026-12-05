@@ -179,7 +179,7 @@
 | 7 الطباعة | `20_277_bill_layout` (فاتورة مشتريات 1 R / L) | 20.0.1.0.8 | ✅ مُسلَّمة |
 | 7 الطباعة | `20_152_quotation_layout` (عرض سعر R / L) | 20.0.1.2.0 | ✅ مُسلَّمة |
 | `20_252_purchase_layout` (أمر شراء R / L) | 20.0.1.0.6 |
-| 8 الأقسام | `20_150_sales_dashboard` | 20.0.1.3.14 | ✅ مُسلَّمة |
+| 8 الأقسام | `20_150_sales_dashboard` | 20.0.1.3.15 | ✅ مُسلَّمة |
 | 8 الأقسام | `20_200_invoice_dashboard` | 20.0.1.2.10 | ✅ مُسلَّمة |
 | 8 الأقسام | `20_203_invoice_options` (الحقول الظاهرة والقيم الافتراضية في فاتورة المبيعات) | 20.0.1.1.0 | ✅ مُسلَّمة |
 | 8 الأقسام | `20_225_rinvoice_dashboard` | 20.0.1.0.9 | ✅ مُسلَّمة |
@@ -297,6 +297,8 @@
 - القوائم `<list>` بدل `<tree>`، وأداة `render(this)` من `@web/owl2/utils` لإعادة رسم المكوّن.
 
 ## سجل التسليم
+
+- **2026-12-05 — دفعة 327 — `20_150_sales_dashboard` 20.0.1.3.15:** في أمر البيع المؤكد العميل read-only، فالمربع الرمادي (قاعدة `.o_field_widget.o_readonly_modifier` في خلايا الشبكة) كان حوالين الاسم والعنوان مع بعض، والعنوان الطويل طالع بره المربع. أصبح في `[name="s150_partner"] > .o_field_widget.o_readonly_modifier`: الويدجت من غير مربع، والمربع على `.o_form_uri` بس (flex، 34px)، والعنوان تحته في سطر زي عرض السعر.
 
 - **2026-12-05 — دفعة 326 — `20_152_quotation_layout` 20.0.1.2.0:** وائل فتح رابط عرض السعر (بوابة العميل) لقاه صفحة/PDF أودو. كان تقرير أودو `sale.action_report_saleorder` (اللي بتستخدمه البوابة في «تنزيل» و`report_type=pdf`، ورابط واتساب 20_143، والإيميل) بتصميم أودو، وزر «معاينة» بيفتح صفحة البوابة. أصبح `report/odoo_report.xml`: `sale.report_saleorder` بيستدعي `report_quotation_r` بدل `report_saleorder_raw` (البروفورما سايبها)، و`sale.action_report_saleorder` بقى بورقة `paperformat_quotation_a4` واسم الملف `S00004.pdf`؛ وزر `action_preview_sale_order` بقى `%(action_preview_pdf)d` (server action → act_url `/report/pdf/sale.report_saleorder/<id>` target new). اتجرب: رابط البوابة بالـ token من غير تسجيل دخول بيرجّع تصميمنا، والمعاينة بتفتح تبويب الـ PDF. صفحة البوابة HTML نفسها (`/my/orders/<id>` من غير report_type) لسه بتاعة أودو، بس مفيش زر عندنا بيوديها.
 
