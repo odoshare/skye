@@ -14,15 +14,16 @@ The quotation screen as in Skye 17:
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.3.15',
+    'version': '20.0.1.3.16',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
     'website': 'https://odoshare.com',
     'support': 'info@odoshare.com',
     'license': 'LGPL-3',
-    'depends': ['20_001_base', 'web', 'sale', 'sale_management'],
+    'depends': ['20_001_base', 'web', 'sale', 'sale_management', 'base_automation'],
     'data': [
+        'data/line_name.xml',
         'views/form_views.xml',
         'data/discount_group.xml',
         'data/partner_ref.xml',

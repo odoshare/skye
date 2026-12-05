@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Description of a line (Wael 2026-12-05): the product name when the product has no description of its own
+         (Odoo 20 leaves it empty then), still editable. The prints show the description of the line. -->
+    <record id="action_line_name_default" model="ir.actions.server">
+        <field name="name">Invoice line: product name as description (product changed)</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+for line in (records or record or []):
+    if line.product_id and not (line.name or '').strip() and line.display_type == 'product':
+        line.update({'name': line.product_id.display_name})
+]]></field>
+    </record>
+    <record id="automation_line_name_default" model="base.automation">
+        <field name="name">Invoice line: product name as description (product changed)</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="trigger">on_change</field>
+        <field name="on_change_field_ids" eval="[(6, 0, [ref('account.field_account_move_line__product_id')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_line_name_default')])]"/>
+    </record>
+    <!-- lines created another way (import, another document...) -->
+    <record id="action_line_name_default_create" model="ir.actions.server">
+        <field name="name">Invoice line: product name as description (creation)</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+for line in (records or record or []):
+    if line.product_id and not (line.name or '').strip() and line.display_type == 'product':
+        line.update({'name': line.product_id.display_name})
+]]></field>
+    </record>
+    <record id="automation_line_name_default_create" model="base.automation">
+        <field name="name">Invoice line: product name as description (creation)</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="trigger">on_create</field>
+        <field name="filter_domain">[('product_id', '!=', False), ('name', 'in', [False, '']), ('display_type', '=', 'product')]</field>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_line_name_default_create')])]"/>
+    </record>
+</odoo>

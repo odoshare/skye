@@ -14,15 +14,16 @@ The purchase screen as in Skye 17:
 
 Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.2.8',
+    'version': '20.0.1.2.9',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
     'website': 'https://odoshare.com',
     'support': 'info@odoshare.com',
     'license': 'LGPL-3',
-    'depends': ['20_001_base', 'web', 'purchase'],
+    'depends': ['20_001_base', 'web', 'purchase', 'base_automation'],
     'data': [
+        'data/line_name.xml',
         'views/form_views.xml',
         'data/fields.xml',
         'views/order_screen.xml',
