@@ -231,7 +231,8 @@
                 <t t-set="docno" t-value="o.name if o.name and o.name != '/' else 'Draft'"/>
                 <t t-set="sc" t-value="seller.commercial_partner_id"/>
                 <t t-set="scr" t-value="'company_registry' in sc and sc.company_registry"/>
-                <t t-set="saddr" t-value="'، '.join(x for x in [seller.city, seller.street, seller.street2, seller.zip] if x)"/>
+                <!-- the address one part per line: a long mixed Arabic / numbers line is cut by the PDF engine -->
+                <t t-set="saddr" t-value="[x for x in [seller.street, seller.street2, ' '.join(y for y in [seller.city, seller.zip] if y)] if x]"/>
                 <t t-set="pstate" t-value="'draft' if o.state == 'draft' else ('cancel' if o.state == 'cancel' else o.payment_state)"/>
                 <t t-set="pstate_txt" t-value="{'draft': ('مسودة', 'Draft'), 'cancel': ('ملغاة', 'Cancelled'), 'paid': ('مسددة', 'Paid'), 'in_payment': ('مسددة', 'Paid'), 'partial': ('مسددة جزئيًا', 'Partially paid'), 'not_paid': ('غير مسددة', 'Not paid'), 'reversed': ('مرتجعة', 'Reversed')}.get(pstate, ('', ''))"/>
 
@@ -242,7 +243,7 @@
                             <table class="kv">
                                 <tr t-if="sc.vat"><td><span class="k"><span class="ar">الرقم الضريبي</span> / <span class="en">VAT No:</span></span> <span class="v" dir="ltr" t-out="sc.vat"/></td></tr>
                                 <tr t-if="scr"><td><span class="k"><span class="ar">السجل التجاري</span> / <span class="en">CR:</span></span> <span class="v" dir="ltr" t-out="scr"/></td></tr>
-                                <tr t-if="saddr"><td><div class="k"><span class="ar">العنوان</span> / <span class="en">Address</span></div><div class="v" t-att-dir="'rtl' if any('ء' &lt;= c &lt;= 'ۿ' for c in saddr) else 'ltr'" t-att-style="ta" t-out="saddr"/></td></tr>
+                                <tr t-if="saddr"><td><div class="k"><span class="ar">العنوان</span> / <span class="en">Address</span></div><div class="v" t-foreach="saddr" t-as="ap" t-att-style="ta" t-out="('\u202b' + ap + '\u202c') if any('ء' &lt;= c &lt;= 'ۿ' for c in ap) else ('\u202a' + ap + '\u202c')"/></td></tr>
                             </table>
                         </td>
                         <td style="width: 48%;">
@@ -283,8 +284,8 @@
                                     <div class="item"><div class="k"><span class="ar">اسم العميل</span> / <span class="en">Customer Name</span></div><div class="v" t-att-dir="'rtl' if any('ء' &lt;= c &lt;= 'ۿ' for c in (party_name or '')) else 'ltr'" t-att-style="ta" t-out="party_name"/></div>
                                     <div class="item" t-if="buyer_commercial.vat or not is_simplified"><div class="k"><span class="ar">الرقم الضريبي</span> / <span class="en">Buyer VAT No</span></div><div class="v" dir="ltr" t-att-style="ta" t-out="buyer_commercial.vat or '-'"/></div>
                                     <div class="item" t-if="'company_registry' in buyer_commercial and buyer_commercial.company_registry"><div class="k"><span class="ar">السجل التجاري</span> / <span class="en">CR</span></div><div class="v" dir="ltr" t-att-style="ta" t-out="buyer_commercial.company_registry"/></div>
-                                    <t t-set="baddr" t-value="'، '.join(x for x in [buyer.city, buyer.street, buyer.street2, buyer.zip] if x)"/>
-                                    <div class="item" t-if="baddr"><div class="k"><span class="ar">العنوان</span> / <span class="en">Address</span></div><div class="v" t-att-dir="'rtl' if any('ء' &lt;= c &lt;= 'ۿ' for c in baddr) else 'ltr'" t-att-style="ta" t-out="baddr"/></div>
+                                    <t t-set="baddr" t-value="[x for x in [buyer.street, buyer.street2, ' '.join(y for y in [buyer.city, buyer.zip] if y)] if x]"/>
+                                    <div class="item" t-if="baddr"><div class="k"><span class="ar">العنوان</span> / <span class="en">Address</span></div><div class="v" t-foreach="baddr" t-as="ap" t-att-style="ta" t-out="('\u202b' + ap + '\u202c') if any('ء' &lt;= c &lt;= 'ۿ' for c in ap) else ('\u202a' + ap + '\u202c')"/></div>
                                     <div class="item" t-if="buyer.phone"><div class="k"><span class="ar">الجوال</span> / <span class="en">Phone</span></div><div class="v" dir="ltr" t-att-style="ta" t-out="buyer.phone"/></div>
                                 </div>
                             </div>

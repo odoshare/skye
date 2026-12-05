@@ -17,7 +17,7 @@ cards, a light grid of lines, the totals with the grand total in the design colo
 
 Data-only module.
 """,
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.2.1',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

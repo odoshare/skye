@@ -76,7 +76,7 @@
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.3.5)
 - `20_205_invoice_layout_2` — 205 · Sales Invoice Layout 2 (Tax Invoice 2) (20.0.1.0.3) — after 202 (optional design)
 - `20_206_invoice_layout_3` — 206 · Sales Invoice Layout 3 (Tax Invoice 3) (20.0.1.0.3) — after 202 (optional design)
-- `20_207_invoice_layout_4` — 207 · Sales Invoice Layout 4 (Tax Invoice 4) (20.0.1.2.0) — after 202 (optional design)
+- `20_207_invoice_layout_4` — 207 · Sales Invoice Layout 4 (Tax Invoice 4) (20.0.1.2.1) — after 202 (optional design)
 43. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.9)
 44. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.8)
 45. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.5.0)
