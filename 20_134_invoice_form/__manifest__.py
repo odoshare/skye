@@ -20,7 +20,7 @@ in one flow of inset boxes (label above), messages below.
 
 Data-only module (no Python): can be uploaded via Apps > Import Module.
 """,
-    'version': '20.0.1.0.31',
+    'version': '20.0.1.0.32',
     'category': 'Skye/Others',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -47,6 +47,8 @@ Data-only module (no Python): can be uploaded via Apps > Import Module.
             '20_134_invoice_form/static/src/status_colors.js',
             '20_134_invoice_form/static/src/status_colors.xml',
             '20_134_invoice_form/static/src/status_colors.scss',
+            '20_134_invoice_form/static/src/status_steps.js',
+            '20_134_invoice_form/static/src/status_steps.xml',
         ],
     },
     'installable': True,

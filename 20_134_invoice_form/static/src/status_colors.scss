@@ -68,3 +68,36 @@ html body .o_form_view:has(.o_odo20_s150_grid) .o_statusbar_status .o_arrow_butt
     &[data-value="sent"] { background-color: $odo20-quote !important; border-color: $odo20-quote !important; color: #FFFFFF !important; }
     &[data-value="sale"] { background-color: $odo20-order !important; border-color: $odo20-order !important; color: #FFFFFF !important; }
 }
+
+// status bar of the invoices / bills / returns (Wael 2026-12-05): the current step (Posted, Partially Paid, Paid,
+// Reversed) in the colours of the badges above; the root carries the side and the refund flag (status_steps.js)
+@mixin odo20-step($bg) {
+    background: $bg !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+}
+html body .o_form_view .o_statusbar_status[data-odo20-side] .o_arrow_button.o_arrow_button_current {
+    &[data-value="cancel"] { @include odo20-step(#ADB5BD); }
+}
+html body .o_form_view .o_statusbar_status[data-odo20-side="sale"]:not([data-odo20-refund="1"]) .o_arrow_button.o_arrow_button_current {
+    &[data-value="posted"] { @include odo20-step($odo20-sale); }
+    &[data-value="partial"] { @include odo20-step(linear-gradient(90deg, $odo20-sale 0%, $odo20-receipt 100%)); }
+    &[data-value="paid"] { @include odo20-step($odo20-receipt); }
+    &[data-value="reversed"] { @include odo20-step($odo20-sale-ret); }
+}
+html body .o_form_view .o_statusbar_status[data-odo20-side="purchase"]:not([data-odo20-refund="1"]) .o_arrow_button.o_arrow_button_current {
+    &[data-value="posted"] { @include odo20-step($odo20-purch); }
+    &[data-value="partial"] { @include odo20-step(linear-gradient(90deg, $odo20-purch 0%, $odo20-payment 100%)); }
+    &[data-value="paid"] { @include odo20-step($odo20-payment); }
+    &[data-value="reversed"] { @include odo20-step($odo20-purch-ret); }
+}
+html body .o_form_view .o_statusbar_status[data-odo20-side="sale"][data-odo20-refund="1"] .o_arrow_button.o_arrow_button_current {
+    &[data-value="posted"] { @include odo20-step($odo20-sale-ret); }
+    &[data-value="partial"] { @include odo20-step(linear-gradient(90deg, $odo20-sale-ret 0%, $odo20-payment 100%)); }
+    &[data-value="paid"] { @include odo20-step($odo20-payment); }
+}
+html body .o_form_view .o_statusbar_status[data-odo20-side="purchase"][data-odo20-refund="1"] .o_arrow_button.o_arrow_button_current {
+    &[data-value="posted"] { @include odo20-step($odo20-purch-ret); }
+    &[data-value="partial"] { @include odo20-step(linear-gradient(90deg, $odo20-purch-ret 0%, $odo20-receipt 100%)); }
+    &[data-value="paid"] { @include odo20-step($odo20-receipt); }
+}

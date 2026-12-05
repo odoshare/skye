@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.StatusBarField" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_statusbar_status')]" position="attributes">
+            <attribute name="t-att-data-odo20-side">this.odo20Side.side</attribute>
+            <attribute name="t-att-data-odo20-refund">this.odo20Side.refund</attribute>
+        </xpath>
+    </t>
+</templates>
