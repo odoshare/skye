@@ -30,14 +30,10 @@
                 <xpath expr="//div[hasclass('oe_title')]" position="move"/>
             </xpath>
 
-            <!-- payment state beside the number (in place of the "Paid" ribbon in the corner) -->
+            <!-- payment state: shown in the status bar (Partially Paid / Paid, status_steps.js); the chip beside the number is
+                 hidden (Wael 2026-12-05), the field stays loaded for the status bar -->
             <xpath expr="//div[hasclass('oe_title')]/h1" position="inside">
-                <field name="payment_state" widget="badge" class="o_odo20_ig_chip"
-                       decoration-success="payment_state in ('paid', 'in_payment')"
-                       decoration-warning="payment_state == 'partial'"
-                       decoration-danger="payment_state == 'not_paid'"
-                       decoration-info="payment_state == 'reversed'"
-                       invisible="state != 'posted' or move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')"/>
+                <field name="payment_state" class="o_odo20_ig_chip" invisible="1"/>
             </xpath>
 
             <!-- e-invoicing state (ZATCA, from account_edi when installed) as a second chip beside the number: it was in

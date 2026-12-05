@@ -50,7 +50,7 @@
 27. `20_131_doc_columns` — 131 · Document Columns (20.0.1.0.2)
 28. `20_132_list_export` — 132 · List Export (20.0.1.4.1)
 29. `20_133_list_filters` — 133 · List Filters (20.0.1.1.4)
-30. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.32)
+30. `20_134_invoice_form` — 134 · Invoice Form (20.0.1.0.33)
 31. `20_327_statement_layout` — 327 · Statement of Account (20.0.1.6.7)
 32. `20_135_partner_form` — 135 · Customer and Vendor Screen (20.0.1.5.8)
 33. `20_136_bilingual_search` — 136 · Bilingual Search (20.0.1.0.0)
