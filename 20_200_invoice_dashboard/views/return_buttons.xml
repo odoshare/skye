@@ -17,8 +17,9 @@
                 <field name="available_journal_ids" invisible="1"/>
                 <field name="journal_id" invisible="1"/>
                 <field name="date" invisible="1"/>
-                <div class="o_odo20_pret_note">
-                    A draft purchase return is created from this invoice and opened, to complete it or leave it.
+                <div class="o_odo20_pret_box">
+                    <span class="o_odo20_pret_icon">&#8617;</span>
+                    <div class="o_odo20_pret_note">By pressing "Create Return Invoice", the purchase invoice is turned into a draft return. You can complete the return by posting the return invoice.</div>
                 </div>
                 <footer>
                     <button string="Create Return Invoice" name="refund_moves" type="object" class="btn-primary o_odo20_pret_btn" data-hotkey="q"/>

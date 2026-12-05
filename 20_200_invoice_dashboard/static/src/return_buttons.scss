@@ -17,7 +17,17 @@ html body.o_web_client .o_form_view button.o_odo20_returned {
 }
 
 // purchase return dialog: the note and the blue "Create Return Invoice" (Wael 2026-12-05)
-html body .modal .o_odo20_pret_note { font-size: 1.05rem; color: #343A40; padding: 6px 2px; text-align: center; }
+html body .modal .o_odo20_pret_box {
+    display: flex; align-items: center; gap: 14px;
+    margin: 4px 2px; padding: 14px 16px;
+    background: #E7F5FF; border: 1px solid #A5D8FF; border-radius: 12px;
+    .o_odo20_pret_icon {
+        flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: #1C7ED6; color: #FFFFFF; font-size: 1.4rem; font-weight: 700; line-height: 1;
+    }
+    .o_odo20_pret_note { font-size: 1.05rem; line-height: 1.7; color: #1D3557; font-weight: 500; }
+}
 html body .modal .modal-footer .o_odo20_pret_btn {
     background: #1C7ED6 !important; border-color: #1C7ED6 !important; color: #FFFFFF !important;
     &:hover { background: #1971C2 !important; border-color: #1971C2 !important; }
