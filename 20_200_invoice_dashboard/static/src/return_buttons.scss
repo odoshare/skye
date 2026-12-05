@@ -15,3 +15,10 @@ html body.o_web_client .o_form_view button.o_odo20_returned {
     border: 1px solid color-mix(in srgb, #C92A2A 35%, #FFFFFF) !important;
     font-weight: 700;
 }
+
+// purchase return dialog: the note and the blue "Create Return Invoice" (Wael 2026-12-05)
+html body .modal .o_odo20_pret_note { font-size: 1.05rem; color: #343A40; padding: 6px 2px; text-align: center; }
+html body .modal .modal-footer .o_odo20_pret_btn {
+    background: #1C7ED6 !important; border-color: #1C7ED6 !important; color: #FFFFFF !important;
+    &:hover { background: #1971C2 !important; border-color: #1971C2 !important; }
+}

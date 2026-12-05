@@ -1,5 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- The return dialog of a purchase invoice (Wael 2026-12-05): titled "Create Purchase Return", no reason, no
+         journal, no date (Odoo's defaults: the purchases journal, today), one button "Create Return Invoice" (blue)
+         that makes the draft purchase return and opens it, and "Close". -->
+    <record id="view_account_move_reversal_purchase_return" model="ir.ui.view">
+        <field name="name">account.move.reversal.form.20_200_invoice_dashboard.purchase_return</field>
+        <field name="model">account.move.reversal</field>
+        <field name="mode">primary</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="Create Purchase Return">
+                <field name="residual" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="move_ids" invisible="1"/>
+                <field name="move_type" invisible="1"/>
+                <field name="available_journal_ids" invisible="1"/>
+                <field name="journal_id" invisible="1"/>
+                <field name="date" invisible="1"/>
+                <div class="o_odo20_pret_note">
+                    A draft purchase return is created from this invoice and opened, to complete it or leave it.
+                </div>
+                <footer>
+                    <button string="Create Return Invoice" name="refund_moves" type="object" class="btn-primary o_odo20_pret_btn" data-hotkey="q"/>
+                    <button string="Close" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_purchase_return" model="ir.actions.act_window">
+        <field name="name">Create Purchase Return</field>
+        <field name="res_model">account.move.reversal</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_account_move_reversal_purchase_return"/>
+        <field name="target">new</field>
+    </record>
     <!-- Sales invoice: "Credit Note" reads "Return Invoice" (ارتجاع الفاتورة). The button is the same on the purchase
          invoice (Odoo has one button for both), so it reads so there too. "Debit Note" (account_debit_note) is hidden
          on the sales invoices by static/src/return_buttons.scss (that module is optional). -->
@@ -11,7 +45,14 @@
         <field name="arch" type="xml">
             <xpath expr="//header/button[@name='action_reverse']" position="attributes">
                 <attribute name="string">Return Invoice</attribute>
-                <attribute name="invisible" add="x_odo20_fully_returned" separator=" or "/>
+                <attribute name="invisible" add="x_odo20_fully_returned or move_type == 'in_invoice'" separator=" or "/>
+            </xpath>
+            <!-- purchase invoice: its own return dialog "Create Purchase Return" (Wael 2026-12-05) -->
+            <xpath expr="//header/button[@name='action_reverse']" position="before">
+                <button name="%(20_200_invoice_dashboard.action_purchase_return)d" type="action" string="Return Invoice"
+                        groups="account.group_account_invoice" data-hotkey="shift+n"
+                        context="{'active_model': 'account.move', 'active_ids': [id], 'active_id': id}"
+                        invisible="move_type != 'in_invoice' or state != 'posted' or x_odo20_fully_returned"/>
             </xpath>
             <!-- returned in full: "Returned" in its place, not clickable -->
             <xpath expr="//header/button[@name='action_reverse']" position="after">
@@ -41,4 +82,5 @@
             </xpath>
         </field>
     </record>
+
 </odoo>

@@ -14,6 +14,7 @@ msgstr "ارتجاع الفاتورة"
 
 #. module: 20_200_invoice_dashboard
 #: model_terms:ir.ui.view,arch_db:20_200_invoice_dashboard.view_account_move_reversal_s200
+#: model_terms:ir.ui.view,arch_db:20_200_invoice_dashboard.view_account_move_reversal_purchase_return
 msgid "Create Return Invoice"
 msgstr "إنشاء فاتورة مرتجع"
 
@@ -21,3 +22,19 @@ msgstr "إنشاء فاتورة مرتجع"
 #: model_terms:ir.ui.view,arch_db:20_200_invoice_dashboard.view_move_form_s200_return
 msgid "Returned"
 msgstr "تم الإرجاع"
+
+#. module: 20_200_invoice_dashboard
+#: model:ir.actions.act_window,name:20_200_invoice_dashboard.action_purchase_return
+#: model_terms:ir.ui.view,arch_db:20_200_invoice_dashboard.view_account_move_reversal_purchase_return
+msgid "Create Purchase Return"
+msgstr "إنشاء مرتجع مشتريات"
+
+#. module: 20_200_invoice_dashboard
+#: model_terms:ir.ui.view,arch_db:20_200_invoice_dashboard.view_account_move_reversal_purchase_return
+msgid "A draft purchase return is created from this invoice and opened, to complete it or leave it."
+msgstr "ستُنشأ مسودة مرتجع مشتريات من هذه الفاتورة وتُفتح أمامك، لتستكملها أو تخرج منها."
+
+#. module: 20_200_invoice_dashboard
+#: model_terms:ir.ui.view,arch_db:20_200_invoice_dashboard.view_account_move_reversal_purchase_return
+msgid "Close"
+msgstr "إغلاق"
