@@ -6,8 +6,8 @@
 Bilingual ZATCA Tax Invoice - design 4 (light blue)
 ==============================================
 Adds the print options "Invoice 4 R" (right to left) and "Invoice 4 L" (left to right) to customer invoices and credit notes:
-a light blue design: the seller's tax data and a title box with the invoice data, buyer and payment / delivery
-cards, a light grid of lines, the totals with the grand total in the design colour and a dashed QR box.
+the design of Wael's HTML model: a coloured top edge, the seller and a title badge, invoice and buyer
+details boxes, a light lines table, a dashed QR box with its note and the totals with the grand total in colour.
 
 * All the ZATCA phase 1 data: titles (Tax Invoice / Simplified / Return / Debit Note), seller and buyer VAT numbers,
   issue date and time, supply date, taxable amount, VAT rate and amount per line, totals, QR code (l10n_sa)
@@ -17,7 +17,7 @@ cards, a light grid of lines, the totals with the grand total in the design colo
 
 Data-only module.
 """,
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',

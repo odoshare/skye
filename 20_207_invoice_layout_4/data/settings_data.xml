@@ -11,7 +11,7 @@
 rec = env.ref('20_207_invoice_layout_4.invoice_settings_default', raise_if_not_found=False)
 if not rec:
     # design 4 starts with its Print button off and not replacing Odoo's prints (design 1 keeps them unless chosen here)
-    rec = env['x_odo20_invoice4_settings'].sudo().with_context(lang='en_US').create({'x_name': 'Invoice 4 Settings', 'x_color': '#1971C2', 'x_direction': 'rtl', 'x_show_paid': True, 'x_show_print_button': False})
+    rec = env['x_odo20_invoice4_settings'].sudo().with_context(lang='en_US').create({'x_name': 'Invoice 4 Settings', 'x_color': '#0284C7', 'x_direction': 'rtl', 'x_show_paid': True, 'x_show_print_button': False})
     env['ir.model.data'].sudo().create({
         'module': '20_207_invoice_layout_4',
         'name': 'invoice_settings_default',
@@ -23,6 +23,9 @@ else:
     imd = env['ir.model.data'].sudo().search([('module', '=', '20_207_invoice_layout_4'), ('name', '=', 'invoice_settings_default')])
     if not imd.noupdate:
         imd.write({'noupdate': True})
+# 20.0.1.1.0: the colour of the HTML model (#0284C7) in place of the first blue
+if (rec.x_color or '').upper() == '#1971C2':
+    rec.sudo().write({'x_color': '#0284C7'})
 # Record name in English (source) and Arabic (every active Arabic language)
 rec = rec.sudo()
 if rec.with_context(lang='en_US').x_name in (False, '', 'إعدادات فاتورة 4'):
