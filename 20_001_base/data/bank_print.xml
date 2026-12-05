@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Bank accounts of the company printed on the documents (invoices, quotations...): one choice for all the
+         print designs of Skye (Wael 2026-12-06). Ticked in the bank card of any print settings page. -->
+    <record id="field_partner_bank_x_odo20_print" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_partner_bank"/>
+        <field name="name">x_odo20_print</field>
+        <field name="field_description">Print on Documents</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- the window «Manage bank accounts» (button in the bank card of the print settings pages): the bank accounts of
+         the current company, added / edited in the list, the ticked ones printed -->
+    <record id="view_partner_bank_print_form" model="ir.ui.view">
+        <field name="name">res.partner.form.odo20_print_banks</field>
+        <field name="model">res.partner</field>
+        <field name="priority">99</field>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <form string="Bank Accounts" create="0" delete="0" duplicate="0">
+                <sheet>
+                    <div class="text-muted mb-2">The ticked accounts are printed on all the documents.</div>
+                    <field name="bank_ids" nolabel="1" context="{'default_holder_name': name}">
+                        <list editable="bottom" delete="0">
+                            <field name="x_odo20_print" widget="boolean_toggle" string="Print"/>
+                            <field name="bank_name" string="Bank" required="1"/>
+                            <field name="account_number" string="IBAN"/>
+                            <field name="holder_name" string="Beneficiary"/>
+                        </list>
+                    </field>
+                    <field name="name" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_print_banks" model="ir.actions.server">
+        <field name="name">Bank accounts printed on the documents</field>
+        <field name="model_id" ref="base.model_res_partner_bank"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+company = env.company
+ctx = dict(env.context)
+if ctx.get('active_model') and ctx.get('active_id') and 'x_company_id' in env[ctx['active_model']]:
+    company = env[ctx['active_model']].browse(ctx['active_id']).x_company_id or company
+action = {
+    'type': 'ir.actions.act_window',
+    'name': 'الحسابات البنكية' if (env.user.lang or '').startswith('ar') else 'Bank Accounts',
+    'res_model': 'res.partner',
+    'res_id': company.partner_id.id,
+    'view_mode': 'form',
+    'views': [(env.ref('20_001_base.view_partner_bank_print_form').id, 'form')],
+    'target': 'new',
+}
+]]></field>
+    </record>
+</odoo>

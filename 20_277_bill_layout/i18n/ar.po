@@ -100,6 +100,7 @@ msgstr "فاتورة مشتريات 1 L"
 
 #. module: 20_277_bill_layout
 #: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_move_form_print_p1
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
 msgid "Print"
 msgstr "طباعة"
 
@@ -182,3 +183,18 @@ msgstr "نص عربي يظهر بعد النص الأوسط بعرض الصفح�
 #: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
 msgid "English text, shown last, full width, left to right."
 msgstr "نص إنجليزي يظهر في الآخر بعرض الصفحة من اليسار إلى اليمين."
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Colour and Font"
+msgstr "اللون والخط"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Printing and Amounts"
+msgstr "الطباعة والمبالغ"
+
+#. module: 20_277_bill_layout
+#: model_terms:ir.ui.view,arch_db:20_277_bill_layout.view_x_20_277_bill_layout_settings_form
+msgid "Header and footer from Design"
+msgstr "الرأس والتذييل من «التصميم»"

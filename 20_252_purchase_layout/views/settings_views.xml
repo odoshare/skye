@@ -4,39 +4,54 @@
         <field name="name">x_20_252_purchase_layout_settings.form</field>
         <field name="model">x_20_252_purchase_layout_settings</field>
         <field name="arch" type="xml">
-            <form string="Purchase Order Settings">
-                <sheet>
-                    <div class="oe_title">
-                        <h1>Purchase Order Settings</h1>
-                        <div class="text-muted">Design "Purchase Order R / L"</div>
-                    </div>
-                    <div class="alert alert-info mt-3" role="alert">يُؤخذ رأس أمر الشراء وتذييله من <b>الإعدادات ← التصميم</b> (وحدة «التصميم»)، وإذا لم تكن مثبتة يُستخدم رأس الشركة الخاص بهذا التصميم.<br/>في قائمة طباعة المشتريات: <b>أمر شراء R</b> (من اليمين إلى اليسار) و<b>أمر شراء L</b> (من اليسار إلى اليمين).</div>
-                    <group>
-                        <group string="Colour">
+            <form string="Purchase Order Settings" class="o_odo20_pset">
+            <sheet>
+                <div class="o_odo20_pset_head">
+                    <h1>Purchase Order Settings</h1>
+                    <div class="text-muted">Design "Purchase Order R / L"</div>
+                    <div class="o_odo20_pset_hint" title="يُؤخذ رأس أمر الشراء وتذييله من الإعدادات ← التصميم (وحدة «التصميم»)، وإذا لم تكن مثبتة يُستخدم رأس الشركة الخاص بهذا التصميم. في قائمة طباعة المشتريات: أمر شراء R (من اليمين إلى اليسار) وأمر شراء L (من اليسار إلى اليمين)."><i class="oi" data-icon="info"/><div>Header and footer from Design</div></div>
+                </div>
+                <div class="o_odo20_pset_cards">
+                    <div class="o_odo20_pset_card">
+                        <div class="o_odo20_pset_ct"><i class="oi" data-icon="palette"/><div class="o_odo20_pset_ctt">Colour and Font</div> <i class="oi o_odo20_pset_tip" data-icon="info" title="Label scale: fixed labels such as &quot;Address&quot;, &quot;VAT Number&quot;, &quot;Description&quot; and &quot;Total excluding VAT&quot;. Content scale: the data itself, such as names, item descriptions, numbers and amounts. Colour of the title bar, the table header and the total. If left empty, the company colour or the default petrol colour is used."/></div>
+                        <div class="o_odo20_pset_row">
+                            <label for="x_color"/>
                             <field name="x_color" widget="color" placeholder="#233D78"/>
+                        </div>
+                        <div class="o_odo20_pset_row">
+                            <label for="x_label_scale"/>
                             <field name="x_label_scale" placeholder="No enlargement"/>
+                        </div>
+                        <div class="o_odo20_pset_row">
+                            <label for="x_font_scale"/>
                             <field name="x_font_scale" placeholder="No enlargement"/>
-                            <div class="text-muted" colspan="2">Label scale: fixed labels such as "Address", "VAT Number", "Description" and "Total excluding VAT".<br/>Content scale: the data itself, such as names, item descriptions, numbers and amounts.<br/>Colour of the title bar, the table header and the total. If left empty, the company colour or the default petrol colour is used.</div>
-                        </group>
-                        <group string="Company" groups="base.group_multi_company">
+                        </div>
+                        <div class="o_odo20_pset_row" groups="base.group_multi_company">
+                            <label for="x_company_id"/>
                             <field name="x_company_id" placeholder="All companies"/>
-                        </group>
-                    </group>
-                    <group string="Bank Details" invisible="1">
-                        <field name="x_show_bank" widget="boolean_toggle"/>
-                        <field name="x_bank_name" invisible="not x_show_bank" required="x_show_bank" placeholder="e.g. Al Rajhi Bank"/>
-                        <field name="x_iban" invisible="not x_show_bank" required="x_show_bank" placeholder="SA00 0000 0000 0000 0000 0000"/>
-                        <field name="x_beneficiary" invisible="not x_show_bank" required="x_show_bank" placeholder="Account holder name as registered at the bank"/>
-                    </group>
-                    <group string="Terms and Conditions">
-                        <div class="text-muted" colspan="2">Fixed texts shown on all purchase orders below the seller and buyer boxes. Each box can hold several lines; leave a box empty if it is not needed.</div>
-                        <field name="x_terms" placeholder="Text shown first, centred on the page."/>
-                        <field name="x_terms_ar" dir="rtl" style="text-align: right;" placeholder="Arabic text, shown after the centred text, full width, right to left."/>
-                        <field name="x_terms_en" dir="ltr" style="text-align: left;" placeholder="English text, shown last, full width, left to right."/>
-                    </group>
-                    <field name="x_name" invisible="1"/>
-                </sheet>
-            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="o_odo20_pset_card o_odo20_pset_terms">
+                    <div class="o_odo20_pset_ct"><i class="oi" data-icon="description"/><div class="o_odo20_pset_ctt">Terms and Conditions</div> <i class="oi o_odo20_pset_tip" data-icon="info" title="Fixed texts shown on all purchase orders below the seller and buyer boxes. Each box can hold several lines; leave a box empty if it is not needed."/></div>
+                    <div class="o_odo20_pset_tgrid">
+                        <div class="o_odo20_pset_tcell">
+                            <label for="x_terms_ar"/>
+                            <field name="x_terms_ar" dir="rtl" style="text-align: right;" placeholder="Arabic text, shown after the centred text, full width, right to left."/>
+                        </div>
+                        <div class="o_odo20_pset_tcell">
+                            <label for="x_terms"/>
+                            <field name="x_terms" placeholder="Text shown first, centred on the page."/>
+                        </div>
+                        <div class="o_odo20_pset_tcell">
+                            <label for="x_terms_en"/>
+                            <field name="x_terms_en" dir="ltr" style="text-align: left;" placeholder="English text, shown last, full width, left to right."/>
+                        </div>
+                    </div>
+                </div>
+                <field name="x_name" invisible="1"/>
+            </sheet>
+        </form>
         </field>
     </record>
 

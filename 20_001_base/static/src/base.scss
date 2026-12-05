@@ -39,3 +39,57 @@
 .modal, .popover, .o-dropdown--menu, .o_popover {
     font-family: var(--odo20-font);
 }
+
+// ---------------- print settings pages (20_202, 20_205-207, 20_152, 20_252, 20_277; Wael 2026-12-06) ----------------
+// compact: the settings in cards side by side (colour and font / printing and amounts / bank accounts), the terms and
+// conditions under them in one row of three boxes; long explanations in a tooltip (ⓘ)
+.o_form_view.o_odo20_pset {
+    .o_form_sheet_bg > .o_form_sheet, .o_form_sheet { padding: 12px 16px !important; max-width: none; }
+    .o_odo20_pset_head {
+        display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 12px;
+        h1 { font-size: 1.35rem; margin: 0; }
+    }
+    .o_odo20_pset_hint { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; font-size: 0.8rem; color: #5B6B7C; cursor: help; .oi { --oi-font-size: 15px; } }
+    .o_odo20_pset_cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 12px;
+        align-items: start;
+        margin-bottom: 12px;
+    }
+    .o_odo20_pset_card {
+        background: #FFFFFF;
+        border: 1px solid #E3E9EF;
+        border-radius: 12px;
+        padding: 12px 14px;
+        min-width: 0;
+    }
+    .o_odo20_pset_ct {
+        display: flex; align-items: center; gap: 6px;
+        font-weight: 700; color: #212529; margin-bottom: 10px;
+        > .oi:first-child { --oi-font-size: 18px; color: var(--odo20-new, #1971C2); }
+        .o_odo20_pset_tip { --oi-font-size: 15px; color: #8A96A3; cursor: help; }
+        .o_field_boolean_toggle { margin-inline-start: auto; }
+    }
+    .o_odo20_pset_row {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        min-height: 34px; padding: 3px 0;
+        > .o_form_label { margin: 0; font-weight: 500; color: #3D4A57; flex: 1 1 auto; min-width: 0; }
+        > .o_field_widget { flex: 0 0 auto; width: auto; margin: 0; }
+        > .o_field_selection, > .o_field_many2one { flex: 0 0 150px; }
+        > .o_field_radio .o_horizontal { gap: 8px; }
+        &:has(> .o_field_radio) { flex-wrap: wrap; > .o_form_label { flex-basis: 100%; } > .o_field_radio { flex: 1 1 100%; } }
+    }
+    .o_odo20_pset_bank_btn { margin-top: 8px; }
+    .o_odo20_pset_note { font-size: 0.8rem; color: #6B7785; margin-bottom: 8px; }
+    .o_odo20_pset_bank .o_field_x2many { margin: 0; .o_list_renderer { font-size: 0.85rem; } th[data-name="x_odo20_print"] { width: 56px !important; } }
+    .o_odo20_pset_tgrid {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+        .o_odo20_pset_tcell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .o_form_label { margin: 0; font-weight: 500; color: #3D4A57; }
+        textarea { min-height: 84px; }
+    }
+}
+@media (max-width: 991px) {
+    .o_form_view.o_odo20_pset .o_odo20_pset_tgrid { grid-template-columns: 1fr; }
+}

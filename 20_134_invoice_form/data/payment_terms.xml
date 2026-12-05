@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Default payment terms of Skye (Wael 2026-12-06): only «نقدا Cash», «آجلة Credit» and «تحويل بنكي Bank Transfer»;
+         Odoo's other terms are archived. Done once (flag in the system parameters), so the terms the customer creates,
+         renames or archives later are never touched again. An existing term with the same name is reused. -->
+    <record id="action_default_payment_terms" model="ir.actions.server">
+        <field name="name">Invoices: default payment terms (Cash, Credit, Bank Transfer)</field>
+        <field name="model_id" ref="account.model_account_payment_term"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+icp = env['ir.config_parameter'].sudo()
+if not icp.get_bool('20_134_invoice_form.default_terms'):
+    Term = env['account.payment.term'].sudo().with_context(active_test=False)
+    # name, days to pay, order
+    SPECS = [('نقدا Cash', 0, 1), ('آجلة Credit', 30, 2), ('تحويل بنكي Bank Transfer', 0, 3)]
+    keep = Term.browse()
+    for name, days, seq in SPECS:
+        term = Term.search([('name', '=', name)], limit=1)
+        if not term:
+            term = Term.with_context(lang='en_US').create({
+                'name': name,
+                'sequence': seq,
+                'line_ids': [(5, 0, 0), (0, 0, {'value': 'percent', 'value_amount': 100.0, 'nb_days': days})],
+            })
+        else:
+            term.write({'active': True, 'sequence': seq})
+        keep |= term
+    Term.search([('id', 'not in', keep.ids), ('active', '=', True)]).write({'active': False})
+    icp.set_bool('20_134_invoice_form.default_terms', True)
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_default_payment_terms')]"/>
+</odoo>

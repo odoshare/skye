@@ -17,7 +17,7 @@ a light lines table, the totals with the grand total in the design colour.
 
 Data-only module.
 """,
-    'version': '20.0.1.0.3',
+    'version': '20.0.1.1.0',
     'category': 'Skye/Sections',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -27,6 +27,7 @@ Data-only module.
     'depends': ['20_001_base', 'account', 'l10n_sa', 'base_automation'],
     'data': [
         'data/settings_model.xml',
+        'data/banks.xml',
         'data/settings_data.xml',
         'views/settings_views.xml',
         'report/paperformat.xml',

@@ -388,24 +388,30 @@
                 <table style="margin-top: 12px; page-break-inside: avoid;">
                     <tr>
                         <td t-att-style="'width: 52%; ' + ('padding-left' if rtl else 'padding-right') + ': 12px;'">
-                            <t t-if="cfg.x_show_bank and is_sale and (cfg.x_bank_name or cfg.x_iban or cfg.x_beneficiary)">
-                                <div class="section-title" t-attf-style="color: #{color};">Bank Details · بيانات الحساب البنكي</div>
+                            <!-- bank accounts (Wael 2026-12-06): the company accounts ticked "Print on Documents" (one choice for all the
+                                 designs); else the account written in the old fields -->
+                            <t t-set="banks" t-value="[(b.bank_name or '', b.account_number or '', b.holder_name or '') for b in company.bank_ids.sudo() if b.x_odo20_print] or ([(cfg.x_bank_name or '', cfg.x_iban or '', cfg.x_beneficiary or '')] if (cfg.x_bank_name or cfg.x_iban or cfg.x_beneficiary) else [])"/>
+                            <t t-if="cfg.x_show_bank and is_sale and banks">
+                                <div class="section-title" t-attf-style="color: #{color};" t-out="'\u202b' + 'بيانات الحساب البنكي · Bank Details' + '\u202c'"/>
                                 <table class="kv" dir="ltr">
-                                    <tr t-if="cfg.x_bank_name">
-                                        <td class="k">Bank</td>
-                                        <td class="v" t-out="cfg.x_bank_name"/>
-                                        <td class="ka">البنك</td>
-                                    </tr>
-                                    <tr t-if="cfg.x_iban">
-                                        <td class="k">IBAN</td>
-                                        <td class="v iban" t-out="cfg.x_iban"/>
-                                        <td class="ka">الآيبان</td>
-                                    </tr>
-                                    <tr t-if="cfg.x_beneficiary">
-                                        <td class="k">Beneficiary</td>
-                                        <td class="v" t-out="cfg.x_beneficiary"/>
-                                        <td class="ka">المستفيد</td>
-                                    </tr>
+                                    <t t-foreach="banks" t-as="bk">
+                                        <tr t-if="bk[0]">
+                                            <td class="k">Bank</td>
+                                            <td class="v" t-out="bk[0]"/>
+                                            <td class="ka">البنك</td>
+                                        </tr>
+                                        <tr t-if="bk[1]">
+                                            <td class="k">IBAN</td>
+                                            <td class="v iban" t-out="bk[1]"/>
+                                            <td class="ka">الآيبان</td>
+                                        </tr>
+                                        <tr t-if="bk[2]">
+                                            <td class="k">Beneficiary</td>
+                                            <td class="v" t-out="bk[2]"/>
+                                            <td class="ka">المستفيد</td>
+                                        </tr>
+                                        <tr t-if="not bk_last"><td colspan="3" style="height: 6px; border: 0;"/></tr>
+                                    </t>
                                 </table>
                             </t>
 

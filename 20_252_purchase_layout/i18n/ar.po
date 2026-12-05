@@ -243,3 +243,23 @@ msgstr "طباعة أمر شراء ثنائية اللغة (عربي وإنجل�
 #: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_purchase_order_form_print_p
 msgid "Print"
 msgstr "طباعة"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Colour and Font"
+msgstr "اللون والخط"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Header and footer from Design"
+msgstr "الرأس والتذييل من «التصميم»"
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Label scale: fixed labels such as \"Address\", \"VAT Number\", \"Description\" and \"Total excluding VAT\". Content scale: the data itself, such as names, item descriptions, numbers and amounts. Colour of the title bar, the table header and the total. If left empty, the company colour or the default petrol colour is used."
+msgstr "تكبير العناوين: التسميات الثابتة مثل «العنوان» و«الرقم الضريبي» و«الوصف» و«الإجمالي غير شامل الضريبة». تكبير المحتوى: البيانات نفسها مثل الأسماء ووصف البضاعة والأرقام والمبالغ. اللون: لون شريط العنوان ورأس الجدول والإجمالي، وإذا تُرك فارغًا يُستخدم لون الشركة أو اللون الافتراضي."
+
+#. module: 20_252_purchase_layout
+#: model_terms:ir.ui.view,arch_db:20_252_purchase_layout.view_x_20_252_purchase_layout_settings_form
+msgid "Fixed texts shown on all purchase orders below the seller and buyer boxes. Each box can hold several lines; leave a box empty if it is not needed."
+msgstr "نصوص ثابتة تظهر في جميع المستندات أسفل خانتي البائع والعميل. يمكن أن تحتوي كل خانة على عدة أسطر، واترك الخانة فارغة إن لم تكن مطلوبة."

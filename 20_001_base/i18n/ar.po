@@ -1,0 +1,43 @@
+# Arabic translation of 20_001_base
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+
+#. module: 20_001_base
+#: model:ir.model.fields,field_description:20_001_base.field_partner_bank_x_odo20_print
+msgid "Print on Documents"
+msgstr "يظهر في المطبوعات"
+
+#. module: 20_001_base
+#: model_terms:ir.ui.view,arch_db:20_001_base.view_partner_bank_print_form
+msgid "Print"
+msgstr "طباعة"
+
+#. module: 20_001_base
+#: model_terms:ir.ui.view,arch_db:20_001_base.view_partner_bank_print_form
+msgid "Bank"
+msgstr "البنك"
+
+#. module: 20_001_base
+#: model_terms:ir.ui.view,arch_db:20_001_base.view_partner_bank_print_form
+msgid "IBAN"
+msgstr "الآيبان"
+
+#. module: 20_001_base
+#: model_terms:ir.ui.view,arch_db:20_001_base.view_partner_bank_print_form
+msgid "Beneficiary"
+msgstr "المستفيد"
+
+#. module: 20_001_base
+#: model_terms:ir.ui.view,arch_db:20_001_base.view_partner_bank_print_form
+msgid "The ticked accounts are printed on all the documents."
+msgstr "الحسابات المحددة تُطبع في جميع المستندات."
+
+#. module: 20_001_base
+#: model_terms:ir.ui.view,arch_db:20_001_base.view_partner_bank_print_form
+msgid "Bank Accounts"
+msgstr "الحسابات البنكية"

@@ -12,7 +12,7 @@ Skye Base
 
 The other Skye modules (odo20_*) depend on this one. Data-only module: Apps > Import Module.
 """,
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.1.0',
     'category': 'Skye/Base',
     'author': 'OdoShare company',
     'maintainer': 'OdoShare company',
@@ -20,7 +20,7 @@ The other Skye modules (odo20_*) depend on this one. Data-only module: Apps > Im
     'support': 'info@odoshare.com',
     'license': 'LGPL-3',
     'depends': ['web'],
-    'data': [],
+    'data': ['data/bank_print.xml'],
     'assets': {
         'web.assets_backend': [
             '20_001_base/static/src/base.scss',

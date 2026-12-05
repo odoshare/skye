@@ -394,11 +394,17 @@
                                     </tr>
                                 </table>
                             </div>
-                            <div t-if="cfg.x_show_bank and is_sale and (cfg.x_bank_name or cfg.x_iban or cfg.x_beneficiary)" class="bank" t-att-style="ta">
+                            <!-- bank accounts (Wael 2026-12-06): the company accounts ticked "Print on Documents" (one choice for all the
+                                 designs); else the account written in the old fields -->
+                            <t t-set="banks" t-value="[(b.bank_name or '', b.account_number or '', b.holder_name or '') for b in company.bank_ids.sudo() if b.x_odo20_print] or ([(cfg.x_bank_name or '', cfg.x_iban or '', cfg.x_beneficiary or '')] if (cfg.x_bank_name or cfg.x_iban or cfg.x_beneficiary) else [])"/>
+                            <div t-if="cfg.x_show_bank and is_sale and banks" class="bank" t-att-style="ta">
                                 <div class="k" t-attf-style="color: #{hexc};"><span class="ar">بيانات الحساب البنكي</span> / <span class="en">Bank Details</span></div>
-                                <div t-if="cfg.x_bank_name"><span class="k"><span class="ar">البنك</span> / <span class="en">Bank:</span></span> <span class="v" t-out="cfg.x_bank_name"/></div>
-                                <div t-if="cfg.x_iban"><span class="k"><span class="ar">الآيبان</span> / <span class="en">IBAN:</span></span> <span class="v" dir="ltr" t-out="cfg.x_iban"/></div>
-                                <div t-if="cfg.x_beneficiary"><span class="k"><span class="ar">المستفيد</span> / <span class="en">Beneficiary:</span></span> <span class="v" t-out="cfg.x_beneficiary"/></div>
+                                <t t-foreach="banks" t-as="bk">
+                                    <div t-if="bk[0]"><span class="k"><span class="ar">البنك</span> / <span class="en">Bank:</span></span> <span class="v" t-out="bk[0]"/></div>
+                                    <div t-if="bk[1]"><span class="k"><span class="ar">الآيبان</span> / <span class="en">IBAN:</span></span> <span class="v" dir="ltr" t-out="bk[1]"/></div>
+                                    <div t-if="bk[2]"><span class="k"><span class="ar">المستفيد</span> / <span class="en">Beneficiary:</span></span> <span class="v" t-out="bk[2]"/></div>
+                                    <div t-if="not bk_last" style="height: 5px;"/>
+                                </t>
                             </div>
                         </td>
                         <td style="width: 40%;">

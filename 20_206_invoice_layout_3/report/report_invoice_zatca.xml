@@ -337,12 +337,18 @@
                 <table style="margin-top: 12px; page-break-inside: avoid;">
                     <tr>
                         <td t-attf-style="width: 50%; vertical-align: top; #{pe}: 12px;">
-                            <t t-if="cfg.x_show_bank and is_sale and (cfg.x_bank_name or cfg.x_iban or cfg.x_beneficiary)">
+                            <!-- bank accounts (Wael 2026-12-06): the company accounts ticked "Print on Documents" (one choice for all the
+                                 designs); else the account written in the old fields -->
+                            <t t-set="banks" t-value="[(b.bank_name or '', b.account_number or '', b.holder_name or '') for b in company.bank_ids.sudo() if b.x_odo20_print] or ([(cfg.x_bank_name or '', cfg.x_iban or '', cfg.x_beneficiary or '')] if (cfg.x_bank_name or cfg.x_iban or cfg.x_beneficiary) else [])"/>
+                            <t t-if="cfg.x_show_bank and is_sale and banks">
                                 <div class="sec-title" t-attf-style="background: #{hexc};">بيانات الحساب البنكي · Bank Details</div>
                                 <table class="grid" style="margin-top: 0;">
-                                    <tr t-if="cfg.x_bank_name"><td class="k" t-att-style="ta"><div class="lbl-ar">البنك</div><div class="lbl-en">Bank</div></td><td class="v" t-out="cfg.x_bank_name"/></tr>
-                                    <tr t-if="cfg.x_iban"><td class="k" t-att-style="ta"><div class="lbl-ar">الآيبان</div><div class="lbl-en">IBAN</div></td><td class="v hl" dir="ltr" style="letter-spacing: 0.5px;" t-out="cfg.x_iban"/></tr>
-                                    <tr t-if="cfg.x_beneficiary"><td class="k" t-att-style="ta"><div class="lbl-ar">المستفيد</div><div class="lbl-en">Beneficiary</div></td><td class="v" t-out="cfg.x_beneficiary"/></tr>
+                                    <t t-foreach="banks" t-as="bk">
+                                        <tr t-if="bk[0]"><td class="k" t-att-style="ta"><div class="lbl-ar">البنك</div><div class="lbl-en">Bank</div></td><td class="v" t-out="bk[0]"/></tr>
+                                        <tr t-if="bk[1]"><td class="k" t-att-style="ta"><div class="lbl-ar">الآيبان</div><div class="lbl-en">IBAN</div></td><td class="v hl" dir="ltr" style="letter-spacing: 0.5px;" t-out="bk[1]"/></tr>
+                                        <tr t-if="bk[2]"><td class="k" t-att-style="ta"><div class="lbl-ar">المستفيد</div><div class="lbl-en">Beneficiary</div></td><td class="v" t-out="bk[2]"/></tr>
+                                        <tr t-if="not bk_last"><td colspan="3" style="height: 6px; border: 0;"/></tr>
+                                    </t>
                                 </table>
                             </t>
                             <table t-if="einv" class="einv" dir="ltr" t-attf-style="margin-top: #{'8px' if cfg.x_show_bank else '0'};">

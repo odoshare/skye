@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Bank accounts printed on the documents (Wael 2026-12-06): the company's own bank accounts (Odoo), the ticked
+         ones (x_odo20_print, 20_001_base) are printed, one choice for all the print designs. Shown in the bank card of
+         the settings page: the accounts of the company of these settings (or the current company). -->
+    <record id="field_x_odo20_company_id" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice2_settings"/>
+        <field name="name">x_odo20_company_id</field>
+        <field name="field_description">Company of the Bank Accounts</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.company</field>
+        <field name="store" eval="True"/>
+        <field name="depends">x_company_id</field>
+        <field name="compute">for rec in self:
+    rec['x_odo20_company_id'] = rec.x_company_id or self.env.company</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_odo20_bank_ids" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_invoice2_settings"/>
+        <field name="name">x_odo20_bank_ids</field>
+        <field name="field_description">Bank Accounts</field>
+        <field name="ttype">one2many</field>
+        <field name="relation">res.partner.bank</field>
+        <field name="relation_field">partner_id</field>
+        <field name="related">x_odo20_company_id.bank_ids</field>
+        <field name="readonly" eval="True"/>
+        <field name="store" eval="False"/>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- once (flag in the system parameters): an account written by hand in the old fields (bank, IBAN, beneficiary) becomes a bank account of the
+         company, ticked for printing (if the company has no account with that number yet) -->
+    <record id="action_banks_from_old_fields" model="ir.actions.server">
+        <field name="name">Print settings: the bank account written by hand becomes a company account</field>
+        <field name="model_id" ref="model_x_odo20_invoice2_settings"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+icp = env['ir.config_parameter'].sudo()
+done = icp.get_bool('20_205_invoice_layout_2.banks_moved')
+Bank = env['res.partner.bank'].sudo().with_context(active_test=False)
+for cfg in ([] if done else  env['x_odo20_invoice2_settings'].sudo().search([])):
+    iban = ''.join((cfg.x_iban or '').split()).upper()
+    if not iban:
+        continue
+    company = cfg.x_company_id or env.company
+    partner = company.partner_id
+    same = Bank.search([('partner_id', '=', partner.id)]).filtered(lambda b: ''.join((b.account_number or '').split()).upper() == iban)
+    if same:
+        if cfg.x_show_bank and not any(same.mapped('x_odo20_print')):
+            same[:1].write({'x_odo20_print': True})
+        continue
+    Bank.create({
+        'partner_id': partner.id,
+        'account_number': iban,
+        'bank_name': cfg.x_bank_name or False,
+        'holder_name': cfg.x_beneficiary or company.name,
+        'x_odo20_print': bool(cfg.x_show_bank),
+    })
+if not done:
+    icp.set_bool('20_205_invoice_layout_2.banks_moved', True)
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_banks_from_old_fields')]"/>
+</odoo>
