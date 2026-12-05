@@ -880,8 +880,12 @@ html body.o_rtl .o_odo20_invform .o_odo20_ig .o-autocomplete .o-autocomplete--dr
 }
 
 // terms and conditions: two lines high (they grow with the text), invoices and quotations / orders (Wael 2026-12-04)
+// lined up with the product box of the lines above (it starts after the drag handle column, 48px, and the 4px white
+// edge of the box), 35% higher (60 -> 81px) and a little lower (Wael 2026-12-05)
 html body .o_odo20_invform .o_field_widget.o_field_html:is([name="narration"], [name="note"]) {
-    min-height: 0 !important;
+    min-height: 81px !important;
+    margin-inline-start: 44px;
+    margin-top: 10px;
     .note-editable, .odoo-editor-editable, [contenteditable] { min-height: calc(2 * 1.5em) !important; }
 }
 
