@@ -199,3 +199,20 @@ html body.o_web_client .o_odo20_secset {
         }
     }
 }
+
+// a tab showing a list (payment terms): Odoo's list with its search bar inside the card; no "New" without the permission
+.o_odo20_secset_card .o_odo20_secset_list {
+    min-height: 0;
+    .o_control_panel { padding: 0 0 8px 0; background: transparent; border: 0; }
+    .o_content { overflow: visible; }
+}
+.o_odo20_secset_nocreate .o_list_button_add { display: none !important; }
+// not a document of the section: Odoo's "New" (not the section's «Create invoice»...), no breadcrumbs, no totals bar
+html body .o_odo20_secset .o_odo20_secset_card .o_odo20_secset_list {
+    .o_control_panel .o_list_button_add {
+        font-size: 0.82rem !important;
+        &::after { content: none !important; }
+    }
+    .o_breadcrumb .breadcrumb, .o_last_breadcrumb_item { display: none !important; }
+    .o_list_table tfoot { display: none !important; }
+}

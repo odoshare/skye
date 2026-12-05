@@ -10,6 +10,9 @@
  */
 import { Component, onWillStart, proxy, signal, useProps, useSubEnv } from "@odoo/owl";
 import { View } from "@web/views/view";
+import { FormViewDialog } from "@web/views/view_dialogs/form_view_dialog";
+import { makeContext } from "@web/core/context";
+import { Domain } from "@web/core/domain";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { registry } from "@web/core/registry";
@@ -248,6 +251,27 @@ const SETTINGS_TABS = [
             "note": "The same settings in Quotations, Sales Invoices, Purchases and Purchase Invoices: a change here shows everywhere.",
             "missing": "Install the module 20_079_units to see its settings here."
         }
+    },
+    {
+        "key": "terms",
+        "icon": "event_available",
+        "action": "account.action_payment_term_form",
+        "view": "list",
+        // numbered permissions of the Accounts tab (20_451_accounting_permissions): 916 create, 917 edit; the server
+        // also refuses them (and 918 delete) whatever the screen
+        "perms": { "create": "20_451_accounting_permissions.g_acc_term_create", "edit": "20_451_accounting_permissions.g_acc_term_edit" },
+        "ar": {
+            "label": "شروط السداد",
+            "title": "شروط السداد",
+            "note": "شروط السداد نفسها الموجودة في الحسابات، وتظهر أيضًا في عروض الأسعار وفواتير المبيعات وفواتير المشتريات: أي تعديل هنا يظهر في الجميع. اضغط على الشرط لفتحه.",
+            "missing": "شروط السداد غير متاحة لك."
+        },
+        "en": {
+            "label": "Payment Terms",
+            "title": "Payment Terms",
+            "note": "The same payment terms as in Accounts, also in Quotations, Sales Invoices and Purchase Invoices: a change here shows everywhere. Click a term to open it.",
+            "missing": "The payment terms are not available to you."
+        }
     }
 ];
 const GEAR_TEXT = {
@@ -329,16 +353,21 @@ export class Odo20S150Settings extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.notification = useService("notification");
+        this.dialog = useService("dialog");
         this.text = gtx();
         this.host = { form: null };
         useSubEnv({ odo20S150Host: this.host });
         this.tabsDef = SETTINGS_TABS;
-        this.state = proxy({ tab: SETTINGS_TABS[0].key, ready: false, allowed: true, forms: {} });
+        this.state = proxy({ tab: SETTINGS_TABS[0].key, ready: false, allowed: true, forms: {}, listKey: 0 });
         onWillStart(async () => {
             this.state.allowed = await loadGearAllowed(this.orm);
             for (const tab of SETTINGS_TABS) {
                 try {
                     const act = await this.action.loadAction(tab.action);
+                    if (tab.view === "list") {
+                        this.state.forms[tab.key] = await this.odo20ListTab(tab, act);
+                        continue;
+                    }
                     const views = act.views || [];
                     const form = views.find((v) => v[1] === "form");
                     this.state.forms[tab.key] = {
@@ -366,8 +395,68 @@ export class Odo20S150Settings extends Component {
     get currentForm() {
         return this.state.forms[this.state.tab] || null;
     }
+    /** a tab showing a list (Odoo's own screen, e.g. the payment terms): its view props, the records open in a window */
+    async odo20ListTab(tab, act) {
+        const context = makeContext([user.context, act.context || {}]);
+        const domain = act.domain ? new Domain(act.domain).toList(context) : [];
+        const views = act.views || [];
+        const list = views.find(([, type]) => type === "list") || [false, "list"];
+        const form = views.find(([, type]) => type === "form");
+        const searchId = (act.search_view_id && act.search_view_id[0]) || false;
+        // permissions (Skye numbered permissions, 20_451_accounting_permissions): without the group, no "New" and the record
+        // opens read-only (a user whose permissions are not switched on has all the groups; administrators always can)
+        const can = async (xmlid) => {
+            if (!xmlid || user.isSystem) {
+                return true;
+            }
+            try {
+                return await user.hasGroup(xmlid);
+            } catch {
+                return true; // the permissions module is not installed
+            }
+        };
+        const perms = tab.perms || {};
+        const resModel = act.res_model;
+        // and Odoo's own rights stay the limit (e.g. a salesman without accounting rights reads only)
+        const canCreate = (await can(perms.create)) && (await user.checkAccessRight(resModel, "create"));
+        const canEdit = (await can(perms.edit)) && (await user.checkAccessRight(resModel, "write"));
+        const formId = form ? form[0] : false;
+        const props = {
+            resModel,
+            type: "list",
+            views: [[list[0], "list"], [searchId, "search"]],
+            context,
+            domain,
+            display: { controlPanel: {} },
+            className: "o_odo20_secset_list",
+            selectRecord: (resId) => this.odo20OpenRecord(resModel, resId, formId, context, !canEdit),
+            createRecord: () => this.odo20OpenRecord(resModel, false, formId, context, false),
+        };
+        if (list[0]) {
+            props.viewId = list[0];
+        }
+        return { view: "list", props, noCreate: !canCreate };
+    }
+    odo20OpenRecord(resModel, resId, viewId, context, readonly) {
+        this.dialog.add(FormViewDialog, {
+            resModel,
+            resId: resId || false,
+            viewId,
+            context,
+            readonly,
+            preventEdit: readonly,
+            canExpand: false,
+            title: this.current.title,
+            onRecordSaved: () => {
+                this.state.listKey++;
+            },
+        });
+    }
     get viewProps() {
         const p = this.currentForm;
+        if (p.view === "list") {
+            return p.props;
+        }
         return {
             type: "form",
             resModel: p.resModel,

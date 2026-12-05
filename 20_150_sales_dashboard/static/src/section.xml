@@ -76,7 +76,7 @@
                 <div class="o_odo20_secset_title">
                     <i class="oi" data-icon="settings"/> <span t-out="this.text.title"/>
                 </div>
-                <button class="btn o_odo20_secset_save" t-if="this.state.allowed and this.currentForm"
+                <button class="btn o_odo20_secset_save" t-if="this.state.allowed and this.currentForm and this.currentForm.view !== 'list'"
                         t-on-click="() => this.save()" t-out="this.text.save"/>
             </div>
             <div class="o_odo20_secset_body" t-if="this.state.ready and this.state.allowed">
@@ -94,7 +94,10 @@
                             <div class="o_odo20_secset_card_title" t-out="cur.title"/>
                             <div class="o_odo20_secset_note" t-if="cur.note" t-out="cur.note"/>
                             <t t-if="this.currentForm">
-                                <View t-props="this.viewProps"/>
+                                <div t-if="this.currentForm.view === 'list'" t-att-class="{ o_odo20_secset_nocreate: this.currentForm.noCreate }">
+                                    <View t-props="this.viewProps" t-key="this.state.tab + '_' + this.state.listKey"/>
+                                </div>
+                                <View t-else="" t-props="this.viewProps"/>
                             </t>
                             <div class="o_odo20_secset_missing" t-else="" t-out="cur.missing"/>
                         </div>

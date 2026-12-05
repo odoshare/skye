@@ -63,7 +63,7 @@
 
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 
-35. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.3.17)
+35. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.3.18)
 36. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.5.0)
 37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.2.0)
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)
@@ -72,7 +72,7 @@
 - `20_178_pos_print_options` — 178 · Point of Sale: Print Options (20.0.1.0.0) — after 177
 - `20_179_pos_reports` — 179 · Point of Sale: Register Reports (20.0.1.0.0) — after 176
 - `20_180_pos_discounts` — 180 · Point of Sale: Discounts (20.0.1.0.0) — after pos_discount (Odoo)
-40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.11)
+40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.12)
 41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.11.0)
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.3.5)
 - `20_205_invoice_layout_2` — 205 · Sales Invoice Layout 2 (Tax Invoice 2) (20.0.1.0.3) — after 202 (optional design)
@@ -83,7 +83,7 @@
 45. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.5.0)
 46. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.6)
 47. `20_253_purchase_discount` — 253 · Purchase Discount (20.0.1.0.2) **جديد**
-48. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.5)
+48. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.6)
 49. `20_276_bill_permissions` — 276 · Permissions: Purchase invoices (20.0.1.8.0)
 50. `20_277_bill_layout` — 277 · Bill Layout (Purchase Invoice 1) (20.0.1.0.8)
 51. `20_300_rbill_dashboard` — 300 · Purchase Return Dashboard (20.0.1.0.6)
