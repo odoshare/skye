@@ -14,9 +14,15 @@
         <div class="o_odo20_dlog d-print-none" t-if="this.state.available and this.state.rows.length">
             <div class="o_odo20_dlog_head">
                 <span class="o_odo20_dlog_title"><i class="oi" data-icon="history"/><t t-out="this.tx.title"/></span>
-                <button type="button" class="btn o_odo20_dlog_refresh" t-att-title="this.tx.refresh" t-on-click="() => this.load()">
-                    <i t-att-class="this.state.loading ? 'oi oi-spin' : 'oi'" t-att-data-icon="this.state.loading ? 'progress_activity' : 'refresh'"/>
-                </button>
+                <div class="o_odo20_dlog_actions">
+                    <button type="button" class="btn o_odo20_dlog_pdf" t-att-title="this.tx.pdf" t-att-disabled="this.state.exporting" t-on-click="() => this.exportPdf()">
+                        <i t-att-class="this.state.exporting ? 'oi oi-spin' : 'oi'" t-att-data-icon="this.state.exporting ? 'progress_activity' : 'download'"/>
+                        <span>PDF</span>
+                    </button>
+                    <button type="button" class="btn o_odo20_dlog_refresh" t-att-title="this.tx.refresh" t-on-click="() => this.load()">
+                        <i t-att-class="this.state.loading ? 'oi oi-spin' : 'oi'" t-att-data-icon="this.state.loading ? 'progress_activity' : 'refresh'"/>
+                    </button>
+                </div>
             </div>
             <table class="o_odo20_dlog_table">
                 <thead>

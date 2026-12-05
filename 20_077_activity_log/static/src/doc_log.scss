@@ -25,6 +25,21 @@
     color: #212529;
     .oi { --oi-font-size: 20px; color: var(--odo20-dl); }
 }
+.o_odo20_dlog_actions { display: inline-flex; align-items: center; gap: 6px; }
+// PDF of the whole log (Wael 2026-12-05)
+.o_odo20_dlog_pdf {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px !important;
+    border-radius: 8px !important;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--odo20-dl) !important;
+    border: 1px solid color-mix(in srgb, var(--odo20-dl) 35%, #FFFFFF) !important;
+    .oi { --oi-font-size: 16px; }
+    &:hover { background: color-mix(in srgb, var(--odo20-dl) 10%, #FFFFFF) !important; }
+}
 .o_odo20_dlog_refresh {
     padding: 2px 8px !important;
     border-radius: 8px !important;

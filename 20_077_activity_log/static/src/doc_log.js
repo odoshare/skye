@@ -15,8 +15,8 @@ import { patch } from "@web/core/utils/patch";
 import { FormController } from "@web/views/form/form_controller";
 
 const TEXTS = {
-    ar: { title: "سجل العمليات", date: "التاريخ", time: "الوقت", user: "المستخدم", op: "العملية", refresh: "تحديث", more: "عرض المزيد", system: "النظام", empty: "لا توجد عمليات" },
-    en: { title: "Activity log", date: "Date", time: "Time", user: "User", op: "Operation", refresh: "Refresh", more: "Show more", system: "System", empty: "No operations" },
+    ar: { title: "سجل العمليات", date: "التاريخ", time: "الوقت", user: "المستخدم", op: "العملية", refresh: "تحديث", pdf: "تصدير PDF", printed: "تاريخ الطباعة:", by: "بواسطة:", more: "عرض المزيد", system: "النظام", empty: "لا توجد عمليات" },
+    en: { title: "Activity log", date: "Date", time: "Time", user: "User", op: "Operation", refresh: "Refresh", pdf: "Export PDF", printed: "Printed on:", by: "By:", more: "Show more", system: "System", empty: "No operations" },
 };
 const PAGE = 30;
 
@@ -26,12 +26,31 @@ export class Odo20DocActivityLog extends Component {
 
     setup() {
         this.orm = useService("orm");
+        this.action = useService("action");
         this.isArabic = (user.lang || "").startsWith("ar");
         this.tx = TEXTS[this.isArabic ? "ar" : "en"];
-        this.state = proxy({ rows: [], limit: PAGE, hasMore: false, available: true, loading: false });
+        this.state = proxy({ rows: [], limit: PAGE, hasMore: false, available: true, loading: false, exporting: false });
         // refreshed after every save and every button of the form (Post, Cancel, Reset to draft...)
         useBus(this.env.bus, "ODO20-DOC-LOG", () => this.load());
         onWillStart(() => this.load());
+    }
+
+    /** the messages of the record (newest first), as rows; one more than limit tells there are more */
+    async fetchRows(limit) {
+        const r = this.props.record;
+        const msgs = await this.orm.searchRead(
+            "mail.message",
+            [["model", "=", r.resModel], ["res_id", "=", r.resId], ["message_type", "!=", "user_notification"]],
+            ["date", "author_id", "body", "subtype_id", "message_type"],
+            { order: "date desc, id desc", limit: limit + 1 }
+        );
+        // Odoo also tracks the lines of the document (journal items...): technical, not shown
+        const own = `data-oe-model="${r.resModel}"`;
+        const rows = msgs
+            .slice(0, limit)
+            .filter((m) => !/data-oe-model="/.test(m.body || "") || (m.body || "").includes(own))
+            .map((m) => this.toRow(m));
+        return { rows, hasMore: msgs.length > limit };
     }
 
     async load() {
@@ -42,19 +61,9 @@ export class Odo20DocActivityLog extends Component {
         }
         this.state.loading = true;
         try {
-            const msgs = await this.orm.searchRead(
-                "mail.message",
-                [["model", "=", r.resModel], ["res_id", "=", r.resId], ["message_type", "!=", "user_notification"]],
-                ["date", "author_id", "body", "subtype_id", "message_type"],
-                { order: "date desc, id desc", limit: this.state.limit + 1 }
-            );
-            this.state.hasMore = msgs.length > this.state.limit;
-            // Odoo also tracks the lines of the document (journal items...): technical, not shown
-            const own = `data-oe-model="${r.resModel}"`;
-            this.state.rows = msgs
-                .slice(0, this.state.limit)
-                .filter((m) => !/data-oe-model="/.test(m.body || "") || (m.body || "").includes(own))
-                .map((m) => this.toRow(m));
+            const { rows, hasMore } = await this.fetchRows(this.state.limit);
+            this.state.hasMore = hasMore;
+            this.state.rows = rows;
         } catch {
             this.state.available = false; // no history for this model, or no access
             this.state.rows = [];
@@ -91,6 +100,38 @@ export class Odo20DocActivityLog extends Component {
             user: m.author_id ? m.author_id[1] : this.tx.system,
             op: text,
         };
+    }
+
+    /** the whole log of the document as PDF (report 20_077_activity_log.report_activity_log, rows given as data) */
+    async exportPdf() {
+        if (this.state.exporting) {
+            return;
+        }
+        this.state.exporting = true;
+        try {
+            const { rows } = await this.fetchRows(5000);
+            const d = this.props.record.data || {};
+            const doc = d.display_name || d.name || "";
+            await this.action.doAction({
+                type: "ir.actions.report",
+                report_type: "qweb-pdf",
+                report_name: "20_077_activity_log.report_activity_log",
+                report_file: "20_077_activity_log.report_activity_log",
+                name: doc ? `${this.tx.title} - ${String(doc).replace(/[\\/]/g, "-")}` : this.tx.title,
+                data: { alog: {
+                    title: this.tx.title,
+                    doc: doc ? String(doc) : "",
+                    rtl: this.isArabic,
+                    printed: luxon.DateTime.now().toFormat("dd/MM/yyyy HH:mm"),
+                    user: user.name || "",
+                    labels: { date: this.tx.date, time: this.tx.time, user: this.tx.user, op: this.tx.op, printed: this.tx.printed, by: this.tx.by },
+                    rows: rows.map(({ date, time, user, op }) => ({ date, time, user, op })),
+                } },
+                context: {},
+            });
+        } finally {
+            this.state.exporting = false;
+        }
     }
 
     async more() {

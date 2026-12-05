@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Activity log of a document (data from doc_log.js): title, document, printing date and user, then the table
+         (date, time, user, operation). Header and footer of the company design (20_100_print_design).
+         data {alog: {title, doc, rows [{date, time, user, op}], labels {date, time, user, op, printed, by}, rtl, printed, user}} -->
+    <template id="report_activity_log">
+        <t t-call="web.html_container">
+            <t t-set="company" t-value="env.company"/>
+            <t t-set="rtl" t-value="alog.get('rtl')"/>
+            <t t-set="lb" t-value="alog.get('labels') or {}"/>
+            <t t-call="20_100_print_design.header"/>
+            <div t-attf-class="article o_company_#{company.id}_layout" t-att-dir="'rtl' if rtl else 'ltr'">
+                <t t-call="20_100_print_design.styles"/>
+                <style>
+                    .alog { font-family: 'Tajawal', sans-serif; font-size: 10pt; color: #212529; }
+                    .alog .alog-head td { border: 0; padding: 0; }
+                    .alog .alog-head .alog-title { font-size: 16pt; font-weight: 800; padding: 2mm 0 1mm 0; }
+                    .alog .alog-head .alog-doc { font-size: 12pt; font-weight: 700; padding-bottom: 1.5mm; }
+                    .alog .alog-meta-t { margin-bottom: 4mm; }
+                    .alog .alog-meta-t td { border: 0; padding: 0; font-size: 8.5pt; color: #6b7785; }
+                    .alog table { width: 100%; border-collapse: collapse; }
+                    .alog th { background: #EEF2F6; font-weight: 700; padding: 2.2mm 2mm; border-bottom: 0.4mm solid #ADB5BD; }
+                    .alog td { padding: 2mm; border-bottom: 0.2mm solid #DEE2E6; vertical-align: top; }
+                    .alog tr { page-break-inside: avoid; }
+                    .alog .n { white-space: nowrap; direction: ltr; }
+                    .alog .u { white-space: nowrap; font-weight: 700; }
+                    .alog .op { line-height: 1.5; }
+                </style>
+                <div class="alog" t-att-style="'text-align: right;' if rtl else 'text-align: left;'">
+                    <t t-set="ta" t-value="'text-align: right;' if rtl else 'text-align: left;'"/>
+                    <t t-set="doc" t-value="alog.get('doc') or ''"/>
+                    <!-- full-width table cells: the PDF engine cuts right-aligned mixed text in narrower blocks -->
+                    <table class="alog-head" t-att-dir="'rtl' if rtl else 'ltr'">
+                        <tr><td class="alog-title" t-att-style="ta" t-out="alog.get('title')"/></tr>
+                        <tr t-if="doc"><td class="alog-doc" t-att-style="ta" t-att-dir="'rtl' if any('ء' &lt;= c &lt;= 'ۿ' for c in doc) else 'ltr'" t-out="('\u202b' + doc + '\u202c') if any('ء' &lt;= c &lt;= 'ۿ' for c in doc) else doc"/></tr>
+                    </table>
+                    <t t-set="meta" t-value="' '.join(x for x in [lb.get('printed') or '', ('\u202a' + alog.get('printed') + '\u202c') if alog.get('printed') else ''] if x) + ((' · ' + (lb.get('by') or '') + ' ' + alog.get('user')) if alog.get('user') else '')"/>
+                    <table class="alog-meta-t" t-att-dir="'rtl' if rtl else 'ltr'"><tr>
+                        <td t-att-style="ta" t-out="('\u202b' + meta + '\u202c') if rtl else meta"/>
+                    </tr></table>
+                    <table>
+                        <thead>
+                            <tr t-att-style="'text-align: right;' if rtl else 'text-align: left;'">
+                                <th style="width: 19mm;" t-out="lb.get('date')"/>
+                                <th style="width: 15mm;" t-out="lb.get('time')"/>
+                                <th style="width: 32mm;" t-out="lb.get('user')"/>
+                                <th t-out="lb.get('op')"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="alog.get('rows') or []" t-as="r">
+                                <td class="n" t-out="r.get('date')"/>
+                                <td class="n" t-out="r.get('time')"/>
+                                <td class="u" t-out="r.get('user')"/>
+                                <!-- every change of the operation on its own line (the PDF engine does not wrap nor
+                                     right-align a long line mixing Arabic and Latin), its direction from its text -->
+                                <td class="op">
+                                    <div t-foreach="[x.strip() for x in (r.get('op') or '').split('،') if x.strip()]" t-as="part"
+                                         t-att-dir="'rtl' if any('ء' &lt;= c &lt;= 'ۿ' for c in part) else 'ltr'"
+                                         t-att-style="'text-align: right;' if rtl else 'text-align: left;'" t-out="part"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <t t-call="20_100_print_design.footer"/>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,18 @@
+# Arabic translation of 20_077_activity_log
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+
+#. module: 20_077_activity_log
+#: model:ir.actions.report,name:20_077_activity_log.action_report_activity_log
+msgid "Activity Log"
+msgstr "سجل العمليات"
+
+#. module: 20_077_activity_log
+#: model:ir.actions.server,name:20_077_activity_log.action_design_sync
+msgid "Activity Log: paper format from Design"
+msgstr "سجل العمليات: مقاس الورق من التصميم"

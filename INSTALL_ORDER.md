@@ -34,7 +34,7 @@
 - `20_060_arabic_terms` — 060 · Arabic Terms (20.0.1.2.2) — after 059
 16. `20_075_admin_access` — 075 · Admin Access (20.0.1.0.2)
 17. `20_076_subscription` — 076 · System Subscription (20.0.1.1.2)
-18. `20_077_activity_log` — 077 · Document Activity Log (20.0.1.0.1)
+18. `20_077_activity_log` — 077 · Document Activity Log (20.0.1.1.0)
 - `20_078_user_limits` — 078 · User Limits (20.0.1.0.1) — after 001 (Python: restart)
 
 ## الجزء 2: الطباعة وأخرى (100–135) + كشف الحساب 327 (`SKYE20_2_print_others.zip`)
