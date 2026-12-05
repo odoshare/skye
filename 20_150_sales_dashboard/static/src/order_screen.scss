@@ -805,3 +805,12 @@ html body.o_web_client .o_odo20_invform [name="s150_partner"] {
         > div + div::before { content: "·"; margin-inline: 8px; color: #ADB5BD; font-weight: 700; }
     }
 }
+
+// a quotation turned into a sales order takes the colour of the sales orders (teal #0C8599, the «Sales Order» badge)
+// instead of the orange of the quotations: everything of the screen that follows the colour of the document
+// (--odo20-new: buttons, tabs, the lines card, the totals, the activity log...) (Wael 2026-12-05)
+// (on body, over the colour of the tile set inline by 20_051_tiles: the tinted bar, the line under the tiles, the
+// footer follow too; back to orange as soon as the screen shows something else)
+html body.o_web_client:has(.o_action .o_odo20_s150_grid):has(.o_action .o_statusbar_status .o_arrow_button_current[data-value="sale"]) {
+    --odo20-new: #0C8599 !important;
+}
