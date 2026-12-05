@@ -765,6 +765,7 @@ html body .o_form_view:has(.o_odo20_s150_grid) .o_notebook > .o_notebook_headers
     html body .o_form_view:has(.o_odo20_s150_grid) .o_group:has(> .o_inner_group .o_field_widget[name="note"]):has(> .oe_subtotal_footer) {
         flex-wrap: nowrap !important;
         align-items: flex-start !important;
+        column-gap: 24px;   /* a space between the terms and the totals (Wael 2026-12-05) */
         > .o_inner_group:has(.o_field_widget[name="note"]) {
             flex: 1 1 auto !important;
             width: auto !important;
