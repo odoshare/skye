@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The settings of the units, shown as a tab in the settings (gear) of Quotations, Sales Invoices, Purchases and
+         Purchase Invoices (all the same record): the switch, the box of a new unit, the list of the units -->
+    <record id="view_x_odo20_uom_settings_form" model="ir.ui.view">
+        <field name="name">x_odo20_uom_settings.form</field>
+        <field name="model">x_odo20_uom_settings</field>
+        <field name="arch" type="xml">
+            <form string="Units of Measure" create="0" delete="0" duplicate="0" class="o_odo20_units">
+                <div class="o_odo20_units_switch">
+                    <field name="x_enabled" widget="boolean_toggle" nolabel="1"/>
+                    <div>
+                        <div class="o_odo20_units_switch_title">Use units of measure in the documents</div>
+                        <div class="text-muted">On: the unit column shows in the lines of quotations, orders, invoices, returns and purchases. Off: it is hidden.</div>
+                    </div>
+                </div>
+                <div class="o_odo20_units_new">
+                    <field name="x_new_name" nolabel="1" placeholder="Name of the new unit, e.g. Metre"/>
+                    <button name="%(20_079_units.action_create_unit)d" type="action" string="Create" class="btn btn-primary"/>
+                </div>
+                <field name="x_unit_ids" nolabel="1" class="o_odo20_units_list">
+                    <list editable="bottom" create="0" delete="0" default_order="id">
+                        <field name="x_odo20_name_ar" string="Arabic Name"/>
+                        <field name="x_odo20_name_en" string="English Name"/>
+                        <field name="active" column_invisible="1"/>
+                        <button name="%(20_079_units.action_delete_unit)d" type="action" icon="delete" title="Delete" class="btn-link text-danger"/>
+                    </list>
+                </field>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_x_odo20_uom_settings" model="ir.actions.act_window">
+        <field name="name">Units of Measure</field>
+        <field name="res_model">x_odo20_uom_settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_x_odo20_uom_settings_form"/>
+        <field name="res_id" ref="uom_settings_default"/>
+        <field name="target">current</field>
+    </record>
+</odoo>

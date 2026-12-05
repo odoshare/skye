@@ -36,6 +36,7 @@
 17. `20_076_subscription` — 076 · System Subscription (20.0.1.1.2)
 18. `20_077_activity_log` — 077 · Document Activity Log (20.0.1.1.0) — after 100 (depends on `20_100_print_design`)
 - `20_078_user_limits` — 078 · User Limits (20.0.1.0.1) — after 001 (Python: restart)
+- `20_079_units` — 079 · Units of Measure (20.0.1.0.0) — after 001 (needs `product`)
 
 ## الجزء 2: الطباعة وأخرى (100–135) + كشف الحساب 327 (`SKYE20_2_print_others.zip`)
 
@@ -62,7 +63,7 @@
 
 ## الجزء 3: الأقسام (150–453) (`SKYE20_3_sections.zip`)
 
-35. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.3.16)
+35. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.3.17)
 36. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.5.0)
 37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.2.0)
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)
@@ -71,18 +72,18 @@
 - `20_178_pos_print_options` — 178 · Point of Sale: Print Options (20.0.1.0.0) — after 177
 - `20_179_pos_reports` — 179 · Point of Sale: Register Reports (20.0.1.0.0) — after 176
 - `20_180_pos_discounts` — 180 · Point of Sale: Discounts (20.0.1.0.0) — after pos_discount (Odoo)
-40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.10)
+40. `20_200_invoice_dashboard` — 200 · Invoice Dashboard (20.0.1.2.11)
 41. `20_201_invoice_permissions` — 201 · Permissions: Sales invoices (20.0.1.11.0)
 42. `20_202_invoice_layout` — 202 · Sales Invoice Layout (Tax Invoice 1) (20.0.1.3.5)
 - `20_205_invoice_layout_2` — 205 · Sales Invoice Layout 2 (Tax Invoice 2) (20.0.1.0.3) — after 202 (optional design)
 - `20_206_invoice_layout_3` — 206 · Sales Invoice Layout 3 (Tax Invoice 3) (20.0.1.0.3) — after 202 (optional design)
 - `20_207_invoice_layout_4` — 207 · Sales Invoice Layout 4 (Tax Invoice 4) (20.0.1.2.1) — after 202 (optional design)
 43. `20_225_rinvoice_dashboard` — 225 · Sales Return Dashboard (20.0.1.0.9)
-44. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.9)
+44. `20_250_purchase_dashboard` — 250 · Purchase Dashboard (20.0.1.2.10)
 45. `20_251_purchase_permissions` — 251 · Permissions: Purchases (20.0.1.5.0)
 46. `20_252_purchase_layout` — 252 · Purchase Order Layout (Purchase Order R / L) (20.0.1.0.6)
 47. `20_253_purchase_discount` — 253 · Purchase Discount (20.0.1.0.2) **جديد**
-48. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.4)
+48. `20_275_bill_dashboard` — 275 · Bill Dashboard (20.0.1.2.5)
 49. `20_276_bill_permissions` — 276 · Permissions: Purchase invoices (20.0.1.8.0)
 50. `20_277_bill_layout` — 277 · Bill Layout (Purchase Invoice 1) (20.0.1.0.8)
 51. `20_300_rbill_dashboard` — 300 · Purchase Return Dashboard (20.0.1.0.6)

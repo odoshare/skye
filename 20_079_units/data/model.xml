@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The settings of the units (one record): the switch, the box of a new unit, the list of the units -->
+    <record id="model_x_odo20_uom_settings" model="ir.model">
+        <field name="name">Units of Measure Settings</field>
+        <field name="model">x_odo20_uom_settings</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_uom_settings"/>
+        <field name="name">x_name</field>
+        <field name="field_description">Name</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_enabled" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_uom_settings"/>
+        <field name="name">x_enabled</field>
+        <field name="field_description">Use Units of Measure</field>
+        <field name="ttype">boolean</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_new_name" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_uom_settings"/>
+        <field name="name">x_new_name</field>
+        <field name="field_description">New Unit</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- on the units: the link to the settings (for the list), and the Arabic / English names (the name of the unit
+         in each language is set from them) -->
+    <record id="field_uom_x_odo20_settings_id" model="ir.model.fields">
+        <field name="model_id" ref="uom.model_uom_uom"/>
+        <field name="name">x_odo20_settings_id</field>
+        <field name="field_description">Units Settings</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">x_odo20_uom_settings</field>
+        <field name="on_delete">set null</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_uom_x_odo20_name_ar" model="ir.model.fields">
+        <field name="model_id" ref="uom.model_uom_uom"/>
+        <field name="name">x_odo20_name_ar</field>
+        <field name="field_description">Arabic Name</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_uom_x_odo20_name_en" model="ir.model.fields">
+        <field name="model_id" ref="uom.model_uom_uom"/>
+        <field name="name">x_odo20_name_en</field>
+        <field name="field_description">English Name</field>
+        <field name="ttype">char</field>
+        <field name="state">manual</field>
+    </record>
+    <record id="field_x_unit_ids" model="ir.model.fields">
+        <field name="model_id" ref="model_x_odo20_uom_settings"/>
+        <field name="name">x_unit_ids</field>
+        <field name="field_description">Units</field>
+        <field name="ttype">one2many</field>
+        <field name="relation">uom.uom</field>
+        <field name="relation_field">x_odo20_settings_id</field>
+        <field name="state">manual</field>
+    </record>
+
+    <!-- Odoo 20: access rights are ir.access (operation = subset of "crud"). Who opens the settings (gear) of the
+         sections is decided by their permissions (gear groups); there a unit is created, renamed or archived -->
+    <record id="access_x_odo20_uom_settings_user" model="ir.access">
+        <field name="name">x_odo20_uom_settings user</field>
+        <field name="model_id" ref="model_x_odo20_uom_settings"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">ru</field>
+    </record>
+    <record id="access_x_odo20_uom_settings_admin" model="ir.access">
+        <field name="name">x_odo20_uom_settings admin</field>
+        <field name="model_id" ref="model_x_odo20_uom_settings"/>
+        <field name="group_id" ref="base.group_system"/>
+        <field name="operation">crud</field>
+    </record>
+    <record id="access_uom_odo20_user" model="ir.access">
+        <field name="name">uom.uom odo20 units settings</field>
+        <field name="model_id" ref="uom.model_uom_uom"/>
+        <field name="group_id" ref="base.group_user"/>
+        <field name="operation">cru</field>
+    </record>
+</odoo>

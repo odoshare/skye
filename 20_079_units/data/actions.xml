@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============ the switch: Odoo's setting "Units of Measure" (uom.group_uom for every user) ============ -->
+    <record id="action_switch" model="ir.actions.server">
+        <field name="name">Units: switch on / off</field>
+        <field name="model_id" ref="model_x_odo20_uom_settings"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if not env.context.get('odo20_units_sync'):
+    for rec in records:
+        on = env.ref('uom.group_uom') in env.ref('base.group_user').implied_ids
+        if bool(rec.x_enabled) != on:
+            env['res.config.settings'].sudo().create({'group_uom': bool(rec.x_enabled)}).execute()
+]]></field>
+    </record>
+    <record id="automation_switch" model="base.automation">
+        <field name="name">Units: switch on / off</field>
+        <field name="model_id" ref="model_x_odo20_uom_settings"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('field_x_enabled')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_switch')])]"/>
+    </record>
+
+    <!-- ============ a new unit in one step: its name in the box, then "Create" ============ -->
+    <record id="action_create_unit" model="ir.actions.server">
+        <field name="name">Units: create a unit</field>
+        <field name="model_id" ref="model_x_odo20_uom_settings"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+ar = (env.user.lang or '').startswith('ar')
+name = ' '.join((record.x_new_name or '').split())
+if not name:
+    raise UserError('اكتب اسم الوحدة أولًا.' if ar else 'Write the name of the unit first.')
+Uom = env['uom.uom'].sudo().with_context(active_test=False)
+arabic = any('ء' <= c <= 'ۿ' for c in name)
+same = Uom.search(['|', '|', ('x_odo20_name_ar', '=ilike', name), ('x_odo20_name_en', '=ilike', name), ('name', '=ilike', name)], limit=1)
+if same and same.active:
+    raise UserError(('الوحدة «%s» موجودة بالفعل.' if ar else 'The unit "%s" already exists.') % name)
+if same:
+    # an archived unit of this name comes back
+    same.write({'active': True})
+else:
+    vals = {'relative_factor': 1.0, 'x_odo20_settings_id': record.id}
+    vals['x_odo20_name_ar' if arabic else 'x_odo20_name_en'] = name
+    Uom.with_context(lang='en_US').create(dict(vals, name=name))
+record.write({'x_new_name': False})
+]]></field>
+    </record>
+
+    <!-- ============ delete: a unit never used is deleted; a used one (or one of Odoo's own) is archived ============ -->
+    <record id="action_delete_unit" model="ir.actions.server">
+        <field name="name">Units: delete a unit</field>
+        <field name="model_id" ref="uom.model_uom_uom"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+ar = (env.user.lang or '').startswith('ar')
+for u in records.sudo():
+    used = bool(env['ir.model.data'].sudo().search_count([('model', '=', 'uom.uom'), ('res_id', '=', u.id), ('module', '=', 'uom')]))
+    if not used:
+        flds = env['ir.model.fields'].sudo().search([('relation', '=', 'uom.uom'), ('ttype', '=', 'many2one'), ('store', '=', True), ('model', '!=', 'x_odo20_uom_settings')])
+        for f in flds:
+            if f.model_id.transient or f.model_id.abstract or f.model not in env:
+                continue
+            if env[f.model].sudo().with_context(active_test=False).search_count([(f.name, '=', u.id)], limit=1):
+                used = True
+                break
+    label = u.name
+    if used:
+        u.write({'active': False})
+        msg = ('الوحدة «%s» مستخدمة، فتمت أرشفتها بدل حذفها. ولإعادتها اكتب اسمها واضغط «إنشاء».' if ar else 'The unit "%s" is used: it was archived instead of deleted. To bring it back, write its name and press "Create".') % label
+        kind = 'warning'
+    else:
+        u.unlink()
+        msg = ('تم حذف الوحدة «%s».' if ar else 'The unit "%s" was deleted.') % label
+        kind = 'success'
+    action = {'type': 'ir.actions.client', 'tag': 'display_notification',
+              'params': {'message': msg, 'type': kind, 'sticky': False, 'next': {'type': 'ir.actions.act_window_close'}}}
+]]></field>
+    </record>
+
+    <!-- ============ the Arabic / English names give the name of the unit in each language ============ -->
+    <record id="action_sync_names" model="ir.actions.server">
+        <field name="name">Units: names in Arabic and English</field>
+        <field name="model_id" ref="uom.model_uom_uom"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+langs = env['res.lang'].sudo().search([('active', '=', True)]).mapped('code')
+settings = env.ref('20_079_units.uom_settings_default', raise_if_not_found=False)
+for u in records.sudo():
+    if settings and not u.x_odo20_settings_id:
+        u.with_context(odo20_units_sync=True).write({'x_odo20_settings_id': settings.id})
+    a = ' '.join((u.x_odo20_name_ar or '').split())
+    e = ' '.join((u.x_odo20_name_en or '').split())
+    if not a and not e:
+        continue
+    tr = {}
+    for code in langs:
+        tr[code] = (a or e) if code.startswith('ar') else (e or a)
+    tr['en_US'] = e or a
+    u.update_field_translations('name', tr)
+]]></field>
+    </record>
+    <record id="automation_sync_names" model="base.automation">
+        <field name="name">Units: names in Arabic and English</field>
+        <field name="model_id" ref="uom.model_uom_uom"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [ref('field_uom_x_odo20_name_ar'), ref('field_uom_x_odo20_name_en')])]"/>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_sync_names')])]"/>
+    </record>
+    <!-- units created elsewhere (another module, an import...) join the list with their names -->
+    <record id="action_link_new" model="ir.actions.server">
+        <field name="name">Units: a new unit joins the list</field>
+        <field name="model_id" ref="uom.model_uom_uom"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+settings = env.ref('20_079_units.uom_settings_default', raise_if_not_found=False)
+ar_lang = (env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')], limit=1).code) or 'ar_001'
+for u in records.sudo():
+    vals = {}
+    if settings and not u.x_odo20_settings_id:
+        vals['x_odo20_settings_id'] = settings.id
+    if not u.x_odo20_name_ar and not u.x_odo20_name_en:
+        vals['x_odo20_name_en'] = u.with_context(lang='en_US').name
+        vals['x_odo20_name_ar'] = u.with_context(lang=ar_lang).name
+    if vals:
+        u.with_context(odo20_units_sync=True).write(vals)
+]]></field>
+    </record>
+    <record id="automation_link_new" model="base.automation">
+        <field name="name">Units: a new unit joins the list</field>
+        <field name="model_id" ref="uom.model_uom_uom"/>
+        <field name="trigger">on_create</field>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_link_new')])]"/>
+    </record>
+</odoo>

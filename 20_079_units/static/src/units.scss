@@ -1,0 +1,12 @@
+// Units of measure settings (20_079_units): the switch, the box of a new unit beside its button, the list
+.o_odo20_units {
+    .o_odo20_units_switch { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+    .o_odo20_units_switch_title { font-weight: 700; color: #212529; }
+    .o_odo20_units_new {
+        display: flex; align-items: center; gap: 10px; max-width: 520px; margin-bottom: 14px;
+        > .o_field_widget { flex: 1 1 auto; }
+        input { height: 36px; border: 1px solid #D9E1E8 !important; border-radius: 9px !important; padding-inline: 12px !important; background: #F1F4F7; }
+        .btn { height: 36px; padding-inline: 18px; border-radius: 9px; font-weight: 700; }
+    }
+    .o_odo20_units_list { max-width: 720px; }
+}

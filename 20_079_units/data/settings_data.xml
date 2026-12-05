@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The single settings record (20_079_units.uom_settings_default), created by code only if it does not exist;
+         the units are linked to it (its list) and get their Arabic / English names from their translations; the switch
+         shows whether the units are on now (Odoo setting "Units of Measure") -->
+    <record id="action_ensure_settings" model="ir.actions.server">
+        <field name="name">Units: create the settings record</field>
+        <field name="model_id" ref="model_x_odo20_uom_settings"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+rec = env.ref('20_079_units.uom_settings_default', raise_if_not_found=False)
+if not rec:
+    rec = env['x_odo20_uom_settings'].sudo().create({'x_name': 'Units of Measure'})
+    env['ir.model.data'].sudo().create({
+        'module': '20_079_units', 'name': 'uom_settings_default', 'model': 'x_odo20_uom_settings',
+        'res_id': rec.id, 'noupdate': True,
+    })
+rec = rec.sudo()
+on = env.ref('uom.group_uom') in env.ref('base.group_user').implied_ids
+if rec.x_enabled != on:
+    rec.with_context(odo20_units_sync=True).write({'x_enabled': on})
+ar_lang = (env['res.lang'].sudo().search([('active', '=', True), ('code', '=like', 'ar%')], limit=1).code) or 'ar_001'
+units = env['uom.uom'].sudo().with_context(active_test=False).search([])
+for u in units:
+    vals = {}
+    if u.x_odo20_settings_id != rec:
+        vals['x_odo20_settings_id'] = rec.id
+    if not u.x_odo20_name_ar and not u.x_odo20_name_en:
+        vals['x_odo20_name_en'] = u.with_context(lang='en_US').name
+        vals['x_odo20_name_ar'] = u.with_context(lang=ar_lang).name
+    if vals:
+        u.with_context(odo20_units_sync=True).write(vals)
+]]></field>
+    </record>
+    <function model="ir.actions.server" name="run" eval="[ref('action_ensure_settings')]"/>
+</odoo>

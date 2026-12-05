@@ -1,0 +1,85 @@
+# Arabic translation of 20_079_units
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+
+#. module: 20_079_units
+#: model:ir.model,name:20_079_units.model_x_odo20_uom_settings
+msgid "Units of Measure Settings"
+msgstr "إعدادات وحدات القياس"
+
+#. module: 20_079_units
+#: model:ir.model.fields,field_description:20_079_units.field_x_name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: 20_079_units
+#: model:ir.model.fields,field_description:20_079_units.field_x_enabled
+msgid "Use Units of Measure"
+msgstr "استخدام وحدات القياس"
+
+#. module: 20_079_units
+#: model:ir.model.fields,field_description:20_079_units.field_x_new_name
+msgid "New Unit"
+msgstr "وحدة جديدة"
+
+#. module: 20_079_units
+#: model:ir.model.fields,field_description:20_079_units.field_x_unit_ids
+msgid "Units"
+msgstr "الوحدات"
+
+#. module: 20_079_units
+#: model:ir.model.fields,field_description:20_079_units.field_uom_x_odo20_settings_id
+msgid "Units Settings"
+msgstr "إعدادات الوحدات"
+
+#. module: 20_079_units
+#: model:ir.model.fields,field_description:20_079_units.field_uom_x_odo20_name_ar
+#: model_terms:ir.ui.view,arch_db:20_079_units.view_x_odo20_uom_settings_form
+msgid "Arabic Name"
+msgstr "الاسم بالعربية"
+
+#. module: 20_079_units
+#: model:ir.model.fields,field_description:20_079_units.field_uom_x_odo20_name_en
+#: model_terms:ir.ui.view,arch_db:20_079_units.view_x_odo20_uom_settings_form
+msgid "English Name"
+msgstr "الاسم بالإنجليزية"
+
+#. module: 20_079_units
+#: model_terms:ir.ui.view,arch_db:20_079_units.view_x_odo20_uom_settings_form
+msgid "Units of Measure"
+msgstr "وحدات القياس"
+
+#. module: 20_079_units
+#: model_terms:ir.ui.view,arch_db:20_079_units.view_x_odo20_uom_settings_form
+msgid "Use units of measure in the documents"
+msgstr "استخدام وحدات القياس في المستندات"
+
+#. module: 20_079_units
+#: model_terms:ir.ui.view,arch_db:20_079_units.view_x_odo20_uom_settings_form
+msgid "On: the unit column shows in the lines of quotations, orders, invoices, returns and purchases. Off: it is hidden."
+msgstr "عند التفعيل يظهر عمود الوحدة في بنود عروض الأسعار وأوامر البيع والفواتير والمرتجعات والمشتريات، وعند الإيقاف يُخفى."
+
+#. module: 20_079_units
+#: model_terms:ir.ui.view,arch_db:20_079_units.view_x_odo20_uom_settings_form
+msgid "Name of the new unit, e.g. Metre"
+msgstr "اسم الوحدة الجديدة، مثلًا: متر"
+
+#. module: 20_079_units
+#: model_terms:ir.ui.view,arch_db:20_079_units.view_x_odo20_uom_settings_form
+msgid "Create"
+msgstr "إنشاء"
+
+#. module: 20_079_units
+#: model_terms:ir.ui.view,arch_db:20_079_units.view_x_odo20_uom_settings_form
+msgid "Delete"
+msgstr "حذف"
+
+#. module: 20_079_units
+#: model:ir.actions.act_window,name:20_079_units.action_x_odo20_uom_settings
+msgid "Units of Measure"
+msgstr "وحدات القياس"

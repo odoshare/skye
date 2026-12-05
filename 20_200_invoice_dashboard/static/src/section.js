@@ -310,6 +310,23 @@ const SETTINGS_TABS = [
             "note": "Default values and what cannot be changed on the sales invoice. A user changes a value only when it is not locked here and he has its permission.",
             "missing": "Install the module 20_203_invoice_options to see its settings here."
         }
+    },
+    {
+        "key": "uom",
+        "icon": "deployed_code",
+        "action": "20_079_units.action_x_odo20_uom_settings",
+        "ar": {
+            "label": "وحدات القياس",
+            "title": "وحدات القياس",
+            "note": "الإعدادات نفسها في عروض الأسعار وفواتير المبيعات والمشتريات وفواتير المشتريات: أي تعديل هنا يظهر في الجميع.",
+            "missing": "ثبّت وحدة وحدات القياس 20_079_units لتظهر إعداداتها هنا."
+        },
+        "en": {
+            "label": "Units of Measure",
+            "title": "Units of Measure",
+            "note": "The same settings in Quotations, Sales Invoices, Purchases and Purchase Invoices: a change here shows everywhere.",
+            "missing": "Install the module 20_079_units to see its settings here."
+        }
     }
 ];
 const GEAR_TEXT = {
