@@ -52,3 +52,6 @@ html body .o_form_view .o_statusbar_status .o_arrow_button.o_arrow_button_curren
     border-color: #FAB005 !important;
     color: #3D2B00 !important;
 }
+
+// payments (Payments tile): "Reconciled" in blue (Wael 2026-12-05)
+html body .badge[data-odo20-side="purchase"][data-odo20-status="reconciled"] { background: $odo20-purch !important; color: #FFFFFF !important; }
