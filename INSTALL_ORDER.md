@@ -64,7 +64,7 @@
 
 35. `20_150_sales_dashboard` — 150 · Sales Dashboard (20.0.1.3.14)
 36. `20_151_sales_permissions` — 151 · Permissions: Sales (20.0.1.5.0)
-37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.1.7)
+37. `20_152_quotation_layout` — 152 · Quotation Layout (Quotation R / L) (20.0.1.2.0)
 38. `20_153_sales_discount` — 153 · Sales Discount (20.0.1.1.3)
 39. `20_176_pos_permissions` — 176 · Permissions: Point of Sale (20.0.1.1.1)
 - `20_177_pos_cash_customer` — 177 · Point of Sale: Cash Customer (20.0.1.0.0) — after 176

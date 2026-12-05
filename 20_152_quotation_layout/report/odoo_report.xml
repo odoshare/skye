@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo's own quotation / order PDF (sale.action_report_saleorder: the customer portal «Download», the link sent
+         by WhatsApp, the e-mail attachment) prints this design, right to left (Quotation R), with its paper format
+         (Wael 2026-12-05: the customer sees our documents, not Odoo's) -->
+    <template id="report_saleorder_skye" inherit_id="sale.report_saleorder">
+        <xpath expr="//t[@t-call='sale.report_saleorder_raw']" position="replace">
+            <t t-call="20_152_quotation_layout.report_quotation_r"/>
+        </xpath>
+    </template>
+    <record id="sale.action_report_saleorder" model="ir.actions.report">
+        <field name="paperformat_id" ref="paperformat_quotation_a4"/>
+        <field name="print_report_name">(object.name or 'Draft').replace('/', '-')</field>
+    </record>
+
+    <!-- «Preview» of a quotation / order: this PDF in a new tab, in place of Odoo's customer portal page -->
+    <record id="action_preview_pdf" model="ir.actions.server">
+        <field name="name">Quotation: preview (PDF of the design)</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+if record:
+    action = {'type': 'ir.actions.act_url', 'url': '/report/pdf/sale.report_saleorder/%d' % record.id, 'target': 'new'}
+]]></field>
+    </record>
+    <record id="view_order_form_preview_pdf" model="ir.ui.view">
+        <field name="name">sale.order.form.odo20_preview_pdf</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_preview_sale_order']" position="attributes">
+                <attribute name="name">%(20_152_quotation_layout.action_preview_pdf)d</attribute>
+                <attribute name="type">action</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
