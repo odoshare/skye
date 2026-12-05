@@ -37,13 +37,15 @@
     <!-- "Use this design in Preview and the standard prints": Odoo's invoice template (used by "Preview", the
          standard prints "Invoices", the customer portal and the e-mailed PDF) prints this design instead -->
     <template id="report_invoice_standard_2" inherit_id="account.report_invoice">
-        <xpath expr="//t[@t-foreach='docs']" position="before">
+        <!-- (//...)[1]: Odoo's own loop; the other invoice designs add their own loop over docs after it (Wael
+             2026-12-05: with two designs installed, Odoo's invoice and this design were both printed) -->
+        <xpath expr="(//t[@t-foreach='docs'])[1]" position="before">
             <t t-set="si2_std_cfg" t-value="docs.env['x_odo20_invoice2_settings'].sudo().search([('x_replace_standard', '=', True), ('x_company_id', 'in', [False, docs[:1].company_id.id])], limit=1) if docs else False"/>
         </xpath>
-        <xpath expr="//t[@t-foreach='docs']" position="attributes">
-            <attribute name="t-if">not si2_std_cfg</attribute>
+        <xpath expr="(//t[@t-foreach='docs'])[1]" position="attributes">
+            <attribute name="t-if" add="not si2_std_cfg" separator=" and "/>
         </xpath>
-        <xpath expr="//t[@t-foreach='docs']" position="after">
+        <xpath expr="(//t[@t-foreach='docs'])[1]" position="after">
             <t t-if="si2_std_cfg">
                 <t t-foreach="docs" t-as="o">
                     <t t-set="lang" t-value="o.partner_id.lang or o.env.lang"/>
