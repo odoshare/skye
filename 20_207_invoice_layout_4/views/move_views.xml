@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Customer invoices / credit notes: indigo "Print" button beside "Preview" (option of the settings), printing
+         this design (Tax Invoice 4). The other invoice designs (2, 3...) use the same name with another colour. -->
+    <record id="view_move_form_print_4" model="ir.ui.view">
+        <field name="name">account.move.form.odo20_print_4</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='preview_invoice']" position="after">
+                <field name="x_odo20_show_print_4" invisible="1"/>
+                <field name="x_odo20_print_4_ltr" invisible="1"/>
+                <field name="x_odo20_print_4_std" invisible="1"/>
+                <!-- one of the three: Invoice 4 R, Invoice 4 L, or (when this design replaces the standard prints)
+                     Odoo's "Invoices", which prints this design and, with the ZATCA e-invoicing module, a PDF/A-3 file
+                     with the e-invoice XML inside -->
+                <button name="%(20_207_invoice_layout_4.action_report_invoice_zatca)d" type="action" string="Print"
+                        icon="print" class="btn o_odo20_print_4"
+                        invisible="not x_odo20_show_print_4 or x_odo20_print_4_std or x_odo20_print_4_ltr or move_type not in ('out_invoice', 'out_refund')"/>
+                <button name="%(20_207_invoice_layout_4.action_report_invoice_zatca_l)d" type="action" string="Print"
+                        icon="print" class="btn o_odo20_print_4"
+                        invisible="not x_odo20_show_print_4 or x_odo20_print_4_std or not x_odo20_print_4_ltr or move_type not in ('out_invoice', 'out_refund')"/>
+                <button name="%(account.account_invoices)d" type="action" string="Print"
+                        icon="print" class="btn o_odo20_print_4"
+                        invisible="not x_odo20_show_print_4 or not x_odo20_print_4_std or move_type not in ('out_invoice', 'out_refund')"/>
+            </xpath>
+            <!-- Odoo's own "Print" (blue) hidden in customer invoices / credit notes while the indigo one is shown -->
+            <xpath expr="(//header/button[@name='action_print_pdf'])[1]" position="attributes">
+                <attribute name="invisible" add="(x_odo20_show_print_4 and move_type in ('out_invoice', 'out_refund'))" separator=" or "/>
+            </xpath>
+            <xpath expr="(//header/button[@name='action_print_pdf'])[2]" position="attributes">
+                <attribute name="invisible" add="(x_odo20_show_print_4 and move_type in ('out_invoice', 'out_refund'))" separator=" or "/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- "Use this design in Preview and the standard prints": Odoo's invoice template (used by "Preview", the
+         standard prints "Invoices", the customer portal and the e-mailed PDF) prints this design instead -->
+    <template id="report_invoice_standard_4" inherit_id="account.report_invoice">
+        <!-- (//...)[1]: Odoo's own loop; the other invoice designs add their own loop over docs after it (Wael
+             2026-12-05: with two designs installed, Odoo's invoice and this design were both printed) -->
+        <xpath expr="(//t[@t-foreach='docs'])[1]" position="before">
+            <t t-set="si4_std_cfg" t-value="docs.env['x_odo20_invoice4_settings'].sudo().search([('x_replace_standard', '=', True), ('x_company_id', 'in', [False, docs[:1].company_id.id])], limit=1) if docs else False"/>
+        </xpath>
+        <xpath expr="(//t[@t-foreach='docs'])[1]" position="attributes">
+            <attribute name="t-if" add="not si4_std_cfg" separator=" and "/>
+        </xpath>
+        <xpath expr="(//t[@t-foreach='docs'])[1]" position="after">
+            <t t-if="si4_std_cfg">
+                <t t-foreach="docs" t-as="o">
+                    <t t-set="lang" t-value="o.partner_id.lang or o.env.lang"/>
+                    <t t-set="zdir" t-value="si4_std_cfg.x_direction or 'rtl'"/>
+                    <t t-call="20_207_invoice_layout_4.report_invoice_zatca_document" t-lang="lang"/>
+                </t>
+            </t>
+        </xpath>
+    </template>
+</odoo>

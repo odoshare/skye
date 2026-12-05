@@ -25,7 +25,7 @@ const ACTIONS = ["account.action_move_out_invoice_type"];
 const OPEN = "account.action_move_out_invoice_type";
 const MODEL = "account.move";
 const PREVIEW = "preview_invoice";
-const PREFIX = ["20_202_", "20_205_", "20_206_"];   // the Skye invoice designs 1, 2, 3
+const PREFIX = ["20_202_", "20_205_", "20_206_", "20_207_"];   // the Skye invoice designs 1, 2, 3, 4
 const TEXT = {
     ar: { list: "قائمة الفواتير", save: "حفظ", discard: "تجاهل", more: "أوامر إضافية", preview: "معاينة", duplicate: "إنشاء نسخة مطابقة", prints: "المطبوعات" },
     en: { list: "Invoices List", save: "Save", discard: "Discard", more: "More Actions", preview: "Preview", duplicate: "Duplicate", prints: "Prints" },
@@ -234,6 +234,27 @@ const SETTINGS_TABS = [
         "en": {
             "label": "Print",
             "design": "Tax Invoice 3",
+            "title": "Print settings",
+            "note": "The same settings apply to the sales return.",
+            "missing": ""
+        }
+    },
+    {
+        "key": "print4",
+        "icon": "print",
+        "optional": true,
+        "group": "print",
+        "action": "20_207_invoice_layout_4.action_x_odo20_invoice4_settings",
+        "ar": {
+            "label": "الطباعة",
+            "design": "فاتورة ضريبية 4",
+            "title": "إعدادات الطباعة",
+            "note": "تنطبق الإعدادات نفسها على فاتورة مرتجع المبيعات.",
+            "missing": ""
+        },
+        "en": {
+            "label": "Print",
+            "design": "Tax Invoice 4",
             "title": "Print settings",
             "note": "The same settings apply to the sales return.",
             "missing": ""

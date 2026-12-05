@@ -43,9 +43,9 @@ if langs:
         <field name="state">code</field>
         <field name="code"><![CDATA[
 on = bool(env['x_odo20_invoice2_settings'].sudo().search([('x_replace_standard', '=', True)], limit=1))
-# only one invoice design replaces Odoo's prints: turning it on here turns it off in the other designs (1, 2, 3)
+# only one invoice design replaces Odoo's prints: turning it on here turns it off in the other designs (1, 2, 3, 4)
 if on:
-    for other in ('x_odo20_invoice_settings', 'x_odo20_invoice2_settings', 'x_odo20_invoice3_settings'):
+    for other in ('x_odo20_invoice_settings', 'x_odo20_invoice2_settings', 'x_odo20_invoice3_settings', 'x_odo20_invoice4_settings'):
         if other != 'x_odo20_invoice2_settings' and other in env:
             env[other].sudo().search([('x_replace_standard', '=', True)]).write({'x_replace_standard': False})
 fmt = env.ref('20_205_invoice_layout_2.paperformat_zatca2_a4')

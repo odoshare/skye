@@ -1,0 +1,13 @@
+// Tax Invoice 4: the indigo "Print" button of customer invoices (beside "Preview"). Each invoice design has its
+// own colour: 4 indigo.
+html body.o_web_client .o_form_view .o_form_statusbar .btn.o_odo20_print_4 {
+    background-color: #4263EB !important;
+    border-color: #4263EB !important;
+    color: #FFFFFF !important;
+    &:hover,
+    &:focus {
+        background-color: #3B5BDB !important;
+        border-color: #3B5BDB !important;
+        color: #FFFFFF !important;
+    }
+}
